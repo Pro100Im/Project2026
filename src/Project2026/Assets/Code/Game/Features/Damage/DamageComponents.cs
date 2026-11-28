@@ -6,6 +6,7 @@ namespace Code.Game.Features.Damage
     [Game] public class DamageRequest : IComponent { }
     [Game] public class DamageEffectRequest : IComponent { }
     [Game] public class AreaDamage : IComponent { }
+    [Game] public class AreaRadius : IComponent { public float Value; } // world units; drives splash hit-effect scale
     [Game] public class Blocked : IComponent { }
     [Game] public class TotalDamage : IComponent { public int Value; }
 

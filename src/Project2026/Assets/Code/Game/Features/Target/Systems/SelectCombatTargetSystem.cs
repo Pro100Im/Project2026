@@ -58,12 +58,21 @@ namespace Code.Game.Features.Target.Systems
                 var holdPhysical = TargetService.GetPhysicalRange(detectionRange) * HoldRangeMultiplier;
                 var holdSqr = holdPhysical * holdPhysical;
 
+                // Ranged attackers must not sit on a target they can't shoot (hold band is wider than fire range).
+                var isRanged = attacker.isRangeAttack;
+                var firePhysical = TargetService.GetPhysicalRange(attacker.range.Value);
+                var fireSqr = firePhysical * firePhysical;
+                var currentOutOfFire = false;
+
                 if (attacker.hasTargetId)
                 {
                     var currentTarget = GetGameEntityById.Get(attacker.targetId.Value);
+                    var isCurrentValid = IsValidCombatTarget(currentTarget, myTeam);
+                    var currentSqrDist = isCurrentValid
+                        ? GetSqrDistToTarget(attackOriginPos, currentTarget, arena)
+                        : float.MaxValue;
 
-                    if (!IsValidCombatTarget(currentTarget, myTeam)
-                        || GetSqrDistToTarget(attackOriginPos, currentTarget, arena) > holdSqr)
+                    if (!isCurrentValid || currentSqrDist > holdSqr)
                     {
                         if (!attacker.isAttacking)
                         {
@@ -73,13 +82,14 @@ namespace Code.Game.Features.Target.Systems
                     }
                     else
                     {
+                        currentOutOfFire = isRanged && currentSqrDist > fireSqr;
                         SyncSurroundToTargetId(attacker, arena);
                     }
                 }
 
                 var shouldRescan = !attacker.hasTargetId
                     || (!attacker.isAttacking
-                        && (frame + attacker.id.Value) % RescanStaggerFrames == 0);
+                        && (currentOutOfFire || (frame + attacker.id.Value) % RescanStaggerFrames == 0));
 
                 if (!shouldRescan)
                     continue;
@@ -136,7 +146,10 @@ namespace Code.Game.Features.Target.Systems
                     {
                         var currentSqr = GetSqrDistToTarget(attackOriginPos, currentTarget, arena);
 
-                        if (bestSqrDist > currentSqr * SwitchCloserRatio)
+                        // Out-of-range current target loses to any target that can actually be shot.
+                        var forceSwitch = isRanged && currentSqr > fireSqr && bestSqrDist <= fireSqr;
+
+                        if (!forceSwitch && bestSqrDist > currentSqr * SwitchCloserRatio)
                             continue;
                     }
 

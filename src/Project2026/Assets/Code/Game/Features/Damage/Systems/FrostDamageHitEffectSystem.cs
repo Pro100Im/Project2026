@@ -15,9 +15,7 @@ namespace Code.Game.Features.Damage.Systems
             _damages = Contexts.sharedInstance.game.GetGroup(GameMatcher
                 .AllOf(
                     GameMatcher.OwnerId,
-                    GameMatcher.TargetId,
                     GameMatcher.TargetPoint,
-                    GameMatcher.DamageRequest,
                     GameMatcher.DamageEffectRequest));
         }
 
@@ -30,11 +28,18 @@ namespace Code.Game.Features.Damage.Systems
                 var damage = damages[i];
                 var attacker = GetGameEntityById.Get(damage.ownerId.Value);
 
+                // The owner (e.g. a sold tower) may be gone while its projectile was in flight.
+                if (attacker == null)
+                    continue;
+
                 if (!attacker.hasFrostDamageHitEffect)
                     continue;
 
                 var hitEffect = CreateGameEntity.Empty();
                 hitEffect.AddSpawnPosition(damage.targetPoint.Value);
+
+                if (damage.hasAreaRadius)
+                    hitEffect.AddAreaRadius(damage.areaRadius.Value);
 
                 foreach (var property in attacker.frostDamageHitEffect.Value.Properties)
                     property.Apply(hitEffect);

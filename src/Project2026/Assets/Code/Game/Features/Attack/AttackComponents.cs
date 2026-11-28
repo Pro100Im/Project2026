@@ -7,6 +7,7 @@ namespace Code.Game.Features.Attack
     [Game] public class AttackDuration : IComponent { public float Value; }
     [Game] public class Range : IComponent { public float Value; }
     [Game] public class DetectionRange : IComponent { public float Value; }
+    [Game] public class AimRangeLimit : IComponent { public Vector2 Center; public float Radius; } // homing projectile impact stays inside owner range circle
     [Game] public class RangeAttack : IComponent { }
     [Game] public class MeleeAttack : IComponent { }
     [Game] public class Attacking : IComponent { }

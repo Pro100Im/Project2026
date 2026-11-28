@@ -3,6 +3,7 @@ using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Code.Game.Features.Movement.Systems
 {
@@ -47,8 +48,22 @@ namespace Code.Game.Features.Movement.Systems
                 var firePoint = projectile.attackerPoint.Value;
                 var targetPoint = TargetService.GetClosestPoint(target, arena, firePoint);
 
+                if (projectile.hasAimRangeLimit)
+                    targetPoint = ClampToCircle(targetPoint, projectile.aimRangeLimit.Center, projectile.aimRangeLimit.Radius);
+
                 projectile.ReplaceTargetPoint(targetPoint);
             }
+        }
+
+        private static Vector2 ClampToCircle(Vector2 point, Vector2 center, float radius)
+        {
+            var offset = point - center;
+            var sqrDist = offset.sqrMagnitude;
+
+            if (sqrDist <= radius * radius || sqrDist <= 1e-8f)
+                return point;
+
+            return center + offset * (radius / Mathf.Sqrt(sqrDist));
         }
     }
 }

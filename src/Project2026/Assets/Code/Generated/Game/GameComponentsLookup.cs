@@ -38,185 +38,186 @@ public static class GameComponentsLookup {
     public const int AbilitySelectRequest = 27;
     public const int AbilityTargetFilter = 28;
     public const int AbilityTargeting = 29;
-    public const int AreaAttack = 30;
-    public const int AttackAnimStarted = 31;
-    public const int AttackAvailable = 32;
-    public const int AttackCooldown = 33;
-    public const int AttackDirection = 34;
-    public const int AttackDuration = 35;
-    public const int AttackerPoint = 36;
-    public const int AttackHitPending = 37;
-    public const int Attacking = 38;
-    public const int DetectionRange = 39;
-    public const int FirePointOffset = 40;
-    public const int Hitted = 41;
-    public const int MeleeAttack = 42;
-    public const int Range = 43;
-    public const int RangeAttack = 44;
-    public const int RangeHit = 45;
-    public const int Cooldown = 46;
-    public const int AreaDamage = 47;
-    public const int Blocked = 48;
-    public const int ChaosDamage = 49;
-    public const int ChaosDamageHitEffect = 50;
-    public const int DamageEffectRequest = 51;
-    public const int DamageRequest = 52;
-    public const int FireDamage = 53;
-    public const int FireDamageHitEffect = 54;
-    public const int FrostDamage = 55;
-    public const int FrostDamageHitEffect = 56;
-    public const int LightningDamage = 57;
-    public const int LightningDamageHitEffect = 58;
-    public const int PhysicalDamage = 59;
-    public const int PhysicalDamageHitEffect = 60;
-    public const int TotalDamage = 61;
-    public const int Dead = 62;
-    public const int DeathDuration = 63;
-    public const int Killable = 64;
-    public const int ApplyDebuffRequest = 65;
-    public const int AttackSlowingDown = 66;
-    public const int ChillDebuff = 67;
-    public const int CombustionDebuff = 68;
-    public const int FreezeDebuff = 69;
-    public const int MoveSlowingDown = 70;
-    public const int Duration = 71;
-    public const int ChillDuration = 72;
-    public const int ChillEffect = 73;
-    public const int CombustionCoolDown = 74;
-    public const int CombustionDuration = 75;
-    public const int CombustionEffect = 76;
-    public const int Effect = 77;
-    public const int EffectCheckRequest = 78;
-    public const int FreezeDuration = 79;
-    public const int FreezeEffect = 80;
-    public const int Stackable = 81;
-    public const int Enemy = 82;
-    public const int ExchequerGoldCapacity = 83;
-    public const int ExchequerGoldChangeRequest = 84;
-    public const int ExchequerManaCapacity = 85;
-    public const int ExchequerManaChangeRequest = 86;
-    public const int ExchequerMealCapacity = 87;
-    public const int ExchequerMealChangeRequest = 88;
-    public const int GameExchequer = 89;
-    public const int GoldIncomeScaled = 90;
-    public const int DamageFloatingText = 91;
-    public const int FloatingText = 92;
-    public const int FloatingTextColor = 93;
-    public const int HealFloatingText = 94;
-    public const int GameSession = 95;
-    public const int Victory = 96;
-    public const int CurrentHealth = 97;
-    public const int HpBar = 98;
-    public const int MaxHealth = 99;
-    public const int HitReaction = 100;
-    public const int HitReactionRequest = 101;
-    public const int SpawnMap = 102;
-    public const int ActiveLevel = 103;
-    public const int LevelLoaded = 104;
-    public const int LevelSpawnRequested = 105;
-    public const int WaveSchedule = 106;
-    public const int CurrentCell = 107;
-    public const int GridMovement = 108;
-    public const int LastDirection = 109;
-    public const int MoveCommit = 110;
-    public const int MovementAvailable = 111;
-    public const int MovementOffset = 112;
-    public const int MovementSpeed = 113;
-    public const int MovementSpeedBonus = 114;
-    public const int MoveWait = 115;
-    public const int Moving = 116;
-    public const int TotalDistance = 117;
-    public const int Trajectory = 118;
-    public const int TrajectoryBaseArcHeight = 119;
-    public const int TrajectoryCurrentArcHeight = 120;
-    public const int TrajectoryMovement = 121;
-    public const int TrajectoryPathProgress = 122;
-    public const int Velocity = 123;
-    public const int Blocking = 124;
-    public const int BlockRequest = 125;
-    public const int BlockTimer = 126;
-    public const int PassiveBlockChance = 127;
-    public const int PassiveBlockDuration = 128;
-    public const int CastleUnderAttack = 129;
-    public const int PlayerCastle = 130;
-    public const int PlayerCastleCells = 131;
-    public const int Player = 132;
-    public const int FireDamageBonus = 133;
-    public const int GoldIncomeBonus = 134;
-    public const int KnightBlockBonus = 135;
-    public const int ResearchBlockBonus = 136;
-    public const int ResearchBonus = 137;
-    public const int ResearchCost = 138;
-    public const int ResearchFireBonus = 139;
-    public const int ResearchGoldBonus = 140;
-    public const int ResearchId = 141;
-    public const int ResearchKnightUnlock = 142;
-    public const int ResearchLevel = 143;
-    public const int ResearchMaxLevel = 144;
-    public const int ResearchNode = 145;
-    public const int ResearchParent = 146;
-    public const int ResearchRequiredBuilding = 147;
-    public const int ResearchRequiredBuildingLevel = 148;
-    public const int ResearchResistanceBonus = 149;
-    public const int ResearchStartingLevel = 150;
-    public const int ResearchUnitSlotUnlock = 151;
-    public const int UnlockedKnight = 152;
-    public const int FireResistance = 153;
-    public const int FrostResistance = 154;
-    public const int PhysicalResistance = 155;
-    public const int ResistanceBonus = 156;
-    public const int BattleTownGold = 157;
-    public const int BattleTownRewardsApplied = 158;
-    public const int Reward = 159;
-    public const int TownGoldReward = 160;
-    public const int SpawnPosition = 161;
-    public const int SpawnRequsted = 162;
-    public const int SpawnSlot = 163;
-    public const int WaitingToSpawn = 164;
-    public const int DefensePatrolCell = 165;
-    public const int DefensePatrolIdleDuration = 166;
-    public const int DefensePatrolWait = 167;
-    public const int RallyToCastle = 168;
-    public const int SurroundSlot = 169;
-    public const int SurroundTargetId = 170;
-    public const int Targetable = 171;
-    public const int TargetCell = 172;
-    public const int TargetCellRequest = 173;
-    public const int TargetId = 174;
-    public const int TargetPoint = 175;
-    public const int TargetSelected = 176;
-    public const int Tower = 177;
-    public const int TowerBuildRequest = 178;
-    public const int TowerPlace = 179;
-    public const int TowerUpgrade = 180;
-    public const int TowerUpgradeIcon = 181;
-    public const int TowerUpgradePrice = 182;
-    public const int TowerUpgradeRequest = 183;
-    public const int DefaultUnitConfig = 184;
-    public const int ResolvedUnitConfig = 185;
-    public const int Unit = 186;
-    public const int UnitAnchorPoint = 187;
-    public const int UnitIcon = 188;
-    public const int UnitKind = 189;
-    public const int UnitSize = 190;
-    public const int UnitSlot = 191;
-    public const int UnitSlotAvailable = 192;
-    public const int CurrentWaveEnemies = 193;
-    public const int CurrentWaveNumber = 194;
-    public const int WaveEnemiesAlive = 195;
-    public const int WaveInProgress = 196;
-    public const int WaveStartRequsted = 197;
-    public const int Projectile = 198;
-    public const int ActiveLevelNode = 199;
-    public const int LevelStars = 200;
+    public const int AimRangeLimit = 30;
+    public const int AreaAttack = 31;
+    public const int AttackAnimStarted = 32;
+    public const int AttackAvailable = 33;
+    public const int AttackCooldown = 34;
+    public const int AttackDirection = 35;
+    public const int AttackDuration = 36;
+    public const int AttackerPoint = 37;
+    public const int AttackHitPending = 38;
+    public const int Attacking = 39;
+    public const int DetectionRange = 40;
+    public const int FirePointOffset = 41;
+    public const int Hitted = 42;
+    public const int MeleeAttack = 43;
+    public const int Range = 44;
+    public const int RangeAttack = 45;
+    public const int RangeHit = 46;
+    public const int Cooldown = 47;
+    public const int AreaDamage = 48;
+    public const int AreaRadius = 49;
+    public const int Blocked = 50;
+    public const int ChaosDamage = 51;
+    public const int ChaosDamageHitEffect = 52;
+    public const int DamageEffectRequest = 53;
+    public const int DamageRequest = 54;
+    public const int FireDamage = 55;
+    public const int FireDamageHitEffect = 56;
+    public const int FrostDamage = 57;
+    public const int FrostDamageHitEffect = 58;
+    public const int LightningDamage = 59;
+    public const int LightningDamageHitEffect = 60;
+    public const int PhysicalDamage = 61;
+    public const int PhysicalDamageHitEffect = 62;
+    public const int TotalDamage = 63;
+    public const int Dead = 64;
+    public const int DeathDuration = 65;
+    public const int Killable = 66;
+    public const int ApplyDebuffRequest = 67;
+    public const int AttackSlowingDown = 68;
+    public const int ChillDebuff = 69;
+    public const int CombustionDebuff = 70;
+    public const int FreezeDebuff = 71;
+    public const int MoveSlowingDown = 72;
+    public const int Duration = 73;
+    public const int ChillDuration = 74;
+    public const int ChillEffect = 75;
+    public const int CombustionCoolDown = 76;
+    public const int CombustionDuration = 77;
+    public const int CombustionEffect = 78;
+    public const int Effect = 79;
+    public const int EffectCheckRequest = 80;
+    public const int FreezeDuration = 81;
+    public const int FreezeEffect = 82;
+    public const int Stackable = 83;
+    public const int Enemy = 84;
+    public const int ExchequerGoldCapacity = 85;
+    public const int ExchequerGoldChangeRequest = 86;
+    public const int ExchequerManaCapacity = 87;
+    public const int ExchequerManaChangeRequest = 88;
+    public const int ExchequerMealCapacity = 89;
+    public const int ExchequerMealChangeRequest = 90;
+    public const int GameExchequer = 91;
+    public const int GoldIncomeScaled = 92;
+    public const int DamageFloatingText = 93;
+    public const int FloatingText = 94;
+    public const int FloatingTextAge = 95;
+    public const int FloatingTextColor = 96;
+    public const int HealFloatingText = 97;
+    public const int GameSession = 98;
+    public const int Victory = 99;
+    public const int CurrentHealth = 100;
+    public const int HpBar = 101;
+    public const int HpBarFill = 102;
+    public const int MaxHealth = 103;
+    public const int HitReaction = 104;
+    public const int HitReactionRequest = 105;
+    public const int Arena = 106;
+    public const int SpawnMap = 107;
+    public const int ActiveLevel = 108;
+    public const int ActiveLevelNode = 109;
+    public const int LevelLoaded = 110;
+    public const int LevelSpawnRequested = 111;
+    public const int LevelStars = 112;
+    public const int WaveSchedule = 113;
+    public const int CurrentCell = 114;
+    public const int GridMovement = 115;
+    public const int LastDirection = 116;
+    public const int MoveCommit = 117;
+    public const int MovementAvailable = 118;
+    public const int MovementOffset = 119;
+    public const int MovementSpeed = 120;
+    public const int MovementSpeedBonus = 121;
+    public const int MoveWait = 122;
+    public const int Moving = 123;
+    public const int SimSlot = 124;
+    public const int TotalDistance = 125;
+    public const int Trajectory = 126;
+    public const int TrajectoryBaseArcHeight = 127;
+    public const int TrajectoryCurrentArcHeight = 128;
+    public const int TrajectoryMovement = 129;
+    public const int TrajectoryPathProgress = 130;
+    public const int Velocity = 131;
+    public const int Blocking = 132;
+    public const int BlockRequest = 133;
+    public const int BlockTimer = 134;
+    public const int PassiveBlockChance = 135;
+    public const int PassiveBlockDuration = 136;
+    public const int CastleUnderAttack = 137;
+    public const int PlayerCastle = 138;
+    public const int PlayerCastleCells = 139;
+    public const int Player = 140;
+    public const int FireDamageBonus = 141;
+    public const int GoldIncomeBonus = 142;
+    public const int KnightBlockBonus = 143;
+    public const int ResearchBlockBonus = 144;
+    public const int ResearchBonus = 145;
+    public const int ResearchCost = 146;
+    public const int ResearchFireBonus = 147;
+    public const int ResearchGoldBonus = 148;
+    public const int ResearchId = 149;
+    public const int ResearchKnightUnlock = 150;
+    public const int ResearchLevel = 151;
+    public const int ResearchMaxLevel = 152;
+    public const int ResearchNode = 153;
+    public const int ResearchParent = 154;
+    public const int ResearchRequiredBuilding = 155;
+    public const int ResearchRequiredBuildingLevel = 156;
+    public const int ResearchResistanceBonus = 157;
+    public const int ResearchStartingLevel = 158;
+    public const int ResearchUnitSlotUnlock = 159;
+    public const int UnlockedKnight = 160;
+    public const int FireResistance = 161;
+    public const int FrostResistance = 162;
+    public const int PhysicalResistance = 163;
+    public const int ResistanceBonus = 164;
+    public const int BattleTownGold = 165;
+    public const int BattleTownRewardsApplied = 166;
+    public const int Reward = 167;
+    public const int TownGoldReward = 168;
+    public const int SpawnPosition = 169;
+    public const int SpawnRequsted = 170;
+    public const int SpawnSlot = 171;
+    public const int WaitingToSpawn = 172;
+    public const int DefensePatrolCell = 173;
+    public const int DefensePatrolIdleDuration = 174;
+    public const int DefensePatrolWait = 175;
+    public const int RallyToCastle = 176;
+    public const int SurroundSlot = 177;
+    public const int SurroundTargetId = 178;
+    public const int Targetable = 179;
+    public const int TargetCell = 180;
+    public const int TargetCellRequest = 181;
+    public const int TargetId = 182;
+    public const int TargetPoint = 183;
+    public const int TargetSelected = 184;
+    public const int Tower = 185;
+    public const int TowerBuildRequest = 186;
+    public const int TowerPlace = 187;
+    public const int TowerUpgrade = 188;
+    public const int TowerUpgradeIcon = 189;
+    public const int TowerUpgradePrice = 190;
+    public const int TowerUpgradeRequest = 191;
+    public const int DefaultUnitConfig = 192;
+    public const int ResolvedUnitConfig = 193;
+    public const int Unit = 194;
+    public const int UnitAnchorPoint = 195;
+    public const int UnitIcon = 196;
+    public const int UnitKind = 197;
+    public const int UnitRadius = 198;
+    public const int UnitSize = 199;
+    public const int UnitSlot = 200;
+    public const int UnitSlotAvailable = 201;
+    public const int CurrentWaveEnemies = 202;
+    public const int CurrentWaveNumber = 203;
+    public const int WaveEnemiesAlive = 204;
+    public const int WaveInProgress = 205;
+    public const int WaveStartRequsted = 206;
+    public const int Projectile = 207;
 
-    public const int Arena = 201;
-    public const int SimSlot = 202;
-    public const int UnitRadius = 203;
-    public const int HpBarFill = 204;
-    public const int FloatingTextAge = 205;
-
-    public const int TotalComponents = 206;
+    public const int TotalComponents = 208;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -249,6 +250,7 @@ public static class GameComponentsLookup {
         "AbilitySelectRequest",
         "AbilityTargetFilter",
         "AbilityTargeting",
+        "AimRangeLimit",
         "AreaAttack",
         "AttackAnimStarted",
         "AttackAvailable",
@@ -267,6 +269,7 @@ public static class GameComponentsLookup {
         "RangeHit",
         "Cooldown",
         "AreaDamage",
+        "AreaRadius",
         "Blocked",
         "ChaosDamage",
         "ChaosDamageHitEffect",
@@ -312,19 +315,24 @@ public static class GameComponentsLookup {
         "GoldIncomeScaled",
         "DamageFloatingText",
         "FloatingText",
+        "FloatingTextAge",
         "FloatingTextColor",
         "HealFloatingText",
         "GameSession",
         "Victory",
         "CurrentHealth",
         "HpBar",
+        "HpBarFill",
         "MaxHealth",
         "HitReaction",
         "HitReactionRequest",
+        "Arena",
         "SpawnMap",
         "ActiveLevel",
+        "ActiveLevelNode",
         "LevelLoaded",
         "LevelSpawnRequested",
+        "LevelStars",
         "WaveSchedule",
         "CurrentCell",
         "GridMovement",
@@ -336,6 +344,7 @@ public static class GameComponentsLookup {
         "MovementSpeedBonus",
         "MoveWait",
         "Moving",
+        "SimSlot",
         "TotalDistance",
         "Trajectory",
         "TrajectoryBaseArcHeight",
@@ -409,6 +418,7 @@ public static class GameComponentsLookup {
         "UnitAnchorPoint",
         "UnitIcon",
         "UnitKind",
+        "UnitRadius",
         "UnitSize",
         "UnitSlot",
         "UnitSlotAvailable",
@@ -417,14 +427,7 @@ public static class GameComponentsLookup {
         "WaveEnemiesAlive",
         "WaveInProgress",
         "WaveStartRequsted",
-        "Projectile",
-        "ActiveLevelNode",
-        "LevelStars",
-        "Arena",
-        "SimSlot",
-        "UnitRadius",
-        "HpBarFill",
-        "FloatingTextAge"
+        "Projectile"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -458,6 +461,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Ability.AbilitySelectRequest),
         typeof(Code.Game.Features.Ability.AbilityTargetFilter),
         typeof(Code.Game.Features.Ability.AbilityTargeting),
+        typeof(Code.Game.Features.Attack.AimRangeLimit),
         typeof(Code.Game.Features.Attack.AreaAttack),
         typeof(Code.Game.Features.Attack.AttackAnimStarted),
         typeof(Code.Game.Features.Attack.AttackAvailable),
@@ -476,6 +480,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Attack.RangeHit),
         typeof(Code.Game.Features.Cooldown.Cooldown),
         typeof(Code.Game.Features.Damage.AreaDamage),
+        typeof(Code.Game.Features.Damage.AreaRadius),
         typeof(Code.Game.Features.Damage.Blocked),
         typeof(Code.Game.Features.Damage.ChaosDamage),
         typeof(Code.Game.Features.Damage.ChaosDamageHitEffect),
@@ -521,19 +526,24 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Exchequer.GoldIncomeScaled),
         typeof(Code.Game.Features.FloatingText.DamageFloatingText),
         typeof(Code.Game.Features.FloatingText.FloatingText),
+        typeof(Code.Game.Features.FloatingText.FloatingTextAge),
         typeof(Code.Game.Features.FloatingText.FloatingTextColor),
         typeof(Code.Game.Features.FloatingText.HealFloatingText),
         typeof(Code.Game.Features.GameSession.GameSessionComponent),
         typeof(Code.Game.Features.GameSession.Victory),
         typeof(Code.Game.Features.Health.CurrentHealth),
         typeof(Code.Game.Features.Health.HpBar),
+        typeof(Code.Game.Features.Health.HpBarFill),
         typeof(Code.Game.Features.Health.MaxHealth),
         typeof(Code.Game.Features.HitReaction.HitReaction),
         typeof(Code.Game.Features.HitReaction.HitReactionRequest),
+        typeof(Code.Game.Features.Level.Arena),
         typeof(Code.Game.Features.Level.SpawnMap),
         typeof(Code.Game.Features.LevelLoad.ActiveLevel),
+        typeof(Code.Game.Features.LevelLoad.ActiveLevelNode),
         typeof(Code.Game.Features.LevelLoad.LevelLoaded),
         typeof(Code.Game.Features.LevelLoad.LevelSpawnRequested),
+        typeof(Code.Game.Features.LevelLoad.LevelStars),
         typeof(Code.Game.Features.LevelLoad.WaveSchedule),
         typeof(Code.Game.Features.Movement.CurrentCell),
         typeof(Code.Game.Features.Movement.GridMovement),
@@ -545,6 +555,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Movement.MovementSpeedBonus),
         typeof(Code.Game.Features.Movement.MoveWait),
         typeof(Code.Game.Features.Movement.Moving),
+        typeof(Code.Game.Features.Movement.SimSlot),
         typeof(Code.Game.Features.Movement.TotalDistance),
         typeof(Code.Game.Features.Movement.Trajectory),
         typeof(Code.Game.Features.Movement.TrajectoryBaseArcHeight),
@@ -618,6 +629,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Unit.UnitAnchorPoint),
         typeof(Code.Game.Features.Unit.UnitIcon),
         typeof(Code.Game.Features.Unit.UnitKindComponent),
+        typeof(Code.Game.Features.Unit.UnitRadius),
         typeof(Code.Game.Features.Unit.UnitSize),
         typeof(Code.Game.Features.Unit.UnitSlot),
         typeof(Code.Game.Features.Unit.UnitSlotAvailable),
@@ -626,13 +638,6 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Wave.WaveEnemiesAlive),
         typeof(Code.Game.Features.Wave.WaveInProgress),
         typeof(Code.Game.Features.Wave.WaveStartRequsted),
-        typeof(Projectile),
-        typeof(Code.Game.Features.LevelLoad.ActiveLevelNode),
-        typeof(Code.Game.Features.LevelLoad.LevelStars),
-        typeof(Code.Game.Features.Level.Arena),
-        typeof(Code.Game.Features.Movement.SimSlot),
-        typeof(Code.Game.Features.Unit.UnitRadius),
-        typeof(Code.Game.Features.Health.HpBarFill),
-        typeof(Code.Game.Features.FloatingText.FloatingTextAge)
+        typeof(Projectile)
     };
 }

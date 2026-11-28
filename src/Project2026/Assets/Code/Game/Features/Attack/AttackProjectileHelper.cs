@@ -36,6 +36,10 @@ namespace Code.Game.Features.Attack
             projectile.AddTotalDistance(totalDistance);
             projectile.ReplaceTrajectoryCurrentArcHeight(dynamicArcHeight);
 
+            // Splash projectiles keep homing, but must never land outside the owner's range circle.
+            if (projectile.hasAreaAttack)
+                projectile.AddAimRangeLimit(GetRangeOrigin(owner), TargetService.GetPhysicalRange(owner.range.Value));
+
             return true;
         }
 

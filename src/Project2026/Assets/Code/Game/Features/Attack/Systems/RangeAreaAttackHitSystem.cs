@@ -1,5 +1,6 @@
 using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
+using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,49 +54,56 @@ namespace Code.Game.Features.Attack.Systems
 
         private void ApplySplashDamage(GameEntity attack, LevelArena arena)
         {
-            var mainTarget = GetGameEntityById.Get(attack.targetId.Value);
+            // AreaAttack is configured in cells (same as AbilityRadius); everything below works in world units.
+            var worldRadius = attack.areaAttack.Value * arena.CellSize;
+            var sqrSplash = worldRadius * worldRadius;
+            Vector2 impactPos = attack.targetPoint.Value;
 
-            if (mainTarget == null || mainTarget.isDead)
-                return;
+            // The explosion happens where the projectile landed, even if the main target escaped or died.
+            CreateImpactEffect(attack, impactPos, worldRadius);
 
-            CreateDamageRequest(attack, mainTarget.id.Value, attack.targetPoint.Value)
-                .isDamageEffectRequest = true;
-
-            var splashRadius = attack.areaAttack.Value;
-            var sqrSplash = splashRadius * splashRadius;
-            var impactPos = attack.targetPoint.Value;
-            var originCell = mainTarget.currentCell.Value;
-            var mainTargetId = mainTarget.id.Value;
-            var originMin = arena.CellMin(originCell.x, originCell.y);
-            var searchRange = Mathf.CeilToInt(splashRadius) * arena.CellSize;
+            // Units are registered by cell footprint while their sprite position is offset from it,
+            // so the search box is padded by a couple of cells.
+            var searchRange = worldRadius + arena.CellSize * 2f;
 
             var candidates = arena.Query(
-                originMin.x - searchRange,
-                originMin.y - searchRange,
-                originMin.x + arena.CellSize + searchRange,
-                originMin.y + arena.CellSize + searchRange);
+                impactPos.x - searchRange,
+                impactPos.y - searchRange,
+                impactPos.x + searchRange,
+                impactPos.y + searchRange);
 
             for (var j = 0; j < candidates; j++)
             {
                 var unitId = arena.QueryResults[j];
 
-                if (unitId == attack.ownerId.Value || unitId == mainTargetId)
+                if (unitId == attack.ownerId.Value)
                     continue;
 
                 var other = GetGameEntityById.Get(unitId);
 
-                if (other == null || other.isDead || !other.hasTeam || other.team.Value == attack.team.Value)
+                if (other == null || other.isDead || !other.hasTeam || other.team.Value == attack.team.Value || !other.hasCurrentCell)
                     continue;
 
-                var otherPos = other.hasWoldPos ? other.woldPos.Value : (Vector3)other.currentCell.Value;
-                var distSqr = (otherPos - (Vector3)impactPos).sqrMagnitude;
+                // Same closest-point metric as targeting and projectile aim, so a direct hit on the target is distance 0.
+                var hitPoint = TargetService.GetClosestPoint(other, arena, impactPos);
 
-                if (distSqr <= sqrSplash)
-                    CreateDamageRequest(attack, unitId, otherPos);
+                if ((hitPoint - impactPos).sqrMagnitude <= sqrSplash)
+                    CreateDamageRequest(attack, unitId, hitPoint);
             }
         }
 
-        private GameEntity CreateDamageRequest(GameEntity attack, int targetId, Vector3 hitPoint)
+        private static void CreateImpactEffect(GameEntity attack, Vector2 impactPos, float worldRadius)
+        {
+            var effect = CreateGameEntity.Empty();
+
+            effect.AddOwnerId(attack.ownerId.Value);
+            effect.AddTargetPoint(impactPos);
+            effect.AddAreaRadius(worldRadius);
+            effect.isDamageEffectRequest = true;
+            effect.isDestructed = true;
+        }
+
+        private static void CreateDamageRequest(GameEntity attack, int targetId, Vector2 hitPoint)
         {
             var damage = CreateGameEntity.Empty();
 
@@ -112,8 +120,6 @@ namespace Code.Game.Features.Attack.Systems
             damageEffect.AddTargetId(targetId);
             damageEffect.AddTargetPoint(hitPoint);
             damageEffect.isEffectCheckRequest = true;
-
-            return damage;
         }
     }
 }
