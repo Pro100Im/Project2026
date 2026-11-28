@@ -13,7 +13,7 @@ namespace Code.Meta.UI.Common
     /// </summary>
     public sealed class CloudVeil : VisualElement
     {
-        public const int MaxHoles = 64;
+        public const int MaxHoles = 384;
 
         // The clearing field is smooth, a coarse texture is enough for it.
         private const float FieldStep = 8f;

@@ -26,6 +26,9 @@ namespace Code.Meta.UI.MainMenu
         private const float RevealDelay = 0.5f;
         private const int PuffCount = 6;
 
+        // UI Toolkit wheel delta is in lines (about 3 per notch); pixels per line.
+        private const float WheelStep = 40f;
+
         [SerializeField] private UIDocument _mainMenuDoc;
 
         private UIService _uiService;
@@ -40,9 +43,9 @@ namespace Code.Meta.UI.MainMenu
         private Label _starsValue;
         private Button _backButton;
 
-        private readonly Dictionary<string, Marker> _markers = new(16);
-        private readonly List<LevelMapLink> _links = new(16);
-        private readonly List<float> _linkReveal = new(16);
+        private readonly Dictionary<string, Marker> _markers = new(64);
+        private readonly List<LevelMapLink> _links = new(96);
+        private readonly List<float> _linkReveal = new(96);
         private readonly List<Vector4> _holes = new(CloudVeil.MaxHoles);
         private LevelMapRevealPlayer _player;
         private Vector2? _focusOverride;
@@ -199,6 +202,7 @@ namespace Code.Meta.UI.MainMenu
             _viewport.RegisterCallback<PointerDownEvent>(OnPointerDown);
             _viewport.RegisterCallback<PointerMoveEvent>(OnPointerMove);
             _viewport.RegisterCallback<PointerUpEvent>(OnPointerUp);
+            _viewport.RegisterCallback<WheelEvent>(OnWheel);
             _viewport.RegisterCallback<PointerCancelEvent>(OnPointerCancel);
             _viewport.RegisterCallback<GeometryChangedEvent>(_ =>
             {
@@ -550,6 +554,19 @@ namespace Code.Meta.UI.MainMenu
 
             _pan += (Vector2)evt.deltaPosition;
             ApplyPan();
+        }
+
+        // Mouse wheel scrolls the map: vertically, or horizontally with Shift (or a horizontal wheel/trackpad).
+        private void OnWheel(WheelEvent evt)
+        {
+            var delta = (Vector2)evt.delta * WheelStep;
+
+            if (evt.shiftKey)
+                delta = new Vector2(delta.y, delta.x);
+
+            _pan -= delta;
+            ApplyPan();
+            evt.StopPropagation();
         }
 
         private void OnPointerUp(PointerUpEvent evt) => StopDrag(evt.pointerId);

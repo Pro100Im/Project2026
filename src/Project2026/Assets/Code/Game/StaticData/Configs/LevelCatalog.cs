@@ -64,6 +64,8 @@ namespace Code.Game.StaticData.Configs
 
 #if UNITY_EDITOR
         public void SetNodes(LevelNodeDefinition[] nodes) => _nodes = nodes ?? Array.Empty<LevelNodeDefinition>();
+
+        public void SetMapSize(Vector2 size) => MapSize = size;
 #endif
     }
 }

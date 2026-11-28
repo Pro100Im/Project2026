@@ -38,6 +38,26 @@ namespace Code.Infrastructure.Editor
         [MenuItem("Tools/Levels/Setup Level Prefab Flow")]
         public static void SetupFromMenu() => Setup();
 
+        [MenuItem("Tools/Levels/Rebuild Stub Level Map")]
+        public static void RebuildStubLevelMap()
+        {
+            var level = AssetDatabase.LoadAssetAtPath<LevelConfig>(LevelConfigPath);
+            var catalog = AssetDatabase.LoadAssetAtPath<LevelCatalog>(LevelCatalogPath);
+
+            if (level == null || catalog == null)
+            {
+                Debug.LogError("[LevelSetupUtility] LevelConfig or LevelCatalog not found. Run Setup Level Prefab Flow first.");
+                return;
+            }
+
+            catalog.SetNodes(LevelCatalogDefaults.CreateNodes(level));
+            catalog.SetMapSize(LevelCatalogDefaults.MapSize);
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssets();
+
+            Debug.Log($"[LevelSetupUtility] Level map rebuilt: {catalog.Count} nodes.");
+        }
+
         public static void Setup()
         {
             EnsureFolders();
@@ -175,6 +195,7 @@ namespace Code.Infrastructure.Editor
             if (catalog.Count == 0)
             {
                 catalog.SetNodes(LevelCatalogDefaults.CreateNodes(levelConfig));
+                catalog.SetMapSize(LevelCatalogDefaults.MapSize);
                 EditorUtility.SetDirty(catalog);
             }
 

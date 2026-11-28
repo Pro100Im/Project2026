@@ -13,8 +13,8 @@ namespace Code.Meta.Features.LevelMap.Systems
     {
         private readonly IGroup<MetaEntity> _menus;
         private readonly IGroup<MetaEntity> _nodes;
-        private readonly List<MetaEntity> _buffer = new(16);
-        private readonly List<LevelMapLink> _links = new(16);
+        private readonly List<MetaEntity> _buffer = new(64);
+        private readonly List<LevelMapLink> _links = new(96);
 
         public LevelMapRenderSystem()
         {

@@ -12,7 +12,7 @@ namespace Code.Meta.Features.LevelMap.Systems
         private readonly IUserProgressService _progress;
         private readonly IGroup<MetaEntity> _menus;
         private readonly IGroup<MetaEntity> _nodes;
-        private readonly List<MetaEntity> _buffer = new(16);
+        private readonly List<MetaEntity> _buffer = new(64);
 
         public LevelNodeProgressSystem(IUserProgressService progress)
         {

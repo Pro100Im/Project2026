@@ -325,8 +325,8 @@ namespace Code.Meta.UI.MainMenu
         public Color Passed = new(0.28f, 0.18f, 0.10f, 0.95f);
         public Color Fresh = new(0.28f, 0.18f, 0.10f, 0.6f);
 
-        private readonly List<LevelMapLink> _links = new(16);
-        private readonly List<float> _progress = new(16);
+        private readonly List<LevelMapLink> _links = new(96);
+        private readonly List<float> _progress = new(96);
         private readonly Vector2[] _points = new Vector2[Samples + 1];
 
         public LevelMapRoads()

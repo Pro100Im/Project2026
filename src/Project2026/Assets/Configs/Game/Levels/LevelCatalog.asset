@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89e9c7dc989c1444b8295b5621a394d2, type: 3}
   m_Name: LevelCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.LevelCatalog
-  <MapSize>k__BackingField: {x: 2000, y: 1200}
+  <MapSize>k__BackingField: {x: 4900, y: 2400}
   <MapBackground>k__BackingField: {fileID: 0}
   <Veil>k__BackingField:
     RevealRadius: 230
     PreviewRadius: 140
     RoadRadius: 90
-    RoadStep: 70
+    RoadStep: 100
     BorderWidth: 160
     PixelSize: 2
     PuffSize: 56
@@ -30,39 +30,371 @@ MonoBehaviour:
     BreathAmount: 0.06
     BreathSpeed: 0.8
   _nodes:
-  - <Id>k__BackingField: start
-    <Title>k__BackingField: Start
+  - <Id>k__BackingField: lvl_01
+    <Title>k__BackingField: 1
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField: []
     <RequireAll>k__BackingField: 0
-    <Position>k__BackingField: {x: 280, y: 760}
-  - <Id>k__BackingField: north
-    <Title>k__BackingField: North
+    <Position>k__BackingField: {x: 300, y: 1200}
+  - <Id>k__BackingField: lvl_02
+    <Title>k__BackingField: 2
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
-    - start
+    - lvl_01
     <RequireAll>k__BackingField: 0
-    <Position>k__BackingField: {x: 820, y: 380}
-  - <Id>k__BackingField: center
-    <Title>k__BackingField: Center
+    <Position>k__BackingField: {x: 600, y: 1150}
+  - <Id>k__BackingField: lvl_03
+    <Title>k__BackingField: 3
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
-    - start
+    - lvl_02
     <RequireAll>k__BackingField: 0
-    <Position>k__BackingField: {x: 940, y: 700}
-  - <Id>k__BackingField: south
-    <Title>k__BackingField: South
+    <Position>k__BackingField: {x: 900, y: 1250}
+  - <Id>k__BackingField: lvl_04
+    <Title>k__BackingField: 4
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
-    - start
+    - lvl_03
     <RequireAll>k__BackingField: 0
-    <Position>k__BackingField: {x: 780, y: 1000}
-  - <Id>k__BackingField: final
-    <Title>k__BackingField: Final
+    <Position>k__BackingField: {x: 1200, y: 1200}
+  - <Id>k__BackingField: lvl_05
+    <Title>k__BackingField: 5
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
-    - north
-    - center
-    - south
+    - lvl_04
     <RequireAll>k__BackingField: 0
-    <Position>k__BackingField: {x: 1600, y: 640}
+    <Position>k__BackingField: {x: 1480, y: 850}
+  - <Id>k__BackingField: lvl_06
+    <Title>k__BackingField: 6
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_04
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 1480, y: 1560}
+  - <Id>k__BackingField: lvl_07
+    <Title>k__BackingField: 7
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_05
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 1760, y: 480}
+  - <Id>k__BackingField: lvl_08
+    <Title>k__BackingField: 8
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_05
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 1800, y: 1000}
+  - <Id>k__BackingField: lvl_09
+    <Title>k__BackingField: 9
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_06
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 1800, y: 1450}
+  - <Id>k__BackingField: lvl_10
+    <Title>k__BackingField: 10
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_06
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 1760, y: 1960}
+  - <Id>k__BackingField: lvl_11
+    <Title>k__BackingField: 11
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_07
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2080, y: 420}
+  - <Id>k__BackingField: lvl_12
+    <Title>k__BackingField: 12
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_11
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2400, y: 350}
+  - <Id>k__BackingField: lvl_13
+    <Title>k__BackingField: 13
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_12
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2720, y: 430}
+  - <Id>k__BackingField: lvl_14
+    <Title>k__BackingField: 14
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_13
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2820, y: 180}
+  - <Id>k__BackingField: lvl_15
+    <Title>k__BackingField: 15
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_13
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3040, y: 380}
+  - <Id>k__BackingField: lvl_16
+    <Title>k__BackingField: 16
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_15
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3360, y: 330}
+  - <Id>k__BackingField: lvl_17
+    <Title>k__BackingField: 17
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_16
+    - lvl_25
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3700, y: 440}
+  - <Id>k__BackingField: lvl_18
+    <Title>k__BackingField: 18
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_17
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4100, y: 700}
+  - <Id>k__BackingField: lvl_19
+    <Title>k__BackingField: 19
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_08
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2100, y: 950}
+  - <Id>k__BackingField: lvl_20
+    <Title>k__BackingField: 20
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_19
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2400, y: 1020}
+  - <Id>k__BackingField: lvl_21
+    <Title>k__BackingField: 21
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_20
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2700, y: 940}
+  - <Id>k__BackingField: lvl_22
+    <Title>k__BackingField: 22
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_21
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2850, y: 700}
+  - <Id>k__BackingField: lvl_23
+    <Title>k__BackingField: 23
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_22
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3100, y: 640}
+  - <Id>k__BackingField: lvl_24
+    <Title>k__BackingField: 24
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_21
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3000, y: 900}
+  - <Id>k__BackingField: lvl_25
+    <Title>k__BackingField: 25
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_24
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3330, y: 700}
+  - <Id>k__BackingField: lvl_26
+    <Title>k__BackingField: 26
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_09
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2100, y: 1500}
+  - <Id>k__BackingField: lvl_27
+    <Title>k__BackingField: 27
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_26
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2400, y: 1440}
+  - <Id>k__BackingField: lvl_28
+    <Title>k__BackingField: 28
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_27
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2720, y: 1520}
+  - <Id>k__BackingField: lvl_29
+    <Title>k__BackingField: 29
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_28
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3040, y: 1480}
+  - <Id>k__BackingField: lvl_30
+    <Title>k__BackingField: 30
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_29
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3400, y: 1450}
+  - <Id>k__BackingField: lvl_31
+    <Title>k__BackingField: 31
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_30
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4000, y: 1450}
+  - <Id>k__BackingField: lvl_32
+    <Title>k__BackingField: 32
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_28
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2880, y: 1250}
+  - <Id>k__BackingField: lvl_33
+    <Title>k__BackingField: 33
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_29
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3150, y: 1730}
+  - <Id>k__BackingField: lvl_34
+    <Title>k__BackingField: 34
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_33
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3450, y: 1720}
+  - <Id>k__BackingField: lvl_35
+    <Title>k__BackingField: 35
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_10
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2080, y: 2020}
+  - <Id>k__BackingField: lvl_36
+    <Title>k__BackingField: 36
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_35
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2400, y: 1960}
+  - <Id>k__BackingField: lvl_37
+    <Title>k__BackingField: 37
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_36
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 2720, y: 2040}
+  - <Id>k__BackingField: lvl_38
+    <Title>k__BackingField: 38
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_37
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3040, y: 1960}
+  - <Id>k__BackingField: lvl_39
+    <Title>k__BackingField: 39
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_38
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3360, y: 1960}
+  - <Id>k__BackingField: lvl_40
+    <Title>k__BackingField: 40
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_39
+    - lvl_34
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3700, y: 1960}
+  - <Id>k__BackingField: lvl_41
+    <Title>k__BackingField: 41
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_40
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4100, y: 1700}
+  - <Id>k__BackingField: lvl_42
+    <Title>k__BackingField: 42
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_37
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3000, y: 2230}
+  - <Id>k__BackingField: lvl_43
+    <Title>k__BackingField: 43
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_42
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3300, y: 2240}
+  - <Id>k__BackingField: lvl_44
+    <Title>k__BackingField: 44
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_43
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3600, y: 2210}
+  - <Id>k__BackingField: lvl_45
+    <Title>k__BackingField: 45
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_24
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3330, y: 1010}
+  - <Id>k__BackingField: lvl_46
+    <Title>k__BackingField: 46
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_45
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3640, y: 940}
+  - <Id>k__BackingField: lvl_47
+    <Title>k__BackingField: 47
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_46
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3950, y: 1020}
+  - <Id>k__BackingField: lvl_48
+    <Title>k__BackingField: 48
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_47
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4250, y: 980}
+  - <Id>k__BackingField: lvl_49
+    <Title>k__BackingField: 49
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_30
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3700, y: 1650}
+  - <Id>k__BackingField: lvl_50
+    <Title>k__BackingField: 50
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_46
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 3780, y: 1200}
+  - <Id>k__BackingField: lvl_51
+    <Title>k__BackingField: 51
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_50
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4050, y: 1180}
+  - <Id>k__BackingField: lvl_52
+    <Title>k__BackingField: 52
+    <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
+    <Requires>k__BackingField:
+    - lvl_18
+    - lvl_48
+    - lvl_31
+    - lvl_41
+    <RequireAll>k__BackingField: 0
+    <Position>k__BackingField: {x: 4500, y: 1200}

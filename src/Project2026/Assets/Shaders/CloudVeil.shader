@@ -28,7 +28,7 @@ Shader "Project2026/CloudVeil"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-        #define MAX_HOLES 64
+        #define MAX_HOLES 384
 
         struct Attributes
         {
