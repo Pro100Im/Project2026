@@ -364,6 +364,7 @@ MonoBehaviour:
     <Title>k__BackingField: 48
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
+    - lvl_18
     - lvl_47
     <RequireAll>k__BackingField: 0
     <Position>k__BackingField: {x: 4250, y: 980}
@@ -392,7 +393,6 @@ MonoBehaviour:
     <Title>k__BackingField: 52
     <Level>k__BackingField: {fileID: 11400000, guid: d088c81e8546f164d97d3bd2c34ee378, type: 2}
     <Requires>k__BackingField:
-    - lvl_18
     - lvl_48
     - lvl_31
     - lvl_41
