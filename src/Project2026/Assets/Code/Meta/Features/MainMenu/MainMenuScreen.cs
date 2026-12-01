@@ -26,6 +26,7 @@ namespace Code.Meta.UI.MainMenu
         private VisualElement _canvas;
         private VisualElement _mainMenu;
         private VisualElement _intro;
+        private IVisualElementScheduledItem _introBlink;
 
         private Button _quickMatchButton;
         private Button _exitButton;
@@ -54,6 +55,12 @@ namespace Code.Meta.UI.MainMenu
             _canvas = root.Q<VisualElement>("MainMenuCanvas");
 
             _intro = root.Q<VisualElement>("Intro");
+
+            // USS has no keyframes: ping-pong the dim class, the label's opacity transition does the fade.
+            var introLabel = _intro.Q<Label>("IntroLabel");
+            _introBlink = introLabel.schedule
+                .Execute(() => introLabel.ToggleInClassList("main-menu-intro__label--dim"))
+                .Every(700);
 
             _mainMenu = root.Q<VisualElement>("MainMenu");
             var searchingPopUp = root.Q<VisualElement>("SearchingPopUp");
@@ -129,6 +136,8 @@ namespace Code.Meta.UI.MainMenu
             {
                 _pressAnyBtn.Disable();
                 _pressAnyBtn.actionTriggered -= OnAnyButtonPress;
+
+                _introBlink?.Pause();
 
                 _uIService.Hide(_intro).AsTask();
                 _uIService.Show(_mainMenu).AsTask();

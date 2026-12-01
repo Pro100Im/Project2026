@@ -1,6 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="ExchequerScore" picking-mode="Ignore" class="town-resources">
-        <Code.Meta.UI.Common.NinePiecePanel class="nine--wood"/>
         <ui:VisualElement name="WoodScore" picking-mode="Ignore" class="town-resource">
             <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-wood"/>
             <ui:Label text="0" name="WoodScoreValue" picking-mode="Ignore" class="town-resource__value res-wood-text"/>

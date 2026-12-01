@@ -1,0 +1,169 @@
+/* Main menu board. Sizes are the mockup (1376x768) scaled to the 1920x1080 reference: x1.3953 */
+
+.main-menu-board-anchor {
+    position: absolute;
+    left: 93px;
+    top: 35px;
+}
+
+.main-menu-board {
+    width: 607px;
+    height: 925px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuBoard.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.main-menu-board__title {
+    position: absolute;
+    left: 119px;
+    top: 93px;
+    width: 370px;
+    height: 95px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: rgb(82, 24, 7);
+    font-size: 46px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(214, 183, 152);
+    -unity-text-outline-width: 1.5px;
+}
+
+.main-menu-board__choices {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.main-menu-plate,
+.main-menu-plate:hover,
+.main-menu-plate:active,
+.main-menu-plate:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}
+
+.main-menu-plate {
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    align-items: center;
+    justify-content: center;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.main-menu-plate:hover:enabled {
+    scale: 1.04 1.04;
+    -unity-background-image-tint-color: rgb(255, 236, 210);
+}
+
+.main-menu-plate:active:enabled {
+    scale: 0.97 0.97;
+    -unity-background-image-tint-color: rgb(190, 160, 130);
+}
+
+.main-menu-plate:disabled {
+    -unity-background-image-tint-color: rgb(140, 140, 140);
+    opacity: 0.55;
+}
+
+.main-menu-plate--blue {
+    left: 110px;
+    top: 325px;
+    width: 387px;
+    height: 113px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateBlue.png");
+}
+
+.main-menu-plate--gold {
+    left: 116px;
+    top: 466px;
+    width: 375px;
+    height: 110px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateGold.png");
+}
+
+.main-menu-plate--bronze {
+    left: 117px;
+    top: 604px;
+    width: 374px;
+    height: 112px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateBronze.png");
+}
+
+.main-menu-plate--stone {
+    left: 131px;
+    top: 744px;
+    width: 345px;
+    height: 107px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateStone.png");
+}
+
+.main-menu-plate__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: rgb(255, 243, 214);
+    font-size: 44px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(58, 28, 12);
+    -unity-text-outline-width: 1.5px;
+}
+
+/* Intro prompt. Blink = MainMenuScreen toggles the --dim class, the opacity transition does the fade. */
+.main-menu-intro__label {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    color: rgb(255, 243, 214);
+    font-size: 56px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(58, 28, 12);
+    -unity-text-outline-width: 1.5px;
+    text-shadow: 0 3px 0 rgba(30, 14, 6, 0.7);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.7s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.main-menu-intro__label--dim {
+    opacity: 0.25;
+}

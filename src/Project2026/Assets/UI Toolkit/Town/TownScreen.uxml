@@ -15,20 +15,17 @@
             <ui:Image picking-mode="Ignore" name="Icon" class="hud-gear__icon menu-icon-exit"/>
         </ui:Button>
         <ui:VisualElement name="TownActions" picking-mode="Ignore" class="town-actions">
-            <ui:Button text="" name="ResearchButton" class="pixel-button town-action">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
-                <ui:VisualElement picking-mode="Ignore" class="town-action__icon town-icon-research"/>
-                <ui:Label text="RESEARCH" picking-mode="Ignore" class="pixel-button__label"/>
+            <ui:Button text="" name="ResearchButton" class="town-plate town-plate--research">
+                <ui:VisualElement picking-mode="Ignore" class="town-plate__icon town-icon-research"/>
+                <ui:Label text="RESEARCH" picking-mode="Ignore" class="town-plate__label"/>
             </ui:Button>
-            <ui:Button text="" name="TownButton" class="pixel-button town-action town-action--main">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--red"/>
-                <ui:VisualElement picking-mode="Ignore" class="town-action__icon town-icon-build"/>
-                <ui:Label text="BUILD" picking-mode="Ignore" class="pixel-button__label"/>
+            <ui:Button text="" name="TownButton" class="town-plate town-plate--build">
+                <ui:VisualElement picking-mode="Ignore" class="town-plate__icon town-icon-build"/>
+                <ui:Label text="BUILD" picking-mode="Ignore" class="town-plate__label"/>
             </ui:Button>
-            <ui:Button text="" name="EquipmentButton" class="pixel-button town-action">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
-                <ui:VisualElement picking-mode="Ignore" class="town-action__icon town-icon-equip"/>
-                <ui:Label text="EQUIP" picking-mode="Ignore" class="pixel-button__label"/>
+            <ui:Button text="" name="EquipmentButton" class="town-plate town-plate--equip">
+                <ui:VisualElement picking-mode="Ignore" class="town-plate__icon town-icon-equip"/>
+                <ui:Label text="EQUIP" picking-mode="Ignore" class="town-plate__label"/>
             </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>

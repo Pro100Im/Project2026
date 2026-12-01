@@ -1,4 +1,4 @@
-/* Shared look of the town screen, built from the Tiny Swords UI sheets. */
+/* Shared look of the town screen: Tiny Swords 9-piece panels for the menus, painted HUD bars cut from the mockup. */
 
 /* ---- 9-piece backgrounds (see NinePiecePanel.cs). Generated from the sheets' sprite ids. ---- */
 .nine--paper {
@@ -170,35 +170,40 @@
     -unity-text-outline-width: 1.5px;
 }
 
-/* ---- Resources: one wooden bar in the top-right corner ---- */
+/* ---- Resources: one compact painted bar in the top-right corner ---- */
+/* Art is cut from the town mockup (Assets/Sources/My/UI/Town). Bar image is 1040x137. */
 .town-resources {
     position: absolute;
-    top: 12px;
-    right: 16px;
-    height: 108px;
+    top: 10px;
+    right: 14px;
+    width: 638px;
+    height: 84px;
     flex-direction: row;
     align-items: center;
-    padding: 12px 30px 30px 30px;
+    justify-content: space-around;
+    padding: 22px 28px 20px 28px;
+    background-image: url("/Assets/Sources/My/UI/Town/TownResourceBar.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .town-resource {
     flex-direction: row;
     align-items: center;
-    margin: 0 10px;
+    margin: 0;
 }
 
 .town-resource__icon {
-    width: 46px;
-    height: 46px;
-    margin-right: 6px;
+    width: 34px;
+    height: 34px;
+    margin-right: 5px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .town-resource__value {
-    min-width: 54px;
+    min-width: 40px;
     margin: 0;
     padding: 0;
-    font-size: 36px;
+    font-size: 30px;
     -unity-text-align: middle-left;
     -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
     -unity-text-outline-color: rgb(40, 22, 12);
@@ -217,37 +222,108 @@
 .res-knowledge-text { color: rgb(190, 160, 255); }
 .res-gold-text { color: rgb(243, 218, 91); }
 
-/* ---- Bottom actions: Research, Build, Equip ---- */
+/* ---- Bottom actions: Research, Build, Equip on a painted bar ---- */
+/* Mockup pixels x1.3: bar 786x120, plates 201x77 / 230x87 / 200x77. */
 .town-actions {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 22px;
+    left: 50%;
+    bottom: 0;
+    width: 1022px;
+    height: 156px;
+    translate: -50% 0;
+    background-image: url("/Assets/Sources/My/UI/Town/TownActionBar.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* Same feel as .main-menu-plate (MainMenu.uss). */
+.town-plate,
+.town-plate:hover,
+.town-plate:active,
+.town-plate:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.town-plate {
+    position: absolute;
     flex-direction: row;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
+    margin: 0;
+    /* The bottom of the art is the plate's lip, the face sits above it. */
+    padding: 0 0 8px 0;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
 }
 
-.town-action {
-    width: 276px;
-    height: 104px;
-    margin: 0 14px;
+.town-plate:hover:enabled {
+    scale: 1.04 1.04;
+    -unity-background-image-tint-color: rgb(255, 236, 210);
 }
 
-.town-action--main {
-    width: 316px;
-    height: 120px;
+.town-plate:active:enabled {
+    scale: 0.97 0.97;
+    -unity-background-image-tint-color: rgb(190, 160, 130);
 }
 
-.town-action--main .pixel-button__label {
-    font-size: 40px;
+.town-plate:disabled {
+    -unity-background-image-tint-color: rgb(140, 140, 140);
+    opacity: 0.55;
 }
 
-.town-action__icon {
-    width: 54px;
-    height: 54px;
-    margin-right: 10px;
+.town-plate--research {
+    left: 74px;
+    top: 49px;
+    width: 261px;
+    height: 100px;
+    background-image: url("/Assets/Sources/My/UI/Town/TownButtonResearch.png");
+}
+
+.town-plate--build {
+    left: 361px;
+    top: 36px;
+    width: 299px;
+    height: 113px;
+    background-image: url("/Assets/Sources/My/UI/Town/TownButtonBuild.png");
+}
+
+.town-plate--equip {
+    left: 688px;
+    top: 49px;
+    width: 260px;
+    height: 100px;
+    background-image: url("/Assets/Sources/My/UI/Town/TownButtonEquip.png");
+}
+
+.town-plate__icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 8px;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+.town-plate--build .town-plate__icon {
+    width: 52px;
+    height: 52px;
+}
+
+.town-plate__label {
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 243, 214);
+    font-size: 30px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(58, 28, 12);
+    -unity-text-outline-width: 1.5px;
+}
+
+.town-plate--build .town-plate__label {
+    font-size: 38px;
 }
 
 .town-icon-build { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/Terrain/Resources/Tools/Tool_01.png?fileID=2800000&guid=8f22800fe5b2fef4899b45d2a3e5b103&type=3#Tool_01"); }
