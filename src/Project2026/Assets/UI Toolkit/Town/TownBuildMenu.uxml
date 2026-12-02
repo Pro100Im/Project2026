@@ -4,17 +4,9 @@
     <Style src="project://database/Assets/UI%20Toolkit/Town/TownBuildMenu.uss?fileID=7433441132597879392&amp;guid=717f716ece1640368b7d001a00317038&amp;type=3#TownBuildMenu"/>
     <ui:VisualElement name="TownBuildMenu" picking-mode="Position" class="build-menu-overlay hide" style="display: none;">
         <ui:VisualElement name="TownBuildPanel" picking-mode="Position" class="build-frame">
-            <Code.Meta.UI.Common.NinePiecePanel class="nine--wood nine--wood-frame"/>
-            <ui:VisualElement picking-mode="Ignore" class="build-frame__paper">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--paper"/>
-                <ui:VisualElement name="TownBuildGrid" picking-mode="Ignore" class="build-frame__grid"/>
-            </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="panel-title-row">
-                <ui:VisualElement picking-mode="Ignore" class="ribbon-title">
-                    <ui:VisualElement picking-mode="Ignore" class="build-frame__shield"/>
-                    <Code.Meta.UI.Common.NinePiecePanel class="nine--ribbon-yellow"/>
-                    <ui:Label text="Build" name="TownBuildTitle" picking-mode="Ignore" class="ribbon-title__label"/>
-                </ui:VisualElement>
+            <ui:VisualElement name="TownBuildGrid" picking-mode="Ignore" class="build-frame__grid"/>
+            <ui:VisualElement picking-mode="Ignore" class="build-frame__title">
+                <ui:Label text="BUILD" name="TownBuildTitle" picking-mode="Ignore" class="build-frame__title-label"/>
             </ui:VisualElement>
             <ui:Button text="" name="TownBuildCloseButton" class="build-menu-close build-frame__close"/>
         </ui:VisualElement>

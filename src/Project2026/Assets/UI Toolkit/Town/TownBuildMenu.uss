@@ -118,17 +118,15 @@
     opacity: 0.5;
 }
 
-/* ---- Build window: wooden frame, paper inside, a grid of cards ---- */
+/* ---- Build window. Art is cut from the build mockup (Assets/Sources/My/UI/Town), drawn at 1.3x like the HUD bars. ---- */
+/* BuildPanel.png is 1052x530: wooden frame, ivy and the paper. */
 .build-frame {
-    width: 1320px;
-    height: 640px;
-    /* The wood left visible around the paper; the bottom of the table sprite is its lip. */
-    padding: 42px 44px 64px 44px;
-}
-
-.build-frame__paper {
-    flex-grow: 1;
-    padding: 64px 24px 24px 24px;
+    width: 1368px;
+    height: 689px;
+    /* To the first card of the mockup; the right padding leaves room for exactly 9 cards in a row. */
+    padding: 142px 128px 60px 128px;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildPanel.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .build-frame__grid {
@@ -139,51 +137,56 @@
     justify-content: flex-start;
 }
 
-.build-frame__shield {
+/* BuildTitle.png is 422x176: the shield and the ribbon, without the caption. */
+.build-frame__title {
     position: absolute;
-    left: 50%;
-    top: -44px;
-    width: 150px;
-    height: 150px;
-    margin-left: -75px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_06.png?fileID=2800000&guid=2f77353d5f799274c8bdaa4abd71c879&type=3#Icon_06");
-    -unity-background-scale-mode: scale-to-fit;
+    left: 399px;
+    top: -86px;
+    width: 549px;
+    height: 229px;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildTitle.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
-.build-frame .ribbon-title {
-    min-width: 420px;
+.build-frame__title-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76px;
+    height: 68px;
+    margin: 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 58px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
 }
 
-.build-frame .ribbon-title__label {
-    color: rgb(82, 24, 7);
-    font-size: 46px;
-    -unity-text-outline-color: rgb(255, 236, 190);
-    -unity-text-outline-width: 1px;
-}
-
+/* BuildClose.png is 138x138. */
 .build-frame__close {
-    top: -30px;
-    right: -30px;
-    width: 92px;
-    height: 92px;
+    left: 1205px;
+    right: auto;
+    top: -29px;
+    width: 179px;
+    height: 179px;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildClose.png");
 }
 
-/* A card: icon, name, and a footer with the state or the price. Its plank is recoloured per state. */
+/* A card: icon, name, and a footer with the state or the price. The card art (92x118) has a 4px empty rim
+   that the gold outline of BuildCardHover.png fills. */
 .build-card {
     width: 118px;
-    height: 152px;
-    margin: 6px;
-    padding: 6px 4px 5px 4px;
+    height: 153px;
+    margin: 0 2px 6px 2px;
+    padding: 15px 12px 14px 12px;
     align-items: center;
     justify-content: space-between;
     background-image: url("/Assets/Sources/My/UI/Town/BuildCardBrown.png");
     -unity-background-scale-mode: stretch-to-fill;
     -unity-background-image-tint-color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0);
-    border-width: 3px;
-    border-radius: 12px;
-    border-color: rgba(0, 0, 0, 0);
-    transition-property: scale, border-color, -unity-background-image-tint-color;
+    border-width: 0;
+    transition-property: scale, -unity-background-image-tint-color;
     transition-duration: 0.1s;
 }
 
@@ -192,7 +195,6 @@
 .build-card:focus,
 .build-card:disabled {
     background-color: rgba(0, 0, 0, 0);
-    border-color: rgba(0, 0, 0, 0);
 }
 
 .build-card:disabled {
@@ -201,26 +203,25 @@
 
 .build-card:hover:enabled {
     scale: 1.06 1.06;
-    border-color: rgb(255, 214, 96);
+    background-image: url("/Assets/Sources/My/UI/Town/BuildCardHover.png");
 }
 
 .build-card:active:enabled {
     scale: 0.98 0.98;
-    border-color: rgb(255, 214, 96);
-    -unity-background-image-tint-color: rgb(205, 185, 165);
+    background-image: url("/Assets/Sources/My/UI/Town/BuildCardHover.png");
+    -unity-background-image-tint-color: rgb(215, 200, 185);
 }
 
 .build-card__icon {
-    width: 76px;
-    height: 68px;
-    -unity-background-scale-mode: scale-to-fit;
+    width: 80px;
+    height: 58px;
 }
 
 .build-card .commonText {
     margin: 0;
     padding: 0;
-    color: rgb(255, 240, 212);
-    -unity-text-outline-color: rgb(58, 30, 22);
+    color: rgb(240, 230, 204);
+    -unity-text-outline-color: rgb(46, 26, 16);
     -unity-text-outline-width: 1px;
 }
 
@@ -231,19 +232,18 @@
     -unity-text-align: middle-center;
 }
 
+/* Sits on the lighter band at the bottom of the card art. */
 .build-card__footer {
     align-self: stretch;
-    height: 28px;
+    height: 27px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    border-radius: 7px;
-    background-color: rgba(30, 16, 10, 0.38);
 }
 
 .build-card__state {
-    font-size: 18px;
-    color: rgb(255, 214, 96);
+    font-size: 19px;
+    color: rgb(232, 190, 92);
 }
 
 .build-card__cost {
@@ -253,8 +253,8 @@
 }
 
 .build-card__cost-icon {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     margin: 0 2px 0 3px;
     -unity-background-scale-mode: scale-to-fit;
 }
@@ -273,7 +273,7 @@
 }
 
 .build-card--built .build-card__state {
-    color: rgb(170, 255, 130);
+    color: rgb(128, 214, 96);
 }
 
 /* Not enough resources: the price turns red. */
@@ -296,6 +296,6 @@
 }
 
 .build-card--locked .commonText {
-    color: rgb(200, 204, 212);
-    -unity-text-outline-color: rgb(40, 44, 54);
+    color: rgb(196, 200, 208);
+    -unity-text-outline-color: rgb(30, 32, 38);
 }
