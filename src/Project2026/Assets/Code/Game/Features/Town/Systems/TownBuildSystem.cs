@@ -9,6 +9,7 @@ namespace Code.Game.Features.Town.Systems
         private readonly IUserProgressService _progress;
         private readonly IGroup<TownEntity> _menus;
         private readonly IGroup<TownEntity> _buildings;
+        private readonly IGroup<TownEntity> _exchequer;
 
         private readonly List<TownEntity> _buildingsBuffer = new(16);
 
@@ -23,7 +24,17 @@ namespace Code.Game.Features.Town.Systems
                     TownMatcher.TownBuilding,
                     TownMatcher.TownBuildingType,
                     TownMatcher.TownBuildingLevel,
-                    TownMatcher.TownBuildingMaxLevel));
+                    TownMatcher.TownBuildingMaxLevel,
+                    TownMatcher.TownBuildingConfig));
+            _exchequer = townContext.GetGroup(TownMatcher
+                .AllOf(
+                    TownMatcher.TownExchequer,
+                    TownMatcher.TownResources,
+                    TownMatcher.TownGold,
+                    TownMatcher.TownStone,
+                    TownMatcher.TownCrystal,
+                    TownMatcher.TownWood,
+                    TownMatcher.TownKnowledge));
         }
 
         protected override ICollector<InputEntity> GetTrigger(IContext<InputEntity> context) =>
@@ -40,10 +51,11 @@ namespace Code.Game.Features.Town.Systems
             {
                 var request = entities[i];
 
-                if (isMenuOpened)
+                // The menu stays open when the building could not be paid for.
+                if (isMenuOpened && Build(request.townBuildRequested.Value))
                 {
                     menu.isTownBuildMenuOpened = false;
-                    Build(request.townBuildRequested.Value);
+                    isMenuOpened = false;
                 }
 
                 request.RemoveTownBuildRequested();
@@ -51,8 +63,13 @@ namespace Code.Game.Features.Town.Systems
             }
         }
 
-        private void Build(BuildingType type)
+        private bool Build(BuildingType type)
         {
+            var exchequer = _exchequer.GetSingleEntity();
+
+            if (exchequer == null)
+                return false;
+
             var buildings = _buildings.GetEntities(_buildingsBuffer);
 
             for (var i = 0; i < buildings.Count; i++)
@@ -67,11 +84,30 @@ namespace Code.Game.Features.Town.Systems
                 if (level >= building.townBuildingMaxLevel.Value)
                     continue;
 
+                var levels = building.townBuildingConfig.Value.Levels;
+                var cost = level < levels.Length ? levels[level].Cost : default;
+
+                if (!exchequer.CanAfford(cost))
+                    return false;
+
+                exchequer.Spend(cost);
+
                 var nextLevel = level + 1;
                 building.ReplaceTownBuildingLevel(nextLevel);
                 building.isTownBuildingBuilt = true;
+
                 _progress.SetBuildingLevel(type, nextLevel);
+                _progress.SetTownResources(
+                    exchequer.townGold.Value,
+                    exchequer.townStone.Value,
+                    exchequer.townCrystal.Value,
+                    exchequer.townWood.Value,
+                    exchequer.townKnowledge.Value);
+
+                return true;
             }
+
+            return false;
         }
     }
 }

@@ -1,3 +1,4 @@
+using Code.Game.StaticData.Configs;
 using Entitas;
 using System.Collections.Generic;
 
@@ -7,6 +8,7 @@ namespace Code.Game.Features.Town.Systems
     {
         private readonly IGroup<TownEntity> _menus;
         private readonly IGroup<TownEntity> _buildings;
+        private readonly IGroup<TownEntity> _exchequer;
 
         private readonly List<TownEntity> _buildingsBuffer = new(16);
 
@@ -21,12 +23,26 @@ namespace Code.Game.Features.Town.Systems
                     TownMatcher.TownBuildingType,
                     TownMatcher.TownBuildingLevel,
                     TownMatcher.TownBuildingConfig));
+            _exchequer = townContext.GetGroup(TownMatcher
+                .AllOf(
+                    TownMatcher.TownResources,
+                    TownMatcher.TownGold,
+                    TownMatcher.TownStone,
+                    TownMatcher.TownCrystal,
+                    TownMatcher.TownWood,
+                    TownMatcher.TownKnowledge));
         }
 
         protected override ICollector<TownEntity> GetTrigger(IContext<TownEntity> context) =>
             context.CreateCollector(
                 TownMatcher.TownBuildMenuOpened.Added(),
-                TownMatcher.TownBuildingLevel.Added());
+                TownMatcher.TownBuildingLevel.Added(),
+                // Affordability follows the stock while the menu is open.
+                TownMatcher.TownGold.Added(),
+                TownMatcher.TownStone.Added(),
+                TownMatcher.TownCrystal.Added(),
+                TownMatcher.TownWood.Added(),
+                TownMatcher.TownKnowledge.Added());
 
         protected override bool Filter(TownEntity entity) => entity.isEnabled;
 
@@ -37,6 +53,7 @@ namespace Code.Game.Features.Town.Systems
             if (menu == null || !menu.isTownBuildMenuOpened)
                 return;
 
+            var exchequer = _exchequer.GetSingleEntity();
             var buildings = _buildings.GetEntities(_buildingsBuffer);
 
             for (var i = 0; i < buildings.Count; i++)
@@ -47,23 +64,28 @@ namespace Code.Game.Features.Town.Systems
 
                 for (var levelIndex = 0; levelIndex < levels.Length; levelIndex++)
                 {
+                    var data = levels[levelIndex];
+
                     menu.townBuildMenu.Value.SetSlot(
                         building.townBuildingType.Value,
                         levelIndex,
-                        levels[levelIndex],
-                        GetSlotState(level, levelIndex));
+                        data,
+                        GetSlotState(level, levelIndex, exchequer, data.Cost));
                 }
             }
         }
 
-        private static TownBuildSlotState GetSlotState(int level, int levelIndex)
+        private static TownBuildSlotState GetSlotState(int level, int levelIndex, TownEntity exchequer, in TownCost cost)
         {
             if (level > levelIndex)
                 return TownBuildSlotState.Built;
 
-            return level == levelIndex
+            if (level < levelIndex)
+                return TownBuildSlotState.Locked;
+
+            return exchequer != null && exchequer.CanAfford(cost)
                 ? TownBuildSlotState.Available
-                : TownBuildSlotState.Locked;
+                : TownBuildSlotState.Unaffordable;
         }
     }
 }

@@ -13,9 +13,11 @@ namespace Code.Meta.Features.Town
 {
     public class TownBuildMenu : MonoBehaviour
     {
-        private const string BuiltClass = "build-slot--built";
-        private const string AvailableClass = "build-slot--available";
-        private const string LockedClass = "build-slot--locked";
+        private const string BuiltClass = "build-card--built";
+        private const string AvailableClass = "build-card--available";
+        private const string UnaffordableClass = "build-card--unaffordable";
+        private const string LockedClass = "build-card--locked";
+        private const string HiddenClass = "build-card__hidden";
 
         [SerializeField] private TownScreen _townScreen;
         [SerializeField] private VisualTreeAsset _slotTemplate;
@@ -23,11 +25,13 @@ namespace Code.Meta.Features.Town
         private UIService _uIService;
 
         private VisualElement _menu;
-        private VisualElement _columnsContainer;
+        private VisualElement _grid;
         private Button _closeButton;
 
-        private readonly Dictionary<BuildingType, VisualElement> _columns = new(16);
         private readonly Dictionary<BuildingType, List<Slot>> _slots = new(16);
+
+        // Sort keys of the grid's children, in the grid's order: first levels of every building, then second levels...
+        private readonly List<int> _gridOrder = new(32);
 
         private int _visibilityVersion;
 
@@ -40,12 +44,15 @@ namespace Code.Meta.Features.Town
         private void Start()
         {
             _menu = _townScreen.GetVisualElement("TownBuildMenu");
-            _columnsContainer = _townScreen.GetVisualElement("TownBuildColumns");
+            _grid = _townScreen.GetVisualElement("TownBuildGrid");
             _closeButton = _townScreen.GetButton("TownBuildCloseButton");
 
             _closeButton.clickable.clicked += CloseRequest;
 
-            CreateColumns();
+            var types = (BuildingType[])Enum.GetValues(typeof(BuildingType));
+
+            for (var i = 0; i < types.Length; i++)
+                _slots[types[i]] = new List<Slot>(4);
 
             _menu.style.display = DisplayStyle.None;
             _uIService.Hide(_menu).Forget();
@@ -66,14 +73,25 @@ namespace Code.Meta.Features.Town
 
         public void SetSlot(BuildingType type, int levelIndex, TownBuildingLevelData data, TownBuildSlotState state)
         {
-            var slot = GetOrCreateSlot(type, levelIndex);
+            var slot = GetOrCreateSlot(type, levelIndex, data);
 
-            slot.Icon.sprite = data.Icon;
-            slot.Title.text = data.Title;
-            slot.State.text = GetStateText(state);
+            // Rendered on every change of the stock while the menu is open; nothing to do unless the state changed.
+            if (slot.HasState && slot.State == state)
+                return;
+
+            slot.HasState = true;
+            slot.State = state;
+
+            var showCost = slot.HasCost
+                && (state == TownBuildSlotState.Available || state == TownBuildSlotState.Unaffordable);
+
+            slot.StateLabel.text = GetStateText(state);
+            slot.StateLabel.EnableInClassList(HiddenClass, showCost);
+            slot.CostRow.EnableInClassList(HiddenClass, !showCost);
 
             slot.Button.EnableInClassList(BuiltClass, state == TownBuildSlotState.Built);
             slot.Button.EnableInClassList(AvailableClass, state == TownBuildSlotState.Available);
+            slot.Button.EnableInClassList(UnaffordableClass, state == TownBuildSlotState.Unaffordable);
             slot.Button.EnableInClassList(LockedClass, state == TownBuildSlotState.Locked);
             slot.Button.SetEnabled(state == TownBuildSlotState.Available);
         }
@@ -86,44 +104,70 @@ namespace Code.Meta.Features.Town
                 _menu.style.display = DisplayStyle.None;
         }
 
-        private void CreateColumns()
-        {
-            var types = (BuildingType[])Enum.GetValues(typeof(BuildingType));
-
-            for (var i = 0; i < types.Length; i++)
-            {
-                var column = new VisualElement();
-                column.AddToClassList("build-column");
-                column.pickingMode = PickingMode.Ignore;
-
-                _columnsContainer.Add(column);
-                _columns[types[i]] = column;
-                _slots[types[i]] = new List<Slot>(4);
-            }
-        }
-
-        private Slot GetOrCreateSlot(BuildingType type, int levelIndex)
+        private Slot GetOrCreateSlot(BuildingType type, int levelIndex, TownBuildingLevelData data)
         {
             var slots = _slots[type];
 
             while (slots.Count <= levelIndex)
-            {
-                var root = _slotTemplate.Instantiate();
-                root.pickingMode = PickingMode.Ignore;
+                slots.Add(null);
 
-                var slot = new Slot(
-                    root.Q<Button>("Slot"),
-                    root.Q<Image>("Icon"),
-                    root.Q<Label>("Title"),
-                    root.Q<Label>("State"));
+            if (slots[levelIndex] != null)
+                return slots[levelIndex];
 
-                slot.Button.clickable.clicked += () => BuildRequest(type);
+            var root = _slotTemplate.Instantiate();
+            root.pickingMode = PickingMode.Ignore;
 
-                _columns[type].Add(root);
-                slots.Add(slot);
-            }
+            var slot = new Slot(
+                root.Q<Button>("Slot"),
+                root.Q<Label>("State"),
+                root.Q<VisualElement>("Cost"));
 
-            return slots[levelIndex];
+            // Icon, title and cost come from the config and never change.
+            root.Q<Image>("Icon").sprite = data.Icon;
+            root.Q<Label>("Title").text = data.Title;
+            slot.HasCost = FillCost(slot.CostRow, data.Cost);
+
+            slot.Button.clickable.clicked += () => BuildRequest(type);
+
+            var key = levelIndex * 100 + (int)type;
+            var index = 0;
+
+            while (index < _gridOrder.Count && _gridOrder[index] < key)
+                index++;
+
+            _gridOrder.Insert(index, key);
+            _grid.Insert(index, root);
+
+            slots[levelIndex] = slot;
+            return slot;
+        }
+
+        private static bool FillCost(VisualElement row, in TownCost cost)
+        {
+            AddCost(row, cost.Wood, "res-wood");
+            AddCost(row, cost.Stone, "res-stone");
+            AddCost(row, cost.Crystal, "res-crystal");
+            AddCost(row, cost.Knowledge, "res-knowledge");
+            AddCost(row, cost.Gold, "res-gold");
+
+            return !cost.IsFree;
+        }
+
+        private static void AddCost(VisualElement row, int amount, string iconClass)
+        {
+            if (amount <= 0)
+                return;
+
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("build-card__cost-icon");
+            icon.AddToClassList(iconClass);
+
+            var value = new Label(amount.ToString()) { pickingMode = PickingMode.Ignore };
+            value.AddToClassList("commonText");
+            value.AddToClassList("build-card__cost-value");
+
+            row.Add(icon);
+            row.Add(value);
         }
 
         private static string GetStateText(TownBuildSlotState state) =>
@@ -131,6 +175,7 @@ namespace Code.Meta.Features.Town
             {
                 TownBuildSlotState.Built => "Built",
                 TownBuildSlotState.Available => "Build",
+                TownBuildSlotState.Unaffordable => "Build",
                 _ => "Locked"
             };
 
@@ -154,19 +199,21 @@ namespace Code.Meta.Features.Town
                 _closeButton.clickable.clicked -= CloseRequest;
         }
 
-        private readonly struct Slot
+        private sealed class Slot
         {
             public readonly Button Button;
-            public readonly Image Icon;
-            public readonly Label Title;
-            public readonly Label State;
+            public readonly Label StateLabel;
+            public readonly VisualElement CostRow;
 
-            public Slot(Button button, Image icon, Label title, Label state)
+            public bool HasCost;
+            public bool HasState;
+            public TownBuildSlotState State;
+
+            public Slot(Button button, Label stateLabel, VisualElement costRow)
             {
                 Button = button;
-                Icon = icon;
-                Title = title;
-                State = state;
+                StateLabel = stateLabel;
+                CostRow = costRow;
             }
         }
     }

@@ -53,5 +53,18 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public Sprite Icon { get; private set; }
         [field: SerializeField] public float ProductionInterval { get; private set; }
         [field: SerializeField] public int ProductionAmount { get; private set; }
+        [field: SerializeField] public TownCost Cost { get; private set; }
+    }
+
+    [Serializable]
+    public struct TownCost
+    {
+        public int Gold;
+        public int Stone;
+        public int Crystal;
+        public int Wood;
+        public int Knowledge;
+
+        public readonly bool IsFree => Gold <= 0 && Stone <= 0 && Crystal <= 0 && Wood <= 0 && Knowledge <= 0;
     }
 }

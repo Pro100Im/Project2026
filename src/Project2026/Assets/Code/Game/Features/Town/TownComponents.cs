@@ -66,6 +66,7 @@ namespace Code.Game.Features.Town
     {
         Built,
         Available,
+        Unaffordable,
         Locked
     }
 }

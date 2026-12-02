@@ -21,5 +21,17 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Houses I
     <Icon>k__BackingField: {fileID: -5391499930902814504, guid: ad4db5eb18da7504b9c9ce4371cb5da5, type: 3}
+    <Cost>k__BackingField:
+      Gold: 0
+      Stone: 0
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
   - <Title>k__BackingField: Houses II
     <Icon>k__BackingField: {fileID: -6871032511782127585, guid: bd8488faf20faa2469ca28baf489a3dd, type: 3}
+    <Cost>k__BackingField:
+      Gold: 120
+      Stone: 0
+      Crystal: 0
+      Wood: 60
+      Knowledge: 0

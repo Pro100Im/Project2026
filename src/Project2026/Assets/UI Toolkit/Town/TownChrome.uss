@@ -38,6 +38,11 @@
     --nine-scale: 0.5;
 }
 
+/* With .nine--wood: the table at full size, as a window frame. */
+.nine--wood-frame {
+    --nine-scale: 1;
+}
+
 .nine--blue {
     --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-1949353702184251499&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_0");
     --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-8725503236033547036&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_1");
