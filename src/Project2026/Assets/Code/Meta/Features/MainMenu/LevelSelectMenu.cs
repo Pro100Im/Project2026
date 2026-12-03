@@ -19,9 +19,6 @@ namespace Code.Meta.UI.MainMenu
     {
         private static readonly Vector2 DefaultMapSize = new(2000f, 1200f);
 
-        // A clear hole around a flag is centered above the pole base so the banner sits inside it.
-        private const float HoleLift = 50f;
-
         // Lets the panel fade in before the reveal starts.
         private const float RevealDelay = 0.5f;
         private const int PuffCount = 6;
@@ -126,7 +123,7 @@ namespace Code.Meta.UI.MainMenu
             _clouds?.SetSettings(veil);
         }
 
-        public void SetNode(string id, string title, LevelNodeState state, LevelNodeState seenState, int stars, Vector2 position)
+        public void SetNode(string id, string title, LevelNodeShape shape, LevelNodeState state, LevelNodeState seenState, int stars, Vector2 position)
         {
             if (_content == null || string.IsNullOrEmpty(id))
                 return;
@@ -148,6 +145,7 @@ namespace Code.Meta.UI.MainMenu
             marker.Grow = 1f;
             marker.View.SetAppear(1f, 1f);
             marker.View.SetShake(0f);
+            marker.View.SetShape(shape);
             marker.View.Set(title, state, stars);
             marker.View.PlaceAt(position);
         }
@@ -261,7 +259,7 @@ namespace Code.Meta.UI.MainMenu
                     ? _veil.PreviewRadius
                     : Mathf.Lerp(_veil.PreviewRadius, _veil.RevealRadius, marker.Grow);
 
-                AddHole(marker.Position + new Vector2(0f, -HoleLift), radius, marker.HoleScale);
+                AddHole(marker.Position, radius, marker.HoleScale);
             }
 
             var step = Mathf.Max(10f, _veil.RoadStep);
@@ -441,7 +439,7 @@ namespace Code.Meta.UI.MainMenu
             var pixel = _veil != null ? Mathf.Max(1f, _veil.PixelSize) : 2f;
             var light = _veil != null ? _veil.Light : Color.white;
             var mid = _veil != null ? _veil.Mid : Color.white;
-            var origin = position + new Vector2(0f, -70f);
+            var origin = position;
             var start = Time.unscaledTime;
 
             for (var i = 0; i < PuffCount; i++)

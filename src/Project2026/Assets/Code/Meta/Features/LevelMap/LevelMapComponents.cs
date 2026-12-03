@@ -11,6 +11,7 @@ namespace Code.Meta.Features.LevelMap
     [Meta] public class LevelNodeRequireAll : IComponent { }
     [Meta] public class LevelNodePosition : IComponent { public Vector2 Value; }
     [Meta] public class LevelNodeTitle : IComponent { public string Value; }
+    [Meta] public class LevelNodeShapeComponent : IComponent { public LevelNodeShape Value; }
     [Meta] public class LevelNodeIcon : IComponent { public Sprite Value; }
     [Meta] public class LevelNodeCompleted : IComponent { }
     [Meta] public class LevelNodeStateComponent : IComponent { public LevelNodeState Value; }
@@ -28,6 +29,16 @@ namespace Code.Meta.Features.LevelMap
     [Input] public class LevelMapMenuOpenRequested : IComponent { }
     [Input] public class LevelMapMenuCloseRequested : IComponent { }
     [Input] public class LevelNodeChooseRequested : IComponent { public string Value; }
+}
+
+/// <summary>
+/// Badge of a level on the map. Circle and Diamond are two looks of ordinary levels, Polygon marks special ones.
+/// </summary>
+public enum LevelNodeShape
+{
+    Circle,
+    Diamond,
+    Polygon
 }
 
 /// <summary>

@@ -49,7 +49,9 @@ public static class MetaComponentsLookup {
     public const int LevelNodeState = 38;
     public const int LevelNodeTitle = 39;
 
-    public const int TotalComponents = 40;
+    public const int LevelNodeShape = 40;
+
+    public const int TotalComponents = 41;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -91,7 +93,8 @@ public static class MetaComponentsLookup {
         "LevelNodeSeenState",
         "LevelNodeStars",
         "LevelNodeState",
-        "LevelNodeTitle"
+        "LevelNodeTitle",
+        "LevelNodeShape"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -134,6 +137,7 @@ public static class MetaComponentsLookup {
         typeof(Code.Meta.Features.LevelMap.LevelNodeSeenState),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStars),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStateComponent),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle)
+        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle),
+        typeof(Code.Meta.Features.LevelMap.LevelNodeShapeComponent)
     };
 }

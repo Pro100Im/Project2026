@@ -22,20 +22,34 @@ namespace Code.Meta.UI.MainMenu
     }
 
     /// <summary>
-    /// A level flag on the world map: earned stars above, a banner on a pole, the title under the base.
-    /// The element's pivot point (pole base) is <see cref="Anchor"/> from its top-left corner.
+    /// A level badge on the world map: earned stars above, a framed medallion with the level number.
+    /// The frame follows the level's <see cref="LevelNodeShape"/>; USS draws the states (glow, lock).
+    /// The element's pivot point (badge center) is <see cref="Anchor"/> from its top-left corner.
     /// </summary>
     public sealed class LevelMapMarker : VisualElement
     {
         public const float Width = 96f;
-        // Stars row (24) + flag pole base (flag height 104 - 6).
-        public static readonly Vector2 Anchor = new(Width * 0.5f, 122f);
+        public const float BadgeSize = 84f;
+        private const float StarsHeight = 24f;
+
+        public static readonly Vector2 Anchor = new(Width * 0.5f, StarsHeight + BadgeSize * 0.5f);
 
         private const string LockedClass = "level-marker--locked";
+        private const string AvailableClass = "level-marker--available";
+        private const string CompletedClass = "level-marker--completed";
+
+        // Indexed by LevelNodeShape.
+        private static readonly string[] ShapeClasses =
+        {
+            "level-marker--circle",
+            "level-marker--diamond",
+            "level-marker--polygon"
+        };
 
         private readonly LevelMapStar[] _stars = new LevelMapStar[3];
-        private readonly LevelMapFlag _flag;
+        private readonly VisualElement _badge;
         private readonly Label _title;
+        private int _shape = -1;
 
         public LevelMapMarker(Action onClick)
         {
@@ -52,20 +66,45 @@ namespace Code.Meta.UI.MainMenu
                 stars.Add(_stars[i]);
             }
 
-            _flag = new LevelMapFlag { pickingMode = PickingMode.Ignore };
-            _flag.AddToClassList("level-marker__flag");
-            Add(_flag);
+            _badge = new VisualElement { pickingMode = PickingMode.Ignore };
+            _badge.AddToClassList("level-marker__badge");
+            Add(_badge);
+
+            AddPart("level-marker__glow");
+            AddPart("level-marker__frame");
 
             _title = new Label { pickingMode = PickingMode.Ignore };
-            _title.AddToClassList("commonText");
             _title.AddToClassList("level-marker__title");
-            Add(_title);
+            _badge.Add(_title);
+
+            AddPart("level-marker__lock");
 
             this.AddManipulator(new Clickable(onClick));
 
-            // Pops and shakes pivot on the pole base, not the element center.
+            // Pops and shakes pivot on the badge center, not the element center.
             style.transformOrigin = new TransformOrigin(Anchor.x, Anchor.y);
-            _flag.style.transformOrigin = new TransformOrigin(Length.Percent(50f), Length.Percent(100f));
+            SetShape(LevelNodeShape.Circle);
+        }
+
+        private void AddPart(string className)
+        {
+            var part = new VisualElement { pickingMode = PickingMode.Ignore };
+            part.AddToClassList(className);
+            _badge.Add(part);
+        }
+
+        public void SetShape(LevelNodeShape shape)
+        {
+            var index = Mathf.Clamp((int)shape, 0, ShapeClasses.Length - 1);
+
+            if (_shape == index)
+                return;
+
+            if (_shape >= 0)
+                RemoveFromClassList(ShapeClasses[_shape]);
+
+            AddToClassList(ShapeClasses[index]);
+            _shape = index;
         }
 
         /// <summary>Reveal animation: 0 = invisible and small, 1 = normal.</summary>
@@ -75,8 +114,8 @@ namespace Code.Meta.UI.MainMenu
             style.scale = new Scale(new Vector2(scale, scale));
         }
 
-        /// <summary>Unlock animation: the banner wobbles on its pole.</summary>
-        public void SetShake(float degrees) => _flag.style.rotate = new Rotate(new Angle(degrees, AngleUnit.Degree));
+        /// <summary>Unlock animation: the badge wobbles.</summary>
+        public void SetShake(float degrees) => _badge.style.rotate = new Rotate(new Angle(degrees, AngleUnit.Degree));
 
         /// <summary>Blocks clicks while an animation is playing; <see cref="Set"/> restores it.</summary>
         public void SetAnimating() => pickingMode = PickingMode.Ignore;
@@ -88,11 +127,11 @@ namespace Code.Meta.UI.MainMenu
 
             // The next level is shown but can't be picked until a road to it is open.
             var locked = state == LevelNodeState.Locked;
+            var completed = state == LevelNodeState.Completed;
             pickingMode = locked ? PickingMode.Ignore : PickingMode.Position;
             EnableInClassList(LockedClass, locked);
-
-            var completed = state == LevelNodeState.Completed;
-            _flag.SetState(state);
+            EnableInClassList(AvailableClass, state == LevelNodeState.Available);
+            EnableInClassList(CompletedClass, completed);
 
             for (var i = 0; i < _stars.Length; i++)
             {
@@ -105,154 +144,6 @@ namespace Code.Meta.UI.MainMenu
         {
             style.left = point.x - Anchor.x;
             style.top = point.y - Anchor.y;
-        }
-    }
-
-    /// <summary>Pole with a shield banner, drawn procedurally so the map works without art.</summary>
-    public sealed class LevelMapFlag : VisualElement
-    {
-        private static readonly Color Pole = new(0.30f, 0.19f, 0.10f);
-        private static readonly Color Shadow = new(0f, 0f, 0f, 0.25f);
-        private static readonly Color Outline = new(0.18f, 0.12f, 0.08f);
-        private static readonly Color OpenBanner = new(0.80f, 0.20f, 0.16f);
-        private static readonly Color OpenTrim = new(0.98f, 0.86f, 0.55f);
-        private static readonly Color DoneBanner = new(0.70f, 0.72f, 0.76f);
-        private static readonly Color DoneTrim = new(0.96f, 0.78f, 0.30f);
-        private static readonly Color LockedPole = new(0.32f, 0.29f, 0.27f);
-        private static readonly Color LockedBanner = new(0.40f, 0.44f, 0.52f);
-        private static readonly Color LockedTrim = new(0.66f, 0.68f, 0.72f);
-        private static readonly Color Emblem = new(1f, 1f, 1f, 0.85f);
-
-        private LevelNodeState _state = LevelNodeState.Available;
-
-        public LevelMapFlag()
-        {
-            generateVisualContent += Draw;
-        }
-
-        public void SetState(LevelNodeState state)
-        {
-            if (_state == state)
-                return;
-
-            _state = state;
-            MarkDirtyRepaint();
-        }
-
-        private void Draw(MeshGenerationContext context)
-        {
-            var p = context.painter2D;
-            var w = contentRect.width;
-            var h = contentRect.height;
-            var cx = w * 0.5f;
-            var baseY = h - 6f;
-            var completed = _state == LevelNodeState.Completed;
-            var locked = _state == LevelNodeState.Locked;
-            var banner = locked ? LockedBanner : completed ? DoneBanner : OpenBanner;
-            var trim = locked ? LockedTrim : completed ? DoneTrim : OpenTrim;
-
-            // Ground shadow.
-            p.fillColor = Shadow;
-            Ellipse(p, new Vector2(cx, baseY), 26f, 7f);
-            p.Fill();
-
-            // Pole.
-            p.fillColor = locked ? LockedPole : Pole;
-            Rect(p, new Rect(cx - 3f, 8f, 6f, baseY - 8f));
-            p.Fill();
-            p.fillColor = trim;
-            Ellipse(p, new Vector2(cx, 8f), 6f, 6f);
-            p.Fill();
-
-            // Shield banner hanging from the pole top.
-            var top = 16f;
-            var bw = 64f;
-            var bh = 66f;
-            var left = cx - bw * 0.5f;
-
-            p.BeginPath();
-            p.MoveTo(new Vector2(left, top));
-            p.LineTo(new Vector2(left + bw, top));
-            p.LineTo(new Vector2(left + bw, top + bh * 0.62f));
-            p.LineTo(new Vector2(cx, top + bh));
-            p.LineTo(new Vector2(left, top + bh * 0.62f));
-            p.ClosePath();
-            p.fillColor = banner;
-            p.Fill();
-            p.strokeColor = trim;
-            p.lineWidth = 4f;
-            p.Stroke();
-            p.strokeColor = Outline;
-            p.lineWidth = 1.5f;
-            p.Stroke();
-
-            // Emblem: crossed swords for open levels, a castle tower for beaten ones, a padlock for locked.
-            p.strokeColor = Emblem;
-            p.fillColor = Emblem;
-            p.lineWidth = 4f;
-            p.lineCap = LineCap.Round;
-
-            var ec = new Vector2(cx, top + bh * 0.42f);
-
-            if (locked)
-            {
-                // Shackle.
-                p.lineWidth = 3.5f;
-                p.BeginPath();
-                p.Arc(ec + new Vector2(0f, -3f), 7f, 180f, 360f);
-                p.Stroke();
-
-                // Body with a keyhole cut by the banner color.
-                Rect(p, new Rect(ec.x - 11f, ec.y - 3f, 22f, 17f));
-                p.Fill();
-                p.fillColor = banner;
-                Ellipse(p, ec + new Vector2(0f, 4f), 2.5f, 2.5f);
-                p.Fill();
-                Rect(p, new Rect(ec.x - 1.2f, ec.y + 5f, 2.4f, 5f));
-                p.Fill();
-            }
-            else if (completed)
-            {
-                Rect(p, new Rect(ec.x - 11f, ec.y - 8f, 22f, 20f));
-                p.Fill();
-
-                for (var i = 0; i < 3; i++)
-                {
-                    Rect(p, new Rect(ec.x - 11f + i * 8f, ec.y - 14f, 6f, 6f));
-                    p.Fill();
-                }
-            }
-            else
-            {
-                p.BeginPath();
-                p.MoveTo(ec + new Vector2(-13f, -13f));
-                p.LineTo(ec + new Vector2(13f, 13f));
-                p.MoveTo(ec + new Vector2(13f, -13f));
-                p.LineTo(ec + new Vector2(-13f, 13f));
-                p.Stroke();
-            }
-        }
-
-        private static void Rect(Painter2D p, Rect r)
-        {
-            p.BeginPath();
-            p.MoveTo(new Vector2(r.xMin, r.yMin));
-            p.LineTo(new Vector2(r.xMax, r.yMin));
-            p.LineTo(new Vector2(r.xMax, r.yMax));
-            p.LineTo(new Vector2(r.xMin, r.yMax));
-            p.ClosePath();
-        }
-
-        internal static void Ellipse(Painter2D p, Vector2 c, float rx, float ry)
-        {
-            const float k = 0.5523f;
-            p.BeginPath();
-            p.MoveTo(new Vector2(c.x + rx, c.y));
-            p.BezierCurveTo(new Vector2(c.x + rx, c.y + ry * k), new Vector2(c.x + rx * k, c.y + ry), new Vector2(c.x, c.y + ry));
-            p.BezierCurveTo(new Vector2(c.x - rx * k, c.y + ry), new Vector2(c.x - rx, c.y + ry * k), new Vector2(c.x - rx, c.y));
-            p.BezierCurveTo(new Vector2(c.x - rx, c.y - ry * k), new Vector2(c.x - rx * k, c.y - ry), new Vector2(c.x, c.y - ry));
-            p.BezierCurveTo(new Vector2(c.x + rx * k, c.y - ry), new Vector2(c.x + rx, c.y - ry * k), new Vector2(c.x + rx, c.y));
-            p.ClosePath();
         }
     }
 

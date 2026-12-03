@@ -83,6 +83,18 @@ namespace Code.Game.StaticData.Configs
             Node(level, 52, 4500, 1200, 18, 48, 31, 41),
         };
 
+        // Placeholder until real levels exist: special badges at the fork, the dead ends, the lane ends and
+        // the final; every third of the rest is a diamond.
+        private static readonly int[] Special = { 4, 10, 14, 18, 23, 31, 41, 44, 48, 52 };
+
+        private static LevelNodeShape ShapeOf(int number)
+        {
+            if (System.Array.IndexOf(Special, number) >= 0)
+                return LevelNodeShape.Polygon;
+
+            return number % 3 == 0 ? LevelNodeShape.Diamond : LevelNodeShape.Circle;
+        }
+
         private static LevelNodeDefinition Node(LevelConfig level, int number, float x, float y, params int[] requires)
         {
             var ids = new string[requires.Length];
@@ -90,7 +102,7 @@ namespace Code.Game.StaticData.Configs
             for (var i = 0; i < requires.Length; i++)
                 ids[i] = IdOf(requires[i]);
 
-            return new LevelNodeDefinition(IdOf(number), number.ToString(), level, new Vector2(x, y), false, ids);
+            return new LevelNodeDefinition(IdOf(number), number.ToString(), level, new Vector2(x, y), ShapeOf(number), false, ids);
         }
     }
 }

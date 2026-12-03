@@ -230,6 +230,27 @@
     -unity-background-image-tint-color: rgb(190, 160, 130);
 }
 
+/* ---- Back to the map: the arrow plate cut from the town mockup (TownBack.png, 95x92), on top of .hud-gear. Town exit and level map back. ---- */
+.town-back {
+    width: 124px;
+    height: 120px;
+    margin-top: 22px;
+    margin-left: 20px;
+    background-image: url("/Assets/Sources/My/UI/Town/TownBack.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+}
+
+.town-back:hover:enabled {
+    -unity-background-image-tint-color: rgb(255, 236, 210);
+}
+
+.town-back:active:enabled {
+    -unity-background-image-tint-color: rgb(190, 160, 130);
+}
+
 .button.menu-choice .commonText {
     font-size: 32px;
 }

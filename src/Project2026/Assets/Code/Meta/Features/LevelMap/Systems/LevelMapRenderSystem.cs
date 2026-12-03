@@ -59,6 +59,7 @@ namespace Code.Meta.Features.LevelMap.Systems
                 view.SetNode(
                     node.levelNodeId.Value,
                     node.levelNodeTitle.Value,
+                    node.hasLevelNodeShape ? node.levelNodeShape.Value : LevelNodeShape.Circle,
                     state,
                     Seen(node),
                     node.levelNodeStars.Value,

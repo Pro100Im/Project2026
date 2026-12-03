@@ -23,13 +23,17 @@ namespace Code.Game.StaticData.Configs
 
         [field: SerializeField] public Vector2 Position { get; private set; }
 
+        [Tooltip("Badge on the map: Circle and Diamond for ordinary levels, Polygon for special ones.")]
+        [field: SerializeField] public LevelNodeShape Shape { get; private set; }
+
         public bool IsRoot => Requires == null || Requires.Length == 0;
 
         public LevelNodeDefinition() { }
 
         public LevelNodeDefinition(string id, string title, LevelConfig level, Vector2 position,
-            bool requireAll = false, params string[] requires)
+            LevelNodeShape shape, bool requireAll = false, params string[] requires)
         {
+            Shape = shape;
             Id = id;
             Title = title;
             Level = level;
@@ -45,6 +49,7 @@ namespace Code.Game.StaticData.Configs
             node.AddLevelNodeRequires(Requires ?? Array.Empty<string>());
             node.AddLevelNodePosition(Position);
             node.AddLevelNodeTitle(ResolveTitle());
+            node.AddLevelNodeShape(Shape);
             node.isLevelNodeRequireAll = RequireAll;
             node.isLevelNodeCompleted = progress.TryGetLevelStars(Id, out var stars);
             node.AddLevelNodeStars(stars);

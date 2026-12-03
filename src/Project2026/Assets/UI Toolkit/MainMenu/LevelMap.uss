@@ -24,11 +24,11 @@
     top: 0;
 }
 
-/* Marker: stars above, flag in the middle, the pole base sits on the node point. */
+/* Marker: earned stars above a framed medallion with the level number. The node point is the badge center. */
 .level-marker {
     position: absolute;
     width: 96px;
-    height: 150px;
+    height: 108px;
     align-items: center;
     transition-property: scale;
     transition-duration: 0.12s;
@@ -43,11 +43,7 @@
     scale: 1 1;
 }
 
-.level-marker--locked .level-marker__title {
-    opacity: 0.7;
-}
-
-/* Square bit of cloud flying off a flag whose lock breaks. */
+/* Square bit of cloud flying off a badge whose lock breaks. */
 .level-map-puff {
     position: absolute;
     left: 0;
@@ -66,50 +62,121 @@
     margin: 0 1px;
 }
 
-.level-marker__flag {
-    width: 96px;
-    height: 104px;
+.level-marker__badge {
+    width: 84px;
+    height: 84px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Frames are shared with the research tree (cut from the mockup). */
+.level-marker__frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+}
+
+.level-marker--circle .level-marker__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeCircle.png"); }
+.level-marker--diamond .level-marker__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeDiamond.png"); }
+.level-marker--polygon .level-marker__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodePoly.png"); }
+
+.level-marker:active .level-marker__frame {
+    -unity-background-image-tint-color: rgb(205, 205, 215);
+}
+
+.level-marker__glow {
+    position: absolute;
+    left: -26px;
+    top: -26px;
+    right: -26px;
+    bottom: -26px;
+    display: none;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchGlow.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.level-marker--available .level-marker__glow {
+    display: flex;
 }
 
 .level-marker__title {
-    position: absolute;
-    top: 132px;
-    left: -42px;
-    width: 180px;
+    margin: 0;
+    padding: 0 0 4px 0;
+    font-size: 36px;
+    color: rgb(255, 238, 200);
     -unity-text-align: middle-center;
-    font-size: 22px;
-    color: rgb(62, 40, 20);
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(40, 22, 12);
+    -unity-text-outline-width: 1.5px;
     white-space: nowrap;
 }
 
-/* HUD */
+.level-marker__lock {
+    position: absolute;
+    left: 23px;
+    top: 19px;
+    width: 38px;
+    height: 44px;
+    display: none;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.level-marker--locked .level-marker__frame {
+    -unity-background-image-tint-color: rgb(150, 152, 162);
+}
+
+.level-marker--locked .level-marker__title {
+    display: none;
+}
+
+.level-marker--locked .level-marker__lock {
+    display: flex;
+}
+
+/* HUD: star count on a board in the style of the town resource bar (LevelMapStarsBar.png, 380x137). */
 .level-map-hud {
     position: absolute;
-    top: 24px;
-    right: 32px;
+    top: 10px;
+    right: 14px;
     flex-direction: row;
 }
 
 .level-map-hud__stars {
+    width: 233px;
+    height: 84px;
     flex-direction: row;
     align-items: center;
-    padding: 6px 18px 6px 10px;
-    border-radius: 24px;
-    background-color: rgba(30, 22, 14, 0.78);
+    justify-content: center;
+    padding: 22px 28px 20px 28px;
+    background-image: url("/Assets/Sources/My/UI/LevelMap/LevelMapStarsBar.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .level-map-hud__star {
-    width: 40px;
-    height: 40px;
-    margin-right: 8px;
+    width: 34px;
+    height: 34px;
+    margin-right: 6px;
 }
 
-.level-map-hud__value {
-    font-size: 34px;
-    color: rgb(255, 238, 200);
+.level-map-hud .level-map-hud__value {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(243, 218, 91);
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(40, 22, 12);
+    -unity-text-outline-width: 1.5px;
 }
 
-/* Back arrow in the top-left corner, same look as the town exit button (hud-gear). */
+/* Back arrow in the top-left corner: the same plate as the town exit button (.town-back). */
 .hud-gear.level-map-back {
     position: absolute;
     left: 0;
