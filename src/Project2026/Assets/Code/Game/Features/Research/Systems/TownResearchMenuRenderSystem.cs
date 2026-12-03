@@ -62,6 +62,7 @@ namespace Code.Game.Features.Research.Systems
                     node.researchTitle.Value,
                     node.researchDescription.Value,
                     icon,
+                    node.hasResearchKind ? node.researchKind.Value : ResearchNodeKind.Normal,
                     node.researchCost.Value,
                     node.researchNodeState.Value,
                     position,

@@ -1,22 +1,15 @@
-/* Research tree: a big paper panel with a pannable map inside (see TownResearchMenu.cs). */
-/* Sits between the resource bar on top and the action buttons at the bottom. */
-.research-panel {
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    top: 150px;
-    bottom: 160px;
-    padding: 62px 40px 46px 40px;
+/* Research tree: the build window's wooden frame with a pannable map on its paper (see TownResearchMenu.cs). */
+/* Node frames, price plates and the lock are cut from the research mockup (Assets/Sources/My/UI/Town). */
+
+/* With .build-frame: the padding stops at the inner edge of the paper of BuildPanel.png. */
+.research-frame {
+    padding: 82px 98px 77px 98px;
 }
 
-/* Window onto the tree; the content inside is moved by dragging. */
+/* Window onto the tree; the content inside is moved by dragging. Clips the map and its clouds to the paper. */
 .research-tree {
     flex-grow: 1;
     overflow: hidden;
-    border-width: 4px;
-    border-color: rgb(62, 40, 20);
-    border-radius: 8px;
-    background-color: rgb(58, 44, 30);
 }
 
 .research-content {
@@ -28,37 +21,33 @@
 /* The town in the middle of the tree. */
 .research-center {
     position: absolute;
-    width: 64px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
     align-items: center;
     justify-content: center;
-    padding-bottom: 8px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallRedRoundButton_Regular.png?fileID=2800000&guid=27ef53dec5948e0419e24cd757194c44&type=3#SmallRedRoundButton_Regular");
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeCircle.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .research-center__icon {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* Round button: blue = can be bought, red = too expensive, star = owned, grey = locked. */
+/* A node: frame by kind, icon, and by state a glow (can be bought), a star (owned) or a lock. */
 .research-node {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 72px;
+    height: 72px;
     margin: 0;
-    padding: 0 0 8px 0;
+    padding: 0;
     align-items: center;
     justify-content: center;
     overflow: visible;
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueRoundButton_Regular.png?fileID=2800000&guid=feda7e3c048b724448dda4ab2931c86b&type=3#SmallBlueRoundButton_Regular");
-    -unity-background-scale-mode: scale-to-fit;
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    transition-property: scale, -unity-background-image-tint-color;
+    transition-property: scale;
     transition-duration: 0.12s;
 }
 
@@ -74,59 +63,122 @@
 
 .research-node:active {
     scale: 0.97 0.97;
+}
+
+.research-node__frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+}
+
+/* Normal: circle. Attack: diamond. Defense: shield. Special (unlocks): polygon. */
+.research-node--circle .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeCircle.png"); }
+.research-node--diamond .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeDiamond.png"); }
+.research-node--shield .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeShield.png"); }
+.research-node--poly .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodePoly.png"); }
+
+.research-node:active .research-node__frame {
     -unity-background-image-tint-color: rgb(205, 205, 215);
 }
 
 .research-node__icon {
-    width: 34px;
-    height: 34px;
-    -unity-background-scale-mode: scale-to-fit;
+    width: 36px;
+    height: 36px;
+}
+
+.research-node--shield .research-node__icon {
+    margin-bottom: 6px;
+}
+
+.research-node__glow {
+    position: absolute;
+    left: -24px;
+    top: -24px;
+    right: -24px;
+    bottom: -24px;
+    display: none;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchGlow.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .research-node__star {
     position: absolute;
-    right: -4px;
-    top: -6px;
+    right: -8px;
+    top: -10px;
     width: 30px;
     height: 30px;
     display: none;
 }
 
+.research-node__lock {
+    position: absolute;
+    right: -4px;
+    bottom: -2px;
+    width: 25px;
+    height: 29px;
+    display: none;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* Price plate under the node. */
 .research-node__price {
     position: absolute;
-    left: -22px;
-    right: -22px;
-    top: 70px;
+    left: 50%;
+    top: 74px;
+    width: 66px;
+    height: 27px;
+    translate: -50% 0;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchPrice.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.research-node__price-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 3px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.research-node__price-value {
     margin: 0;
     padding: 0;
-    display: none;
-    color: rgb(190, 160, 255);
-    font-size: 22px;
+    color: rgb(84, 46, 22);
+    font-size: 19px;
     -unity-text-align: middle-center;
     -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(40, 22, 12);
-    -unity-text-outline-width: 1.5px;
 }
 
 .research-node--owned .research-node__star {
     display: flex;
 }
 
-.research-node--available .research-node__price,
-.research-node--unaffordable .research-node__price {
+.research-node--available .research-node__glow {
     display: flex;
 }
 
-.research-node--unaffordable {
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallRedRoundButton_Regular.png?fileID=2800000&guid=27ef53dec5948e0419e24cd757194c44&type=3#SmallRedRoundButton_Regular");
+.research-node--available .research-node__price,
+.research-node--unaffordable .research-node__price,
+.research-node--locked .research-node__price {
+    display: flex;
 }
 
-.research-node--unaffordable .research-node__price {
-    color: rgb(255, 150, 130);
+.research-node--unaffordable .research-node__price-value {
+    color: rgb(190, 40, 30);
 }
 
-.research-node--locked {
-    -unity-background-image-tint-color: rgb(140, 140, 140);
+.research-node--locked .research-node__frame {
+    -unity-background-image-tint-color: rgb(150, 152, 162);
 }
 
 .research-node--locked:hover {
@@ -135,6 +187,18 @@
 
 .research-node--locked .research-node__icon {
     opacity: 0.5;
+}
+
+.research-node--locked .research-node__lock {
+    display: flex;
+}
+
+.research-node--locked .research-node__price {
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchPriceDark.png");
+}
+
+.research-node--locked .research-node__price-value {
+    color: rgb(60, 36, 22);
 }
 
 /* Card of the picked research, over the tree. */

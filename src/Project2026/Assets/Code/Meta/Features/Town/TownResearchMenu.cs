@@ -32,8 +32,8 @@ namespace Code.Meta.Features.Town
     /// </summary>
     public class TownResearchMenu : MonoBehaviour
     {
-        private const float NodeSize = 76f;
-        private const float CenterSize = 64f;
+        private const float NodeSize = 72f;
+        private const float CenterSize = 72f;
 
         // Free space around the outermost nodes, so the tree can be panned and the clouds have room.
         private const float ContentMargin = 420f;
@@ -43,6 +43,15 @@ namespace Code.Meta.Features.Town
         private const string AvailableClass = "research-node--available";
         private const string LockedClass = "research-node--locked";
         private const string UnaffordableClass = "research-node--unaffordable";
+
+        // Frame per kind of research: circle, diamond, shield, polygon (indexed by ResearchNodeKind).
+        private static readonly string[] KindClasses =
+        {
+            "research-node--circle",
+            "research-node--diamond",
+            "research-node--shield",
+            "research-node--poly"
+        };
 
         [SerializeField] private TownScreen _townScreen;
 
@@ -151,7 +160,7 @@ namespace Code.Meta.Features.Town
             _clouds.SetSettings(veil);
         }
 
-        public void SetNode(ResearchId id, string title, string description, Sprite icon, int cost, ResearchNodeState state, Vector2 position, bool veiled)
+        public void SetNode(ResearchId id, string title, string description, Sprite icon, ResearchNodeKind kind, int cost, ResearchNodeState state, Vector2 position, bool veiled)
         {
             if (_content == null)
                 return;
@@ -164,8 +173,11 @@ namespace Code.Meta.Features.Town
             node.Offset = position;
             node.Title = title;
             node.Description = description;
+            if (node.Cost != cost || string.IsNullOrEmpty(node.Price.text))
+                node.Price.text = cost.ToString();
+
+            SetKind(node, kind);
             node.Cost = cost;
-            node.Price.text = cost.ToString();
             node.State = state;
             node.Veiled = veiled;
             node.HoleScale = 1f;
@@ -250,6 +262,16 @@ namespace Code.Meta.Features.Town
             var button = new Button { pickingMode = PickingMode.Position };
             button.AddToClassList("research-node");
 
+            // Shown by USS behind a node that can be bought.
+            var glow = new VisualElement { pickingMode = PickingMode.Ignore };
+            glow.AddToClassList("research-node__glow");
+            button.Add(glow);
+
+            // The frame is a child, so that a locked node can grey it without touching the lock and the price.
+            var frame = new VisualElement { pickingMode = PickingMode.Ignore };
+            frame.AddToClassList("research-node__frame");
+            button.Add(frame);
+
             var icon = new Image { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("research-node__icon");
             button.Add(icon);
@@ -260,9 +282,23 @@ namespace Code.Meta.Features.Town
             button.Add(star);
 
             // Shown by USS while the node can be bought (or is too expensive).
+            var plate = new VisualElement { pickingMode = PickingMode.Ignore };
+            plate.AddToClassList("research-node__price");
+            button.Add(plate);
+
+            var priceIcon = new VisualElement { pickingMode = PickingMode.Ignore };
+            priceIcon.AddToClassList("research-node__price-icon");
+            priceIcon.AddToClassList("res-knowledge");
+            plate.Add(priceIcon);
+
             var price = new Label { pickingMode = PickingMode.Ignore };
-            price.AddToClassList("research-node__price");
-            button.Add(price);
+            price.AddToClassList("research-node__price-value");
+            plate.Add(price);
+
+            // Shown by USS on locked nodes only.
+            var padlock = new VisualElement { pickingMode = PickingMode.Ignore };
+            padlock.AddToClassList("research-node__lock");
+            button.Add(padlock);
 
             button.clickable.clicked += () => OpenDetail(id);
             _content.Insert(_content.IndexOf(_clouds), button);
@@ -270,6 +306,20 @@ namespace Code.Meta.Features.Town
             var node = new NodeView(button, icon, price);
             _nodes.Add(id, node);
             return node;
+        }
+
+        private static void SetKind(NodeView node, ResearchNodeKind kind)
+        {
+            var index = Mathf.Clamp((int)kind, 0, KindClasses.Length - 1);
+
+            if (node.KindIndex == index)
+                return;
+
+            if (node.KindIndex >= 0)
+                node.Button.RemoveFromClassList(KindClasses[node.KindIndex]);
+
+            node.Button.AddToClassList(KindClasses[index]);
+            node.KindIndex = index;
         }
 
         // Content covers every node (veiled ones too) plus a margin; the town sits at _origin.
@@ -588,7 +638,8 @@ namespace Code.Meta.Features.Town
             public readonly Label Price;
             public string Title;
             public string Description;
-            public int Cost;
+            public int Cost = -1;
+            public int KindIndex = -1;
             public ResearchNodeState State;
             public Vector2 Offset;
             public bool Veiled;

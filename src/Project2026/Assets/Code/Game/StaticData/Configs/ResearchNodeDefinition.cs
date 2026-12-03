@@ -16,6 +16,7 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public int MaxLevel { get; private set; } = 1;
         [field: SerializeField] public int StartingLevel { get; private set; }
         [field: SerializeField] public int Cost { get; private set; }
+        [field: SerializeField] public ResearchNodeKind Kind { get; private set; }
 
         // Kept so the flat catalog can be migrated. Layout is bound from the branch.
         [field: SerializeField, HideInInspector] public ResearchId Parent { get; private set; }
@@ -41,7 +42,8 @@ namespace Code.Game.StaticData.Configs
             int startingLevel = 0,
             bool hasBuildingRequirement = false,
             BuildingType requiredBuilding = BuildingType.Houses,
-            int requiredBuildingLevel = 0)
+            int requiredBuildingLevel = 0,
+            ResearchNodeKind kind = ResearchNodeKind.Normal)
         {
             Id = id;
             Title = title;
@@ -53,6 +55,7 @@ namespace Code.Game.StaticData.Configs
             HasBuildingRequirement = hasBuildingRequirement;
             RequiredBuilding = requiredBuilding;
             RequiredBuildingLevel = requiredBuildingLevel;
+            Kind = kind;
         }
 
         public void Bind(ResearchId parent, ResearchLinkDirection direction)
@@ -83,6 +86,7 @@ namespace Code.Game.StaticData.Configs
             node.AddResearchStartingLevel(StartingLevel);
             node.AddResearchCost(Cost);
             node.AddResearchDirection(Direction);
+            node.AddResearchKind(Kind);
             node.AddResearchTitle(Title);
             node.AddResearchDescription(Description ?? string.Empty);
 

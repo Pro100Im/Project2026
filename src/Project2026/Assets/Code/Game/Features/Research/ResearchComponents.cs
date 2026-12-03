@@ -14,6 +14,7 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchCost : IComponent { public int Value; }
     [Game, Town] public class ResearchParent : IComponent { public ResearchId Value; }
     [Town] public class ResearchDirection : IComponent { public ResearchLinkDirection Value; }
+    [Town] public class ResearchKind : IComponent { public ResearchNodeKind Value; }
     [Game, Town] public class ResearchRequiredBuilding : IComponent { public BuildingType Value; }
     [Game, Town] public class ResearchRequiredBuildingLevel : IComponent { public int Value; }
 
@@ -76,6 +77,15 @@ public enum ResearchId
     Defense5,
     Archers,
     Pawns
+}
+
+/// <summary>What a research is about; the tree draws each kind in its own frame.</summary>
+public enum ResearchNodeKind
+{
+    Normal,   // circle
+    Attack,   // diamond
+    Defense,  // shield
+    Special   // polygon: unlocks of units, towers and the like
 }
 
 public enum ResearchNodeState

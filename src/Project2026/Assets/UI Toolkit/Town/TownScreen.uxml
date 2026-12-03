@@ -11,9 +11,7 @@
         <ui:Instance template="TownResearchMenu" name="TownResearchMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
         <ui:Instance template="TownEquipmentMenu" name="TownEquipmentMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
         <ui:Instance template="TownExchequer" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0;"/>
-        <ui:Button text="" name="ExitButton" class="hud-gear">
-            <ui:Image picking-mode="Ignore" name="Icon" class="hud-gear__icon menu-icon-exit"/>
-        </ui:Button>
+        <ui:Button text="" name="ExitButton" class="hud-gear town-back"/>
         <ui:VisualElement name="TownActions" picking-mode="Ignore" class="town-actions">
             <ui:Button text="" name="ResearchButton" class="town-plate town-plate--research">
                 <ui:VisualElement picking-mode="Ignore" class="town-plate__icon town-icon-research"/>

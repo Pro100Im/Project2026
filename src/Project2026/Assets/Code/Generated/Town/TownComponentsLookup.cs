@@ -71,7 +71,9 @@ public static class TownComponentsLookup {
     public const int TownView = 60;
     public const int TownWood = 61;
 
-    public const int TotalComponents = 62;
+    public const int ResearchKind = 62;
+
+    public const int TotalComponents = 63;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -135,7 +137,8 @@ public static class TownComponentsLookup {
         "TownResources",
         "TownStone",
         "TownView",
-        "TownWood"
+        "TownWood",
+        "ResearchKind"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -200,6 +203,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.TownResources),
         typeof(Code.Game.Features.Town.TownStone),
         typeof(Code.Game.Features.Town.TownViewComponent),
-        typeof(Code.Game.Features.Town.TownWood)
+        typeof(Code.Game.Features.Town.TownWood),
+        typeof(Code.Game.Features.Research.ResearchKind)
     };
 }
