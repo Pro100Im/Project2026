@@ -1,39 +1,235 @@
-.equipment-slots {
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    margin-top: 12px;
+/* Equipment window. Art is cut from the equip mockup by Tools/EquipMenu/cut_equip_sprites.py
+   (Assets/Sources/My/UI/Town/Equipment), drawn at 1.4x: the mockup is 1376px wide, the screen 1920px. */
+
+/* The panel and the picker drawer share this box; the drawer hides behind the panel until a slot is picked. */
+.equipment-stage {
+    width: 1198px;
+    height: 329px;
 }
 
-.equipment-slots > .build-slot,
-.equipment-choices > .build-slot {
-    margin: 5px 8px;
+/* EquipPanel.png is 856x235: wooden frame, metal corners, ivy and the paper. */
+.equipment-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1198px;
+    height: 329px;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipPanel.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    translate: 0 0;
+    transition-property: translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
 }
 
-.equipment-choices {
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    margin-top: 18px;
+/* EquipPicker.png is 770x235: the same frame, narrower. Its top edge stays tucked under the panel. */
+.equipment-picker {
+    position: absolute;
+    left: 60px;
+    top: 0;
+    width: 1078px;
+    height: 329px;
+    padding: 56px 60px 52px 60px;
+    align-items: center;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipPicker.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    translate: 0 0;
+    transition-property: translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
 }
 
-.equipment-choice:disabled {
-    opacity: 0.5;
+/* Clamshell: the panel lifts, the drawer drops out from under its bottom edge. */
+.equipment-stage--picker-open .equipment-panel {
+    translate: 0 -150px;
 }
 
-.equipment-slot--selected {
-    -unity-background-image-tint-color: rgb(255, 224, 130);
-    scale: 1.06 1.06;
+.equipment-stage--picker-open .equipment-picker {
+    translate: 0 135px;
 }
 
-.equipment-empty {
-    margin-top: 16px;
-    font-size: 28px;
+/* The shield and ribbon of the build window, smaller; the caption is a label. */
+.equipment-title {
+    position: absolute;
+    left: 409px;
+    top: -64px;
+    width: 380px;
+    height: 158px;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildTitle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.equipment-title__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 53px;
+    height: 47px;
+    margin: 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 40px;
     -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
 }
 
-.equipment-clear {
-    width: 230px;
-    height: 98px;
-    margin-top: 14px;
+.equipment-close {
+    left: 1124px;
+    right: auto;
+    top: -36px;
+    width: 104px;
+    height: 104px;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildClose.png");
+}
+
+/* Two groups on the paper: units on the left, magic on the right. */
+.equipment-section {
+    position: absolute;
+    top: 50px;
+    width: 434px;
+    align-items: center;
+}
+
+.equipment-section--units {
+    left: 116px;
+}
+
+.equipment-section--magic {
+    left: 647px;
+}
+
+.equipment-section__slots {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    height: 175px;
+}
+
+.equipment-heading {
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 38px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+}
+
+/* ---- Slot: a frame, the item's icon and its name. Used on the panel and in the picker. ---- */
+.equipment-slot {
+    width: 134px;
+    margin: 0 8px;
+    padding: 0;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.1s;
+}
+
+.equipment-slot:hover,
+.equipment-slot:active,
+.equipment-slot:focus {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.equipment-slot:hover:enabled {
+    scale: 1.05 1.05;
+    -unity-background-image-tint-color: rgb(255, 244, 220);
+}
+
+.equipment-slot:active:enabled {
+    scale: 0.98 0.98;
+    -unity-background-image-tint-color: rgb(205, 190, 170);
+}
+
+/* EquipUnitSlot.png is 96x115: steel frame on dark wood. */
+.equipment-slot--unit {
+    height: 161px;
+    padding-top: 28px;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipUnitSlot.png");
+}
+
+.equipment-slot--unit.equipment-slot--empty {
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipUnitSlotEmpty.png");
+}
+
+/* EquipMagicSlot.png is 96x125: purple arch with a gem on top. */
+.equipment-slot--magic {
+    height: 175px;
+    padding-top: 44px;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipMagicSlot.png");
+}
+
+.equipment-slot--magic.equipment-slot--empty {
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipMagicSlotEmpty.png");
+}
+
+/* The slot whose picker is open. */
+.equipment-slot--selected,
+.equipment-slot--selected:hover:enabled {
+    scale: 1.08 1.08;
+    -unity-background-image-tint-color: rgb(255, 232, 150);
+}
+
+.equipment-slot__icon {
+    width: 72px;
+    height: 72px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.equipment-slot__title {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 18px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 240, 212);
+    font-size: 21px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(40, 24, 20);
+    -unity-text-outline-width: 1px;
+}
+
+/* ---- Picker drawer ---- */
+.equipment-picker__title {
+    height: 36px;
+    font-size: 34px;
+}
+
+/* One row of slots; more than fit wrap to the next row and the list scrolls. */
+.equipment-picker__list {
+    width: 100%;
+    height: 180px;
+}
+
+.equipment-picker__list #unity-content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.equipment-picker__list .equipment-slot {
+    margin-bottom: 6px;
+}
+
+.equipment-picker__list .unity-scroller--vertical {
+    width: 22px;
+}
+
+.equipment-picker__list .unity-scroller--vertical .unity-base-slider__tracker,
+.equipment-picker__list .unity-scroller--vertical .unity-repeat-button {
+    background-color: rgb(120, 84, 52);
+    border-color: rgb(70, 44, 28);
+}
+
+.equipment-picker__list .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: rgb(196, 150, 96);
+    border-color: rgb(70, 44, 28);
 }

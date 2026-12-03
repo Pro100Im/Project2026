@@ -19,28 +19,31 @@ public static class InputComponentsLookup {
     public const int TownBuildMenuCloseRequested = 8;
     public const int TownBuildMenuToggleRequested = 9;
     public const int TownBuildRequested = 10;
-    public const int TownEquipmentAssignRequested = 11;
-    public const int TownEquipmentClearRequested = 12;
-    public const int TownEquipmentMenuCloseRequested = 13;
-    public const int TownEquipmentMenuToggleRequested = 14;
-    public const int AbilityCastIntent = 15;
-    public const int CancelClick = 16;
-    public const int CancelIntent = 17;
-    public const int ClickInput = 18;
-    public const int EntityInteractIntent = 19;
-    public const int Input = 20;
-    public const int InteractTarget = 21;
-    public const int PointerInput = 22;
-    public const int PointerOverUI = 23;
-    public const int PointerState = 24;
-    public const int PrimaryClick = 25;
-    public const int ScreenPointerInput = 26;
-    public const int WorldPointerInput = 27;
-    public const int LevelMapMenuCloseRequested = 28;
-    public const int LevelMapMenuOpenRequested = 29;
-    public const int LevelNodeChooseRequested = 30;
+    public const int TownEquipmentAbilityAssignRequested = 11;
+    public const int TownEquipmentAbilityClearRequested = 12;
+    public const int TownEquipmentAssignRequested = 13;
+    public const int TownEquipmentClearRequested = 14;
+    public const int TownEquipmentMenuCloseRequested = 15;
+    public const int TownEquipmentMenuToggleRequested = 16;
+    public const int TownEquipmentSlotSelectRequested = 17;
+    public const int AbilityCastIntent = 18;
+    public const int CancelClick = 19;
+    public const int CancelIntent = 20;
+    public const int ClickInput = 21;
+    public const int EntityInteractIntent = 22;
+    public const int Input = 23;
+    public const int InteractTarget = 24;
+    public const int PointerInput = 25;
+    public const int PointerOverUI = 26;
+    public const int PointerState = 27;
+    public const int PrimaryClick = 28;
+    public const int ScreenPointerInput = 29;
+    public const int WorldPointerInput = 30;
+    public const int LevelMapMenuCloseRequested = 31;
+    public const int LevelMapMenuOpenRequested = 32;
+    public const int LevelNodeChooseRequested = 33;
 
-    public const int TotalComponents = 31;
+    public const int TotalComponents = 34;
 
     public static readonly string[] componentNames = {
         "ForcedPauseRequested",
@@ -54,10 +57,13 @@ public static class InputComponentsLookup {
         "TownBuildMenuCloseRequested",
         "TownBuildMenuToggleRequested",
         "TownBuildRequested",
+        "TownEquipmentAbilityAssignRequested",
+        "TownEquipmentAbilityClearRequested",
         "TownEquipmentAssignRequested",
         "TownEquipmentClearRequested",
         "TownEquipmentMenuCloseRequested",
         "TownEquipmentMenuToggleRequested",
+        "TownEquipmentSlotSelectRequested",
         "AbilityCastIntent",
         "CancelClick",
         "CancelIntent",
@@ -88,10 +94,13 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Features.Town.TownBuildMenuCloseRequested),
         typeof(Code.Game.Features.Town.TownBuildMenuToggleRequested),
         typeof(Code.Game.Features.Town.TownBuildRequested),
+        typeof(Code.Game.Features.Town.TownEquipmentAbilityAssignRequested),
+        typeof(Code.Game.Features.Town.TownEquipmentAbilityClearRequested),
         typeof(Code.Game.Features.Town.TownEquipmentAssignRequested),
         typeof(Code.Game.Features.Town.TownEquipmentClearRequested),
         typeof(Code.Game.Features.Town.TownEquipmentMenuCloseRequested),
         typeof(Code.Game.Features.Town.TownEquipmentMenuToggleRequested),
+        typeof(Code.Game.Features.Town.TownEquipmentSlotSelectRequested),
         typeof(Code.Game.Input.AbilityCastIntent),
         typeof(Code.Game.Input.CancelClick),
         typeof(Code.Game.Input.CancelIntent),

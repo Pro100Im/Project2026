@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ddff6f34abb20b40b03c67eb6e76b53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Code.Meta.Features.Game.SpellsPanel
-  _freezeAbilitySlot: {fileID: 11400000, guid: fe17f6b96340d9e40a178d958524b0b9, type: 2}
 --- !u!1 &2975577872493818806
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,6 +193,7 @@ GameObject:
   - component: {fileID: 64306097802940132}
   - component: {fileID: 5503208523163108721}
   - component: {fileID: 5503208523163108722}
+  - component: {fileID: 7310455120964418833}
   m_Layer: 0
   m_Name: UnitsPanel
   m_TagString: Untagged
@@ -240,6 +240,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b8d60792a47f1345061728394a5b6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Unit.Registrars.UnitSlotRegistrar
+--- !u!114 &7310455120964418833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5073148147066312515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761a4e0c16b64cb18651717f67957d68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Ability.Registrars.AbilitySlotRegistrar
 --- !u!1 &5686554603850505932
 GameObject:
   m_ObjectHideFlags: 0

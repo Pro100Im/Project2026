@@ -5,7 +5,7 @@ namespace Code.Infrastructure.Persistence
 {
     public class UserSaveData
     {
-        public const int CurrentVersion = 5;
+        public const int CurrentVersion = 6;
 
         public int Version = CurrentVersion;
         public string UserId;
@@ -23,6 +23,7 @@ namespace Code.Infrastructure.Persistence
         public List<TownBuildingProgressData> Buildings = new(8);
         public List<ResearchProgressData> Research = new(8);
         public List<UnitSlotProgressData> UnitSlots = new(3);
+        public List<AbilitySlotProgressData> AbilitySlots = new(3);
 
 #if UNITY_EDITOR
         public void ClearResources()
@@ -87,5 +88,11 @@ namespace Code.Infrastructure.Persistence
     {
         public int Slot;
         public UnitKind Kind;
+    }
+
+    public class AbilitySlotProgressData
+    {
+        public int Slot;
+        public AbilityKind Kind;
     }
 }

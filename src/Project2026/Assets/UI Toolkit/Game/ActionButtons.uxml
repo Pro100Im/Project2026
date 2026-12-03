@@ -13,13 +13,13 @@
             </ui:Button>
         </ui:VisualElement>
         <ui:VisualElement name="SpellButtons" style="flex-grow: 1; position: absolute; flex-direction: row; top: 950px; left: auto; right: 1000px;">
-            <ui:Button text="" name="SpellButton" class="ActionButton tower-slot">
+            <ui:Button text="" name="SpellButton1" class="ActionButton tower-slot">
                 <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/My/Debuffs/Chill.png?fileID=2800000&amp;guid=29eb51e39f48bc24fa308bd0a272a308&amp;type=3#Chill&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
             </ui:Button>
-            <ui:Button text="" name="StubButton" class="ActionButton tower-slot">
+            <ui:Button text="" name="SpellButton2" class="ActionButton tower-slot">
                 <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
             </ui:Button>
-            <ui:Button text="" name="StubButton" class="ActionButton tower-slot">
+            <ui:Button text="" name="SpellButton3" class="ActionButton tower-slot">
                 <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
             </ui:Button>
         </ui:VisualElement>

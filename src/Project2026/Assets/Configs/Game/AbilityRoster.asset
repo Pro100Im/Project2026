@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d22f85cff4fc45129b3de1f677f3e1cc, type: 3}
+  m_Name: AbilityRoster
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.AbilityRoster
+  _emptyIcon: {fileID: -7143483011578089456, guid: 74b821c6b63fb13429fc1f38133a5a89, type: 3}
+  _abilities:
+  - <Kind>k__BackingField: 0
+    <Config>k__BackingField: {fileID: 11400000, guid: fe17f6b96340d9e40a178d958524b0b9, type: 2}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 29eb51e39f48bc24fa308bd0a272a308, type: 3}
+    <Title>k__BackingField: Freeze

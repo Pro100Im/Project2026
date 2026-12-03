@@ -8,6 +8,8 @@ namespace Code.Game.Features.Ability
         public AbilityFeature(ISystemFactory systemFactory)
         {
             Add(systemFactory.Create<AbilityCancelSystem>());
+            Add(systemFactory.Create<ResolveAbilitySlotLoadoutSystem>());
+            Add(systemFactory.Create<HydrateAbilitySelectRequestSystem>());
             Add(systemFactory.Create<AbilitySelectSystem>());
             Add(systemFactory.Create<AbilityCastRequestSystem>());
             Add(systemFactory.Create<AbilityTargetingPreviewSystem>());

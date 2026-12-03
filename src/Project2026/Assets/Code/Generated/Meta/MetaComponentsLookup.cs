@@ -45,11 +45,10 @@ public static class MetaComponentsLookup {
     public const int LevelNodeRequireAll = 34;
     public const int LevelNodeRequires = 35;
     public const int LevelNodeSeenState = 36;
-    public const int LevelNodeStars = 37;
-    public const int LevelNodeState = 38;
-    public const int LevelNodeTitle = 39;
-
-    public const int LevelNodeShape = 40;
+    public const int LevelNodeShape = 37;
+    public const int LevelNodeStars = 38;
+    public const int LevelNodeState = 39;
+    public const int LevelNodeTitle = 40;
 
     public const int TotalComponents = 41;
 
@@ -91,10 +90,10 @@ public static class MetaComponentsLookup {
         "LevelNodeRequireAll",
         "LevelNodeRequires",
         "LevelNodeSeenState",
+        "LevelNodeShape",
         "LevelNodeStars",
         "LevelNodeState",
-        "LevelNodeTitle",
-        "LevelNodeShape"
+        "LevelNodeTitle"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -135,9 +134,9 @@ public static class MetaComponentsLookup {
         typeof(Code.Meta.Features.LevelMap.LevelNodeRequireAll),
         typeof(Code.Meta.Features.LevelMap.LevelNodeRequires),
         typeof(Code.Meta.Features.LevelMap.LevelNodeSeenState),
+        typeof(Code.Meta.Features.LevelMap.LevelNodeShapeComponent),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStars),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStateComponent),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeShapeComponent)
+        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle)
     };
 }

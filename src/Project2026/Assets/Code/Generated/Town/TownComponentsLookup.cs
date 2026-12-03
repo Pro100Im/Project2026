@@ -30,50 +30,50 @@ public static class TownComponentsLookup {
     public const int ResearchGoldBonus = 19;
     public const int ResearchIcon = 20;
     public const int ResearchId = 21;
-    public const int ResearchKnightUnlock = 22;
-    public const int ResearchLevel = 23;
-    public const int ResearchMaxLevel = 24;
-    public const int ResearchNode = 25;
-    public const int ResearchNodePosition = 26;
-    public const int ResearchNodeState = 27;
-    public const int ResearchParent = 28;
-    public const int ResearchRequiredBuilding = 29;
-    public const int ResearchRequiredBuildingLevel = 30;
-    public const int ResearchResistanceBonus = 31;
-    public const int ResearchStartingLevel = 32;
-    public const int ResearchTitle = 33;
-    public const int ResearchUnitSlotUnlock = 34;
-    public const int TownResearchMenu = 35;
-    public const int TownResearchMenuOpened = 36;
-    public const int UnlockedKnight = 37;
-    public const int TownBuildEffectTargets = 38;
-    public const int TownBuilding = 39;
-    public const int TownBuildingBuilt = 40;
-    public const int TownBuildingConfig = 41;
-    public const int TownBuildingLevel = 42;
-    public const int TownBuildingMaxLevel = 43;
-    public const int TownBuildingType = 44;
-    public const int TownBuildingWorkers = 45;
-    public const int TownBuildMenu = 46;
-    public const int TownBuildMenuOpened = 47;
-    public const int TownCrystal = 48;
-    public const int TownEquipmentMenu = 49;
-    public const int TownEquipmentMenuOpened = 50;
-    public const int TownExchequer = 51;
-    public const int TownGold = 52;
-    public const int TownKnowledge = 53;
-    public const int TownProductionCooldown = 54;
-    public const int TownProductionMultiplier = 55;
-    public const int TownProductionRemainder = 56;
-    public const int TownResourceGained = 57;
-    public const int TownResources = 58;
-    public const int TownStone = 59;
-    public const int TownView = 60;
-    public const int TownWood = 61;
+    public const int ResearchKind = 22;
+    public const int ResearchKnightUnlock = 23;
+    public const int ResearchLevel = 24;
+    public const int ResearchMaxLevel = 25;
+    public const int ResearchNode = 26;
+    public const int ResearchNodePosition = 27;
+    public const int ResearchNodeState = 28;
+    public const int ResearchParent = 29;
+    public const int ResearchRequiredBuilding = 30;
+    public const int ResearchRequiredBuildingLevel = 31;
+    public const int ResearchResistanceBonus = 32;
+    public const int ResearchStartingLevel = 33;
+    public const int ResearchTitle = 34;
+    public const int ResearchUnitSlotUnlock = 35;
+    public const int TownResearchMenu = 36;
+    public const int TownResearchMenuOpened = 37;
+    public const int UnlockedKnight = 38;
+    public const int TownBuildEffectTargets = 39;
+    public const int TownBuilding = 40;
+    public const int TownBuildingBuilt = 41;
+    public const int TownBuildingConfig = 42;
+    public const int TownBuildingLevel = 43;
+    public const int TownBuildingMaxLevel = 44;
+    public const int TownBuildingType = 45;
+    public const int TownBuildingWorkers = 46;
+    public const int TownBuildMenu = 47;
+    public const int TownBuildMenuOpened = 48;
+    public const int TownCrystal = 49;
+    public const int TownEquipmentMenu = 50;
+    public const int TownEquipmentMenuOpened = 51;
+    public const int TownEquipmentSelectedSlot = 52;
+    public const int TownExchequer = 53;
+    public const int TownGold = 54;
+    public const int TownKnowledge = 55;
+    public const int TownProductionCooldown = 56;
+    public const int TownProductionMultiplier = 57;
+    public const int TownProductionRemainder = 58;
+    public const int TownResourceGained = 59;
+    public const int TownResources = 60;
+    public const int TownStone = 61;
+    public const int TownView = 62;
+    public const int TownWood = 63;
 
-    public const int ResearchKind = 62;
-
-    public const int TotalComponents = 63;
+    public const int TotalComponents = 64;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -98,6 +98,7 @@ public static class TownComponentsLookup {
         "ResearchGoldBonus",
         "ResearchIcon",
         "ResearchId",
+        "ResearchKind",
         "ResearchKnightUnlock",
         "ResearchLevel",
         "ResearchMaxLevel",
@@ -127,6 +128,7 @@ public static class TownComponentsLookup {
         "TownCrystal",
         "TownEquipmentMenu",
         "TownEquipmentMenuOpened",
+        "TownEquipmentSelectedSlot",
         "TownExchequer",
         "TownGold",
         "TownKnowledge",
@@ -137,8 +139,7 @@ public static class TownComponentsLookup {
         "TownResources",
         "TownStone",
         "TownView",
-        "TownWood",
-        "ResearchKind"
+        "TownWood"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -164,6 +165,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.ResearchGoldBonus),
         typeof(Code.Game.Features.Research.ResearchIcon),
         typeof(Code.Game.Features.Research.ResearchIdComponent),
+        typeof(Code.Game.Features.Research.ResearchKind),
         typeof(Code.Game.Features.Research.ResearchKnightUnlock),
         typeof(Code.Game.Features.Research.ResearchLevel),
         typeof(Code.Game.Features.Research.ResearchMaxLevel),
@@ -193,6 +195,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.TownCrystal),
         typeof(Code.Game.Features.Town.TownEquipmentMenuComponent),
         typeof(Code.Game.Features.Town.TownEquipmentMenuOpened),
+        typeof(Code.Game.Features.Town.TownEquipmentSelectedSlot),
         typeof(Code.Game.Features.Town.TownExchequer),
         typeof(Code.Game.Features.Town.TownGold),
         typeof(Code.Game.Features.Town.TownKnowledge),
@@ -203,7 +206,6 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.TownResources),
         typeof(Code.Game.Features.Town.TownStone),
         typeof(Code.Game.Features.Town.TownViewComponent),
-        typeof(Code.Game.Features.Town.TownWood),
-        typeof(Code.Game.Features.Research.ResearchKind)
+        typeof(Code.Game.Features.Town.TownWood)
     };
 }

@@ -19,9 +19,16 @@ namespace Code.Game.Features.Town.Systems
                 var menu = entities[i];
 
                 if (menu.isTownEquipmentMenuOpened)
+                {
                     menu.townEquipmentMenu.Value.Show();
-                else
-                    menu.townEquipmentMenu.Value.Hide();
+                    continue;
+                }
+
+                // However the menu was closed (X, another menu, leaving town), the picker closes with it.
+                if (menu.hasTownEquipmentSelectedSlot)
+                    menu.RemoveTownEquipmentSelectedSlot();
+
+                menu.townEquipmentMenu.Value.Hide();
             }
         }
     }

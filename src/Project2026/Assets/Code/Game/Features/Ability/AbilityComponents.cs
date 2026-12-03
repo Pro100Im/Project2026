@@ -17,4 +17,15 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilityTargetFilter : IComponent { public AbilityTargetType Value; }
 
     [Game, Meta] public class AbilityRangeShowed : IComponent { }
+
+    [Game] public class AbilitySlot : IComponent { public int Value; }
+    [Game] public class AbilitySlotAvailable : IComponent { }
+    [Game] public class AbilitySlotConfig : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
+    [Game] public class AbilityIcon : IComponent { public UnityEngine.Sprite Value; }
+    [Game] public class AbilitySelectSlot : IComponent { public int Value; }
+}
+
+public enum AbilityKind
+{
+    Freeze
 }

@@ -12,6 +12,7 @@ namespace Code.Game.Features.Town.Systems
         private readonly UnitRoster _roster;
         private readonly IGroup<TownEntity> _nodes;
         private readonly IGroup<TownEntity> _buildings;
+        private readonly IGroup<TownEntity> _menus;
         private readonly List<TownEntity> _nodesBuffer = new(32);
         private readonly List<TownEntity> _buildingsBuffer = new(16);
 
@@ -21,6 +22,7 @@ namespace Code.Game.Features.Town.Systems
             _roster = roster;
 
             var town = Contexts.sharedInstance.town;
+            _menus = town.GetGroup(TownMatcher.TownEquipmentMenu);
             _nodes = town.GetGroup(TownMatcher
                 .AllOf(
                     TownMatcher.ResearchNode,
@@ -49,11 +51,15 @@ namespace Code.Game.Features.Town.Systems
             for (var i = 0; i < entities.Count; i++)
             {
                 var request = entities[i];
+                var done = false;
 
                 if (request.hasTownEquipmentClearRequested)
-                    Clear(request.townEquipmentClearRequested.Slot);
+                    done = Clear(request.townEquipmentClearRequested.Slot);
                 else if (request.hasTownEquipmentAssignRequested)
-                    Assign(request, nodes, buildings);
+                    done = Assign(request, nodes, buildings);
+
+                if (done)
+                    ClosePicker();
 
                 if (request.hasTownEquipmentAssignRequested)
                     request.RemoveTownEquipmentAssignRequested();
@@ -65,51 +71,56 @@ namespace Code.Game.Features.Town.Systems
             }
         }
 
-        private void Assign(InputEntity request, List<TownEntity> nodes, List<TownEntity> buildings)
+        private bool Assign(InputEntity request, List<TownEntity> nodes, List<TownEntity> buildings)
         {
             if (_roster == null)
-                return;
+                return false;
 
             var slot = request.townEquipmentAssignRequested.Slot;
             var kind = request.townEquipmentAssignRequested.Kind;
 
             if (slot < 0 || slot >= UnitRoster.SlotCount)
-                return;
+                return false;
 
             if (!_roster.TryGet(kind, out _))
-                return;
+                return false;
 
             if (!UnitSlotUnlockQuery.IsReady(kind, nodes, buildings))
-                return;
+                return false;
 
-            if (OtherSlotsAlreadyHold(slot, kind))
-                return;
+            var hadPrevious = _progress.TryGetUnitSlot(slot, out var previous);
 
-            _progress.SetUnitSlot(slot, kind);
-        }
-
-        private bool OtherSlotsAlreadyHold(int slot, UnitKind kind)
-        {
-            var count = 0;
-
+            // The unit already sits in another slot: the two slots trade places.
             for (var i = 0; i < UnitRoster.SlotCount; i++)
             {
-                if (i == slot)
+                if (i == slot || !_progress.TryGetUnitSlot(i, out var other) || other != kind)
                     continue;
 
-                if (_progress.TryGetUnitSlot(i, out var assigned) && assigned == kind)
-                    count++;
+                if (hadPrevious)
+                    _progress.SetUnitSlot(i, previous);
+                else
+                    _progress.ClearUnitSlot(i);
             }
 
-            return count >= 1;
+            _progress.SetUnitSlot(slot, kind);
+            return true;
         }
 
-        private void Clear(int slot)
+        private bool Clear(int slot)
         {
             if (slot < 0 || slot >= UnitRoster.SlotCount)
-                return;
+                return false;
 
             _progress.ClearUnitSlot(slot);
+            return true;
+        }
+
+        private void ClosePicker()
+        {
+            var menu = _menus.GetSingleEntity();
+
+            if (menu != null && menu.hasTownEquipmentSelectedSlot)
+                menu.RemoveTownEquipmentSelectedSlot();
         }
     }
 }

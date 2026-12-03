@@ -4,35 +4,52 @@
     <Style src="project://database/Assets/UI%20Toolkit/Town/TownBuildMenu.uss?fileID=7433441132597879392&amp;guid=717f716ece1640368b7d001a00317038&amp;type=3#TownBuildMenu"/>
     <Style src="project://database/Assets/UI%20Toolkit/Town/TownEquipmentMenu.uss?fileID=7433441132597879392&amp;guid=a9b8c7d6e5f44321a0b9c8d7e6f50413&amp;type=3#TownEquipmentMenu"/>
     <ui:VisualElement name="TownEquipmentMenu" picking-mode="Position" class="build-menu-overlay hide" style="display: none;">
-        <ui:VisualElement name="TownEquipmentPanel" picking-mode="Position" class="build-menu-panel">
-            <Code.Meta.UI.Common.NinePiecePanel class="nine--paper"/>
-            <ui:VisualElement picking-mode="Ignore" class="panel-title-row">
-                <ui:VisualElement picking-mode="Ignore" class="ribbon-title">
-                    <Code.Meta.UI.Common.NinePiecePanel class="nine--ribbon-blue"/>
-                    <ui:Label text="Equipment" name="TownEquipmentTitle" picking-mode="Ignore" class="ribbon-title__label"/>
+        <ui:VisualElement name="EquipmentStage" picking-mode="Ignore" class="equipment-stage">
+            <!-- The picker comes first so it is drawn under the panel and slides out from beneath it. -->
+            <ui:VisualElement name="EquipmentPicker" picking-mode="Position" class="equipment-picker">
+                <ui:Label text="Select unit" name="EquipmentPickerTitle" picking-mode="Ignore" class="equipment-heading equipment-picker__title"/>
+                <ui:ScrollView name="EquipmentPickerList" mode="Vertical" horizontal-scroller-visibility="Hidden" class="equipment-picker__list"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="TownEquipmentPanel" picking-mode="Position" class="equipment-panel">
+                <ui:VisualElement picking-mode="Ignore" class="equipment-title">
+                    <ui:Label text="Equipment" name="TownEquipmentTitle" picking-mode="Ignore" class="equipment-title__label"/>
                 </ui:VisualElement>
+                <ui:VisualElement name="EquipmentUnits" picking-mode="Ignore" class="equipment-section equipment-section--units">
+                    <ui:Label text="Units" picking-mode="Ignore" class="equipment-heading"/>
+                    <ui:VisualElement picking-mode="Ignore" class="equipment-section__slots">
+                        <ui:Button text="" name="EquipmentSlot0" class="equipment-slot equipment-slot--unit equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                        <ui:Button text="" name="EquipmentSlot1" class="equipment-slot equipment-slot--unit equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                        <ui:Button text="" name="EquipmentSlot2" class="equipment-slot equipment-slot--unit equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="EquipmentAbilities" picking-mode="Ignore" class="equipment-section equipment-section--magic">
+                    <ui:Label text="Magic" picking-mode="Ignore" class="equipment-heading"/>
+                    <ui:VisualElement picking-mode="Ignore" class="equipment-section__slots">
+                        <ui:Button text="" name="AbilitySlot0" class="equipment-slot equipment-slot--magic equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                        <ui:Button text="" name="AbilitySlot1" class="equipment-slot equipment-slot--magic equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                        <ui:Button text="" name="AbilitySlot2" class="equipment-slot equipment-slot--magic equipment-slot--empty">
+                            <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                            <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="equipment-slot__title"/>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button text="" name="TownEquipmentCloseButton" class="build-menu-close equipment-close"/>
             </ui:VisualElement>
-            <ui:VisualElement name="TownEquipmentSlots" picking-mode="Ignore" class="equipment-slots">
-                <ui:Button text="" name="EquipmentSlot0" class="build-slot">
-                    <ui:Image name="Icon" picking-mode="Ignore" class="build-slot__icon"/>
-                    <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="commonText build-slot__title"/>
-                </ui:Button>
-                <ui:Button text="" name="EquipmentSlot1" class="build-slot">
-                    <ui:Image name="Icon" picking-mode="Ignore" class="build-slot__icon"/>
-                    <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="commonText build-slot__title"/>
-                </ui:Button>
-                <ui:Button text="" name="EquipmentSlot2" class="build-slot">
-                    <ui:Image name="Icon" picking-mode="Ignore" class="build-slot__icon"/>
-                    <ui:Label text="Empty" name="Title" picking-mode="Ignore" class="commonText build-slot__title"/>
-                </ui:Button>
-            </ui:VisualElement>
-            <ui:Label text="No units" name="TownEquipmentEmpty" picking-mode="Ignore" class="commonText equipment-empty" style="display: none;"/>
-            <ui:VisualElement name="TownEquipmentChoices" picking-mode="Ignore" class="equipment-choices" style="display: none;"/>
-            <ui:Button text="" name="TownEquipmentClearButton" class="pixel-button equipment-clear" style="display: none;">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--red"/>
-                <ui:Label text="CLEAR" picking-mode="Ignore" class="pixel-button__label"/>
-            </ui:Button>
-            <ui:Button text="" name="TownEquipmentCloseButton" class="build-menu-close"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

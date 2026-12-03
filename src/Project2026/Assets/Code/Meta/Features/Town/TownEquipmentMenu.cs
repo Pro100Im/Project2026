@@ -1,5 +1,6 @@
 using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
+using Code.Game.Features.Town;
 using Code.Game.StaticData.Configs;
 using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
@@ -9,25 +10,36 @@ using VContainer;
 
 namespace Code.Meta.Features.Town
 {
+    // Passive view: three unit slots, three magic slots and a picker drawer that slides out from under the panel.
+    // Which slot is selected lives in ECS (TownEquipmentSelectedSlot); this class only renders it and sends requests.
     public class TownEquipmentMenu : MonoBehaviour
     {
+        private const string SlotClass = "equipment-slot";
+        private const string UnitClass = "equipment-slot--unit";
+        private const string MagicClass = "equipment-slot--magic";
+        private const string EmptyClass = "equipment-slot--empty";
         private const string SelectedClass = "equipment-slot--selected";
+        private const string PickerOpenClass = "equipment-stage--picker-open";
 
         [SerializeField] private TownScreen _townScreen;
 
         private UIService _uIService;
 
         private VisualElement _menu;
-        private VisualElement _choices;
-        private Label _empty;
+        private VisualElement _stage;
+        private Label _pickerTitle;
+        private ScrollView _pickerList;
         private Button _closeButton;
-        private Button _clearButton;
-        private readonly Slot[] _slots = new Slot[UnitRoster.SlotCount];
-        private readonly List<UnitKind> _choiceKinds = new(4);
-        private readonly List<Button> _choiceButtons = new(4);
-        private readonly List<EquipmentChoice> _available = new(4);
 
+        private readonly Slot[] _unitSlots = new Slot[UnitRoster.SlotCount];
+        private readonly Slot[] _abilitySlots = new Slot[AbilityRoster.SlotCount];
+        private readonly List<Slot> _cells = new(8);
+        private readonly List<int> _cellIds = new(8);
+
+        private bool _pickerOpen;
+        private EquipmentSection _section;
         private int _selectedSlot = -1;
+        private EquipmentSection _pickerSection;
         private int _visibilityVersion;
 
         [Inject]
@@ -39,22 +51,18 @@ namespace Code.Meta.Features.Town
         private void Start()
         {
             _menu = _townScreen.GetVisualElement("TownEquipmentMenu");
-            _choices = _townScreen.GetVisualElement("TownEquipmentChoices");
-            _empty = _townScreen.GetLabel("TownEquipmentEmpty");
+            _stage = _townScreen.GetVisualElement("EquipmentStage");
+            _pickerTitle = _townScreen.GetLabel("EquipmentPickerTitle");
+            _pickerList = _menu.Q<ScrollView>("EquipmentPickerList");
             _closeButton = _townScreen.GetButton("TownEquipmentCloseButton");
-            _clearButton = _townScreen.GetButton("TownEquipmentClearButton");
 
-            for (var i = 0; i < _slots.Length; i++)
-            {
-                var button = _townScreen.GetButton($"EquipmentSlot{i}");
-                var slot = i;
-                button.clickable.clicked += () => Select(slot);
-                _slots[i] = new Slot(button, button.Q<Image>("Icon"), button.Q<Label>("Title"));
-            }
+            for (var i = 0; i < _unitSlots.Length; i++)
+                _unitSlots[i] = BindSlot($"EquipmentSlot{i}", EquipmentSection.Units, i);
+
+            for (var i = 0; i < _abilitySlots.Length; i++)
+                _abilitySlots[i] = BindSlot($"AbilitySlot{i}", EquipmentSection.Abilities, i);
 
             _closeButton.clickable.clicked += CloseRequest;
-            _clearButton.clickable.clicked += ClearRequest;
-            ShowChoices(false);
 
             _menu.style.display = DisplayStyle.None;
             _uIService.Hide(_menu).Forget();
@@ -69,181 +77,152 @@ namespace Code.Meta.Features.Town
 
         public void Hide()
         {
-            _selectedSlot = -1;
-            RefreshSelection();
-            ShowChoices(false);
+            SetSelection(false, default, -1);
             HideAsync(++_visibilityVersion).Forget();
         }
 
-        public void SetSlot(int index, Sprite icon, string title, bool assigned, UnitKind kind)
+        public void SetUnitSlot(int index, Sprite icon, string title, bool assigned)
         {
-            if (index < 0 || index >= _slots.Length || _slots[index] == null)
+            if (index < 0 || index >= _unitSlots.Length || _unitSlots[index] == null)
                 return;
 
-            var slot = _slots[index];
-            slot.Icon.sprite = icon;
-            slot.Title.text = title;
-            slot.Assigned = assigned;
-            slot.Kind = kind;
-            RefreshVisibleChoices();
+            _unitSlots[index].Set(icon, title, assigned);
         }
 
-        public void SetChoices(List<EquipmentChoice> choices)
+        public void SetAbilitySlot(int index, Sprite icon, string title, bool assigned)
         {
-            if (!SameAvailable(choices))
-            {
-                _available.Clear();
+            if (index < 0 || index >= _abilitySlots.Length || _abilitySlots[index] == null)
+                return;
 
-                for (var i = 0; i < choices.Count; i++)
-                    _available.Add(choices[i]);
+            _abilitySlots[index].Set(icon, title, assigned);
+        }
+
+        public void SetSelection(bool open, EquipmentSection section, int slot)
+        {
+            if (_stage == null)
+                return;
+
+            if (_pickerOpen == open && (!open || (_section == section && _selectedSlot == slot)))
+                return;
+
+            _pickerOpen = open;
+            _section = section;
+            _selectedSlot = open ? slot : -1;
+
+            _stage.EnableInClassList(PickerOpenClass, open);
+
+            for (var i = 0; i < _unitSlots.Length; i++)
+                _unitSlots[i]?.Button.EnableInClassList(SelectedClass, open && section == EquipmentSection.Units && i == slot);
+
+            for (var i = 0; i < _abilitySlots.Length; i++)
+                _abilitySlots[i]?.Button.EnableInClassList(SelectedClass, open && section == EquipmentSection.Abilities && i == slot);
+        }
+
+        // The first cell is always "empty" (takes the item off the slot), the choices follow it.
+        public void SetPicker(EquipmentSection section, string title, string emptyTitle, List<EquipmentChoice> choices)
+        {
+            if (_pickerList == null)
+                return;
+
+            if (_pickerTitle.text != title)
+                _pickerTitle.text = title;
+
+            var count = choices.Count + 1;
+            var sectionChanged = _pickerSection != section || _cells.Count == 0;
+            _pickerSection = section;
+
+            while (_cells.Count < count)
+            {
+                _cells.Add(CreateCell(_cells.Count));
+                sectionChanged = true;
             }
 
-            RefreshVisibleChoices();
-        }
+            _cellIds.Clear();
 
-        private void Select(int index)
-        {
-            _selectedSlot = _selectedSlot == index ? -1 : index;
-            RefreshSelection();
-            ShowChoices(_selectedSlot >= 0);
-            RefreshVisibleChoices();
-        }
-
-        private void RefreshSelection()
-        {
-            for (var i = 0; i < _slots.Length; i++)
+            for (var i = 0; i < _cells.Count; i++)
             {
-                if (_slots[i] == null)
+                var cell = _cells[i];
+                var visible = i < count;
+                cell.SetVisible(visible);
+
+                if (sectionChanged)
+                {
+                    cell.Button.EnableInClassList(UnitClass, section == EquipmentSection.Units);
+                    cell.Button.EnableInClassList(MagicClass, section == EquipmentSection.Abilities);
+                }
+
+                if (!visible)
                     continue;
 
-                _slots[i].Button.EnableInClassList(SelectedClass, i == _selectedSlot);
-            }
-        }
-
-        private void ShowChoices(bool visible)
-        {
-            var display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-            _choices.style.display = display;
-            _clearButton.style.display = display;
-            RefreshEmpty();
-        }
-
-        private void RefreshEmpty()
-        {
-            var show = _selectedSlot >= 0 && _choiceKinds.Count == 0;
-            _empty.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        private void RefreshVisibleChoices()
-        {
-            if (_choices == null)
-                return;
-
-            if (!SameChoices(_available))
-            {
-                _choices.Clear();
-                _choiceKinds.Clear();
-                _choiceButtons.Clear();
-
-                for (var i = 0; i < _available.Count; i++)
+                if (i == 0)
                 {
-                    _choiceKinds.Add(_available[i].Kind);
-                    var button = CreateChoice(_available[i]);
-                    _choiceButtons.Add(button);
-                    _choices.Add(button);
+                    cell.Set(null, emptyTitle, false);
+                    continue;
                 }
+
+                var choice = choices[i - 1];
+                _cellIds.Add(choice.Id);
+                cell.Set(choice.Icon, choice.Title, true);
             }
-
-            RefreshChoiceState();
-            RefreshEmpty();
         }
 
-        private void RefreshChoiceState()
+        private Slot BindSlot(string name, EquipmentSection section, int index)
         {
-            for (var i = 0; i < _choiceButtons.Count; i++)
-                _choiceButtons[i].SetEnabled(!IsAssigned(_choiceKinds[i]));
+            var button = _townScreen.GetButton(name);
+            button.clickable.clicked += () => SelectRequest(section, index);
+            return new Slot(button, button.Q<Image>("Icon"), button.Q<Label>("Title"));
         }
 
-        private bool IsAssigned(UnitKind kind)
-        {
-            for (var i = 0; i < _slots.Length; i++)
-            {
-                if (_slots[i] != null && _slots[i].Assigned && _slots[i].Kind == kind)
-                    return true;
-            }
-
-            return false;
-        }
-
-        private bool SameAvailable(List<EquipmentChoice> choices)
-        {
-            if (choices.Count != _available.Count)
-                return false;
-
-            for (var i = 0; i < choices.Count; i++)
-            {
-                if (choices[i].Kind != _available[i].Kind)
-                    return false;
-            }
-
-            return true;
-        }
-
-        private Button CreateChoice(EquipmentChoice choice)
+        private Slot CreateCell(int index)
         {
             var button = new Button();
-            button.AddToClassList("build-slot");
-            button.AddToClassList("equipment-choice");
+            button.AddToClassList(SlotClass);
 
-            var icon = new Image();
-            icon.AddToClassList("build-slot__icon");
-            icon.pickingMode = PickingMode.Ignore;
-            icon.sprite = choice.Icon;
+            var icon = new Image { name = "Icon", pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("equipment-slot__icon");
 
-            var title = new Label(choice.Title);
-            title.AddToClassList("commonText");
-            title.AddToClassList("build-slot__title");
-            title.pickingMode = PickingMode.Ignore;
+            var title = new Label { name = "Title", pickingMode = PickingMode.Ignore };
+            title.AddToClassList("equipment-slot__title");
 
             button.Add(icon);
             button.Add(title);
+            button.clickable.clicked += () => Pick(index);
+            _pickerList.Add(button);
 
-            var kind = choice.Kind;
-            button.clickable.clicked += () => Assign(kind);
-            return button;
+            return new Slot(button, icon, title);
         }
 
-        private bool SameChoices(List<EquipmentChoice> choices)
+        private void Pick(int cell)
         {
-            if (choices.Count != _choiceKinds.Count)
-                return false;
-
-            for (var i = 0; i < choices.Count; i++)
-            {
-                if (choices[i].Kind != _choiceKinds[i])
-                    return false;
-            }
-
-            return true;
-        }
-
-        private void Assign(UnitKind kind)
-        {
-            if (_selectedSlot < 0 || IsAssigned(kind))
+            if (!_pickerOpen || _selectedSlot < 0)
                 return;
 
             var request = CreateInputEntity.Empty();
-            request.AddTownEquipmentAssignRequested(_selectedSlot, kind);
+
+            if (cell == 0)
+            {
+                if (_section == EquipmentSection.Units)
+                    request.AddTownEquipmentClearRequested(_selectedSlot);
+                else
+                    request.AddTownEquipmentAbilityClearRequested(_selectedSlot);
+            }
+            else
+            {
+                var id = _cellIds[cell - 1];
+
+                if (_section == EquipmentSection.Units)
+                    request.AddTownEquipmentAssignRequested(_selectedSlot, (UnitKind)id);
+                else
+                    request.AddTownEquipmentAbilityAssignRequested(_selectedSlot, (AbilityKind)id);
+            }
+
             request.isInput = true;
         }
 
-        private void ClearRequest()
+        private static void SelectRequest(EquipmentSection section, int slot)
         {
-            if (_selectedSlot < 0)
-                return;
-
             var request = CreateInputEntity.Empty();
-            request.AddTownEquipmentClearRequested(_selectedSlot);
+            request.AddTownEquipmentSlotSelectRequested(section, slot);
             request.isInput = true;
         }
 
@@ -266,20 +245,19 @@ namespace Code.Meta.Features.Town
         {
             if (_closeButton != null)
                 _closeButton.clickable.clicked -= CloseRequest;
-            if (_clearButton != null)
-                _clearButton.clickable.clicked -= ClearRequest;
         }
 
         public readonly struct EquipmentChoice
         {
-            public EquipmentChoice(UnitKind kind, Sprite icon, string title)
+            public EquipmentChoice(int id, Sprite icon, string title)
             {
-                Kind = kind;
+                Id = id;
                 Icon = icon;
                 Title = title;
             }
 
-            public UnitKind Kind { get; }
+            // UnitKind or AbilityKind, depending on the section the picker is opened for.
+            public int Id { get; }
             public Sprite Icon { get; }
             public string Title { get; }
         }
@@ -287,16 +265,44 @@ namespace Code.Meta.Features.Town
         private sealed class Slot
         {
             public readonly Button Button;
-            public readonly Image Icon;
-            public readonly Label Title;
-            public bool Assigned;
-            public UnitKind Kind;
+
+            private readonly Image _icon;
+            private readonly Label _title;
+            private Sprite _sprite;
+            private string _text;
+            private bool _assigned;
+            private bool _visible = true;
+            private bool _initialized;
 
             public Slot(Button button, Image icon, Label title)
             {
                 Button = button;
-                Icon = icon;
-                Title = title;
+                _icon = icon;
+                _title = title;
+            }
+
+            public void Set(Sprite sprite, string text, bool assigned)
+            {
+                if (_initialized && _sprite == sprite && _text == text && _assigned == assigned)
+                    return;
+
+                _initialized = true;
+                _sprite = sprite;
+                _text = text;
+                _assigned = assigned;
+
+                _icon.sprite = sprite;
+                _title.text = text;
+                Button.EnableInClassList(EmptyClass, !assigned);
+            }
+
+            public void SetVisible(bool visible)
+            {
+                if (_visible == visible)
+                    return;
+
+                _visible = visible;
+                Button.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }
     }

@@ -225,6 +225,70 @@ namespace Code.Infrastructure.Persistence
             }
         }
 
+        public bool TryGetAbilitySlot(int slot, out AbilityKind kind)
+        {
+            var slots = _save.Town.AbilitySlots;
+
+            if (slots != null)
+            {
+                for (var i = 0; i < slots.Count; i++)
+                {
+                    if (slots[i].Slot != slot)
+                        continue;
+
+                    kind = slots[i].Kind;
+                    return true;
+                }
+            }
+
+            kind = default;
+            return false;
+        }
+
+        public void SetAbilitySlot(int slot, AbilityKind kind)
+        {
+            _save.Town.AbilitySlots ??= new List<AbilitySlotProgressData>(AbilityRoster.SlotCount);
+            var slots = _save.Town.AbilitySlots;
+
+            for (var i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].Slot != slot)
+                    continue;
+
+                if (slots[i].Kind == kind)
+                    return;
+
+                slots[i].Kind = kind;
+                MarkDirty();
+                return;
+            }
+
+            slots.Add(new AbilitySlotProgressData
+            {
+                Slot = slot,
+                Kind = kind
+            });
+            MarkDirty();
+        }
+
+        public void ClearAbilitySlot(int slot)
+        {
+            var slots = _save.Town.AbilitySlots;
+
+            if (slots == null)
+                return;
+
+            for (var i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].Slot != slot)
+                    continue;
+
+                slots.RemoveAt(i);
+                MarkDirty();
+                return;
+            }
+        }
+
         public bool IsLevelCompleted(string levelNodeId) => FindLevel(levelNodeId) != null;
 
         public bool TryGetLevelStars(string levelNodeId, out int stars)
@@ -403,6 +467,10 @@ namespace Code.Infrastructure.Persistence
                 MarkDirty();
             }
 
+            // A reset player starts like a new one: the default spell in the first magic slot.
+            _save.Town.AbilitySlots = DefaultAbilitySlots();
+            MarkDirty();
+
             Flush();
         }
 #endif
@@ -462,6 +530,15 @@ namespace Code.Infrastructure.Persistence
 
             var mutated = MigrateCompletedLevels();
 
+            // Before version 6 battles always had Freeze. Keep it equipped after the update.
+            if (_save.Version < 6 && (_save.Town.AbilitySlots == null || _save.Town.AbilitySlots.Count == 0))
+            {
+                _save.Town.AbilitySlots = DefaultAbilitySlots();
+                mutated = true;
+            }
+
+            _save.Town.AbilitySlots ??= new List<AbilitySlotProgressData>(AbilityRoster.SlotCount);
+
             if (string.IsNullOrEmpty(_save.UserId))
             {
                 _save.UserId = NewUserId();
@@ -506,8 +583,13 @@ namespace Code.Infrastructure.Persistence
         {
             Version = UserSaveData.CurrentVersion,
             UserId = NewUserId(),
-            Town = new TownProgressData(),
+            Town = new TownProgressData { AbilitySlots = DefaultAbilitySlots() },
             Campaign = new CampaignProgressData()
+        };
+
+        private static List<AbilitySlotProgressData> DefaultAbilitySlots() => new(AbilityRoster.SlotCount)
+        {
+            new AbilitySlotProgressData { Slot = 0, Kind = AbilityKind.Freeze }
         };
 
         private static string NewUserId() => Guid.NewGuid().ToString("N");

@@ -49,6 +49,29 @@ namespace Code.Game.Features.Town
     }
     [Input] public class TownEquipmentClearRequested : IComponent { public int Slot; }
 
+    [Town] public class TownEquipmentSelectedSlot : IComponent
+    {
+        public EquipmentSection Section;
+        public int Slot;
+    }
+    [Input] public class TownEquipmentSlotSelectRequested : IComponent
+    {
+        public EquipmentSection Section;
+        public int Slot;
+    }
+    [Input] public class TownEquipmentAbilityAssignRequested : IComponent
+    {
+        public int Slot;
+        public AbilityKind Kind;
+    }
+    [Input] public class TownEquipmentAbilityClearRequested : IComponent { public int Slot; }
+
+    public enum EquipmentSection
+    {
+        Units,
+        Abilities
+    }
+
     public enum BuildingType
     {
         Houses,
