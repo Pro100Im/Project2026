@@ -12,22 +12,23 @@ namespace Code.Meta.Features.Game
     public class UnitsPanel : MonoBehaviour
     {
         private const int SlotCount = UnitRoster.SlotCount;
+        private const string EmptyClass = "equipment-slot--empty";
 
         private GameScreen _gameScreen;
-        private UnitRoster _roster;
 
         private readonly Button[] _buttons = new Button[SlotCount];
         private readonly Image[] _icons = new Image[SlotCount];
         private readonly Action[] _clicks = new Action[SlotCount];
+        // The icon each slot shows; null is the empty frame, which is also how the UXML starts.
+        private readonly Sprite[] _shown = new Sprite[SlotCount];
 
         private IGroup<GameEntity> _slots;
         private readonly List<GameEntity> _slotBuffer = new(4);
 
         [Inject]
-        public void Construct(GameScreen gameScreen, UnitRoster roster)
+        public void Construct(GameScreen gameScreen)
         {
             _gameScreen = gameScreen;
-            _roster = roster;
         }
 
         private void Start()
@@ -59,13 +60,19 @@ namespace Code.Meta.Features.Game
             if (icon == null)
                 return;
 
-            var sprite = _roster != null ? _roster.LockedIcon : null;
+            Sprite sprite = null;
 
             if (TryGetSlot(index, out var slot) && slot.isUnitSlotAvailable && slot.hasUnitIcon)
                 sprite = slot.unitIcon.Value;
 
-            if (sprite != null)
-                icon.style.backgroundImage = new StyleBackground(sprite);
+            if (_shown[index] == sprite)
+                return;
+
+            _shown[index] = sprite;
+            _buttons[index].EnableInClassList(EmptyClass, sprite == null);
+            icon.style.backgroundImage = sprite != null
+                ? new StyleBackground(sprite)
+                : new StyleBackground(StyleKeyword.None);
         }
 
         private void Spawn(int index)

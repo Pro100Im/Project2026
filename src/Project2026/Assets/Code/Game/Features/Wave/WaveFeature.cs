@@ -8,6 +8,7 @@ namespace Code.Game.Features.Wave
         public WaveFeature(ISystemFactory systemFactory)
         {
             Add(systemFactory.Create<WaveInitSystem>());
+            Add(systemFactory.Create<WaveEarlyStartBonusSystem>());
             Add(systemFactory.Create<WaveStartSystem>());
             Add(systemFactory.Create<WaveProgressSystem>());
             Add(systemFactory.Create<WaveHudSystem>());

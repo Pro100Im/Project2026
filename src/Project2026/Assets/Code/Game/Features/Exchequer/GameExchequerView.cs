@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Code.Game.Common.UI;
 using Code.Meta.Features.Game;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -42,9 +43,9 @@ namespace Code.Game.Features.Exchequer
             SetupPopTransition(_manaScore);
             SetupPopTransition(_goldScore);
 
-            _mealScore.text = 0.ToString();
-            _manaScore.text = 0.ToString();
-            _goldScore.text = 0.ToString();
+            _mealScore.text = NumberStrings.Get(0);
+            _manaScore.text = NumberStrings.Get(0);
+            _goldScore.text = NumberStrings.Get(0);
         }
 
         public void SetMeal(int value)
@@ -53,7 +54,7 @@ namespace Code.Game.Features.Exchequer
                 _mealPopReset = PlayPopAnimation(_mealScore, _mealPopReset);
 
             _mealValue = value;
-            _mealScore.text = value.ToString();
+            _mealScore.text = NumberStrings.Get(value);
         }
 
         public void SetMana(int value)
@@ -62,7 +63,7 @@ namespace Code.Game.Features.Exchequer
                 _manaPopReset = PlayPopAnimation(_manaScore, _manaPopReset);
 
             _manaValue = value;
-            _manaScore.text = value.ToString();
+            _manaScore.text = NumberStrings.Get(value);
         }
 
         public void SetGold(int value)
@@ -71,7 +72,7 @@ namespace Code.Game.Features.Exchequer
                 _goldPopReset = PlayPopAnimation(_goldScore, _goldPopReset);
 
             _goldValue = value;
-            _goldScore.text = value.ToString();
+            _goldScore.text = NumberStrings.Get(value);
         }
 
         private static void SetupPopTransition(VisualElement element)

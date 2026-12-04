@@ -34,6 +34,7 @@ namespace Code.Game.Features.Wave.Systems
             entity.AddCooldown(0);
             entity.AddCurrentWaveEnemies(new());
             entity.AddWaveSchedule(waves);
+            entity.AddWaveEarlyStartBonus(0);
             entity.isWaveInProgress = false;
         }
     }

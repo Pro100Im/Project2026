@@ -1,3 +1,4 @@
+using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
 
@@ -21,7 +22,8 @@ namespace Code.Game.Features.Wave.Systems
               GameMatcher.WaveEnemiesAlive,
               GameMatcher.Cooldown,
               GameMatcher.CurrentWaveEnemies,
-              GameMatcher.WaveSchedule));
+              GameMatcher.WaveSchedule,
+              GameMatcher.WaveEarlyStartBonus));
 
             _waveRequests = gameContext.GetGroup(GameMatcher.WaveStartRequsted);
         }
@@ -44,12 +46,32 @@ namespace Code.Game.Features.Wave.Systems
                         continue;
 
                     wave.currentWaveEnemies.Value.AddRange(waveDatas[wave.currentWaveNumber.Value].EntityConfigs);
-                    wave.ReplaceCurrentWaveNumber(wave.currentWaveNumber.Value += 1);
+                    wave.ReplaceCurrentWaveNumber(wave.currentWaveNumber.Value + 1);
                     wave.isWaveInProgress = true;
+
+                    GrantEarlyStartBonus(wave);
                 }
 
                 waveRequst.isDestructed = true;
             }
+        }
+
+        private static void GrantEarlyStartBonus(GameEntity wave)
+        {
+            var bonus = wave.waveEarlyStartBonus.Value;
+
+            if (bonus <= 0)
+                return;
+
+            var reward = CreateGameEntity.Empty();
+
+            reward.AddExchequerGoldChangeRequest(bonus);
+            // The button showed this exact amount: the research gold multiplier must not change it.
+            reward.isGoldIncomeScaled = true;
+            reward.isDestructed = true;
+
+            // A second request in the same frame must not be paid for the same enemies.
+            wave.ReplaceWaveEarlyStartBonus(0);
         }
     }
 }

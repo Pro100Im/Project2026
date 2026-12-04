@@ -8,5 +8,8 @@ namespace Code.Game.StaticData.Data
     {
         public float Cooldown;
         public EntityConfig[] EntityConfigs;
+
+        // Gold for every enemy still not killed when this wave is called before the field is clear.
+        public int EarlyStartGoldPerEnemy;
     }
 }

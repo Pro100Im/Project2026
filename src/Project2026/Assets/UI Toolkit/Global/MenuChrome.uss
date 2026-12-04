@@ -338,59 +338,6 @@
     background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1");
 }
 
-.wave-hud {
-    position: absolute;
-    right: 36px;
-    bottom: 28px;
-    flex-direction: row;
-    align-items: center;
-}
-
-.wave-enemies {
-    width: 112px;
-    height: 128px;
-    margin-right: 12px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable_Slots.png?fileID=2800000&guid=922213a7128e89d4a9e89e3f1c689ae9&type=3#WoodTable_Slots");
-    -unity-background-scale-mode: stretch-to-fill;
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.wave-enemies__icon {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 2px;
-    -unity-background-scale-mode: scale-to-fit;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_02.png?fileID=2800000&guid=4e30bae39ecc4c44f9fe6b924646dff6&type=3#Icon_02");
-}
-
-.wave-enemies__count {
-    color: rgb(82, 24, 7);
-    font-size: 34px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(214, 183, 152);
-    -unity-text-outline-width: 1.5px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
-}
-
-.wave-call__icon {
-    width: 84px;
-    height: 84px;
-    margin-right: 8px;
-    -unity-background-scale-mode: scale-to-fit;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_07.png?fileID=2800000&guid=547686f4269777f44b5e2233675497c2&type=3#Icon_07");
-}
-
 .tower-row {
     flex-direction: row;
     justify-content: center;
@@ -427,44 +374,4 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-}
-
-.button.wave-call {
-    translate: 0 0;
-    position: relative;
-    width: 340px;
-    height: 128px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-top: 8px;
-    padding-right: 18px;
-    padding-bottom: 8px;
-    padding-left: 8px;
-}
-
-.wave-call__text {
-    align-items: center;
-}
-
-.wave-call__title {
-    color: rgb(82, 24, 7);
-    font-size: 36px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(214, 183, 152);
-    -unity-text-outline-width: 1.5px;
-}
-
-.wave-call__action {
-    color: rgb(120, 48, 12);
-    font-size: 26px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(214, 183, 152);
-    -unity-text-outline-width: 1px;
 }

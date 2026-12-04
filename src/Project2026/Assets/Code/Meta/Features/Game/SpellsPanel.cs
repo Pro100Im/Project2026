@@ -13,15 +13,16 @@ namespace Code.Meta.Features.Game
     public class SpellsPanel : MonoBehaviour
     {
         private const int SlotCount = AbilityRoster.SlotCount;
+        private const string EmptyClass = "equipment-slot--empty";
 
         private GameScreen _gameScreen;
-        private AbilityRoster _roster;
         private VisualElement _root;
         private VisualElement _spellButtons;
 
         private readonly Button[] _buttons = new Button[SlotCount];
         private readonly Image[] _icons = new Image[SlotCount];
         private readonly Action[] _clicks = new Action[SlotCount];
+        // The icon each slot shows; null is the empty frame, which is also how the UXML starts.
         private readonly Sprite[] _shown = new Sprite[SlotCount];
         private readonly bool[] _enabled = new bool[SlotCount];
 
@@ -29,10 +30,9 @@ namespace Code.Meta.Features.Game
         private readonly List<GameEntity> _slotBuffer = new(4);
 
         [Inject]
-        public void Construct(GameScreen gameScreen, AbilityRoster roster)
+        public void Construct(GameScreen gameScreen)
         {
             _gameScreen = gameScreen;
-            _roster = roster;
         }
 
         private void Start()
@@ -71,9 +71,7 @@ namespace Code.Meta.Features.Game
                 return;
 
             var available = TryGetSlot(index, out var slot) && slot.isAbilitySlotAvailable;
-            var sprite = available && slot.hasAbilityIcon
-                ? slot.abilityIcon.Value
-                : _roster != null ? _roster.EmptyIcon : null;
+            var sprite = available && slot.hasAbilityIcon ? slot.abilityIcon.Value : null;
 
             if (_enabled[index] != available)
             {
@@ -81,11 +79,14 @@ namespace Code.Meta.Features.Game
                 button.SetEnabled(available);
             }
 
-            if (sprite == null || _shown[index] == sprite)
+            if (_shown[index] == sprite)
                 return;
 
             _shown[index] = sprite;
-            icon.style.backgroundImage = new StyleBackground(sprite);
+            button.EnableInClassList(EmptyClass, sprite == null);
+            icon.style.backgroundImage = sprite != null
+                ? new StyleBackground(sprite)
+                : new StyleBackground(StyleKeyword.None);
         }
 
         private void Select(int index)

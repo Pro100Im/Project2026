@@ -1,76 +1,65 @@
-"""Cuts the equipment menu art out of the mockup (source/equip_mockup.png, 1376x768).
+"""Builds the equipment menu art.
 
 Output: Assets/Sources/My/UI/Town/Equipment/
-  EquipPanel.png      wooden frame with metal corners and the paper, emptied of its content
+  EquipPanel.png      the build window's frame (BuildPanel.png), shortened: same wood, plates, ivy and paper
   EquipPicker.png     the same frame, narrower: the drawer that slides out from under the panel
   EquipUnitSlot.png / EquipUnitSlotEmpty.png      steel slot frame, clean / with the "no item" sign
   EquipMagicSlot.png / EquipMagicSlotEmpty.png    purple arch frame, clean / with the "no item" sign
 
+The frames are cut down from the build window's art, never stretched, so both windows share one look.
+The slots come from the mockup (source/equip_mockup.png, 1376x768).
 Captions are never taken from the mockup: they are live labels in the UXML.
 Run: python Tools/EquipMenu/cut_equip_sprites.py
 """
 from collections import deque
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(__file__).resolve().parent / "source" / "equip_mockup.png"
+BUILD_PANEL = ROOT / "Assets" / "Sources" / "My" / "UI" / "Town" / "BuildPanel.png"
 OUT = ROOT / "Assets" / "Sources" / "My" / "UI" / "Town" / "Equipment"
 
-# Panel in the mockup: metal corners reach (264, 265)-(1120, 500); the wood between them is inset.
-PANEL_LEFT, PANEL_TOP, PANEL_BOTTOM = 264, 265, 500
-SIDE_WIDTH = 71            # left end: corner plates, post, ivy, the paper's edge
-SAMPLE = (342, 346)        # the only columns clear of both the corner plate and the first slot
-WOOD_INSET_X = 4           # wood post starts this far right of the corner plates
-WOOD_INSET_TOP = 5
-WOOD_INSET_BOTTOM = 5
-CORNER_ALONG_TOP = 74      # how far a corner plate runs along the horizontal edge
-CORNER_ALONG_SIDE = (72, 68)  # ... and down / up the vertical edge (top plate, bottom plate)
+# BuildPanel.png is 1052x530. Rows kept: the top down to a gap in the ivy on both posts, then from below
+# the left post's lower ivy to the bottom. Short fade: anything longer would ghost the leaves.
+ROWS_TOP_END = 195
+ROWS_BOTTOM_START = 427
+ROW_FADE = 3
+# Columns are dropped around the centre, where the paper is one flat colour; the fade hides the wood grain's seam.
+COLUMN_FADE = 24
 
 
-def panel(source, width):
-    height = PANEL_BOTTOM - PANEL_TOP
-    left = source.crop((PANEL_LEFT, PANEL_TOP, PANEL_LEFT + SIDE_WIDTH, PANEL_BOTTOM)).convert("RGBA")
+def drop_middle(image, keep, resume, fade, vertical):
+    """Removes [keep, resume) along one axis and cross-fades the last `fade` lines before the seam."""
+    width, height = image.size
+    length = height if vertical else width
 
-    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    pixels = image.load()
+    def lines(start, end):
+        return image.crop((0, start, width, end) if vertical else (start, 0, end, height))
 
-    # The frame and the paper do not change along the panel, so the middle is each row's own colour
-    # stretched across: no slots, no captions and no repeating pattern.
-    for y in range(height):
-        samples = [source.getpixel((x, PANEL_TOP + y)) for x in range(SAMPLE[0], SAMPLE[1])]
-        color = tuple(sorted(sample[i] for sample in samples)[len(samples) // 2] for i in range(3)) + (255,)
+    size = (width, keep + length - resume) if vertical else (keep + length - resume, height)
+    result = Image.new("RGBA", size, (0, 0, 0, 0))
 
-        for x in range(SIDE_WIDTH, width - SIDE_WIDTH):
-            pixels[x, y] = color
+    def put(piece, at):
+        result.paste(piece, (0, at) if vertical else (at, 0))
 
-    image.paste(left, (0, 0))
-    image.paste(left.transpose(Image.FLIP_LEFT_RIGHT), (width - SIDE_WIDTH, 0))
+    put(lines(0, keep - fade), 0)
+    put(lines(resume, length), keep)
 
-    # Everything outside the wood and the corner plates is the town behind the mockup: make it see-through.
-    top_plate, bottom_plate = CORNER_ALONG_SIDE
+    for i in range(fade):
+        before = lines(keep - fade + i, keep - fade + i + 1)
+        after = lines(resume - fade + i, resume - fade + i + 1)
+        put(Image.blend(before, after, (i + 1) / (fade + 1)), keep - fade + i)
 
-    for y in range(height):
-        for x in range(width):
-            edge_x = min(x, width - 1 - x)
-            in_top_plate = y < top_plate and edge_x < CORNER_ALONG_TOP
-            in_bottom_plate = y >= height - bottom_plate and edge_x < CORNER_ALONG_TOP
-            outside_wood = (
-                edge_x < WOOD_INSET_X
-                or y < WOOD_INSET_TOP
-                or y >= height - WOOD_INSET_BOTTOM
-            )
+    return result
 
-            if outside_wood and not (in_top_plate or in_bottom_plate):
-                pixels[x, y] = (0, 0, 0, 0)
-            elif outside_wood:
-                # Inside a plate's bounding box but past its ends.
-                along_top = (y < WOOD_INSET_TOP or y >= height - WOOD_INSET_BOTTOM) and edge_x >= CORNER_ALONG_TOP
-                if along_top:
-                    pixels[x, y] = (0, 0, 0, 0)
 
-    return image
+def panel(build, width):
+    image = drop_middle(build, ROWS_TOP_END, ROWS_BOTTOM_START, ROW_FADE, vertical=True)
+    removed = image.size[0] - width
+    keep = (image.size[0] - removed) // 2
+    return drop_middle(image, keep, keep + removed, COLUMN_FADE, vertical=False)
 
 
 def cut_out(source, box, tolerance=38):
@@ -82,20 +71,23 @@ def cut_out(source, box, tolerance=38):
     queue = deque()
 
     for x in range(width):
-        queue.append((x, 0, pixels[x, 0]))
-        queue.append((x, height - 1, pixels[x, height - 1]))
+        queue.append((x, 0))
+        queue.append((x, height - 1))
 
     for y in range(height):
-        queue.append((0, y, pixels[0, y]))
-        queue.append((width - 1, y, pixels[width - 1, y]))
+        queue.append((0, y))
+        queue.append((width - 1, y))
 
     paper = pixels[0, height // 2]
 
-    def is_paper(color):
-        return sum(abs(color[i] - paper[i]) for i in range(3)) < tolerance * 3 and color[0] > 170 and color[2] < 190
+    def is_paper(color, slack=1.0):
+        return (
+            sum(abs(color[i] - paper[i]) for i in range(3)) < tolerance * 3 * slack
+            and color[0] > 170 / slack
+            and color[2] < 190)
 
     while queue:
-        x, y, _ = queue.popleft()
+        x, y = queue.popleft()
 
         if x < 0 or y < 0 or x >= width or y >= height or seen[y][x]:
             continue
@@ -108,48 +100,77 @@ def cut_out(source, box, tolerance=38):
         pixels[x, y] = (0, 0, 0, 0)
 
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            queue.append((x + dx, y + dy, None))
+            queue.append((x + dx, y + dy))
 
+    def on_edge(x, y):
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if nx < 0 or ny < 0 or nx >= width or ny >= height or pixels[nx, ny][3] == 0:
+                return True
+        return False
+
+    # The frame's outline is anti-aliased into the paper in the mockup: peel that light rim off.
+    for _ in range(2):
+        rim = [
+            (x, y)
+            for y in range(height)
+            for x in range(width)
+            if pixels[x, y][3] and on_edge(x, y) and is_paper(pixels[x, y], slack=1.6)
+        ]
+
+        for x, y in rim:
+            pixels[x, y] = (0, 0, 0, 0)
+
+    # A hard 0/255 edge shows as a staircase once scaled: soften the outline inwards only.
+    alpha = image.getchannel("A")
+    soft = alpha.filter(ImageFilter.GaussianBlur(0.7))
+    image.putalpha(Image.composite(soft, alpha, alpha))
     return image
 
 
-def erase(image, origin, rect, band):
-    """Paints over a rect with each row's own colour, sampled from a clean band of columns in that row."""
+def erase(image, origin, rect):
+    """Paints over a rect, each column fading from the pixel above the rect to the pixel below it."""
     pixels = image.load()
     ox, oy = origin
     x0, y0, x1, y1 = rect[0] - ox, rect[1] - oy, rect[2] - ox, rect[3] - oy
-    b0, b1 = band[0] - ox, band[1] - ox
+
+    # One colour per end, averaged along the edge: the slot's inside is flat, single pixels are noise.
+    def edge(y):
+        row = [pixels[x, y] for x in range(x0, x1)]
+        return [sorted(c[i] for c in row)[len(row) // 2] for i in range(3)]
+
+    top, bottom = edge(y0 - 2), edge(y1 + 1)
 
     for y in range(y0, y1):
-        samples = [pixels[x, y] for x in range(b0, b1)]
-        color = tuple(sorted(sample[i] for sample in samples)[len(samples) // 2] for i in range(3)) + (255,)
+        t = (y - y0 + 1) / (y1 - y0 + 1)
+        color = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,)
 
         for x in range(x0, x1):
             pixels[x, y] = color
 
 
-def slot(source, box, icon, caption, band):
+def slot(source, box, icon, caption):
     origin = box[:2]
     empty = cut_out(source, box)
-    erase(empty, origin, caption, band)
+    erase(empty, origin, caption)
     clean = empty.copy()
-    erase(clean, origin, icon, band)
+    erase(clean, origin, icon)
     return clean, empty
 
 
 def main():
     source = Image.open(SOURCE).convert("RGB")
+    build = Image.open(BUILD_PANEL).convert("RGBA")
     OUT.mkdir(parents=True, exist_ok=True)
 
-    panel(source, 856).save(OUT / "EquipPanel.png")
-    panel(source, 770).save(OUT / "EquipPicker.png")
+    panel(build, 954).save(OUT / "EquipPanel.png")
+    panel(build, 868).save(OUT / "EquipPicker.png")
 
     unit, unit_empty = slot(
         source,
         box=(561, 338, 657, 453),
         icon=(584, 359, 632, 410),
-        caption=(583, 424, 633, 438),
-        band=(574, 582))
+        caption=(583, 424, 633, 438))
     unit.save(OUT / "EquipUnitSlot.png")
     unit_empty.save(OUT / "EquipUnitSlotEmpty.png")
 
@@ -157,8 +178,7 @@ def main():
         source,
         box=(940, 329, 1036, 454),
         icon=(964, 361, 1012, 409),
-        caption=(963, 423, 1012, 438),
-        band=(961, 964))
+        caption=(963, 423, 1012, 438))
     magic.save(OUT / "EquipMagicSlot.png")
     magic_empty.save(OUT / "EquipMagicSlotEmpty.png")
 

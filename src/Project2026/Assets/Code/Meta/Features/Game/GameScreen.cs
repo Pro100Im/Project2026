@@ -11,6 +11,10 @@ namespace Code.Meta.Features.Game
 {
     public class GameScreen : MonoBehaviour
     {
+        private const string EarlyClass = "wave-start--early";
+        private const string StartText = "START WAVE";
+        private const string EarlyStartText = "EARLY START";
+
         [SerializeField] private string _gameSceneName = "Game";
         [SerializeField] private UIDocument _gameScreenDoc;
 
@@ -23,11 +27,14 @@ namespace Code.Meta.Features.Game
         private Button _startWaveButton;
         private Button _menuButton;
         private Label _waveCallTitle;
+        private Label _waveCallAction;
+        private Label _waveBonusValue;
         private Label _waveEnemiesRemaining;
 
         private int _displayedWave;
         private int _displayedTotal;
         private int _displayedRemaining = -1;
+        private int _displayedBonus;
         private bool _displayedCanCall = true;
 
         [Inject]
@@ -45,6 +52,8 @@ namespace Code.Meta.Features.Game
             _startWaveButton = _root.Q<Button>("StartWaveButton");
             _menuButton = _root.Q<Button>("MenuButton");
             _waveCallTitle = _root.Q<Label>("WaveCallTitle");
+            _waveCallAction = _root.Q<Label>("WaveCallAction");
+            _waveBonusValue = _root.Q<Label>("WaveBonusValue");
             _waveEnemiesRemaining = _root.Q<Label>("WaveEnemiesRemaining");
 
             _startWaveButton.clickable.clicked += StartWave;
@@ -78,19 +87,36 @@ namespace Code.Meta.Features.Game
         public Image GetImage(string name) => _root.Q<Image>(name);
         public Label GetLabel(string name) => _root.Q<Label>(name);
 
-        public void SetWaveHud(int wave, int total, int remaining, bool canCall)
+        // bonus > 0 turns the button into "EARLY START" with the gold it pays shown on its tag.
+        public void SetWaveHud(int wave, int total, int remaining, bool canCall, int bonus)
         {
             if (wave != _displayedWave || total != _displayedTotal)
             {
                 _displayedWave = wave;
                 _displayedTotal = total;
-                _waveCallTitle.text = $"{wave} / {total}";
+                _waveCallTitle.text = $"WAVE {wave}/{total}";
             }
 
             if (remaining != _displayedRemaining)
             {
                 _displayedRemaining = remaining;
-                _waveEnemiesRemaining.text = remaining.ToString();
+                _waveEnemiesRemaining.text = NumberStrings.Get(remaining);
+            }
+
+            if (bonus != _displayedBonus)
+            {
+                var early = bonus > 0;
+
+                if (early != _displayedBonus > 0)
+                {
+                    _startWaveButton.EnableInClassList(EarlyClass, early);
+                    _waveCallAction.text = early ? EarlyStartText : StartText;
+                }
+
+                if (early)
+                    _waveBonusValue.text = NumberStrings.Get(bonus);
+
+                _displayedBonus = bonus;
             }
 
             if (canCall != _displayedCanCall)

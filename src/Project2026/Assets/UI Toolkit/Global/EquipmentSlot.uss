@@ -1,0 +1,111 @@
+/* ---- Equipment slot: a frame, the item's icon and its name.
+   Town: the equipment panel and its picker. Battle: the slot bar (compact, no name). ---- */
+.equipment-slot {
+    width: 134px;
+    margin: 0 8px;
+    padding: 0;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.1s;
+}
+
+.equipment-slot:hover,
+.equipment-slot:active,
+.equipment-slot:focus {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.equipment-slot:hover:enabled {
+    scale: 1.05 1.05;
+    -unity-background-image-tint-color: rgb(255, 244, 220);
+}
+
+.equipment-slot:active:enabled {
+    scale: 0.98 0.98;
+    -unity-background-image-tint-color: rgb(205, 190, 170);
+}
+
+/* EquipUnitSlot.png is 96x115: steel frame on dark wood. */
+.equipment-slot--unit {
+    height: 161px;
+    padding-top: 28px;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipUnitSlot.png");
+}
+
+.equipment-slot--unit.equipment-slot--empty {
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipUnitSlotEmpty.png");
+}
+
+/* EquipMagicSlot.png is 96x125: purple arch with a gem on top. */
+.equipment-slot--magic {
+    height: 175px;
+    padding-top: 44px;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipMagicSlot.png");
+}
+
+.equipment-slot--magic.equipment-slot--empty {
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipMagicSlotEmpty.png");
+}
+
+/* The slot whose picker is open. */
+.equipment-slot--selected,
+.equipment-slot--selected:hover:enabled {
+    scale: 1.08 1.08;
+    -unity-background-image-tint-color: rgb(255, 232, 150);
+}
+
+.equipment-slot__icon {
+    width: 72px;
+    height: 72px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.equipment-slot__title {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 18px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 240, 212);
+    font-size: 21px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(40, 24, 20);
+    -unity-text-outline-width: 1px;
+}
+
+/* ---- Battle slot bar: the same frames at 0.7 size, icon only ---- */
+.equipment-slot--compact {
+    width: 94px;
+    margin: 0 6px;
+}
+
+.equipment-slot--compact.equipment-slot--unit {
+    height: 113px;
+    padding-top: 19px;
+}
+
+.equipment-slot--compact.equipment-slot--magic {
+    height: 122px;
+    padding-top: 30px;
+}
+
+.equipment-slot--compact > .equipment-slot__icon {
+    width: 52px;
+    height: 52px;
+}
+
+/* An empty slot keeps the frame's own "no item" sign at full strength. */
+.equipment-slot--compact:disabled {
+    opacity: 1;
+}
+
+.equipment-slot--compact.equipment-slot--empty > .equipment-slot__icon {
+    display: none;
+}

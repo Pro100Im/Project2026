@@ -1,26 +1,28 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/Game/ActionButtons.uss?fileID=7433441132597879392&amp;guid=de3542756e6be7f46bac7197a7088ce7&amp;type=3#ActionButtons"/>
-    <ui:VisualElement name="Canvas" picking-mode="Ignore" style="flex-grow: 1;">
-        <ui:VisualElement name="UnitButtons" style="flex-grow: 1; position: absolute; flex-direction: row; top: 950px; left: auto; right: 600px;">
-            <ui:Button text="" name="UnitButton1" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+    <Style src="../Global/EquipmentSlot.uss" />
+    <Style src="BattleHud.uss" />
+    <!-- The equipped loadout: SpellsPanel and UnitsPanel find the buttons by name and fill the icons. -->
+    <ui:VisualElement name="HudSlotBar" picking-mode="Ignore" class="hud-slot-bar">
+        <ui:VisualElement name="SpellButtons" picking-mode="Ignore" class="hud-slot-bar__group">
+            <ui:Button text="" name="SpellButton1" class="equipment-slot equipment-slot--magic equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
-            <ui:Button text="" name="UnitButton2" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+            <ui:Button text="" name="SpellButton2" class="equipment-slot equipment-slot--magic equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
-            <ui:Button text="" name="UnitButton3" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+            <ui:Button text="" name="SpellButton3" class="equipment-slot equipment-slot--magic equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
         </ui:VisualElement>
-        <ui:VisualElement name="SpellButtons" style="flex-grow: 1; position: absolute; flex-direction: row; top: 950px; left: auto; right: 1000px;">
-            <ui:Button text="" name="SpellButton1" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/My/Debuffs/Chill.png?fileID=2800000&amp;guid=29eb51e39f48bc24fa308bd0a272a308&amp;type=3#Chill&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+        <ui:VisualElement name="UnitButtons" picking-mode="Ignore" class="hud-slot-bar__group">
+            <ui:Button text="" name="UnitButton1" class="equipment-slot equipment-slot--unit equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
-            <ui:Button text="" name="SpellButton2" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+            <ui:Button text="" name="UnitButton2" class="equipment-slot equipment-slot--unit equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
-            <ui:Button text="" name="SpellButton3" class="ActionButton tower-slot">
-                <ui:Image name="Icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Cursors/Cursor_03.png?fileID=2800000&amp;guid=74b821c6b63fb13429fc1f38133a5a89&amp;type=3#Cursor_03&quot;); width: 90px; height: 90px; -unity-background-scale-mode: scale-to-fit;"/>
+            <ui:Button text="" name="UnitButton3" class="equipment-slot equipment-slot--unit equipment-slot--compact equipment-slot--empty">
+                <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
             </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>

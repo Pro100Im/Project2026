@@ -23,7 +23,8 @@ namespace Code.Game.Features.Wave.Systems
                 .AllOf(
                     GameMatcher.CurrentWaveNumber,
                     GameMatcher.CurrentWaveEnemies,
-                    GameMatcher.WaveSchedule));
+                    GameMatcher.WaveSchedule,
+                    GameMatcher.WaveEarlyStartBonus));
 
             _pendingEnemySpawns = gameContext.GetGroup(GameMatcher
                 .AllOf(
@@ -61,7 +62,7 @@ namespace Code.Game.Features.Wave.Systems
             if (total < 1)
                 total = 1;
 
-            _gameScreen.SetWaveHud(displayWave, total, remaining, canCall);
+            _gameScreen.SetWaveHud(displayWave, total, remaining, canCall, wave.waveEarlyStartBonus.Value);
         }
     }
 }

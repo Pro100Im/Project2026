@@ -217,12 +217,13 @@ public static class GameComponentsLookup {
     public const int UnitSlotAvailable = 206;
     public const int CurrentWaveEnemies = 207;
     public const int CurrentWaveNumber = 208;
-    public const int WaveEnemiesAlive = 209;
-    public const int WaveInProgress = 210;
-    public const int WaveStartRequsted = 211;
-    public const int Projectile = 212;
+    public const int WaveEarlyStartBonus = 209;
+    public const int WaveEnemiesAlive = 210;
+    public const int WaveInProgress = 211;
+    public const int WaveStartRequsted = 212;
+    public const int Projectile = 213;
 
-    public const int TotalComponents = 213;
+    public const int TotalComponents = 214;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -434,6 +435,7 @@ public static class GameComponentsLookup {
         "UnitSlotAvailable",
         "CurrentWaveEnemies",
         "CurrentWaveNumber",
+        "WaveEarlyStartBonus",
         "WaveEnemiesAlive",
         "WaveInProgress",
         "WaveStartRequsted",
@@ -650,6 +652,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Unit.UnitSlotAvailable),
         typeof(Code.Game.Features.Wave.CurrentWaveEnemies),
         typeof(Code.Game.Features.Wave.CurrentWaveNumber),
+        typeof(Code.Game.Features.Wave.WaveEarlyStartBonus),
         typeof(Code.Game.Features.Wave.WaveEnemiesAlive),
         typeof(Code.Game.Features.Wave.WaveInProgress),
         typeof(Code.Game.Features.Wave.WaveStartRequsted),
