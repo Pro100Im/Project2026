@@ -4,13 +4,15 @@ namespace Code.Game.Common.Time
 {
     public class UnityTimeService : ITimeService
     {
-        public float DeltaTime => _simulationStep > 0f ? _simulationStep : UnityEngine.Time.deltaTime;
+        public float DeltaTime => _simulationStep > 0f ? _simulationStep : UnityEngine.Time.deltaTime * TimeScale;
 
         public float GameDeltaTime => !_paused ? DeltaTime : 0;
 
         public float TownDeltaTime => UnityEngine.Time.deltaTime;
 
         public float SimulationAlpha { get; set; } = 1f;
+
+        public float TimeScale { get; set; } = 1f;
 
         public DateTime UtcNow => DateTime.UtcNow;
 

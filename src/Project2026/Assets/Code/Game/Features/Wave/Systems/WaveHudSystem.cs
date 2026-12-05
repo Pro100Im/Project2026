@@ -8,6 +8,7 @@ namespace Code.Game.Features.Wave.Systems
     {
         private readonly GameScreen _gameScreen;
         private readonly IGroup<GameEntity> _waves;
+        private readonly IGroup<GameEntity> _sessions;
         private readonly IGroup<GameEntity> _pendingEnemySpawns;
         private readonly IGroup<GameEntity> _livingEnemyUnits;
 
@@ -26,6 +27,11 @@ namespace Code.Game.Features.Wave.Systems
                     GameMatcher.WaveSchedule,
                     GameMatcher.WaveEarlyStartBonus));
 
+            _sessions = gameContext.GetGroup(GameMatcher
+                .AllOf(
+                    GameMatcher.GameSession,
+                    GameMatcher.ActiveLevel));
+
             _pendingEnemySpawns = gameContext.GetGroup(GameMatcher
                 .AllOf(
                     GameMatcher.Enemy,
@@ -40,6 +46,11 @@ namespace Code.Game.Features.Wave.Systems
 
         public void Execute()
         {
+            var session = _sessions.GetSingleEntity();
+
+            if (session != null)
+                _gameScreen.SetLevelTitle(session.activeLevel.Value.Title);
+
             var waves = _waves.GetEntities(_waveBuffer);
 
             if (waves.Count == 0)
@@ -62,7 +73,9 @@ namespace Code.Game.Features.Wave.Systems
             if (total < 1)
                 total = 1;
 
-            _gameScreen.SetWaveHud(displayWave, total, remaining, canCall, wave.waveEarlyStartBonus.Value);
+            var called = current < 0 ? 0 : current > total ? total : current;
+
+            _gameScreen.SetWaveHud(displayWave, total, called, remaining, canCall, wave.waveEarlyStartBonus.Value);
         }
     }
 }

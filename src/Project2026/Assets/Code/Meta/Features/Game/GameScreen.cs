@@ -9,10 +9,13 @@ using VContainer;
 
 namespace Code.Meta.Features.Game
 {
+    // The battle HUD's document. It draws what the systems tell it and turns clicks into request entities.
     public class GameScreen : MonoBehaviour
     {
-        private const string EarlyClass = "wave-start--early";
-        private const string StartText = "START WAVE";
+        private const string EarlyClass = "hud-next-wave--early";
+        private const string SpeedActiveClass = "hud-plate-button--active";
+        private const string ProgressMarkClass = "hud-progress__mark";
+        private const string StartText = "NEXT WAVE";
         private const string EarlyStartText = "EARLY START";
 
         [SerializeField] private string _gameSceneName = "Game";
@@ -26,16 +29,23 @@ namespace Code.Meta.Features.Game
 
         private Button _startWaveButton;
         private Button _menuButton;
+        private Button _speedButton;
+        private Label _levelTitle;
         private Label _waveCallTitle;
         private Label _waveCallAction;
         private Label _waveBonusValue;
         private Label _waveEnemiesRemaining;
+        private VisualElement _waveProgressFill;
+        private VisualElement _waveProgressMarks;
 
+        private string _displayedLevelTitle;
         private int _displayedWave;
         private int _displayedTotal;
+        private int _displayedCalled = -1;
         private int _displayedRemaining = -1;
         private int _displayedBonus;
         private bool _displayedCanCall = true;
+        private bool _displayedFast;
 
         [Inject]
         public void Construct(UIService uIService, TransitionScreen transitionScreen)
@@ -51,13 +61,20 @@ namespace Code.Meta.Features.Game
             _canvas = _root.Q<VisualElement>("GameScreenCanvas");
             _startWaveButton = _root.Q<Button>("StartWaveButton");
             _menuButton = _root.Q<Button>("MenuButton");
+            _speedButton = _root.Q<Button>("SpeedButton");
+            _levelTitle = _root.Q<Label>("LevelTitle");
             _waveCallTitle = _root.Q<Label>("WaveCallTitle");
             _waveCallAction = _root.Q<Label>("WaveCallAction");
             _waveBonusValue = _root.Q<Label>("WaveBonusValue");
             _waveEnemiesRemaining = _root.Q<Label>("WaveEnemiesRemaining");
+            _waveProgressFill = _root.Q<VisualElement>("WaveProgressFill");
+            _waveProgressMarks = _root.Q<VisualElement>("WaveProgressMarks");
+
+            _levelTitle.style.display = DisplayStyle.None;
 
             _startWaveButton.clickable.clicked += StartWave;
             _menuButton.clickable.clicked += PauseRequest;
+            _speedButton.clickable.clicked += SpeedToggleRequest;
         }
 
         private void Start()
@@ -73,7 +90,7 @@ namespace Code.Meta.Features.Game
                 _uIService.Hide(_canvas).Forget();
 
                 return;
-            }    
+            }
 
             _uIService.Show(_canvas).Forget();
             _transitionScreen.Hide().Forget();
@@ -87,14 +104,37 @@ namespace Code.Meta.Features.Game
         public Image GetImage(string name) => _root.Q<Image>(name);
         public Label GetLabel(string name) => _root.Q<Label>(name);
 
-        // bonus > 0 turns the button into "EARLY START" with the gold it pays shown on its tag.
-        public void SetWaveHud(int wave, int total, int remaining, bool canCall, int bonus)
+        public void SetLevelTitle(string title)
+        {
+            if (ReferenceEquals(title, _displayedLevelTitle))
+                return;
+
+            _displayedLevelTitle = title;
+            _levelTitle.text = title;
+            _levelTitle.style.display = string.IsNullOrEmpty(title) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        // called: waves already sent out, it fills the progress bar. bonus > 0 turns the button into
+        // "EARLY START" with the gold it pays shown on its tag.
+        public void SetWaveHud(int wave, int total, int called, int remaining, bool canCall, int bonus)
         {
             if (wave != _displayedWave || total != _displayedTotal)
             {
                 _displayedWave = wave;
-                _displayedTotal = total;
                 _waveCallTitle.text = $"WAVE {wave}/{total}";
+            }
+
+            if (total != _displayedTotal)
+            {
+                _displayedTotal = total;
+                _displayedCalled = -1;
+                BuildProgressMarks(total);
+            }
+
+            if (called != _displayedCalled)
+            {
+                _displayedCalled = called;
+                _waveProgressFill.style.width = Length.Percent(100f * Mathf.Clamp01((float)called / total));
             }
 
             if (remaining != _displayedRemaining)
@@ -126,6 +166,29 @@ namespace Code.Meta.Features.Game
             }
         }
 
+        public void SetSpeed(bool fast)
+        {
+            if (fast == _displayedFast)
+                return;
+
+            _displayedFast = fast;
+            _speedButton.EnableInClassList(SpeedActiveClass, fast);
+        }
+
+        // One mark between each two waves. Built once per level: the wave count does not change during it.
+        private void BuildProgressMarks(int total)
+        {
+            _waveProgressMarks.Clear();
+
+            for (var i = 1; i < total; i++)
+            {
+                var mark = new VisualElement { pickingMode = PickingMode.Ignore };
+                mark.AddToClassList(ProgressMarkClass);
+                mark.style.left = Length.Percent(100f * i / total);
+                _waveProgressMarks.Add(mark);
+            }
+        }
+
         private void StartWave()
         {
             var entity = CreateGameEntity.Empty();
@@ -140,11 +203,21 @@ namespace Code.Meta.Features.Game
             entityClick.isInput = true;
         }
 
+        private void SpeedToggleRequest()
+        {
+            var request = CreateInputEntity.Empty();
+            request.isGameSpeedToggleRequested = true;
+            request.isInput = true;
+        }
+
         private void OnDestroy()
         {
+            SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+
             _uIService?.UnregisterRoot(_root);
             _startWaveButton.clickable.clicked -= StartWave;
             _menuButton.clickable.clicked -= PauseRequest;
+            _speedButton.clickable.clicked -= SpeedToggleRequest;
         }
     }
 }

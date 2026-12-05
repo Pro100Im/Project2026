@@ -1,0 +1,266 @@
+/* Battle windows: the tower menu, pause, victory and defeat. Written for the 1920x1080 reference.
+   Frames, the title ribbon, plates and cards are the town and main menu art; captions are live labels. */
+
+/* ---- Dialog: pause, victory, defeat (EquipPanel.png, 954x298, drawn x1.3; paper is 98..1144 x 65..318) ---- */
+.battle-scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(20, 16, 24, 0.55);
+}
+
+.battle-dialog {
+    width: 1240px;
+    height: 387px;
+    padding: 112px 110px 78px 110px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("/Assets/Sources/My/UI/Town/Equipment/EquipPanel.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* BuildTitle.png is 422x176: the shield and the ribbon, drawn x1.1. */
+.battle-dialog__title {
+    position: absolute;
+    left: 50%;
+    top: -104px;
+    width: 464px;
+    height: 194px;
+    translate: -50% 0;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildTitle.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.battle-dialog__title-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 50px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+}
+
+.battle-dialog__buttons {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---- Plates: the main menu's buttons, drawn x1.1 ---- */
+.battle-plate,
+.battle-plate:hover,
+.battle-plate:active,
+.battle-plate:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.battle-plate {
+    margin: 0 12px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.battle-plate:hover:enabled {
+    scale: 1.04 1.04;
+    -unity-background-image-tint-color: rgb(255, 236, 210);
+}
+
+.battle-plate:active:enabled {
+    scale: 0.97 0.97;
+    -unity-background-image-tint-color: rgb(190, 160, 130);
+}
+
+.battle-plate--blue {
+    width: 305px;
+    height: 89px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateBlue.png");
+}
+
+.battle-plate--gold {
+    width: 296px;
+    height: 87px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateGold.png");
+}
+
+.battle-plate--stone {
+    width: 272px;
+    height: 85px;
+    background-image: url("/Assets/Sources/My/UI/MainMenu/MenuPlateStone.png");
+}
+
+.battle-plate__label {
+    margin: 0;
+    padding: 0 0 3px 0;
+    color: rgb(255, 243, 214);
+    font-size: 38px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(58, 28, 12);
+    -unity-text-outline-width: 1.5px;
+}
+
+/* ---- Town gold earned in the battle; EndGameMenu shows it when there is any ---- */
+.battle-rewards {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 74px;
+    margin-bottom: 14px;
+}
+
+.battle-reward {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.battle-reward__icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 12px;
+    background-image: url("project://database/Assets/Sources/My/Other/Misc/Golden%20Coin.png?fileID=2800000&guid=394899dbf2938874ca7d1025f7598406&type=3#Golden Coin");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.battle-reward__value {
+    margin: 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 56px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+}
+
+/* ---- Tower menu: a small framed card at the build spot
+        (HudCard.png, 470x298, drawn x1.2; paper is 90..486 x 60..282) ---- */
+.tower-card {
+    width: 564px;
+    height: 358px;
+    padding: 62px 82px 78px 92px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("/Assets/Sources/My/UI/Game/Hud/HudCard.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.tower-card__title {
+    height: 36px;
+    margin: 0 0 6px 0;
+    padding: 0;
+    color: rgb(84, 46, 22);
+    font-size: 38px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+}
+
+.tower-card__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BuildClose.png is 138x138. */
+.tower-card__close,
+.tower-card__close:hover,
+.tower-card__close:active,
+.tower-card__close:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.tower-card__close {
+    position: absolute;
+    right: -10px;
+    top: -14px;
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    padding: 0;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildClose.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    transition-property: scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.tower-card__close:hover:enabled {
+    scale: 1.06 1.06;
+}
+
+.tower-card__close:active:enabled {
+    scale: 0.96 0.96;
+}
+
+/* A choice: the town's build card (BuildCardBrown.png, 92x118, drawn x1.1) with the tower and its name. */
+.tower-choice,
+.tower-choice:hover,
+.tower-choice:active,
+.tower-choice:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.tower-choice {
+    width: 101px;
+    height: 130px;
+    margin: 0 5px;
+    padding: 12px 8px 12px 8px;
+    align-items: center;
+    justify-content: space-between;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildCardBrown.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    transition-property: scale, -unity-background-image-tint-color, opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.tower-choice:hover:enabled {
+    scale: 1.04 1.04;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildCardHover.png");
+}
+
+.tower-choice:active:enabled {
+    scale: 0.97 0.97;
+    -unity-background-image-tint-color: rgb(190, 160, 130);
+}
+
+.tower-choice__icon {
+    width: 68px;
+    height: 68px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tower-choice__name {
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    color: rgb(255, 243, 214);
+    font-size: 24px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-text-outline-color: rgb(58, 28, 12);
+    -unity-text-outline-width: 1px;
+}
+
+.tower-icon-archer { background-image: url("project://database/Assets/Sources/My/Towers/ArcherTower/ArcherTowerLvl1.png?fileID=2800000&guid=27a9b08c06b9d0345965c2029f6c961c&type=3#ArcherTowerLvl1"); }
+.tower-icon-ice { background-image: url("project://database/Assets/Sources/My/Towers/IceTower/IceTowerLvl1.png?fileID=2800000&guid=5fdd65c9ff91f634d88404bbebc2a074&type=3#IceTowerLvl1"); }
+.tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }

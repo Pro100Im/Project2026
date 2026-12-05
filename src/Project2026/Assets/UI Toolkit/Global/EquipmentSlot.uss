@@ -1,5 +1,5 @@
 /* ---- Equipment slot: a frame, the item's icon and its name.
-   Town: the equipment panel and its picker. Battle: the slot bar (compact, no name). ---- */
+   Town: the equipment panel and its picker. Battle: the slot bar (Game/GameHud.uss resizes it). ---- */
 .equipment-slot {
     width: 134px;
     margin: 0 8px;
@@ -78,34 +78,4 @@
     -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
     -unity-text-outline-color: rgb(40, 24, 20);
     -unity-text-outline-width: 1px;
-}
-
-/* ---- Battle slot bar: the same frames at 0.7 size, icon only ---- */
-.equipment-slot--compact {
-    width: 94px;
-    margin: 0 6px;
-}
-
-.equipment-slot--compact.equipment-slot--unit {
-    height: 113px;
-    padding-top: 19px;
-}
-
-.equipment-slot--compact.equipment-slot--magic {
-    height: 122px;
-    padding-top: 30px;
-}
-
-.equipment-slot--compact > .equipment-slot__icon {
-    width: 52px;
-    height: 52px;
-}
-
-/* An empty slot keeps the frame's own "no item" sign at full strength. */
-.equipment-slot--compact:disabled {
-    opacity: 1;
-}
-
-.equipment-slot--compact.equipment-slot--empty > .equipment-slot__icon {
-    display: none;
 }

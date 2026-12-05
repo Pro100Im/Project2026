@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ea1113d748f812d41b3ce1751f186671
+guid: 435098ba4be34db79ccd0ff36f45754e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6099194979901702879
-    second: HudGear_0
+      213: -8198694283294241600
+    second: BuildFrameOverlay_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HudGear_0
+      name: BuildFrameOverlay_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 89
-        height: 90
+        width: 1052
+        height: 530
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7e8d2439155444ea8f516162c425ffa2
-      internalID: 6099194979901702879
+      spriteID: a7b04b28de2f4c1fbd71b316877d45cb
+      internalID: -8198694283294241600
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HudGear_0: 6099194979901702879
+      BuildFrameOverlay_0: -8198694283294241600
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

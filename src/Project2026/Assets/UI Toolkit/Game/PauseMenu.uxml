@@ -1,26 +1,25 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="../Global/MenuChrome.uss" />
+    <Style src="GameWindows.uss" />
     <ui:VisualElement name="Canvas" picking-mode="Ignore" class="screen-root">
         <ui:VisualElement name="PauseMenu" picking-mode="Ignore" focusable="false" class="hide menu-fade menu-overlay">
-            <ui:VisualElement name="Mask" picking-mode="Position" class="menu-scrim"/>
-            <ui:VisualElement name="Back" picking-mode="Ignore" class="menu-panel">
-                <ui:Label text="PAUSE" name="Title" picking-mode="Ignore" class="menu-title"/>
-                <ui:VisualElement name="ButtonsContainer" picking-mode="Ignore" class="menu-choices">
-                    <ui:Button text="" name="RestartButton" class="button menu-choice">
-                        <ui:Image name="Icon" picking-mode="Ignore" class="menu-choice__icon menu-icon-restart"/>
-                        <ui:Label text="RESTART" picking-mode="Ignore" class="commonText"/>
+            <ui:VisualElement name="Mask" picking-mode="Position" class="battle-scrim"/>
+            <ui:VisualElement name="Back" picking-mode="Position" class="battle-dialog">
+                <ui:VisualElement picking-mode="Ignore" class="battle-dialog__title">
+                    <ui:Label text="PAUSE" name="Title" picking-mode="Ignore" class="battle-dialog__title-label"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="ButtonsContainer" picking-mode="Ignore" class="battle-dialog__buttons">
+                    <ui:Button text="" name="CancelButton" class="battle-plate battle-plate--blue">
+                        <ui:Label text="RESUME" picking-mode="Ignore" class="battle-plate__label"/>
                     </ui:Button>
-                    <ui:Button text="" name="SettingsButton" class="button menu-choice">
-                        <ui:Image name="Icon" picking-mode="Ignore" class="menu-choice__icon menu-icon-settings"/>
-                        <ui:Label text="SETTINGS" picking-mode="Ignore" class="commonText"/>
+                    <ui:Button text="" name="RestartButton" class="battle-plate battle-plate--gold">
+                        <ui:Label text="RESTART" picking-mode="Ignore" class="battle-plate__label"/>
                     </ui:Button>
-                    <ui:Button text="" name="ExitButton" class="button menu-choice">
-                        <ui:Image name="Icon" picking-mode="Ignore" class="menu-choice__icon menu-icon-exit"/>
-                        <ui:Label text="EXIT" picking-mode="Ignore" class="commonText"/>
+                    <ui:Button text="" name="ExitButton" class="battle-plate battle-plate--stone">
+                        <ui:Label text="EXIT" picking-mode="Ignore" class="battle-plate__label"/>
                     </ui:Button>
                 </ui:VisualElement>
-                <ui:Button text="" name="CancelButton" class="menu-close"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

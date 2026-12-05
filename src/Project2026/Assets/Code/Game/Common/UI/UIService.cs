@@ -9,6 +9,9 @@ namespace Code.Game.Common.UI
 {
     public class UIService
     {
+        // Space between a popup and the point it belongs to, in panel units.
+        private const float PopupGap = 36f;
+
         private readonly List<VisualElement> _roots = new(4);
         private readonly List<VisualElement> _visualElements = new();
         private readonly Stack<VisualElement> _pickingStack = new();
@@ -109,11 +112,17 @@ namespace Code.Game.Common.UI
             return element.ClassListContains(className);
         }
 
+        // Puts the element above the screen point, centred on it and kept inside the root.
         public void MoveToScreenToPos(Vector2 screenPos, VisualElement root, VisualElement movementElement)
         {
-            var localPos = new Vector2(screenPos.x, Screen.height - screenPos.y);
-            var clampedX = Mathf.Clamp(localPos.x, 0, root.resolvedStyle.width - movementElement.resolvedStyle.width);
-            var clampedY = Mathf.Clamp(localPos.y, 0, root.resolvedStyle.height - movementElement.resolvedStyle.height);
+            if (root.panel == null)
+                return;
+
+            var localPos = ScreenToPanel(root.panel, screenPos);
+            var width = movementElement.resolvedStyle.width;
+            var height = movementElement.resolvedStyle.height;
+            var clampedX = Mathf.Clamp(localPos.x - width * 0.5f, 0, root.resolvedStyle.width - width);
+            var clampedY = Mathf.Clamp(localPos.y - height - PopupGap, 0, root.resolvedStyle.height - height);
 
             movementElement.style.left = clampedX;
             movementElement.style.top = clampedY;
@@ -139,8 +148,7 @@ namespace Code.Game.Common.UI
             if (panel == null)
                 return false;
 
-            screenPos.y = Screen.height - screenPos.y;
-            panel.PickAll(screenPos, _visualElements);
+            panel.PickAll(ScreenToPanel(panel, screenPos), _visualElements);
 
             for (var i = 0; i < _visualElements.Count; i++)
             {
@@ -152,6 +160,10 @@ namespace Code.Game.Common.UI
 
             return false;
         }
+
+        // Screen pixels (origin bottom left) to panel units (origin top left): a scaled panel is not 1:1.
+        private static Vector2 ScreenToPanel(IPanel panel, Vector2 screenPos) =>
+            RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screenPos.x, Screen.height - screenPos.y));
 
         private static bool IsUnderHidden(VisualElement element)
         {

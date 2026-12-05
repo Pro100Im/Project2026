@@ -42,8 +42,9 @@ public static class InputComponentsLookup {
     public const int LevelMapMenuCloseRequested = 31;
     public const int LevelMapMenuOpenRequested = 32;
     public const int LevelNodeChooseRequested = 33;
+    public const int GameSpeedToggleRequested = 34;
 
-    public const int TotalComponents = 34;
+    public const int TotalComponents = 35;
 
     public static readonly string[] componentNames = {
         "ForcedPauseRequested",
@@ -79,7 +80,8 @@ public static class InputComponentsLookup {
         "WorldPointerInput",
         "LevelMapMenuCloseRequested",
         "LevelMapMenuOpenRequested",
-        "LevelNodeChooseRequested"
+        "LevelNodeChooseRequested",
+        "GameSpeedToggleRequested"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -116,6 +118,7 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Input.WorldPointerInput),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuCloseRequested),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuOpenRequested),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeChooseRequested)
+        typeof(Code.Meta.Features.LevelMap.LevelNodeChooseRequested),
+        typeof(Code.Game.Features.Speed.GameSpeedToggleRequested)
     };
 }

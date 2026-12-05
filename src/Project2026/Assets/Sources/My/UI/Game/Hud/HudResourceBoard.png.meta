@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fe3518640bf5eaa4f972eab83d2f4ae2
+guid: ee708ef29a6b4ed690623c3389294249
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2299941993784961052
-    second: HudEnemyIcon_0
+      213: -8198694283294241600
+    second: HudResourceBoard_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HudEnemyIcon_0
+      name: HudResourceBoard_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 40
-        height: 37
+        width: 540
+        height: 137
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1af043b23ae6419d946c0b037293a0a3
-      internalID: 2299941993784961052
+      spriteID: 0cc8836ecf2683e80800000000000000
+      internalID: -8198694283294241600
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HudEnemyIcon_0: 2299941993784961052
+      HudResourceBoard_0: -8198694283294241600
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

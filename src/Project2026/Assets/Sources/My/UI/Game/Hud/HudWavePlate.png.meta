@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: 28bc925a567bf394c9c52f94aa9d69ef
+guid: 23aae5da571a44f5966ab8d2b09fd9e3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3629709421502168548
+      213: -8198694283294241600
     second: HudWavePlate_0
   externalObjects: {}
   serializedVersion: 13
@@ -118,8 +118,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 234
-        height: 110
+        width: 440
+        height: 137
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0fa1fa7e0ad44118caeea0e04c2a23b
-      internalID: 3629709421502168548
+      spriteID: 0cc8836ecf2683e80800000000000000
+      internalID: -8198694283294241600
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HudWavePlate_0: 3629709421502168548
+      HudWavePlate_0: -8198694283294241600
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

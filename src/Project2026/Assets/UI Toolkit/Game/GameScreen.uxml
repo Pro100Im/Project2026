@@ -1,36 +1,123 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="ActionButtons" src="project://database/Assets/UI%20Toolkit/Game/ActionButtons.uxml?fileID=9197481963319205126&amp;guid=a1e298e8eb29d4247b2a205db1de5632&amp;type=3#ActionButtons"/>
-    <ui:Template name="GameExchequer" src="project://database/Assets/UI%20Toolkit/Game/GameExchequer.uxml?fileID=9197481963319205126&amp;guid=813f0c47f0ec11341bfce5305980c6c0&amp;type=3#GameExchequer"/>
     <ui:Template name="GameMenu" src="project://database/Assets/UI%20Toolkit/Game/PauseMenu.uxml?fileID=9197481963319205126&amp;guid=8cb6115eed4237840bca64ea87fe06c1&amp;type=3#PauseMenu"/>
     <ui:Template name="GameOverMenu" src="project://database/Assets/UI%20Toolkit/Game/GameOverMenu.uxml?fileID=9197481963319205126&amp;guid=93585ca1e47d75c48b9ab3aa0e6c457c&amp;type=3#GameOverMenu"/>
     <ui:Template name="TowerMenu" src="project://database/Assets/UI%20Toolkit/Game/TowerMenu.uxml?fileID=9197481963319205126&amp;guid=e8342821644945b4dabbdb96666d83da&amp;type=3#TowerMenu"/>
     <ui:Template name="VictoryMenu" src="project://database/Assets/UI%20Toolkit/Game/VictoryMenu.uxml?fileID=9197481963319205126&amp;guid=a7c3e91f4b2d4e8a9f1c0d6e5b4a3928&amp;type=3#VictoryMenu"/>
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/Global/MenuChrome.uss?fileID=7433441132597879392&amp;guid=73c0a67ec04b31c42acc38d9da2e5743&amp;type=3#MenuChrome"/>
-    <Style src="BattleHud.uss" />
+    <Style src="../Global/EquipmentSlot.uss" />
+    <Style src="GameHud.uss" />
     <ui:VisualElement name="GameScreenCanvas" picking-mode="Ignore" class="screen-root">
-        <ui:Button text="" name="MenuButton" class="hud-gear hud-gear--battle"/>
-        <ui:Instance template="GameExchequer" name="GameExchequer" picking-mode="Ignore" class="hud-resources-anchor"/>
-        <ui:VisualElement name="HudBottom" picking-mode="Ignore" class="hud-bottom">
-            <ui:Instance template="ActionButtons" name="ActionButtons" picking-mode="Ignore"/>
-            <ui:VisualElement name="WaveHud" picking-mode="Ignore" class="wave-plate">
-                <ui:Label text="WAVE 1/1" name="WaveCallTitle" picking-mode="Ignore" class="wave-plate__title"/>
-                <ui:VisualElement name="WaveEnemies" picking-mode="Ignore" class="wave-plate__enemies">
-                    <ui:VisualElement name="WaveEnemiesIcon" picking-mode="Ignore" class="wave-plate__enemy-icon"/>
-                    <ui:Label text="0" name="WaveEnemiesRemaining" picking-mode="Ignore" class="wave-plate__count"/>
+        <!-- Top left: battle resources. GameExchequerView finds the values by name. -->
+        <ui:VisualElement name="ExchequerScore" picking-mode="Ignore" class="hud-resources">
+            <ui:VisualElement name="GoldScore" picking-mode="Ignore" class="hud-resource">
+                <ui:VisualElement picking-mode="Ignore" class="hud-resource__icon res-battle-gold"/>
+                <ui:Label text="0" name="GoldScoreValue" picking-mode="Ignore" class="hud-resource__value hud-resource__value--gold"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ManaScore" picking-mode="Ignore" class="hud-resource">
+                <ui:VisualElement picking-mode="Ignore" class="hud-resource__icon res-mana"/>
+                <ui:Label text="0" name="ManaScoreValue" picking-mode="Ignore" class="hud-resource__value hud-resource__value--mana"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="MealScore" picking-mode="Ignore" class="hud-resource">
+                <ui:VisualElement picking-mode="Ignore" class="hud-resource__icon res-meal"/>
+                <ui:Label text="0" name="MealScoreValue" picking-mode="Ignore" class="hud-resource__value hud-resource__value--meal"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- Top centre: the wave, how far the level is, enemies left. GameScreen.SetWaveHud fills it. -->
+        <ui:VisualElement name="WaveHud" picking-mode="Ignore" class="hud-wave">
+            <ui:Label text="WAVE 1/1" name="WaveCallTitle" picking-mode="Ignore" class="hud-wave__title"/>
+            <ui:VisualElement picking-mode="Ignore" class="hud-wave__row">
+                <ui:VisualElement name="WaveProgress" picking-mode="Ignore" class="hud-progress">
+                    <ui:VisualElement name="WaveProgressFill" picking-mode="Ignore" class="hud-progress__fill"/>
+                    <ui:VisualElement name="WaveProgressMarks" picking-mode="Ignore" class="hud-progress__marks"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="WaveEnemies" picking-mode="Ignore" class="hud-wave__enemies">
+                    <ui:VisualElement name="WaveEnemiesIcon" picking-mode="Ignore" class="hud-wave__enemy-icon"/>
+                    <ui:Label text="0" name="WaveEnemiesRemaining" picking-mode="Ignore" class="hud-wave__count"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button text="" name="StartWaveButton" class="wave-start">
-                <ui:Label text="START WAVE" name="WaveCallAction" picking-mode="Ignore" class="wave-start__action"/>
-                <ui:VisualElement name="WaveBonus" picking-mode="Ignore" class="wave-start__bonus">
-                    <ui:Label text="+" picking-mode="Ignore" class="wave-start__bonus-text"/>
-                    <ui:Label text="0" name="WaveBonusValue" picking-mode="Ignore" class="wave-start__bonus-text"/>
-                </ui:VisualElement>
+            <ui:Label text="" name="LevelTitle" picking-mode="Ignore" class="hud-tab hud-wave__level" style="display: none;"/>
+        </ui:VisualElement>
+        <!-- Top right: pause (opens the pause window) and game speed. -->
+        <ui:VisualElement name="HudControls" picking-mode="Ignore" class="hud-controls">
+            <ui:Button text="" name="MenuButton" class="hud-plate-button">
+                <ui:Label text="II" picking-mode="Ignore" class="hud-plate-button__glyph"/>
+            </ui:Button>
+            <ui:Button text="" name="SpeedButton" class="hud-plate-button">
+                <ui:Label text="X2" picking-mode="Ignore" class="hud-plate-button__glyph"/>
             </ui:Button>
         </ui:VisualElement>
-        <ui:Instance template="TowerMenu" name="TowerMenu" picking-mode="Ignore" style="position: absolute; height: 1080px; width: 1920px;"/>
-        <ui:Instance template="GameMenu" name="PauseMenuRoot" picking-mode="Ignore" style="position: absolute; width: 1920px; height: 1080px;"/>
-        <ui:Instance template="GameOverMenu" picking-mode="Ignore" name="GameOverMenuRoot" style="position: absolute; width: 1920px; height: 1080px;"/>
-        <ui:Instance template="VictoryMenu" picking-mode="Ignore" name="VictoryMenuRoot" style="position: absolute; width: 1920px; height: 1080px;"/>
+        <!-- Bottom bar: the equipped loadout and the wave call. UnitsPanel and SpellsPanel find the slots by name.
+             The bar takes the pointer, so a click on the wood does not reach the level behind it.
+             Price, cooldown and lock are laid out but stay hidden until the game has rules for them. -->
+        <ui:VisualElement name="HudBottom" picking-mode="Position" class="hud-bar">
+            <ui:VisualElement name="UnitsGroup" picking-mode="Ignore" class="hud-group">
+                <ui:Label text="UNITS" picking-mode="Ignore" class="hud-tab hud-group__tab"/>
+                <ui:VisualElement name="UnitButtons" picking-mode="Ignore" class="hud-group__slots">
+                    <ui:Button text="" name="UnitButton1" class="equipment-slot equipment-slot--unit hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="1" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                    <ui:Button text="" name="UnitButton2" class="equipment-slot equipment-slot--unit hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="2" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                    <ui:Button text="" name="UnitButton3" class="equipment-slot equipment-slot--unit hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="3" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="hud-bar__divider"/>
+            <ui:VisualElement name="MagicGroup" picking-mode="Ignore" class="hud-group">
+                <ui:Label text="MAGIC" picking-mode="Ignore" class="hud-tab hud-group__tab"/>
+                <ui:VisualElement name="SpellButtons" picking-mode="Ignore" class="hud-group__slots">
+                    <ui:Button text="" name="SpellButton1" class="equipment-slot equipment-slot--magic hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="Q" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                    <ui:Button text="" name="SpellButton2" class="equipment-slot equipment-slot--magic hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="W" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                    <ui:Button text="" name="SpellButton3" class="equipment-slot equipment-slot--magic hud-slot equipment-slot--empty">
+                        <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
+                        <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
+                        <ui:Label text="0" name="Price" picking-mode="Ignore" class="hud-slot__price"/>
+                        <ui:Label text="E" picking-mode="Ignore" class="hud-key hud-slot__key"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="hud-bar__divider"/>
+            <ui:Button text="" name="StartWaveButton" class="hud-next-wave">
+                <ui:Label text="NEXT WAVE" name="WaveCallAction" picking-mode="Ignore" class="hud-next-wave__action"/>
+                <ui:VisualElement name="WaveBonus" picking-mode="Ignore" class="hud-bonus">
+                    <ui:VisualElement picking-mode="Ignore" class="hud-bonus__icon res-battle-gold"/>
+                    <ui:Label text="+" picking-mode="Ignore" class="hud-bonus__text"/>
+                    <ui:Label text="0" name="WaveBonusValue" picking-mode="Ignore" class="hud-bonus__text"/>
+                </ui:VisualElement>
+                <ui:Label text="SPACE" picking-mode="Ignore" class="hud-key hud-next-wave__key"/>
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:Instance template="TowerMenu" name="TowerMenu" picking-mode="Ignore" class="hud-layer"/>
+        <ui:Instance template="GameMenu" name="PauseMenuRoot" picking-mode="Ignore" class="hud-layer"/>
+        <ui:Instance template="GameOverMenu" name="GameOverMenuRoot" picking-mode="Ignore" class="hud-layer"/>
+        <ui:Instance template="VictoryMenu" name="VictoryMenuRoot" picking-mode="Ignore" class="hud-layer"/>
     </ui:VisualElement>
 </ui:UXML>

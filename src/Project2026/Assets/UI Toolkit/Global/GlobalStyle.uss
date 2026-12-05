@@ -62,27 +62,6 @@
     -unity-text-outline-width: 2px;
 }
 
-.tower-slot {
-    transition-property: scale, -unity-background-image-tint-color;
-    transition-duration: 0.12s;
-    transition-timing-function: ease-out-cubic;
-}
-
-.tower-slot:hover:enabled {
-    scale: 1.04 1.04;
-    -unity-background-image-tint-color: rgb(255, 236, 210);
-}
-
-.tower-slot:active:enabled {
-    scale: 0.97 0.97;
-    -unity-background-image-tint-color: rgb(190, 160, 130);
-}
-
-.tower-slot:disabled {
-    -unity-background-image-tint-color: rgb(140, 140, 140);
-    opacity: 0.55;
-}
-
 .hide {
     opacity: 0;
     visibility: visible;

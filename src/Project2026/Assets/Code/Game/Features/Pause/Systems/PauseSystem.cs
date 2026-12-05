@@ -68,7 +68,7 @@ namespace Code.Game.Features.Pause.Systems
             if (game.isPause)
             {
                 game.isPause = false;
-                ResumeGame();
+                ResumeGame(game.hasGameSpeed ? game.gameSpeed.Value : 1f);
             }
             else
             {
@@ -88,10 +88,10 @@ namespace Code.Game.Features.Pause.Systems
             SetAnimatorsSpeed(0f);
         }
 
-        private void ResumeGame()
+        private void ResumeGame(float speed)
         {
             _timeService.StartTime();
-            SetAnimatorsSpeed(1f);
+            SetAnimatorsSpeed(speed);
         }
 
         private void SetAnimatorsSpeed(float speed)

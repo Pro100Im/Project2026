@@ -12,6 +12,9 @@ namespace Code.Game.Common.Time
         /// <summary>How far the current frame is between the last two simulation steps, 0..1.</summary>
         float SimulationAlpha { get; set; }
 
+        /// <summary>How fast the battle clock runs: 1 is normal. The town clock ignores it.</summary>
+        float TimeScale { get; set; }
+
         DateTime UtcNow { get; }
         void StopTime();
         void StartTime();

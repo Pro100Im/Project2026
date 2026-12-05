@@ -222,8 +222,9 @@ public static class GameComponentsLookup {
     public const int WaveInProgress = 211;
     public const int WaveStartRequsted = 212;
     public const int Projectile = 213;
+    public const int GameSpeed = 214;
 
-    public const int TotalComponents = 214;
+    public const int TotalComponents = 215;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -439,7 +440,8 @@ public static class GameComponentsLookup {
         "WaveEnemiesAlive",
         "WaveInProgress",
         "WaveStartRequsted",
-        "Projectile"
+        "Projectile",
+        "GameSpeed"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -656,6 +658,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Wave.WaveEnemiesAlive),
         typeof(Code.Game.Features.Wave.WaveInProgress),
         typeof(Code.Game.Features.Wave.WaveStartRequsted),
-        typeof(Projectile)
+        typeof(Projectile),
+        typeof(Code.Game.Features.Speed.GameSpeed)
     };
 }

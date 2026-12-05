@@ -10,6 +10,10 @@ namespace Code.Game.Input.Service
         public bool WasClicked();
         public bool WasCancelClicked();
         public bool WasPauseClicked();
+        public bool WasStartWavePressed();
+        public bool WasSpeedPressed();
+        public bool WasUnitSlotPressed(int slot);
+        public bool WasAbilitySlotPressed(int slot);
 
         public Vector2 GetPointer();
         public Vector2 GetWorldPointer();

@@ -2,6 +2,7 @@ using Code.Game.Common.Entity;
 using Code.Game.Common.Time;
 using Code.Game.Common.UI.Transition;
 using Code.Game.Features;
+using Code.Game.Features.Speed;
 using Code.Infrastructure.Identifiers;
 using Code.Infrastructure.Systems;
 using Code.Infrastructure.View;
@@ -39,6 +40,7 @@ namespace Code.Infrastructure.DI.EntryPoints
         public void Initialize()
         {
             _timeService.StartTime();
+            _timeService.TimeScale = GameSpeedValues.Normal;
             CreateGameSession();
         }
 
@@ -47,6 +49,7 @@ namespace Code.Infrastructure.DI.EntryPoints
             var entity = CreateGameEntity.Empty();
             entity.isGameSession = true;
             entity.AddBattleTownGold(0);
+            entity.AddGameSpeed(GameSpeedValues.Normal);
 
             _gameTickFeature = _systems.Create<GameTickFeature>();
             _gameTickFeature.ActivateReactiveSystems();
@@ -85,6 +88,7 @@ namespace Code.Infrastructure.DI.EntryPoints
 
             EntityIdentifier.Reset();
             _timeService.StartTime();
+            _timeService.TimeScale = GameSpeedValues.Normal;
             _viewPool.Clear();
 
             _gameTickFeature = null;

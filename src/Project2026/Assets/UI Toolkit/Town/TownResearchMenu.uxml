@@ -6,6 +6,7 @@
     <ui:VisualElement name="TownResearchMenu" picking-mode="Position" class="build-menu-overlay hide" style="display: none;">
         <ui:VisualElement name="TownResearchPanel" picking-mode="Position" class="build-frame research-frame">
             <ui:VisualElement name="TownResearchTree" picking-mode="Position" class="research-tree"/>
+            <ui:VisualElement picking-mode="Ignore" class="research-frame__overlay"/>
             <ui:VisualElement picking-mode="Ignore" class="build-frame__title">
                 <ui:Label text="RESEARCH" name="TownResearchTitle" picking-mode="Ignore" class="build-frame__title-label"/>
             </ui:VisualElement>

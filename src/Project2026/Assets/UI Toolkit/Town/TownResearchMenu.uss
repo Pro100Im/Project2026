@@ -1,15 +1,28 @@
 /* Research tree: the build window's wooden frame with a pannable map on its paper (see TownResearchMenu.cs). */
 /* Node frames, price plates and the lock are cut from the research mockup (Assets/Sources/My/UI/Town). */
 
-/* With .build-frame: the padding stops at the inner edge of the paper of BuildPanel.png. */
+/* With .build-frame. The map's window reaches a little past the inner edge of the wood, under
+   .research-frame__overlay, so the clouds end at the frame and not in a box on the paper. */
 .research-frame {
-    padding: 82px 98px 77px 98px;
+    padding: 50px 67px 51px 65px;
 }
 
-/* Window onto the tree; the content inside is moved by dragging. Clips the map and its clouds to the paper. */
+/* Window onto the tree; the content inside is moved by dragging. */
 .research-tree {
     flex-grow: 1;
     overflow: hidden;
+}
+
+/* BuildFrameOverlay.png: BuildPanel.png with the paper cut out (Tools/ResearchMenu/cut_research_frame.py).
+   Drawn over the map: wood, plates and ivy cover its edges. */
+.research-frame__overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("/Assets/Sources/My/UI/Town/BuildFrameOverlay.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .research-content {

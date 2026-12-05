@@ -15,7 +15,8 @@ namespace Code.Game.Features
     {
         public const float Step = 1f / 30f;
 
-        private const int MaxStepsPerFrame = 3;
+        // Room for the fast game speed (two steps a frame at 60 fps) on a slow frame.
+        private const int MaxStepsPerFrame = 6;
 
         private readonly ITimeService _timeService;
 

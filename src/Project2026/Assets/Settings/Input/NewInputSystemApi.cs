@@ -147,6 +147,78 @@ namespace Settings.Input
                     ""processors"": """",
                     ""interactions"": ""Tap"",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""StartWave"",
+                    ""type"": ""Button"",
+                    ""id"": ""57855066-17e4-4450-81b0-7ede22449229"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ToggleSpeed"",
+                    ""type"": ""Button"",
+                    ""id"": ""79b442ed-fae6-484f-8653-021ca2e5ce24"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UnitSlot1"",
+                    ""type"": ""Button"",
+                    ""id"": ""4606450f-01ef-43fb-9875-fbe314b55d42"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UnitSlot2"",
+                    ""type"": ""Button"",
+                    ""id"": ""dcec34ac-ebb0-499a-a7ec-f669c1fd0804"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UnitSlot3"",
+                    ""type"": ""Button"",
+                    ""id"": ""db47f456-cefa-430e-8a8e-237884d8ad81"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilitySlot1"",
+                    ""type"": ""Button"",
+                    ""id"": ""6f3df989-2170-40ce-a934-25a1178f0df3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilitySlot2"",
+                    ""type"": ""Button"",
+                    ""id"": ""f334dda8-0ebd-4e09-9dba-b1227e2c6608"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilitySlot3"",
+                    ""type"": ""Button"",
+                    ""id"": ""7a2b75c0-d077-49b1-81a4-a99f376021b8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -367,6 +439,94 @@ namespace Settings.Input
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Cancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2a9482a8-def8-4231-9726-00c556dd6e60"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""StartWave"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5f1fa4fb-e4a3-4cda-9ebf-c088e92e4fdd"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""ToggleSpeed"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""52577250-9a8c-4ecc-b04b-c9327224f3f3"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UnitSlot1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""df272206-e817-4cab-b56c-00254021d4dc"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UnitSlot2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0c51bd74-e781-400e-af6d-cef20d8deeb9"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""UnitSlot3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""34d280ed-48ba-497f-8b33-494c454d2187"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilitySlot1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1de95e8c-da65-482b-8388-a61b076bae90"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilitySlot2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2d907bb7-d1e0-4f30-8211-7658514b2f1a"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilitySlot3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -960,6 +1120,14 @@ namespace Settings.Input
             m_Player_PointClick = m_Player.FindAction("PointClick", throwIfNotFound: true);
             m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
             m_Player_Cancel = m_Player.FindAction("Cancel", throwIfNotFound: true);
+            m_Player_StartWave = m_Player.FindAction("StartWave", throwIfNotFound: true);
+            m_Player_ToggleSpeed = m_Player.FindAction("ToggleSpeed", throwIfNotFound: true);
+            m_Player_UnitSlot1 = m_Player.FindAction("UnitSlot1", throwIfNotFound: true);
+            m_Player_UnitSlot2 = m_Player.FindAction("UnitSlot2", throwIfNotFound: true);
+            m_Player_UnitSlot3 = m_Player.FindAction("UnitSlot3", throwIfNotFound: true);
+            m_Player_AbilitySlot1 = m_Player.FindAction("AbilitySlot1", throwIfNotFound: true);
+            m_Player_AbilitySlot2 = m_Player.FindAction("AbilitySlot2", throwIfNotFound: true);
+            m_Player_AbilitySlot3 = m_Player.FindAction("AbilitySlot3", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1059,6 +1227,14 @@ namespace Settings.Input
         private readonly InputAction m_Player_PointClick;
         private readonly InputAction m_Player_Pause;
         private readonly InputAction m_Player_Cancel;
+        private readonly InputAction m_Player_StartWave;
+        private readonly InputAction m_Player_ToggleSpeed;
+        private readonly InputAction m_Player_UnitSlot1;
+        private readonly InputAction m_Player_UnitSlot2;
+        private readonly InputAction m_Player_UnitSlot3;
+        private readonly InputAction m_Player_AbilitySlot1;
+        private readonly InputAction m_Player_AbilitySlot2;
+        private readonly InputAction m_Player_AbilitySlot3;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1094,6 +1270,38 @@ namespace Settings.Input
             /// Provides access to the underlying input action "Player/Cancel".
             /// </summary>
             public InputAction @Cancel => m_Wrapper.m_Player_Cancel;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/StartWave".
+            /// </summary>
+            public InputAction @StartWave => m_Wrapper.m_Player_StartWave;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/ToggleSpeed".
+            /// </summary>
+            public InputAction @ToggleSpeed => m_Wrapper.m_Player_ToggleSpeed;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/UnitSlot1".
+            /// </summary>
+            public InputAction @UnitSlot1 => m_Wrapper.m_Player_UnitSlot1;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/UnitSlot2".
+            /// </summary>
+            public InputAction @UnitSlot2 => m_Wrapper.m_Player_UnitSlot2;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/UnitSlot3".
+            /// </summary>
+            public InputAction @UnitSlot3 => m_Wrapper.m_Player_UnitSlot3;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/AbilitySlot1".
+            /// </summary>
+            public InputAction @AbilitySlot1 => m_Wrapper.m_Player_AbilitySlot1;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/AbilitySlot2".
+            /// </summary>
+            public InputAction @AbilitySlot2 => m_Wrapper.m_Player_AbilitySlot2;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/AbilitySlot3".
+            /// </summary>
+            public InputAction @AbilitySlot3 => m_Wrapper.m_Player_AbilitySlot3;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1138,6 +1346,30 @@ namespace Settings.Input
                 @Cancel.started += instance.OnCancel;
                 @Cancel.performed += instance.OnCancel;
                 @Cancel.canceled += instance.OnCancel;
+                @StartWave.started += instance.OnStartWave;
+                @StartWave.performed += instance.OnStartWave;
+                @StartWave.canceled += instance.OnStartWave;
+                @ToggleSpeed.started += instance.OnToggleSpeed;
+                @ToggleSpeed.performed += instance.OnToggleSpeed;
+                @ToggleSpeed.canceled += instance.OnToggleSpeed;
+                @UnitSlot1.started += instance.OnUnitSlot1;
+                @UnitSlot1.performed += instance.OnUnitSlot1;
+                @UnitSlot1.canceled += instance.OnUnitSlot1;
+                @UnitSlot2.started += instance.OnUnitSlot2;
+                @UnitSlot2.performed += instance.OnUnitSlot2;
+                @UnitSlot2.canceled += instance.OnUnitSlot2;
+                @UnitSlot3.started += instance.OnUnitSlot3;
+                @UnitSlot3.performed += instance.OnUnitSlot3;
+                @UnitSlot3.canceled += instance.OnUnitSlot3;
+                @AbilitySlot1.started += instance.OnAbilitySlot1;
+                @AbilitySlot1.performed += instance.OnAbilitySlot1;
+                @AbilitySlot1.canceled += instance.OnAbilitySlot1;
+                @AbilitySlot2.started += instance.OnAbilitySlot2;
+                @AbilitySlot2.performed += instance.OnAbilitySlot2;
+                @AbilitySlot2.canceled += instance.OnAbilitySlot2;
+                @AbilitySlot3.started += instance.OnAbilitySlot3;
+                @AbilitySlot3.performed += instance.OnAbilitySlot3;
+                @AbilitySlot3.canceled += instance.OnAbilitySlot3;
             }
 
             /// <summary>
@@ -1167,6 +1399,30 @@ namespace Settings.Input
                 @Cancel.started -= instance.OnCancel;
                 @Cancel.performed -= instance.OnCancel;
                 @Cancel.canceled -= instance.OnCancel;
+                @StartWave.started -= instance.OnStartWave;
+                @StartWave.performed -= instance.OnStartWave;
+                @StartWave.canceled -= instance.OnStartWave;
+                @ToggleSpeed.started -= instance.OnToggleSpeed;
+                @ToggleSpeed.performed -= instance.OnToggleSpeed;
+                @ToggleSpeed.canceled -= instance.OnToggleSpeed;
+                @UnitSlot1.started -= instance.OnUnitSlot1;
+                @UnitSlot1.performed -= instance.OnUnitSlot1;
+                @UnitSlot1.canceled -= instance.OnUnitSlot1;
+                @UnitSlot2.started -= instance.OnUnitSlot2;
+                @UnitSlot2.performed -= instance.OnUnitSlot2;
+                @UnitSlot2.canceled -= instance.OnUnitSlot2;
+                @UnitSlot3.started -= instance.OnUnitSlot3;
+                @UnitSlot3.performed -= instance.OnUnitSlot3;
+                @UnitSlot3.canceled -= instance.OnUnitSlot3;
+                @AbilitySlot1.started -= instance.OnAbilitySlot1;
+                @AbilitySlot1.performed -= instance.OnAbilitySlot1;
+                @AbilitySlot1.canceled -= instance.OnAbilitySlot1;
+                @AbilitySlot2.started -= instance.OnAbilitySlot2;
+                @AbilitySlot2.performed -= instance.OnAbilitySlot2;
+                @AbilitySlot2.canceled -= instance.OnAbilitySlot2;
+                @AbilitySlot3.started -= instance.OnAbilitySlot3;
+                @AbilitySlot3.performed -= instance.OnAbilitySlot3;
+                @AbilitySlot3.canceled -= instance.OnAbilitySlot3;
             }
 
             /// <summary>
@@ -1509,6 +1765,62 @@ namespace Settings.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnCancel(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "StartWave" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnStartWave(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ToggleSpeed" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnToggleSpeed(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "UnitSlot1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnUnitSlot1(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "UnitSlot2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnUnitSlot2(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "UnitSlot3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnUnitSlot3(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "AbilitySlot1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAbilitySlot1(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "AbilitySlot2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAbilitySlot2(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "AbilitySlot3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAbilitySlot3(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

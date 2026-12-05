@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c49a8748ccdba25498a5f0a99d88e22b
+guid: 16620bb3a21347bea762db88bbc56013
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7265640292636039360
-    second: HudStartButtonEarly_0
+      213: -8198694283294241600
+    second: HudSquarePlate_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HudStartButtonEarly_0
+      name: HudSquarePlate_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 332
-        height: 110
+        width: 92
+        height: 77
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dfd1bfcffe504aff871420d6397260dc
-      internalID: 7265640292636039360
+      spriteID: 0cc8836ecf2683e80800000000000000
+      internalID: -8198694283294241600
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HudStartButtonEarly_0: 7265640292636039360
+      HudSquarePlate_0: -8198694283294241600
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
