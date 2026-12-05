@@ -170,6 +170,39 @@
     -unity-text-outline-width: 1px;
 }
 
+/* Not unlocked yet: the choice stays in the tray, dimmed and under a lock (ResearchLock.png, 19x22). */
+.tower-choice:disabled {
+    opacity: 1;
+}
+
+.tower-choice--locked {
+    -unity-background-image-tint-color: rgb(140, 144, 160);
+}
+
+.tower-choice--locked > .tower-choice__icon {
+    opacity: 0.35;
+}
+
+.tower-choice--locked > .tower-choice__name {
+    opacity: 0.6;
+}
+
+.tower-choice__lock {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 38px;
+    height: 44px;
+    translate: -50% -50%;
+    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.tower-choice--locked > .tower-choice__lock {
+    display: flex;
+}
+
 .tower-icon-archer { background-image: url("project://database/Assets/Sources/My/Towers/ArcherTower/ArcherTowerLvl1.png?fileID=2800000&guid=27a9b08c06b9d0345965c2029f6c961c&type=3#ArcherTowerLvl1"); }
 .tower-icon-ice { background-image: url("project://database/Assets/Sources/My/Towers/IceTower/IceTowerLvl1.png?fileID=2800000&guid=5fdd65c9ff91f634d88404bbebc2a074&type=3#IceTowerLvl1"); }
 .tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }

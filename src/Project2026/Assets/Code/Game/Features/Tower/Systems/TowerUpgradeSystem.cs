@@ -5,13 +5,15 @@ namespace Code.Game.Features.Tower.Systems
 {
     public class TowerUpgradeSystem : IExecuteSystem
     {
+        private readonly GameContext _game;
         private readonly IGroup<GameEntity> _towers;
 
         private readonly List<GameEntity> _buffer = new(16);
 
         public TowerUpgradeSystem()
         {
-            _towers = Contexts.sharedInstance.game.GetGroup(GameMatcher
+            _game = Contexts.sharedInstance.game;
+            _towers = _game.GetGroup(GameMatcher
                 .AllOf(
                     GameMatcher.Player,
                     GameMatcher.Tower,
@@ -26,6 +28,13 @@ namespace Code.Game.Features.Tower.Systems
             for (var i = 0; i < towers.Count; i++)
             {
                 var tower = towers[i];
+
+                if (!_game.isTowerUpgradeUnlocked)
+                {
+                    tower.RemoveTowerUpgradeRequest();
+                    continue;
+                }
+
                 var upgrade = tower.towerUpgrade.Value[tower.towerUpgradeRequest.Value];
 
                 for (var j = 0; j < upgrade.Properties.Length; j++)

@@ -2,6 +2,7 @@ using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
 using Code.Game.StaticData.Configs;
 using Cysharp.Threading.Tasks;
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
@@ -10,18 +11,21 @@ namespace Code.Meta.Features.Game
 {
     public class TowerMenu : MonoBehaviour
     {
-        [SerializeField] private EntityConfig _archerTowerUpgrade;
-        [SerializeField] private EntityConfig _iceTowerUpgrade;
-        [SerializeField] private EntityConfig _fireTowerUpgrade;
+        private const string LockedClass = "tower-choice--locked";
+        private const string BuildButtonSuffix = "Tower";
 
         private GameScreen _gameScreen;
         private UIService _uIService;
+        private TowerRoster _roster;
 
         private VisualElement _towerBuildMenu;
 
-        private Button _archerTowerButton;
-        private Button _iceTowerButton;
-        private Button _fireTowerButton;
+        // One per roster entry; the button is named after the kind: "ArcherTower", "IceTower"...
+        private TowerKind[] _buildKinds = Array.Empty<TowerKind>();
+        private Button[] _buildButtons = Array.Empty<Button>();
+        private Action[] _buildClicks = Array.Empty<Action>();
+        private bool[] _buildAvailable = Array.Empty<bool>();
+
         private Button _towerBuildsCloseButton;
 
         private VisualElement _towerUpgradeMenu;
@@ -34,27 +38,24 @@ namespace Code.Meta.Features.Game
         private Image _towerUpgradeIcon2;
 
         private GameEntity _currentTowerEntity;
+        private bool _upgradeLocked;
 
         [Inject]
-        public void Construct(UIService uIService, GameScreen gameScreen)
+        public void Construct(UIService uIService, GameScreen gameScreen, TowerRoster roster)
         {
             _gameScreen = gameScreen;
             _uIService = uIService;
+            _roster = roster;
         }
 
         private void Start()
         {
             _towerBuildMenu = _gameScreen.GetVisualElement("TowerBuildMenu");
 
-            _archerTowerButton = _gameScreen.GetButton("ArcherTower");
-            _iceTowerButton = _gameScreen.GetButton("IceTower");
-            _fireTowerButton = _gameScreen.GetButton("FireTower");
             _towerBuildsCloseButton = _gameScreen.GetButton("TowerBuildsCloseButton");
-
-            _archerTowerButton.clickable.clicked += CreateArcherTower;
-            _iceTowerButton.clickable.clicked += CreateIceTower;
-            _fireTowerButton.clickable.clicked += CreateFireTower;
             _towerBuildsCloseButton.clickable.clicked += CloseAndDeselectRequest;
+
+            BindBuildButtons();
 
             _towerUpgradeMenu = _gameScreen.GetVisualElement("TowerUpgradeMenu");
 
@@ -71,6 +72,64 @@ namespace Code.Meta.Features.Game
 
             _uIService.Hide(_towerBuildMenu).Forget();
             _uIService.Hide(_towerUpgradeMenu).Forget();
+        }
+
+        private void BindBuildButtons()
+        {
+            var count = _roster.Count;
+
+            _buildKinds = new TowerKind[count];
+            _buildButtons = new Button[count];
+            _buildClicks = new Action[count];
+            _buildAvailable = new bool[count];
+
+            for (var i = 0; i < count; i++)
+            {
+                var kind = _roster.Get(i).Kind;
+                var button = _gameScreen.GetButton(kind + BuildButtonSuffix);
+
+                _buildKinds[i] = kind;
+                _buildButtons[i] = button;
+                _buildAvailable[i] = true;
+
+                if (button == null)
+                    continue;
+
+                _buildClicks[i] = () => BuildTower(kind);
+                button.clickable.clicked += _buildClicks[i];
+            }
+        }
+
+        public void SetBuildOption(TowerKind kind, bool available)
+        {
+            for (var i = 0; i < _buildKinds.Length; i++)
+            {
+                if (_buildKinds[i] != kind)
+                    continue;
+
+                if (_buildAvailable[i] == available || _buildButtons[i] == null)
+                    return;
+
+                _buildAvailable[i] = available;
+                SetLocked(_buildButtons[i], !available);
+                return;
+            }
+        }
+
+        public void SetUpgradeLocked(bool locked)
+        {
+            if (_upgradeLocked == locked || _towerUpgrade1Button == null)
+                return;
+
+            _upgradeLocked = locked;
+            SetLocked(_towerUpgrade1Button, locked);
+            SetLocked(_towerUpgrade2Button, locked);
+        }
+
+        private static void SetLocked(Button button, bool locked)
+        {
+            button.SetEnabled(!locked);
+            button.EnableInClassList(LockedClass, locked);
         }
 
         public void OpenTowerBuildMenu(Vector2 screenPos, GameEntity entity)
@@ -107,35 +166,10 @@ namespace Code.Meta.Features.Game
             _uIService.Hide(_towerBuildMenu).AsAsyncUnitUniTask();
         }
 
-        private void CreateArcherTower()
+        private void BuildTower(TowerKind kind)
         {
-            if (_currentTowerEntity != null)
-            {
-                _currentTowerEntity.isTowerBuildRequest = true;
-                _currentTowerEntity.AddEntityConfig(_archerTowerUpgrade);
-            }
-
-            CloseRequest();
-        }
-
-        private void CreateIceTower()
-        {
-            if (_currentTowerEntity != null)
-            {
-                _currentTowerEntity.isTowerBuildRequest = true;
-                _currentTowerEntity.AddEntityConfig(_iceTowerUpgrade);
-            }
-
-            CloseRequest();
-        }
-
-        private void CreateFireTower()
-        {
-            if (_currentTowerEntity != null)
-            {
-                _currentTowerEntity.isTowerBuildRequest = true;
-                _currentTowerEntity.AddEntityConfig(_fireTowerUpgrade);
-            }
+            if (_currentTowerEntity != null && !_currentTowerEntity.hasTowerBuildRequest)
+                _currentTowerEntity.AddTowerBuildRequest(kind);
 
             CloseRequest();
         }
@@ -190,12 +224,12 @@ namespace Code.Meta.Features.Game
 
         private void OnDestroy()
         {
-            if (_archerTowerButton != null)
-                _archerTowerButton.clickable.clicked -= CreateArcherTower;
-            if (_iceTowerButton != null)
-                _iceTowerButton.clickable.clicked -= CreateIceTower;
-            if (_fireTowerButton != null)
-                _fireTowerButton.clickable.clicked -= CreateFireTower;
+            for (var i = 0; i < _buildButtons.Length; i++)
+            {
+                if (_buildButtons[i] != null && _buildClicks[i] != null)
+                    _buildButtons[i].clickable.clicked -= _buildClicks[i];
+            }
+
             if (_towerBuildsCloseButton != null)
                 _towerBuildsCloseButton.clickable.clicked -= CloseAndDeselectRequest;
 

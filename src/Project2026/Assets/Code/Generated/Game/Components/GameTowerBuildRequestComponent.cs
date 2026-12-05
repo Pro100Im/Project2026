@@ -8,25 +8,25 @@
 //------------------------------------------------------------------------------
 public partial class GameEntity {
 
-    static readonly Code.Game.Features.Tower.TowerBuildRequest towerBuildRequestComponent = new Code.Game.Features.Tower.TowerBuildRequest();
+    public Code.Game.Features.Tower.TowerBuildRequest towerBuildRequest { get { return (Code.Game.Features.Tower.TowerBuildRequest)GetComponent(GameComponentsLookup.TowerBuildRequest); } }
+    public bool hasTowerBuildRequest { get { return HasComponent(GameComponentsLookup.TowerBuildRequest); } }
 
-    public bool isTowerBuildRequest {
-        get { return HasComponent(GameComponentsLookup.TowerBuildRequest); }
-        set {
-            if (value != isTowerBuildRequest) {
-                var index = GameComponentsLookup.TowerBuildRequest;
-                if (value) {
-                    var componentPool = GetComponentPool(index);
-                    var component = componentPool.Count > 0
-                            ? componentPool.Pop()
-                            : towerBuildRequestComponent;
+    public void AddTowerBuildRequest(TowerKind newValue) {
+        var index = GameComponentsLookup.TowerBuildRequest;
+        var component = (Code.Game.Features.Tower.TowerBuildRequest)CreateComponent(index, typeof(Code.Game.Features.Tower.TowerBuildRequest));
+        component.Value = newValue;
+        AddComponent(index, component);
+    }
 
-                    AddComponent(index, component);
-                } else {
-                    RemoveComponent(index);
-                }
-            }
-        }
+    public void ReplaceTowerBuildRequest(TowerKind newValue) {
+        var index = GameComponentsLookup.TowerBuildRequest;
+        var component = (Code.Game.Features.Tower.TowerBuildRequest)CreateComponent(index, typeof(Code.Game.Features.Tower.TowerBuildRequest));
+        component.Value = newValue;
+        ReplaceComponent(index, component);
+    }
+
+    public void RemoveTowerBuildRequest() {
+        RemoveComponent(GameComponentsLookup.TowerBuildRequest);
     }
 }
 

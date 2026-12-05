@@ -27,6 +27,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
         [SerializeField] private GameObject _audioListener;
         [SerializeField] private ResearchCatalog _researchCatalog;
         [SerializeField] private UnitRoster _unitRoster;
+        [SerializeField] private TowerRoster _towerRoster;
         [SerializeField] private AbilityRoster _abilityRoster;
         [SerializeField] private LevelCatalog _levelCatalog;
 
@@ -58,6 +59,9 @@ namespace Code.Infrastructure.DI.LifetimeScopes
 
             if (_unitRoster != null)
                 builder.RegisterInstance(_unitRoster);
+
+            if (_towerRoster != null)
+                builder.RegisterInstance(_towerRoster);
 
             if (_abilityRoster != null)
                 builder.RegisterInstance(_abilityRoster);

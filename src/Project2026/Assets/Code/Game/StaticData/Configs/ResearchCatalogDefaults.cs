@@ -41,7 +41,13 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.Defense2, "Defense II", "Defenders gain 4 resistance.", 20, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
                 Node(ResearchId.Defense3, "Defense III", "Defenders gain 4 resistance.", 40, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
                 Node(ResearchId.Defense4, "Defense IV", "Defenders gain 4 resistance.", 80, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
-                Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense))
+                Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense)),
+
+            Branch("Ice Tower", ResearchLinkDirection.NorthEast,
+                Node(ResearchId.IceTower, "Ice Tower", "Unlocks the ice tower. Requires Towers.", 20, new TowerUnlockResearchEffect { Kind = TowerKind.Ice }, true, BuildingType.Towers, 1, kind: ResearchNodeKind.Special)),
+
+            Branch("Fire Tower", ResearchLinkDirection.SouthEast,
+                Node(ResearchId.FireTower, "Fire Tower", "Unlocks the fire tower. Requires Towers.", 20, new TowerUnlockResearchEffect { Kind = TowerKind.Fire }, true, BuildingType.Towers, 1, kind: ResearchNodeKind.Special))
         };
 
         private static ResearchBranchDefinition Branch(string name, ResearchLinkDirection direction, params ResearchBranchEntry[] entries) =>

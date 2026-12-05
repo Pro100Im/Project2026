@@ -11,14 +11,17 @@
                     <ui:Button text="" name="ArcherTower" class="tower-choice">
                         <ui:Image name="Icon" picking-mode="Ignore" class="tower-choice__icon tower-icon-archer"/>
                         <ui:Label text="ARCHER" picking-mode="Ignore" class="tower-choice__name"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:Button>
                     <ui:Button text="" name="IceTower" class="tower-choice">
                         <ui:Image name="Icon" picking-mode="Ignore" class="tower-choice__icon tower-icon-ice"/>
                         <ui:Label text="ICE" picking-mode="Ignore" class="tower-choice__name"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:Button>
                     <ui:Button text="" name="FireTower" class="tower-choice">
                         <ui:Image name="Icon" picking-mode="Ignore" class="tower-choice__icon tower-icon-fire"/>
                         <ui:Label text="FIRE" picking-mode="Ignore" class="tower-choice__name"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:Button text="" name="TowerBuildsCloseButton" class="tower-card__close"/>
@@ -31,10 +34,12 @@
                     <ui:Button text="" name="TowerUpgrade1" class="tower-choice">
                         <ui:Image name="UpgradeIcon1" picking-mode="Ignore" class="tower-choice__icon"/>
                         <ui:Label text="I" picking-mode="Ignore" class="tower-choice__name"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:Button>
                     <ui:Button text="" name="TowerUpgrade2" class="tower-choice">
                         <ui:Image name="UpgradeIcon2" picking-mode="Ignore" class="tower-choice__icon"/>
                         <ui:Label text="II" picking-mode="Ignore" class="tower-choice__name"/>
+                        <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:Button text="" name="TowerUpgradesCloseButton" class="tower-card__close"/>

@@ -15,34 +15,34 @@ public static class InputComponentsLookup {
     public const int TownResearchMenuCloseRequested = 4;
     public const int TownResearchMenuToggleRequested = 5;
     public const int TownResearchPurchaseRequested = 6;
-    public const int TargetId = 7;
-    public const int TownBuildMenuCloseRequested = 8;
-    public const int TownBuildMenuToggleRequested = 9;
-    public const int TownBuildRequested = 10;
-    public const int TownEquipmentAbilityAssignRequested = 11;
-    public const int TownEquipmentAbilityClearRequested = 12;
-    public const int TownEquipmentAssignRequested = 13;
-    public const int TownEquipmentClearRequested = 14;
-    public const int TownEquipmentMenuCloseRequested = 15;
-    public const int TownEquipmentMenuToggleRequested = 16;
-    public const int TownEquipmentSlotSelectRequested = 17;
-    public const int AbilityCastIntent = 18;
-    public const int CancelClick = 19;
-    public const int CancelIntent = 20;
-    public const int ClickInput = 21;
-    public const int EntityInteractIntent = 22;
-    public const int Input = 23;
-    public const int InteractTarget = 24;
-    public const int PointerInput = 25;
-    public const int PointerOverUI = 26;
-    public const int PointerState = 27;
-    public const int PrimaryClick = 28;
-    public const int ScreenPointerInput = 29;
-    public const int WorldPointerInput = 30;
-    public const int LevelMapMenuCloseRequested = 31;
-    public const int LevelMapMenuOpenRequested = 32;
-    public const int LevelNodeChooseRequested = 33;
-    public const int GameSpeedToggleRequested = 34;
+    public const int GameSpeedToggleRequested = 7;
+    public const int TargetId = 8;
+    public const int TownBuildMenuCloseRequested = 9;
+    public const int TownBuildMenuToggleRequested = 10;
+    public const int TownBuildRequested = 11;
+    public const int TownEquipmentAbilityAssignRequested = 12;
+    public const int TownEquipmentAbilityClearRequested = 13;
+    public const int TownEquipmentAssignRequested = 14;
+    public const int TownEquipmentClearRequested = 15;
+    public const int TownEquipmentMenuCloseRequested = 16;
+    public const int TownEquipmentMenuToggleRequested = 17;
+    public const int TownEquipmentSlotSelectRequested = 18;
+    public const int AbilityCastIntent = 19;
+    public const int CancelClick = 20;
+    public const int CancelIntent = 21;
+    public const int ClickInput = 22;
+    public const int EntityInteractIntent = 23;
+    public const int Input = 24;
+    public const int InteractTarget = 25;
+    public const int PointerInput = 26;
+    public const int PointerOverUI = 27;
+    public const int PointerState = 28;
+    public const int PrimaryClick = 29;
+    public const int ScreenPointerInput = 30;
+    public const int WorldPointerInput = 31;
+    public const int LevelMapMenuCloseRequested = 32;
+    public const int LevelMapMenuOpenRequested = 33;
+    public const int LevelNodeChooseRequested = 34;
 
     public const int TotalComponents = 35;
 
@@ -54,6 +54,7 @@ public static class InputComponentsLookup {
         "TownResearchMenuCloseRequested",
         "TownResearchMenuToggleRequested",
         "TownResearchPurchaseRequested",
+        "GameSpeedToggleRequested",
         "TargetId",
         "TownBuildMenuCloseRequested",
         "TownBuildMenuToggleRequested",
@@ -80,8 +81,7 @@ public static class InputComponentsLookup {
         "WorldPointerInput",
         "LevelMapMenuCloseRequested",
         "LevelMapMenuOpenRequested",
-        "LevelNodeChooseRequested",
-        "GameSpeedToggleRequested"
+        "LevelNodeChooseRequested"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -92,6 +92,7 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Features.Research.TownResearchMenuCloseRequested),
         typeof(Code.Game.Features.Research.TownResearchMenuToggleRequested),
         typeof(Code.Game.Features.Research.TownResearchPurchaseRequested),
+        typeof(Code.Game.Features.Speed.GameSpeedToggleRequested),
         typeof(Code.Game.Features.Target.TargetId),
         typeof(Code.Game.Features.Town.TownBuildMenuCloseRequested),
         typeof(Code.Game.Features.Town.TownBuildMenuToggleRequested),
@@ -118,7 +119,6 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Input.WorldPointerInput),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuCloseRequested),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuOpenRequested),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeChooseRequested),
-        typeof(Code.Game.Features.Speed.GameSpeedToggleRequested)
+        typeof(Code.Meta.Features.LevelMap.LevelNodeChooseRequested)
     };
 }

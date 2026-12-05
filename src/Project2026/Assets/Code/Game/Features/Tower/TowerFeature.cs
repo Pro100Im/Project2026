@@ -7,9 +7,12 @@ namespace Code.Game.Features.Tower
     {
         public TowerFeature(ISystemFactory systemFactory)
         {
+            Add(systemFactory.Create<TowerOptionSpawnSystem>());
+            Add(systemFactory.Create<ResolveTowerAvailabilitySystem>());
             Add(systemFactory.Create<TowerMenuSystem>());
             Add(systemFactory.Create<TowerMenuCloseSystem>());
             Add(systemFactory.Create<TowerMenuAutoCloseSystem>());
+            Add(systemFactory.Create<TowerMenuRenderSystem>());
             Add(systemFactory.Create<TowerBuildSystem>());
             Add(systemFactory.Create<TowerUpgradeSystem>());
         }

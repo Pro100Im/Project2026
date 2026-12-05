@@ -29,6 +29,7 @@ namespace Code.Game.Features.Research
     }
 
     [Game, Town] public class ResearchUnitSlotUnlock : IComponent { public UnitKind Value; }
+    [Game, Town] public class ResearchTowerUnlock : IComponent { public TowerKind Value; }
 
     [Game, Town] public class FireDamageBonus : IComponent { public int Value; }
     [Game, Town] public class GoldIncomeBonus : IComponent { public float Value; }
@@ -76,7 +77,9 @@ public enum ResearchId
     Defense4,
     Defense5,
     Archers,
-    Pawns
+    Pawns,
+    IceTower,
+    FireTower
 }
 
 /// <summary>What a research is about; the tree draws each kind in its own frame.</summary>

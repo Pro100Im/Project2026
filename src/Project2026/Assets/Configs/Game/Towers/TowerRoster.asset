@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7d56d4b1a54d12ac1233872b8848ee, type: 3}
+  m_Name: TowerRoster
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TowerRoster
+  _towers:
+  - <Kind>k__BackingField: 1
+    <Config>k__BackingField: {fileID: 11400000, guid: 73f3088a3a3933840acd244ee4f29d32, type: 2}
+    <UnlockedByDefault>k__BackingField: 1
+  - <Kind>k__BackingField: 2
+    <Config>k__BackingField: {fileID: 11400000, guid: dfe9c98c526e0c14a93a301602b65e37, type: 2}
+    <UnlockedByDefault>k__BackingField: 0
+  - <Kind>k__BackingField: 3
+    <Config>k__BackingField: {fileID: 11400000, guid: 9bc3c24ddfc42204b9d3d59f88d6955d, type: 2}
+    <UnlockedByDefault>k__BackingField: 0
+  _upgradeRequiredBuilding: 8
+  _upgradeRequiredBuildingLevel: 2

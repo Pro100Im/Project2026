@@ -26,6 +26,8 @@ namespace Code.Game.StaticData.Configs
         [SerializeField] private Sprite _defenseIcon;
         [SerializeField] private Sprite _archerIcon;
         [SerializeField] private Sprite _pawnIcon;
+        [SerializeField] private Sprite _iceTowerIcon;
+        [SerializeField] private Sprite _fireTowerIcon;
 
         private void OnEnable()
         {
@@ -203,6 +205,10 @@ namespace Code.Game.StaticData.Configs
                     return _archerIcon;
                 case ResearchId.Pawns:
                     return _pawnIcon;
+                case ResearchId.IceTower:
+                    return _iceTowerIcon;
+                case ResearchId.FireTower:
+                    return _fireTowerIcon;
                 default:
                     return null;
             }
