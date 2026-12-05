@@ -13,7 +13,7 @@ namespace Code.Meta.Features.Game
     public class SpellsPanel : MonoBehaviour
     {
         private const int SlotCount = AbilityRoster.SlotCount;
-        private const string EmptyClass = "equipment-slot--empty";
+        private const string EmptyClass = "hud-slot--empty";
 
         private GameScreen _gameScreen;
         private VisualElement _root;

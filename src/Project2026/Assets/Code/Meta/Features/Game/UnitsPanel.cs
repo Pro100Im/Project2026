@@ -12,7 +12,7 @@ namespace Code.Meta.Features.Game
     public class UnitsPanel : MonoBehaviour
     {
         private const int SlotCount = UnitRoster.SlotCount;
-        private const string EmptyClass = "equipment-slot--empty";
+        private const string EmptyClass = "hud-slot--empty";
 
         private GameScreen _gameScreen;
 

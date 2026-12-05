@@ -13,7 +13,7 @@ namespace Code.Meta.Features.Game
     public class GameScreen : MonoBehaviour
     {
         private const string EarlyClass = "hud-next-wave--early";
-        private const string SpeedActiveClass = "hud-plate-button--active";
+        private const string SpeedActiveClass = "hud-round-button--active";
         private const string ProgressMarkClass = "hud-progress__mark";
         private const string StartText = "NEXT WAVE";
         private const string EarlyStartText = "EARLY START";

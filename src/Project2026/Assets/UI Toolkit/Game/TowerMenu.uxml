@@ -1,11 +1,12 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="../Global/MenuChrome.uss" />
+    <Style src="../Town/TownChrome.uss" />
     <Style src="GameWindows.uss" />
     <ui:VisualElement name="Canvas" picking-mode="Ignore" class="screen-root">
         <ui:VisualElement name="TowerBuildMenu" picking-mode="Ignore" focusable="false" class="hide menu-pop">
             <ui:VisualElement name="Back" picking-mode="Position" class="tower-card">
-                <ui:Label text="BUILD" name="TowerBuildTitle" picking-mode="Ignore" class="tower-card__title"/>
+                <Code.Meta.UI.Common.NinePiecePanel class="nine--dark tower-card__nine"/>
                 <ui:VisualElement name="TowerBuildsContainer" picking-mode="Ignore" class="tower-card__row">
                     <ui:Button text="" name="ArcherTower" class="tower-choice">
                         <ui:Image name="Icon" picking-mode="Ignore" class="tower-choice__icon tower-icon-archer"/>
@@ -25,7 +26,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="TowerUpgradeMenu" picking-mode="Ignore" focusable="false" class="hide menu-pop">
             <ui:VisualElement name="Back" picking-mode="Position" class="tower-card">
-                <ui:Label text="UPGRADE" name="TowerUpgradeTitle" picking-mode="Ignore" class="tower-card__title"/>
+                <Code.Meta.UI.Common.NinePiecePanel class="nine--dark tower-card__nine"/>
                 <ui:VisualElement name="TowerUpgradesContainer" picking-mode="Ignore" class="tower-card__row">
                     <ui:Button text="" name="TowerUpgrade1" class="tower-choice">
                         <ui:Image name="UpgradeIcon1" picking-mode="Ignore" class="tower-choice__icon"/>

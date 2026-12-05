@@ -1,23 +1,31 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="../Global/MenuChrome.uss" />
+    <Style src="../Town/TownChrome.uss" />
     <Style src="GameWindows.uss" />
     <ui:VisualElement name="Canvas" picking-mode="Ignore" class="screen-root">
         <ui:VisualElement name="PauseMenu" picking-mode="Ignore" focusable="false" class="hide menu-fade menu-overlay">
             <ui:VisualElement name="Mask" picking-mode="Position" class="battle-scrim"/>
             <ui:VisualElement name="Back" picking-mode="Position" class="battle-dialog">
-                <ui:VisualElement picking-mode="Ignore" class="battle-dialog__title">
-                    <ui:Label text="PAUSE" name="Title" picking-mode="Ignore" class="battle-dialog__title-label"/>
+                <Code.Meta.UI.Common.NinePiecePanel class="nine--dark"/>
+                <ui:VisualElement picking-mode="Ignore" class="panel-title-row">
+                    <ui:VisualElement picking-mode="Ignore" class="ribbon-title">
+                        <Code.Meta.UI.Common.NinePiecePanel class="nine--ribbon-blue"/>
+                        <ui:Label text="PAUSE" name="Title" picking-mode="Ignore" class="ribbon-title__label"/>
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="ButtonsContainer" picking-mode="Ignore" class="battle-dialog__buttons">
-                    <ui:Button text="" name="CancelButton" class="battle-plate battle-plate--blue">
-                        <ui:Label text="RESUME" picking-mode="Ignore" class="battle-plate__label"/>
+                    <ui:Button text="" name="CancelButton" class="pixel-button battle-button">
+                        <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
+                        <ui:Label text="RESUME" picking-mode="Ignore" class="pixel-button__label"/>
                     </ui:Button>
-                    <ui:Button text="" name="RestartButton" class="battle-plate battle-plate--gold">
-                        <ui:Label text="RESTART" picking-mode="Ignore" class="battle-plate__label"/>
+                    <ui:Button text="" name="RestartButton" class="pixel-button battle-button">
+                        <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
+                        <ui:Label text="RESTART" picking-mode="Ignore" class="pixel-button__label"/>
                     </ui:Button>
-                    <ui:Button text="" name="ExitButton" class="battle-plate battle-plate--stone">
-                        <ui:Label text="EXIT" picking-mode="Ignore" class="battle-plate__label"/>
+                    <ui:Button text="" name="ExitButton" class="pixel-button battle-button">
+                        <Code.Meta.UI.Common.NinePiecePanel class="nine--red"/>
+                        <ui:Label text="EXIT" picking-mode="Ignore" class="pixel-button__label"/>
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>

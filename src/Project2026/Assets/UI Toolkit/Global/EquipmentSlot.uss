@@ -1,5 +1,5 @@
 /* ---- Equipment slot: a frame, the item's icon and its name.
-   Town: the equipment panel and its picker. Battle: the slot bar (Game/GameHud.uss resizes it). ---- */
+   Town: the equipment panel and its picker. ---- */
 .equipment-slot {
     width: 134px;
     margin: 0 8px;
