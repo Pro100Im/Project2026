@@ -33,7 +33,8 @@ namespace Code.Game.Features.Target.Systems
                     GameMatcher.Id)
                 .NoneOf(
                     GameMatcher.Dead,
-                    GameMatcher.Attacking));
+                    GameMatcher.Attacking,
+                    GameMatcher.HealSlot));
 
             _maps = gameContext.GetGroup(GameMatcher.Arena);
         }

@@ -49,7 +49,7 @@ namespace Code.Game.Features.Unit.Systems
 
                 rangeView.ReplaceTargetId(targetEntity.id.Value);
 
-                if (targetEntity.hasRange && targetEntity.hasTransform)
+                if ((targetEntity.hasRange || targetEntity.hasHealRange) && targetEntity.hasTransform)
                     Show(rangeView, targetEntity);
                 else
                     Hide(rangeView);
@@ -63,7 +63,10 @@ namespace Code.Game.Features.Unit.Systems
             if (targetEntity.hasUnitAnchorPoint)
                 pos += targetEntity.unitAnchorPoint.Value;
 
-            rangeView.unitRangeView.Value.ShowRangeView(pos, TargetService.GetEffectiveRange(targetEntity.range.Value));
+            // A healer without an attack shows its heal range.
+            var range = targetEntity.hasRange ? targetEntity.range.Value : targetEntity.healRange.Value;
+
+            rangeView.unitRangeView.Value.ShowRangeView(pos, TargetService.GetEffectiveRange(range));
             rangeView.isUnitRangeShowed = true;
             rangeView.isAbilityRangeShowed = false;
         }

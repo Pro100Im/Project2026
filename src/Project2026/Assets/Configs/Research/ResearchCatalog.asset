@@ -35,6 +35,7 @@ MonoBehaviour:
     - rid: 947547583889014886
     - rid: 947547583889014887
     - rid: 947547583889014884
+    - rid: 9100000000000000300
   - <Name>k__BackingField: Gold
     <Direction>k__BackingField: 0
     Entries:
@@ -708,3 +709,80 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 947547580571058278
+    - rid: 9100000000000000300
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Monks
+        <Direction>k__BackingField: 5
+        Entries:
+        - rid: 9100000000000000301
+        - rid: 9100000000000000302
+        - rid: 9100000000000000303
+    - rid: 9100000000000000301
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 28
+        <Title>k__BackingField: Monks
+        <Description>k__BackingField: Unlocks monks, who heal wounded defenders. Requires Archery.
+        <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 7
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000000304
+    - rid: 9100000000000000302
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 29
+        <Title>k__BackingField: Self Heal
+        <Description>k__BackingField: Monks can heal themselves.
+        <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 2
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 1
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000305
+    - rid: 9100000000000000303
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 30
+        <Title>k__BackingField: Smite
+        <Description>k__BackingField: Monks attack enemies when nobody needs healing.
+        <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 60
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 1
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000306
+    - rid: 9100000000000000304
+      type: {class: UnitSlotUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+    - rid: 9100000000000000305
+      type: {class: UnitUpgradeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Upgrade: {fileID: 11400000, guid: 0ecf04baef337f8c0759f467ae5d1cbf, type: 2}
+    - rid: 9100000000000000306
+      type: {class: UnitUpgradeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Upgrade: {fileID: 11400000, guid: e445cb5965368e48f6965cd70ba9af18, type: 2}

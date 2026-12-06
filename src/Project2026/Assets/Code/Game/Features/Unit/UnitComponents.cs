@@ -15,6 +15,7 @@ namespace Code.Game.Features.Unit
     [Game] public class UnitSize : IComponent { public Vector2Int Value; }
     [Game] public class UnitAnchorPoint : IComponent { public Vector3 Value; }
     [Game] public class UnitRadius : IComponent { public float Value; }
+    [Game] public class UnitUpgradesApplied : IComponent { }
 
     [Meta] public class UnitRangeShowed : IComponent { }
     [Meta] public class UnitSelectedView : IComponent { }
@@ -25,5 +26,6 @@ public enum UnitKind
 {
     Knight,
     Archer,
-    Pawn
+    Pawn,
+    Monk
 }

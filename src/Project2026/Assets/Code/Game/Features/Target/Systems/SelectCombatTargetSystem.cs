@@ -52,6 +52,20 @@ namespace Code.Game.Features.Target.Systems
                 if (attacker.isDead)
                     continue;
 
+                // Healing comes before fighting: a healer with a heal target holds no combat target.
+                if (attacker.hasHealTargetId)
+                {
+                    if (attacker.hasTargetId && !attacker.isAttacking)
+                    {
+                        if (!attacker.isHealSlot)
+                            ReleaseSurroundIfOwned(attacker, arena);
+
+                        attacker.RemoveTargetId();
+                    }
+
+                    continue;
+                }
+
                 var attackOriginPos = GetAttackOrigin(attacker);
                 var myTeam = attacker.team.Value;
                 var detectionRange = attacker.detectionRange.Value;

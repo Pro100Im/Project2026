@@ -24,7 +24,9 @@ namespace Code.Game.Features.Target.Systems
                     GameMatcher.SurroundTargetId,
                     GameMatcher.Range,
                     GameMatcher.Id,
-                    GameMatcher.UnitSize));
+                    GameMatcher.UnitSize)
+                .NoneOf(
+                    GameMatcher.HealSlot)); // heal / retreat slots belong to HealerPositionSystem
 
             _maps = gameContext.GetGroup(GameMatcher.Arena);
         }

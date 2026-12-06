@@ -54,7 +54,10 @@ namespace Code.Game.Features.Animator.Systems
                     if (!character.hasAttackDirection)
                         continue;
 
-                    var attackState = GetAttackStateName(character.attackDirection.Value);
+                    // A heal cast has its own state: the Attack* states leave to Idle on exit time.
+                    var attackState = character.isHealing
+                        ? "Heal"
+                        : GetAttackStateName(character.attackDirection.Value);
 
                     if (!character.isAttackAnimStarted)
                     {

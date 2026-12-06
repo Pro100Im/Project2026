@@ -21,6 +21,7 @@ namespace Code.Game.Features.Research
             Add(systemFactory.Create<GrantFireDamageBonusSystem>());
             Add(systemFactory.Create<GrantResistanceBonusSystem>());
             Add(systemFactory.Create<GrantKnightBlockSystem>());
+            Add(systemFactory.Create<ApplyUnitUpgradesSystem>());
         }
     }
 }

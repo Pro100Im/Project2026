@@ -20,7 +20,12 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.VeteranKnight, "Veteran", "Unlocks a stronger knight. Requires Barracks.", 50, new KnightUnlockResearchEffect { Priority = 1 }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
                     Node(ResearchId.EliteKnight, "Elite", "Unlocks the strongest knight.", 150, new KnightUnlockResearchEffect { Priority = 2 }, kind: ResearchNodeKind.Special)),
                 Branch("Archers", ResearchLinkDirection.NorthWest,
-                    Node(ResearchId.Archers, "Archers", "Unlocks archers. Requires Archery.", 10, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Archer }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special))),
+                    Node(ResearchId.Archers, "Archers", "Unlocks archers. Requires Archery.", 10, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Archer }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special)),
+                // The upgrade configs of the monk nodes are assigned in the catalog asset.
+                Branch("Monks", ResearchLinkDirection.SouthWest,
+                    Node(ResearchId.Monks, "Monks", "Unlocks monks, who heal wounded defenders. Requires Archery.", 15, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Monk }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.MonkSelfHeal, "Self Heal", "Monks can heal themselves.", 30, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Defense),
+                    Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack))),
 
             Branch("Gold", ResearchLinkDirection.East,
                 Node(ResearchId.Gold1, "Gold I", "Gold income +20%.", 10, new GoldIncomeResearchEffect { Value = 0.2f }),

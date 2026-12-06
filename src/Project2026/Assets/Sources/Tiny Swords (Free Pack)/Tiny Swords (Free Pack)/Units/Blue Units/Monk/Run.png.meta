@@ -125,19 +125,19 @@ TextureImporter:
       name: Run_0
       rect:
         serializedVersion: 2
-        x: 55
-        y: 57
-        width: 83
-        height: 71
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 25d1f8be45f6d9440800000000000000
+      spriteID: 8d73d5a4d1ce9b34cfb5b0529fa889b0
       internalID: 4944230376442633554
       vertices: []
       indices: 
@@ -147,19 +147,19 @@ TextureImporter:
       name: Run_1
       rect:
         serializedVersion: 2
-        x: 246
-        y: 57
-        width: 84
-        height: 73
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5d8e07c1676df60e0800000000000000
+      spriteID: 29956a6b650bf597feb224cab1f5fd9e
       internalID: -2274363484027164459
       vertices: []
       indices: 
@@ -169,19 +169,19 @@ TextureImporter:
       name: Run_2
       rect:
         serializedVersion: 2
-        x: 439
-        y: 57
-        width: 83
-        height: 71
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 405305b67edf6f270800000000000000
+      spriteID: b98ffc4e1056ce059bc4b9c9dfa54a08
       internalID: 8284087734974297348
       vertices: []
       indices: 
@@ -191,19 +191,19 @@ TextureImporter:
       name: Run_3
       rect:
         serializedVersion: 2
-        x: 631
-        y: 57
-        width: 84
-        height: 73
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 726d856d3605c9940800000000000000
+      spriteID: 6fa8fab901bdeff9db2df31aaa4d3f76
       internalID: 5304202850863732263
       vertices: []
       indices: 

@@ -45,36 +45,37 @@ public static class TownComponentsLookup {
     public const int ResearchTitle = 34;
     public const int ResearchTowerUnlock = 35;
     public const int ResearchUnitSlotUnlock = 36;
-    public const int TownResearchMenu = 37;
-    public const int TownResearchMenuOpened = 38;
-    public const int UnlockedKnight = 39;
-    public const int TownBuildEffectTargets = 40;
-    public const int TownBuilding = 41;
-    public const int TownBuildingBuilt = 42;
-    public const int TownBuildingConfig = 43;
-    public const int TownBuildingLevel = 44;
-    public const int TownBuildingMaxLevel = 45;
-    public const int TownBuildingType = 46;
-    public const int TownBuildingWorkers = 47;
-    public const int TownBuildMenu = 48;
-    public const int TownBuildMenuOpened = 49;
-    public const int TownCrystal = 50;
-    public const int TownEquipmentMenu = 51;
-    public const int TownEquipmentMenuOpened = 52;
-    public const int TownEquipmentSelectedSlot = 53;
-    public const int TownExchequer = 54;
-    public const int TownGold = 55;
-    public const int TownKnowledge = 56;
-    public const int TownProductionCooldown = 57;
-    public const int TownProductionMultiplier = 58;
-    public const int TownProductionRemainder = 59;
-    public const int TownResourceGained = 60;
-    public const int TownResources = 61;
-    public const int TownStone = 62;
-    public const int TownView = 63;
-    public const int TownWood = 64;
+    public const int ResearchUnitUpgrade = 37;
+    public const int TownResearchMenu = 38;
+    public const int TownResearchMenuOpened = 39;
+    public const int UnlockedKnight = 40;
+    public const int TownBuildEffectTargets = 41;
+    public const int TownBuilding = 42;
+    public const int TownBuildingBuilt = 43;
+    public const int TownBuildingConfig = 44;
+    public const int TownBuildingLevel = 45;
+    public const int TownBuildingMaxLevel = 46;
+    public const int TownBuildingType = 47;
+    public const int TownBuildingWorkers = 48;
+    public const int TownBuildMenu = 49;
+    public const int TownBuildMenuOpened = 50;
+    public const int TownCrystal = 51;
+    public const int TownEquipmentMenu = 52;
+    public const int TownEquipmentMenuOpened = 53;
+    public const int TownEquipmentSelectedSlot = 54;
+    public const int TownExchequer = 55;
+    public const int TownGold = 56;
+    public const int TownKnowledge = 57;
+    public const int TownProductionCooldown = 58;
+    public const int TownProductionMultiplier = 59;
+    public const int TownProductionRemainder = 60;
+    public const int TownResourceGained = 61;
+    public const int TownResources = 62;
+    public const int TownStone = 63;
+    public const int TownView = 64;
+    public const int TownWood = 65;
 
-    public const int TotalComponents = 65;
+    public const int TotalComponents = 66;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -114,6 +115,7 @@ public static class TownComponentsLookup {
         "ResearchTitle",
         "ResearchTowerUnlock",
         "ResearchUnitSlotUnlock",
+        "ResearchUnitUpgrade",
         "TownResearchMenu",
         "TownResearchMenuOpened",
         "UnlockedKnight",
@@ -182,6 +184,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.ResearchTitle),
         typeof(Code.Game.Features.Research.ResearchTowerUnlock),
         typeof(Code.Game.Features.Research.ResearchUnitSlotUnlock),
+        typeof(Code.Game.Features.Research.ResearchUnitUpgrade),
         typeof(Code.Game.Features.Research.TownResearchMenuComponent),
         typeof(Code.Game.Features.Research.TownResearchMenuOpened),
         typeof(Code.Game.Features.Research.UnlockedKnight),

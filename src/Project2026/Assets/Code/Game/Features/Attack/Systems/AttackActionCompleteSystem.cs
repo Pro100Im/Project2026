@@ -54,7 +54,8 @@ namespace Code.Game.Features.Attack.Systems
                 var stateInfo = attacker.animator.Value.GetCurrentAnimatorStateInfo(0);
                 var isAttackAnim = stateInfo.IsName("AttackRight")
                     || stateInfo.IsName("AttackUp")
-                    || stateInfo.IsName("AttackDown");
+                    || stateInfo.IsName("AttackDown")
+                    || stateInfo.IsName("Heal");
 
                 if (attacker.isAttackAnimStarted && isAttackAnim && stateInfo.normalizedTime < 1f)
                     continue;
@@ -67,6 +68,7 @@ namespace Code.Game.Features.Attack.Systems
         {
             attacker.isAttacking = false;
             attacker.isAttackAnimStarted = false;
+            attacker.isHealing = false;
         }
 
         private bool HasPendingHit(int ownerId)

@@ -78,7 +78,7 @@ namespace Code.Game.Features.FloatingText.Systems
                 color.a *= 1f - (progress * progress); // InQuad fade to 0
 
                 var origin = text.spawnPosition.Value;
-                var count = Layout(text.floatingText.Value, digits);
+                var count = Layout(text.floatingText.Value, digits, text.isHealFloatingText);
 
                 if (!DrawNumber(digits.Slice(0, count), origin.x, origin.y + rise + _baselineOffset, color))
                     break; // full: drop the rest this frame
@@ -99,8 +99,11 @@ namespace Code.Game.Features.FloatingText.Systems
             _ownsMaterial = false;
         }
 
-        /// <summary>Writes glyph indices of <paramref name="value"/> ("-12", "7") into <paramref name="output"/>.</summary>
-        private static int Layout(int value, Span<byte> output)
+        /// <summary>
+        /// Writes glyph indices of <paramref name="value"/> ("-12", "7") into <paramref name="output"/>;
+        /// <paramref name="plusSign"/> puts "+" before a positive value ("+7", heals).
+        /// </summary>
+        private static int Layout(int value, Span<byte> output, bool plusSign)
         {
             var count = 0;
             var negative = value < 0;
@@ -119,6 +122,8 @@ namespace Code.Game.Features.FloatingText.Systems
 
             if (negative)
                 output[count++] = MinusGlyph;
+            else if (plusSign && value > 0)
+                output[count++] = PlusGlyph;
 
             for (var i = digitCount - 1; i >= 0; i--)
                 output[count++] = reversed[i];
