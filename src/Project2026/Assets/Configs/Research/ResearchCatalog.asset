@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c8e1a7b5d2f4e6a9b0c1d2e3f4a5b6c, type: 3}
   m_Name: ResearchCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.ResearchCatalog
-  <NodeSpacing>k__BackingField: 108
+  <NodeSpacing>k__BackingField: 170
   <Veil>k__BackingField:
-    RevealRadius: 92
-    PreviewRadius: 92
-    RoadRadius: 58
-    RoadStep: 40
+    RevealRadius: 145
+    PreviewRadius: 145
+    RoadRadius: 90
+    RoadStep: 60
     BorderWidth: 0
     PixelSize: 2
     PuffSize: 38

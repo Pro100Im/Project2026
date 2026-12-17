@@ -63,7 +63,6 @@ namespace Code.Meta.UI.MainMenu
                 .Every(700);
 
             _mainMenu = root.Q<VisualElement>("MainMenu");
-            var searchingPopUp = root.Q<VisualElement>("SearchingPopUp");
 
             _quickMatchButton = root.Q<Button>("QuickPlayButton");
             _quickMatchButton.clickable.clicked += OpenLevelSelect;
@@ -81,7 +80,6 @@ namespace Code.Meta.UI.MainMenu
             }
 
             _uIService.Hide(_mainMenu).Forget();
-            _uIService.Hide(searchingPopUp).Forget();
 
             _pressAnyBtn.actionTriggered += OnAnyButtonPress;
             _pressAnyBtn.Enable();

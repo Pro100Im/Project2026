@@ -1,26 +1,31 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
-    <Style src="project://database/Assets/UI%20Toolkit/Global/MenuChrome.uss?fileID=7433441132597879392&amp;guid=73c0a67ec04b31c42acc38d9da2e5743&amp;type=3#MenuChrome"/>
     <Style src="project://database/Assets/UI%20Toolkit/MainMenu/LevelMap.uss?fileID=7433441132597879392&amp;guid=d1d247ff461d90f4497627922761ab95&amp;type=3#LevelMap"/>
     <Style src="MainMenu.uss"/>
-    <ui:VisualElement name="MainMenuCanvas" picking-mode="Ignore" class="main-menu-canvas" style="-unity-background-image-tint-color: rgb(255, 255, 255); background-image: url(&quot;project://database/Assets/Sources/My/UI/MenuBack.png?fileID=2800000&amp;guid=d43bb93aa05bc9749ac3d114332591c0&amp;type=3#MenuBack&quot;);">
-        <ui:VisualElement name="MainMenu" picking-mode="Ignore" class="hide menu-fade main-menu-board-anchor">
-            <ui:VisualElement name="ButtonContainer" picking-mode="Ignore" class="main-menu-board">
-                <ui:Label text="The Last Castle" name="Title" picking-mode="Ignore" class="main-menu-board__title"/>
-                <ui:VisualElement name="Choices" picking-mode="Ignore" class="main-menu-board__choices">
-                    <ui:Button text="" name="QuickPlayButton" class="main-menu-plate main-menu-plate--blue">
-                        <ui:Label text="Quick Play" picking-mode="Ignore" class="main-menu-plate__label"/>
-                    </ui:Button>
-                    <ui:Button text="" name="TownButton" class="main-menu-plate main-menu-plate--gold">
-                        <ui:Label text="Town" picking-mode="Ignore" class="main-menu-plate__label"/>
-                    </ui:Button>
-                    <ui:Button text="" name="SettingsButton" class="main-menu-plate main-menu-plate--bronze">
-                        <ui:Label text="Settings" picking-mode="Ignore" class="main-menu-plate__label"/>
-                    </ui:Button>
-                    <ui:Button text="" name="ExitButton" class="main-menu-plate main-menu-plate--stone">
-                        <ui:Label text="Exit" picking-mode="Ignore" class="main-menu-plate__label"/>
-                    </ui:Button>
-                </ui:VisualElement>
+    <ui:VisualElement name="MainMenuCanvas" picking-mode="Ignore" class="main-menu-canvas" style="background-image: url(&quot;project://database/Assets/Sources/My/UI/MenuBack.png?fileID=2800000&amp;guid=d43bb93aa05bc9749ac3d114332591c0&amp;type=3#MenuBack&quot;);">
+        <ui:VisualElement name="MainMenu" picking-mode="Ignore" class="hide menu-fade main-menu">
+            <ui:VisualElement name="ButtonContainer" picking-mode="Ignore" class="main-menu__sheet">
+                <ui:VisualElement picking-mode="Ignore" class="chrome main-menu__sheet-chrome"/>
+                <ui:Button text="" name="QuickPlayButton" class="paper-btn paper-btn--blue">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="QUICK PLAY" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+                <ui:Button text="" name="TownButton" class="paper-btn paper-btn--gold">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="TOWN" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+                <ui:Button text="" name="SettingsButton" class="paper-btn paper-btn--bronze">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="SETTINGS" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+                <ui:Button text="" name="ExitButton" class="paper-btn paper-btn--gray">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="EXIT" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="crest crest--small main-menu__crest">
+                <ui:VisualElement picking-mode="Ignore" class="chrome crest__chrome"/>
+                <ui:Label text="THE LAST CASTLE" name="Title" picking-mode="Ignore" class="paperText crest__title"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="LevelSelectPanel" picking-mode="Ignore" class="hide menu-fade level-map-screen">
@@ -28,20 +33,22 @@
                 <ui:VisualElement name="LevelMapContent" picking-mode="Ignore" class="level-map-content"/>
             </ui:VisualElement>
             <ui:VisualElement name="LevelMapHud" picking-mode="Ignore" class="level-map-hud">
-                <ui:VisualElement name="LevelMapStars" picking-mode="Ignore" class="level-map-hud__stars">
-                    <ui:Label name="LevelMapStarsValue" text="0/0" picking-mode="Ignore" class="commonText level-map-hud__value"/>
+                <ui:VisualElement name="LevelMapStars" picking-mode="Ignore" class="level-map-pill">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome level-map-pill__chrome"/>
+                    <ui:Label name="LevelMapStarsValue" text="0/0" picking-mode="Ignore" class="commonText level-map-pill__value"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button text="" name="LevelSelectBackButton" class="hud-gear town-back level-map-back"/>
-        </ui:VisualElement>
-        <ui:VisualElement name="SearchingPopUp" picking-mode="Ignore" class="hide menu-fade menu-search">
-            <ui:Label picking-mode="Ignore" text="Searching..." class="commonText"/>
-            <ui:Button text="" name="CancelButton" class="button commonText menu-choice">
-                <ui:Label text="Cancel" picking-mode="Ignore" class="commonText"/>
+            <ui:Button text="" name="LevelSelectBackButton" class="level-map-back">
+                <ui:VisualElement picking-mode="Ignore" class="chrome level-map-back__chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="level-map-back__icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_08.png?fileID=2800000&amp;guid=eb11edec265f9eb42b9fee820381fede&amp;type=3#Icon_08&quot;);"/>
             </ui:Button>
         </ui:VisualElement>
         <ui:VisualElement name="Intro" picking-mode="Ignore" class="menu-fade main-menu-intro">
-            <ui:Label text="PRESS ANY BUTTON" name="IntroLabel" picking-mode="Ignore" class="main-menu-intro__label"/>
+            <ui:VisualElement picking-mode="Ignore" class="crest crest--big main-menu-intro__crest">
+                <ui:VisualElement picking-mode="Ignore" class="chrome crest__chrome"/>
+                <ui:Label text="THE LAST CASTLE" picking-mode="Ignore" class="paperText crest__title"/>
+            </ui:VisualElement>
+            <ui:Label text="PRESS ANY BUTTON" name="IntroLabel" picking-mode="Ignore" class="commonText main-menu-intro__label"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

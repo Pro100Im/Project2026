@@ -1,281 +1,266 @@
-/* Research tree: the build window's wooden frame with a pannable map on its paper (see TownResearchMenu.cs). */
-/* Node frames, price plates and the lock are cut from the research mockup (Assets/Sources/My/UI/Town). */
+/* Research window: a sheet 1500 wide, a pannable tree inside, the card of the selected research on a note. */
 
-/* With .build-frame. The map's window reaches a little past the inner edge of the wood, under
-   .research-frame__overlay, so the clouds end at the frame and not in a box on the paper. */
-.research-frame {
-    padding: 50px 67px 51px 65px;
+.research-dialog {
+    width: 1500px;
+    height: 786px;
+    padding: 100px 60px 66px 60px;
 }
 
-/* Window onto the tree; the content inside is moved by dragging. */
+.research-dialog > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogResearch.png"); }
+.research-dialog > .paper-dialog__tab { left: 540px; }
+
 .research-tree {
-    flex-grow: 1;
+    width: 1380px;
+    height: 620px;
     overflow: hidden;
+    border-radius: 12px;
 }
 
-/* BuildFrameOverlay.png: BuildPanel.png with the paper cut out (Tools/ResearchMenu/cut_research_frame.py).
-   Drawn over the map: wood, plates and ivy cover its edges. */
-.research-frame__overlay {
+/* Ink line around the tree, drawn over its content. */
+.research-tree__edge {
     position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url("/Assets/Sources/My/UI/Town/BuildFrameOverlay.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    left: 60px;
+    top: 100px;
+    width: 1380px;
+    height: 620px;
+    border-width: 4px;
+    border-color: rgb(28, 35, 56);
+    border-radius: 12px;
 }
 
 .research-content {
     position: absolute;
-    left: 0;
-    top: 0;
 }
 
 /* The town in the middle of the tree. */
 .research-center {
     position: absolute;
-    width: 72px;
-    height: 72px;
+    width: 112px;
+    height: 112px;
     align-items: center;
     justify-content: center;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeCircle.png");
-    -unity-background-scale-mode: scale-to-fit;
+    padding-bottom: 12px;
 }
+
+.research-center__chrome { background-image: url("/Assets/Sources/My/UI/Paper/RnCenter.png"); }
 
 .research-center__icon {
-    width: 34px;
-    height: 34px;
+    width: 48px;
+    height: 48px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* A node: frame by kind, icon, and by state a glow (can be bought), a star (owned) or a lock. */
+/* Node: a 112x112 box centred on its point (TownResearchMenu.NodeSize); the frame of its kind is centred in it. */
 .research-node {
     position: absolute;
-    width: 72px;
-    height: 72px;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
+    width: 112px;
+    height: 112px;
     transition-property: scale;
-    transition-duration: 0.12s;
+    transition-duration: 0.08s;
 }
 
-.research-node:hover,
-.research-node:active,
-.research-node:focus {
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.research-node:hover {
-    scale: 1.08 1.08;
-}
-
-.research-node:active {
-    scale: 0.97 0.97;
-}
+.research-node:hover { scale: 1.06 1.06; }
+.research-node:active { scale: 0.97 0.97; }
 
 .research-node__frame {
     position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    -unity-background-scale-mode: scale-to-fit;
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    transition-property: -unity-background-image-tint-color;
-    transition-duration: 0.12s;
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
-/* Normal: circle. Attack: diamond. Defense: shield. Special (unlocks): polygon. */
-.research-node--circle .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeCircle.png"); }
-.research-node--diamond .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeDiamond.png"); }
-.research-node--shield .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodeShield.png"); }
-.research-node--poly .research-node__frame { background-image: url("/Assets/Sources/My/UI/Town/ResearchNodePoly.png"); }
-
-.research-node:active .research-node__frame {
-    -unity-background-image-tint-color: rgb(205, 205, 215);
-}
-
-.research-node__icon {
-    width: 36px;
-    height: 36px;
-}
-
-.research-node--shield .research-node__icon {
-    margin-bottom: 6px;
-}
+.research-node--circle > .research-node__frame { left: -32px; top: -32px; width: 176px; height: 176px; background-image: url("/Assets/Sources/My/UI/Paper/RnRoundBlue.png"); }
+.research-node--circle.research-node--owned > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnRoundGold.png"); }
+.research-node--circle.research-node--locked > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnRoundOff.png"); }
+.research-node--diamond > .research-node__frame { left: -44px; top: -44px; width: 200px; height: 200px; background-image: url("/Assets/Sources/My/UI/Paper/RnDiaBlue.png"); }
+.research-node--diamond.research-node--owned > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnDiaGold.png"); }
+.research-node--diamond.research-node--locked > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnDiaOff.png"); }
+.research-node--shield > .research-node__frame { left: -33px; top: -38px; width: 178px; height: 188px; background-image: url("/Assets/Sources/My/UI/Paper/RnShdBlue.png"); }
+.research-node--shield.research-node--owned > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnShdGold.png"); }
+.research-node--shield.research-node--locked > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnShdOff.png"); }
+.research-node--poly > .research-node__frame { left: -39px; top: -37px; width: 190px; height: 186px; background-image: url("/Assets/Sources/My/UI/Paper/RnHexBlue.png"); }
+.research-node--poly.research-node--owned > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnHexGold.png"); }
+.research-node--poly.research-node--locked > .research-node__frame { background-image: url("/Assets/Sources/My/UI/Paper/RnHexOff.png"); }
 
 .research-node__glow {
     position: absolute;
-    left: -24px;
-    top: -24px;
-    right: -24px;
-    bottom: -24px;
+    left: -94px;
+    top: -94px;
+    width: 300px;
+    height: 300px;
+    background-image: url("/Assets/Sources/My/UI/Paper/NodeGlow.png");
     display: none;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchGlow.png");
-    -unity-background-scale-mode: stretch-to-fill;
 }
 
-.research-node__star {
+.research-node--available > .research-node__glow { display: flex; }
+
+.research-node__icon {
     position: absolute;
-    right: -8px;
-    top: -10px;
-    width: 30px;
-    height: 30px;
+    left: 32px;
+    top: 26px;
+    width: 48px;
+    height: 48px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.research-node--locked > .research-node__icon {
+    opacity: 0.45;
+    -unity-background-image-tint-color: rgb(110, 110, 110);
+}
+
+.research-node__check {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    width: 42px;
+    height: 42px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Check.png");
     display: none;
 }
+
+.research-node--owned > .research-node__check { display: flex; }
 
 .research-node__lock {
     position: absolute;
-    right: -4px;
-    bottom: -2px;
-    width: 25px;
-    height: 29px;
+    left: 34px;
+    top: 28px;
+    width: 44px;
+    height: 44px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Lock.png");
     display: none;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
-    -unity-background-scale-mode: stretch-to-fill;
 }
 
-/* Price plate under the node. */
+.research-node--locked > .research-node__lock { display: flex; }
+
 .research-node__price {
     position: absolute;
-    left: 50%;
-    top: 74px;
-    width: 66px;
-    height: 27px;
-    translate: -50% 0;
-    display: none;
+    left: -44px;
+    right: -44px;
+    top: 108px;
+    height: 34px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchPrice.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    display: none;
 }
 
+.research-node--available > .research-node__price,
+.research-node--unaffordable > .research-node__price { display: flex; }
+
 .research-node__price-icon {
-    width: 18px;
-    height: 18px;
-    margin-right: 3px;
+    width: 28px;
+    height: 28px;
+    margin-right: 6px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .research-node__price-value {
-    margin: 0;
-    padding: 0;
-    color: rgb(84, 46, 22);
-    font-size: 19px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    font-size: 32px;
+    color: rgb(196, 168, 255);
 }
 
-.research-node--owned .research-node__star {
-    display: flex;
+.research-node--unaffordable .research-node__price-value { color: rgb(255, 143, 128); }
+
+.research-node__sel {
+    position: absolute;
+    left: -44px;
+    top: -44px;
+    width: 200px;
+    height: 200px;
+    background-image: url("/Assets/Sources/My/UI/Paper/RnSel.png");
+    display: none;
 }
 
-.research-node--available .research-node__glow {
-    display: flex;
-}
+.research-node--selected > .research-node__sel { display: flex; }
 
-.research-node--available .research-node__price,
-.research-node--unaffordable .research-node__price,
-.research-node--locked .research-node__price {
-    display: flex;
-}
-
-.research-node--unaffordable .research-node__price-value {
-    color: rgb(190, 40, 30);
-}
-
-.research-node--locked .research-node__frame {
-    -unity-background-image-tint-color: rgb(150, 152, 162);
-}
-
-.research-node--locked:hover {
-    scale: 1 1;
-}
-
-.research-node--locked .research-node__icon {
-    opacity: 0.5;
-}
-
-.research-node--locked .research-node__lock {
-    display: flex;
-}
-
-.research-node--locked .research-node__price {
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchPriceDark.png");
-}
-
-.research-node--locked .research-node__price-value {
-    color: rgb(60, 36, 22);
-}
-
-/* Card of the picked research, over the tree. */
+/* The research card. */
 .research-detail {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    width: 600px;
-    height: 400px;
-    padding: 64px 48px 36px 48px;
+    right: -26px;
+    top: -20px;
+    width: 460px;
+    height: 666px;
+    padding: 62px 44px 70px 44px;
+    align-items: center;
 }
 
+.research-detail > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/NoteDetail.png"); }
+
+.research-detail__tab {
+    width: 384px;
+    height: 54px;
+    padding-bottom: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.research-detail__tab > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/TabPurple.png"); }
+
+.research-detail__title {
+    font-size: 34px;
+}
+
+.research-detail__frame {
+    margin-top: 16px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 14px;
+}
+
+.research-detail__frame.research-node--circle { width: 156px; height: 156px; }
+.research-detail__frame.research-node--circle > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RnBigRound.png"); }
+.research-detail__frame.research-node--diamond { width: 156px; height: 156px; }
+.research-detail__frame.research-node--diamond > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RnBigDia.png"); }
+.research-detail__frame.research-node--shield { width: 146px; height: 158px; }
+.research-detail__frame.research-node--shield > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RnBigShd.png"); }
+.research-detail__frame.research-node--poly { width: 160px; height: 156px; }
+.research-detail__frame.research-node--poly > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RnBigHex.png"); }
+
 .research-detail__icon {
-    position: absolute;
-    left: 48px;
-    top: 70px;
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .research-detail__description {
-    margin: 4px 0 0 104px;
-    padding: 0;
-    min-height: 76px;
-    color: rgb(82, 24, 7);
-    font-size: 24px;
+    width: 372px;
+    height: 114px;
+    margin-top: 16px;
+    font-size: 34px;
     white-space: normal;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-align: upper-left;
 }
 
 .research-detail__price-row {
+    height: 56px;
+    margin: 16px 0;
     flex-direction: row;
     align-items: center;
-    margin: 14px 0 0 104px;
 }
 
 .research-detail__price-icon {
-    width: 38px;
-    height: 38px;
-    margin-right: 8px;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .research-detail__price {
-    margin: 0;
-    padding: 0;
-    color: rgb(104, 62, 170);
-    font-size: 30px;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-align: middle-left;
+    font-size: 56px;
+    color: rgb(196, 168, 255);
 }
 
-.research-detail__buy {
+.research-detail__close {
     position: absolute;
-    bottom: 30px;
-    left: 50%;
-    translate: -50% 0;
-    width: 280px;
-    height: 100px;
+    right: -16px;
+    top: -14px;
+    width: 60px;
+    height: 60px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 6px;
+    transition-property: scale;
+    transition-duration: 0.08s;
 }
 
-.research-detail__buy:active:enabled {
-    translate: -50% 4px;
-}
+.research-detail__close:hover { scale: 1.08 1.08; }
+.research-detail__close:active { scale: 0.94 0.94; }
+.research-detail__close > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RoundRed60.png"); }
+.research-detail__close > .paper-close__cross { width: 28px; height: 28px; }

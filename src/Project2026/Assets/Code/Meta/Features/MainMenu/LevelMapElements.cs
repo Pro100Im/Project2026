@@ -22,21 +22,21 @@ namespace Code.Meta.UI.MainMenu
     }
 
     /// <summary>
-    /// A level badge on the world map: earned stars above, a framed medallion with the level number.
-    /// The frame follows the level's <see cref="LevelNodeShape"/>; USS draws the states (glow, lock).
-    /// The element's pivot point (badge center) is <see cref="Anchor"/> from its top-left corner.
+    /// A level node on the world map: a baked plate with the level number, earned stars under it and
+    /// a "LEVEL N" sticker over the level to play next. The plate follows the level's
+    /// <see cref="LevelNodeShape"/>; USS picks the sprite for the shape and state.
+    /// The element's pivot point (plate center) is <see cref="Anchor"/> from its top-left corner.
     /// </summary>
     public sealed class LevelMapMarker : VisualElement
     {
-        public const float Width = 96f;
-        public const float BadgeSize = 84f;
-        private const float StarsHeight = 24f;
+        public const float BadgeSize = 128f;
 
-        public static readonly Vector2 Anchor = new(Width * 0.5f, StarsHeight + BadgeSize * 0.5f);
+        public static readonly Vector2 Anchor = new(BadgeSize * 0.5f, BadgeSize * 0.5f);
 
         private const string LockedClass = "level-marker--locked";
         private const string AvailableClass = "level-marker--available";
         private const string CompletedClass = "level-marker--completed";
+        private const string TagPrefix = "LEVEL ";
 
         // Indexed by LevelNodeShape.
         private static readonly string[] ShapeClasses =
@@ -49,14 +49,29 @@ namespace Code.Meta.UI.MainMenu
         private readonly LevelMapStar[] _stars = new LevelMapStar[3];
         private readonly VisualElement _badge;
         private readonly Label _title;
+        private readonly Label _tagLabel;
+        private string _shownTitle;
         private int _shape = -1;
 
         public LevelMapMarker(Action onClick)
         {
             AddToClassList("level-marker");
 
-            var stars = new VisualElement { pickingMode = PickingMode.Ignore };
-            stars.AddToClassList("level-marker__stars");
+            Add(Part("level-marker__glow"));
+
+            _badge = Part("level-marker__badge");
+            Add(_badge);
+
+            _badge.Add(Part("level-marker__frame"));
+
+            _title = new Label { pickingMode = PickingMode.Ignore };
+            _title.AddToClassList("commonText");
+            _title.AddToClassList("level-marker__title");
+            _badge.Add(_title);
+
+            _badge.Add(Part("level-marker__lock"));
+
+            var stars = Part("level-marker__stars");
             Add(stars);
 
             for (var i = 0; i < _stars.Length; i++)
@@ -66,31 +81,29 @@ namespace Code.Meta.UI.MainMenu
                 stars.Add(_stars[i]);
             }
 
-            _badge = new VisualElement { pickingMode = PickingMode.Ignore };
-            _badge.AddToClassList("level-marker__badge");
-            Add(_badge);
+            var tag = Part("level-marker__tag");
+            var tagChrome = Part("chrome");
+            tagChrome.AddToClassList("level-marker__tag-chrome");
+            tag.Add(tagChrome);
 
-            AddPart("level-marker__glow");
-            AddPart("level-marker__frame");
-
-            _title = new Label { pickingMode = PickingMode.Ignore };
-            _title.AddToClassList("level-marker__title");
-            _badge.Add(_title);
-
-            AddPart("level-marker__lock");
+            _tagLabel = new Label { pickingMode = PickingMode.Ignore };
+            _tagLabel.AddToClassList("paperText");
+            _tagLabel.AddToClassList("level-marker__tag-label");
+            tag.Add(_tagLabel);
+            Add(tag);
 
             this.AddManipulator(new Clickable(onClick));
 
-            // Pops and shakes pivot on the badge center, not the element center.
+            // Pops and shakes pivot on the plate center, not the element center.
             style.transformOrigin = new TransformOrigin(Anchor.x, Anchor.y);
             SetShape(LevelNodeShape.Circle);
         }
 
-        private void AddPart(string className)
+        private static VisualElement Part(string className)
         {
             var part = new VisualElement { pickingMode = PickingMode.Ignore };
             part.AddToClassList(className);
-            _badge.Add(part);
+            return part;
         }
 
         public void SetShape(LevelNodeShape shape)
@@ -122,7 +135,14 @@ namespace Code.Meta.UI.MainMenu
 
         public void Set(string title, LevelNodeState state, int stars)
         {
-            _title.text = title;
+            // Set runs on every map refresh; the sticker text is rebuilt only when the title changes.
+            if (!ReferenceEquals(title, _shownTitle))
+            {
+                _shownTitle = title;
+                _title.text = title;
+                _tagLabel.text = string.IsNullOrEmpty(title) ? string.Empty : TagPrefix + title.ToUpperInvariant();
+            }
+
             style.display = state == LevelNodeState.Hidden ? DisplayStyle.None : DisplayStyle.Flex;
 
             // The next level is shown but can't be picked until a road to it is open.
@@ -147,12 +167,26 @@ namespace Code.Meta.UI.MainMenu
         }
     }
 
-    /// <summary>Five-point star, gold when earned and dark when not.</summary>
+    /// <summary>Five-point star with an ink outline, gold when earned and slate when not.</summary>
     public sealed class LevelMapStar : VisualElement
     {
-        private static readonly Color Filled = new(1f, 0.82f, 0.22f);
-        private static readonly Color Empty = new(0.25f, 0.20f, 0.16f, 0.85f);
-        private static readonly Color Outline = new(0.35f, 0.20f, 0.05f);
+        private static readonly Color Filled = new Color32(0xe3, 0xb8, 0x3c, 0xff);
+        private static readonly Color FilledShine = new Color32(0xf8, 0xe9, 0xa6, 0xff);
+        private static readonly Color Empty = new Color32(0x3d, 0x46, 0x58, 0xff);
+        private static readonly Color EmptyShine = new Color32(0x56, 0x60, 0x74, 0xff);
+        private static readonly Color Ink = new Color32(0x1c, 0x23, 0x38, 0xff);
+
+        // The mockup's star, drawn on a 64x64 grid.
+        private const float Grid = 64f;
+
+        private static readonly Vector2[] Points =
+        {
+            new(32f, 5f), new(40.5f, 22.5f), new(59.5f, 25.2f), new(45.7f, 38.6f), new(49f, 57.6f),
+            new(32f, 48.5f), new(15f, 57.6f), new(18.3f, 38.6f), new(4.5f, 25.2f), new(23.5f, 22.5f)
+        };
+
+        private static readonly Vector2 ShineFrom = new(30f, 15f);
+        private static readonly Vector2 ShineTo = new(26f, 24f);
 
         private bool _filled = true;
 
@@ -173,52 +207,62 @@ namespace Code.Meta.UI.MainMenu
 
         private void Draw(MeshGenerationContext context)
         {
-            var p = context.painter2D;
             var r = contentRect;
-            var c = r.center;
-            var outer = Mathf.Min(r.width, r.height) * 0.5f - 1f;
-            var inner = outer * 0.45f;
+            var k = Mathf.Min(r.width, r.height) / Grid;
+
+            if (float.IsNaN(k) || k <= 0f)
+                return;
+
+            var origin = r.center - Vector2.one * (Grid * 0.5f * k);
+            var p = context.painter2D;
 
             p.BeginPath();
+            p.MoveTo(origin + Points[0] * k);
 
-            for (var i = 0; i < 10; i++)
-            {
-                var radius = i % 2 == 0 ? outer : inner;
-                var angle = -Mathf.PI * 0.5f + i * Mathf.PI / 5f;
-                var point = c + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-
-                if (i == 0)
-                    p.MoveTo(point);
-                else
-                    p.LineTo(point);
-            }
+            for (var i = 1; i < Points.Length; i++)
+                p.LineTo(origin + Points[i] * k);
 
             p.ClosePath();
             p.fillColor = _filled ? Filled : Empty;
             p.Fill();
-            p.strokeColor = Outline;
-            p.lineWidth = 1.5f;
+            p.lineJoin = LineJoin.Round;
+            p.strokeColor = Ink;
+            p.lineWidth = 5f * k;
+            p.Stroke();
+
+            p.BeginPath();
+            p.MoveTo(origin + ShineFrom * k);
+            p.LineTo(origin + ShineTo * k);
+            p.lineCap = LineCap.Round;
+            p.strokeColor = _filled ? FilledShine : EmptyShine;
+            p.lineWidth = 4f * k;
             p.Stroke();
         }
     }
 
-    /// <summary>Dashed, slightly curved roads between level flags.</summary>
+    /// <summary>Roads between nodes: a slightly curved trail of round dots, or a solid bar (Solid).</summary>
     public sealed class LevelMapRoads : VisualElement
     {
-        private const float Dash = 14f;
-        private const float Gap = 10f;
         public const float DefaultBend = 0.18f;
-        private const int Samples = 48;
+
+        // Distance between dots along the road; the dot's radius includes its ink outline.
+        private const float Step = 36f;
+        private const float Radius = 8f;
+        private const float Outline = 4f;
+        private const float BarWidth = 16f;
+        private const int BarSegments = 12;
 
         /// <summary>Sideways bend of a road, fraction of its length.</summary>
         public float Bend = DefaultBend;
-        public float LineWidth = 6f;
-        public Color Passed = new(0.28f, 0.18f, 0.10f, 0.95f);
-        public Color Fresh = new(0.28f, 0.18f, 0.10f, 0.6f);
+
+        /// <summary>Draw each road as one outlined bar instead of dots (research tree).</summary>
+        public bool Solid;
+        public Color Passed = new Color32(0xe6, 0xd7, 0xa8, 0xff);
+        public Color Ahead = new Color32(0x56, 0x60, 0x74, 0xff);
+        public Color Ink = new Color32(0x1c, 0x23, 0x38, 0xff);
 
         private readonly List<LevelMapLink> _links = new(96);
         private readonly List<float> _progress = new(96);
-        private readonly Vector2[] _points = new Vector2[Samples + 1];
 
         public LevelMapRoads()
         {
@@ -257,27 +301,64 @@ namespace Code.Meta.UI.MainMenu
         private void Draw(MeshGenerationContext context)
         {
             var p = context.painter2D;
-            p.lineWidth = LineWidth;
-            p.lineCap = LineCap.Round;
+            p.lineWidth = Outline;
+            p.strokeColor = Ink;
 
             for (var i = 0; i < _links.Count; i++)
             {
                 var link = _links[i];
-                if (_progress[i] <= 0f)
+                var progress = _progress[i];
+
+                if (progress <= 0f)
                     continue;
 
-                // The partial curve is the same geometry, so dashes stay put while the road grows.
-                p.strokeColor = link.Passed ? Passed : Fresh;
-                Sample(link.From, link.To, _progress[i]);
-                StrokeDashed(p);
+                if (Solid)
+                {
+                    DrawBar(p, link, progress);
+                    continue;
+                }
+
+                // Dots sit at fixed places on the curve, so they stay put while the road grows.
+                var count = Mathf.RoundToInt(Vector2.Distance(link.From, link.To) / Step);
+                p.fillColor = link.Passed ? Passed : Ahead;
+
+                for (var k = 1; k < count; k++)
+                {
+                    var t = (float)k / count;
+
+                    if (t > progress)
+                        break;
+
+                    p.BeginPath();
+                    p.Arc(Point(link.From, link.To, t, Bend), Radius - Outline * 0.5f, 0f, 360f);
+                    p.ClosePath();
+                    p.Fill();
+                    p.Stroke();
+                }
             }
         }
 
-        // Samples the first part of the curve, up to 'until'.
-        private void Sample(Vector2 from, Vector2 to, float until)
+        // Ink underneath, colour on top; the outline goes back to the dots' width afterwards.
+        private void DrawBar(Painter2D p, LevelMapLink link, float progress)
         {
-            for (var i = 0; i <= Samples; i++)
-                _points[i] = Point(from, to, until * i / Samples, Bend);
+            p.lineCap = LineCap.Round;
+            p.lineJoin = LineJoin.Round;
+
+            for (var pass = 0; pass < 2; pass++)
+            {
+                p.strokeColor = pass == 0 ? Ink : link.Passed ? Passed : Ahead;
+                p.lineWidth = pass == 0 ? BarWidth : BarWidth - Outline * 2f;
+                p.BeginPath();
+                p.MoveTo(link.From);
+
+                for (var k = 1; k <= BarSegments; k++)
+                    p.LineTo(Point(link.From, link.To, progress * k / BarSegments, Bend));
+
+                p.Stroke();
+            }
+
+            p.lineWidth = Outline;
+            p.strokeColor = Ink;
         }
 
         /// <summary>A point on the road curve: quadratic, bent sideways, always to the same side for a given direction.</summary>
@@ -288,46 +369,6 @@ namespace Code.Meta.UI.MainMenu
             var control = (from + to) * 0.5f + normal * delta.magnitude * bend;
             var u = 1f - t;
             return u * u * from + 2f * u * t * control + t * t * to;
-        }
-
-        private void StrokeDashed(Painter2D p)
-        {
-            var drawing = true;
-            var left = Dash;
-
-            p.BeginPath();
-            p.MoveTo(_points[0]);
-
-            for (var i = 1; i < _points.Length; i++)
-            {
-                var a = _points[i - 1];
-                var b = _points[i];
-                var length = Vector2.Distance(a, b);
-                var travelled = 0f;
-
-                while (length - travelled > left)
-                {
-                    travelled += left;
-                    var point = Vector2.Lerp(a, b, travelled / length);
-
-                    if (drawing)
-                        p.LineTo(point);
-                    else
-                        p.MoveTo(point);
-
-                    drawing = !drawing;
-                    left = drawing ? Dash : Gap;
-                }
-
-                left -= length - travelled;
-
-                if (drawing)
-                    p.LineTo(b);
-                else
-                    p.MoveTo(b);
-            }
-
-            p.Stroke();
         }
     }
 
@@ -345,6 +386,7 @@ namespace Code.Meta.UI.MainMenu
         public LevelMapBackdrop()
         {
             pickingMode = PickingMode.Ignore;
+            AddToClassList("level-map-backdrop");
             // Fills its parent; set here so the element works in any screen without extra USS.
             style.position = Position.Absolute;
             style.left = 0f;

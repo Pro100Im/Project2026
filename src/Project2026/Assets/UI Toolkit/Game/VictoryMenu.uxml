@@ -1,39 +1,34 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
-    <Style src="../Global/MenuChrome.uss" />
-    <Style src="../Town/TownChrome.uss" />
-    <Style src="GameWindows.uss" />
-    <ui:VisualElement name="Canvas" picking-mode="Ignore" class="screen-root">
-        <ui:VisualElement name="VictoryMenu" picking-mode="Ignore" focusable="false" class="hide menu-fade menu-overlay">
-            <ui:VisualElement name="Mask" picking-mode="Position" class="battle-scrim"/>
-            <ui:VisualElement name="Back" picking-mode="Position" class="battle-dialog">
-                <Code.Meta.UI.Common.NinePiecePanel class="nine--dark"/>
-                <ui:VisualElement picking-mode="Ignore" class="panel-title-row">
-                    <ui:VisualElement picking-mode="Ignore" class="ribbon-title">
-                        <Code.Meta.UI.Common.NinePiecePanel class="nine--ribbon-yellow"/>
-                        <ui:Label text="VICTORY" name="Title" picking-mode="Ignore" class="ribbon-title__label"/>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="RewardsRow" picking-mode="Ignore" class="battle-rewards">
-                    <ui:VisualElement name="GoldReward" picking-mode="Ignore" class="battle-reward hide">
-                        <ui:VisualElement name="GoldIcon" picking-mode="Ignore" class="battle-reward__icon"/>
-                        <ui:Label text="0" name="GoldRewardValue" picking-mode="Ignore" class="battle-reward__value"/>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="ButtonsContainer" picking-mode="Ignore" class="battle-dialog__buttons">
-                    <ui:Button text="" name="TownButton" class="pixel-button battle-button">
-                        <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
-                        <ui:Label text="TOWN" picking-mode="Ignore" class="pixel-button__label"/>
-                    </ui:Button>
-                    <ui:Button text="" name="RestartButton" class="pixel-button battle-button">
-                        <Code.Meta.UI.Common.NinePiecePanel class="nine--blue"/>
-                        <ui:Label text="RESTART" picking-mode="Ignore" class="pixel-button__label"/>
-                    </ui:Button>
-                    <ui:Button text="" name="ExitButton" class="pixel-button battle-button">
-                        <Code.Meta.UI.Common.NinePiecePanel class="nine--red"/>
-                        <ui:Label text="EXIT" picking-mode="Ignore" class="pixel-button__label"/>
-                    </ui:Button>
-                </ui:VisualElement>
+    <Style src="GameWindows.uss"/>
+    <ui:VisualElement name="VictoryMenu" picking-mode="Ignore" focusable="false" class="hide menu-fade battle-overlay battle-overlay--victory">
+        <ui:VisualElement name="Mask" picking-mode="Position" class="battle-scrim"/>
+        <ui:VisualElement name="Back" picking-mode="Position" class="paper-dialog battle-dialog--victory">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="paper-dialog__tab paper-dialog__tab--yellow">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:Label text="VICTORY" name="Title" picking-mode="Ignore" class="paperText paper-dialog__title"/>
+            </ui:VisualElement>
+            <!-- EndGameMenu puts the three stars here and fills as many as the level was rated. -->
+            <ui:VisualElement name="VictoryStars" picking-mode="Ignore" class="battle-stars"/>
+            <ui:VisualElement name="GoldReward" picking-mode="Ignore" class="battle-reward hide">
+                <ui:Label text="+" picking-mode="Ignore" class="commonText battle-reward__value"/>
+                <ui:Label text="0" name="GoldRewardValue" picking-mode="Ignore" class="commonText battle-reward__value"/>
+                <ui:VisualElement name="GoldIcon" picking-mode="Ignore" class="battle-reward__icon res-gold"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ButtonsContainer" picking-mode="Ignore" class="paper-dialog__buttons">
+                <ui:Button text="" name="TownButton" class="paper-btn paper-btn--m paper-btn--gold">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="TOWN" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+                <ui:Button text="" name="RestartButton" class="paper-btn paper-btn--m paper-btn--blue">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="RESTART" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
+                <ui:Button text="" name="ExitButton" class="paper-btn paper-btn--m paper-btn--red">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Label text="EXIT" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

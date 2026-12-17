@@ -1,208 +1,199 @@
-/* Battle windows: the tower menu, pause, victory and defeat. Written for the 1920x1080 reference.
-   Tiny Swords pack only: dark 9-piece panel, ribbon title and big buttons (classes in Town/TownChrome.uss). */
+/* Battle windows: tower popups, pause, victory, defeat. Sizes are the mockup's, on the 1920x1080 reference.
+   The dialog frame itself (.paper-dialog) is in GlobalStyle.uss; here are the sheet heights and contents. */
 
-/* ---- Dialog: pause, victory, defeat ---- */
+/* Icons. */
+.res-gold { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03"); }
+.res-meal { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_04.png?fileID=2800000&guid=40d2b48e8e7be2b41a7221355ddfa72b&type=3#Icon_04"); }
+.res-enemy { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
+.res-mana { background-image: url("project://database/Assets/Sources/My/IceShardBig.png?fileID=2800000&guid=1e7b29eddcbacaf45bb5a7d55465900d&type=3#IceShardBig"); }
+
+.tower-icon-archer { background-image: url("project://database/Assets/Sources/My/Towers/ArcherTower/ArcherTowerLvl1.png?fileID=2800000&guid=27a9b08c06b9d0345965c2029f6c961c&type=3#ArcherTowerLvl1"); }
+.tower-icon-ice { background-image: url("project://database/Assets/Sources/My/Towers/IceTower/IceTowerLvl1.png?fileID=2800000&guid=5fdd65c9ff91f634d88404bbebc2a074&type=3#IceTowerLvl1"); }
+.tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }
+
+/* Tower popups. UIService.MoveToScreenToPos sets left/top, so the size is fixed. */
+.tower-pop {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.tower-pop--build { width: 480px; height: 236px; }
+.tower-pop--upgrade { width: 338px; height: 268px; }
+
+.tower-pop__sheet {
+    flex-grow: 1;
+    padding: 34px 34px 36px 34px;
+}
+
+.tower-pop--build > .tower-pop__sheet > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/PopBuild.png"); }
+.tower-pop--upgrade > .tower-pop__sheet > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/PopUpgrade.png"); }
+
+.tower-pop__row {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.tower-choice {
+    width: 128px;
+    margin: 0 7px;
+    align-items: center;
+}
+
+.tower-choice:disabled { opacity: 1; }
+
+/* A tower with one upgrade: the second choice is hidden by UIService and gives up its place. */
+.tower-choice.hide { display: none; }
+
+.tower-choice__slot {
+    width: 128px;
+    height: 128px;
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+.tower-choice:hover > .tower-choice__slot { scale: 1.05 1.05; }
+.tower-choice:active > .tower-choice__slot { scale: 0.96 0.96; }
+.tower-choice--locked:hover > .tower-choice__slot { scale: 1 1; }
+
+.tower-choice__slot > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Slot128Blue.png"); }
+.tower-choice--locked > .tower-choice__slot > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Slot128Off.png"); }
+
+.tower-choice__icon {
+    position: absolute;
+    left: 24px;
+    top: 18px;
+    width: 80px;
+    height: 80px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tower-choice--locked .tower-choice__icon {
+    opacity: 0.35;
+    -unity-background-image-tint-color: rgb(120, 126, 140);
+}
+
+.tower-choice__lock {
+    position: absolute;
+    left: 34px;
+    top: 28px;
+    width: 60px;
+    height: 60px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Lock.png");
+    display: none;
+}
+
+.tower-choice--locked .tower-choice__lock { display: flex; }
+
+.tower-choice__name {
+    height: 38px;
+    font-size: 32px;
+}
+
+.tower-choice--locked > .tower-choice__name { color: rgb(150, 156, 170); }
+
+.tower-choice__price {
+    height: 32px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.tower-choice__price-value {
+    font-size: 32px;
+    color: rgb(242, 207, 85);
+}
+
+.tower-choice__price-icon {
+    width: 30px;
+    height: 30px;
+    margin-left: 4px;
+}
+
+.tower-pop__close {
+    position: absolute;
+    right: -22px;
+    top: -22px;
+    width: 60px;
+    height: 60px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 6px;
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+.tower-pop__close:hover { scale: 1.08 1.08; }
+.tower-pop__close:active { scale: 0.94 0.94; }
+.tower-pop__close > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RoundRed60.png"); }
+
+.tower-pop__cross {
+    width: 28px;
+    height: 28px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Cross.png");
+}
+
+/* Pause, victory, defeat: a scrim over the battle and a dialog in the middle. */
+.battle-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
 .battle-scrim {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(20, 24, 40, 0.6);
+    background-color: rgba(8, 11, 24, 0.62);
 }
 
-.battle-dialog {
-    min-width: 860px;
-    padding: 84px 56px 52px 56px;
-    align-items: center;
-    justify-content: center;
-}
+.battle-overlay--defeat > .battle-scrim { background-color: rgba(30, 8, 14, 0.66); }
 
-.battle-dialog__buttons {
+.battle-dialog--pause { height: 288px; }
+.battle-dialog--victory { height: 574px; }
+.battle-dialog--defeat { height: 398px; }
+
+.battle-dialog--pause > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogPause.png"); }
+.battle-dialog--victory > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogVictory.png"); }
+.battle-dialog--defeat > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogDefeat.png"); }
+
+.battle-stars {
+    height: 150px;
+    margin-bottom: 26px;
     flex-direction: row;
-    align-items: center;
     justify-content: center;
 }
 
-.battle-button {
-    min-width: 230px;
-    margin: 0 8px;
+.battle-star {
+    width: 120px;
+    height: 120px;
+    margin: 30px 4px 0 4px;
 }
 
-/* ---- Town gold earned in the battle; EndGameMenu shows it when there is any ---- */
-.battle-rewards {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    height: 72px;
-    margin-bottom: 20px;
-}
+.battle-star--mid { margin-top: 0; }
 
 .battle-reward {
+    height: 80px;
+    margin-bottom: 30px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    transition-property: opacity;
-    transition-duration: 0.2s;
-}
-
-.battle-reward__icon {
-    width: 60px;
-    height: 60px;
-    margin-right: 12px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03");
-    -unity-background-scale-mode: scale-to-fit;
 }
 
 .battle-reward__value {
-    margin: 0;
-    padding: 0;
-    color: rgb(243, 218, 91);
-    font-size: 56px;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
+    font-size: 80px;
+    color: rgb(242, 207, 85);
 }
 
-/* ---- Tower menu: a small dark tray at the build spot ---- */
-.tower-card {
-    padding: 14px 20px 18px 20px;
-    align-items: center;
-    justify-content: center;
+.battle-reward__icon {
+    width: 76px;
+    height: 76px;
+    margin-left: 12px;
 }
-
-.tower-card__nine {
-    --nine-scale: 0.5;
-}
-
-.tower-card__row {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Icon_09.png: the pack's red cross. */
-.tower-card__close,
-.tower-card__close:hover,
-.tower-card__close:active,
-.tower-card__close:focus {
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
-}
-
-.tower-card__close {
-    position: absolute;
-    right: -22px;
-    top: -22px;
-    width: 52px;
-    height: 52px;
-    margin: 0;
-    padding: 0;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_09.png?fileID=2800000&guid=a90ab0d79a24370459b8936305e6c969&type=3#Icon_09");
-    -unity-background-scale-mode: scale-to-fit;
-    transition-property: scale;
-    transition-duration: 0.1s;
-    transition-timing-function: ease-out-cubic;
-}
-
-.tower-card__close:hover:enabled {
-    scale: 1.1 1.1;
-}
-
-.tower-card__close:active:enabled {
-    scale: 0.94 0.94;
-}
-
-/* A choice: the pack's small square button (128x128 sprite, the button itself is ~90px) and a name under it. */
-.tower-choice,
-.tower-choice:hover,
-.tower-choice:active,
-.tower-choice:focus {
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
-}
-
-.tower-choice {
-    width: 128px;
-    height: 128px;
-    margin: 0 -10px 18px -10px;
-    padding: 0 0 12px 0;
-    align-items: center;
-    justify-content: center;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueSquareButton_Regular.png?fileID=2800000&guid=871a9f4c546698d4590b6a3b1a93e53e&type=3#SmallBlueSquareButton_Regular");
-    -unity-background-scale-mode: stretch-to-fill;
-    transition-property: scale, opacity;
-    transition-duration: 0.1s;
-    transition-timing-function: ease-out-cubic;
-}
-
-.tower-choice:hover:enabled {
-    scale: 1.05 1.05;
-}
-
-.tower-choice:active:enabled {
-    scale: 1 1;
-    padding-bottom: 4px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueSquareButton_Pressed.png?fileID=2800000&guid=840d8d496a3658a40b7c36792ca90bd8&type=3#SmallBlueSquareButton_Pressed");
-}
-
-.tower-choice__icon {
-    width: 62px;
-    height: 62px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.tower-choice__name {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -14px;
-    height: 24px;
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 24px;
-    white-space: nowrap;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1px;
-}
-
-/* Not unlocked yet: the choice stays in the tray, dimmed and under a lock (ResearchLock.png, 19x22). */
-.tower-choice:disabled {
-    opacity: 1;
-}
-
-.tower-choice--locked {
-    -unity-background-image-tint-color: rgb(140, 144, 160);
-}
-
-.tower-choice--locked > .tower-choice__icon {
-    opacity: 0.35;
-}
-
-.tower-choice--locked > .tower-choice__name {
-    opacity: 0.6;
-}
-
-.tower-choice__lock {
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 44%;
-    width: 38px;
-    height: 44px;
-    translate: -50% -50%;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
-    -unity-background-scale-mode: stretch-to-fill;
-}
-
-.tower-choice--locked > .tower-choice__lock {
-    display: flex;
-}
-
-.tower-icon-archer { background-image: url("project://database/Assets/Sources/My/Towers/ArcherTower/ArcherTowerLvl1.png?fileID=2800000&guid=27a9b08c06b9d0345965c2029f6c961c&type=3#ArcherTowerLvl1"); }
-.tower-icon-ice { background-image: url("project://database/Assets/Sources/My/Towers/IceTower/IceTowerLvl1.png?fileID=2800000&guid=5fdd65c9ff91f634d88404bbebc2a074&type=3#IceTowerLvl1"); }
-.tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }

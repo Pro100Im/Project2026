@@ -27,22 +27,27 @@ namespace Code.Meta.Features.Town
 
     /// <summary>
     /// Research tree view, built like the world map: a pannable content with a parchment backdrop,
-    /// dashed roads, round node buttons and the cloud veil over what is not reachable yet.
+    /// solid roads, node buttons shaped by kind and the cloud veil over what is not reachable yet.
     /// Draws what TownResearchMenuRenderSystem tells it and sends requests to the input context.
     /// </summary>
     public class TownResearchMenu : MonoBehaviour
     {
-        private const float NodeSize = 72f;
-        private const float CenterSize = 72f;
+        // The node box; the frame of each kind is centred in it by USS.
+        private const float NodeSize = 112f;
+        private const float CenterSize = 112f;
 
         // Free space around the outermost nodes, so the tree can be panned and the clouds have room.
         private const float ContentMargin = 420f;
-        private const float RoadBend = 0.12f;
+        private const float RoadBend = 0f;
 
         private const string OwnedClass = "research-node--owned";
         private const string AvailableClass = "research-node--available";
         private const string LockedClass = "research-node--locked";
         private const string UnaffordableClass = "research-node--unaffordable";
+        private const string SelectedClass = "research-node--selected";
+
+        private static readonly Color RoadOwned = new Color32(0xe3, 0xb8, 0x3c, 0xff);
+        private static readonly Color RoadAhead = new Color32(0x3b, 0x45, 0x58, 0xff);
 
         // Frame per kind of research: circle, diamond, shield, polygon (indexed by ResearchNodeKind).
         private static readonly string[] KindClasses =
@@ -68,6 +73,8 @@ namespace Code.Meta.Features.Town
         private Button _closeButton;
         private VisualElement _detail;
         private Image _detailIcon;
+        private VisualElement _detailFrame;
+        private int _detailKind = -1;
         private Label _detailTitle;
         private Label _detailDescription;
         private Label _detailPrice;
@@ -76,6 +83,8 @@ namespace Code.Meta.Features.Town
         private Label _detailBuyLabel;
 
         private ResearchId _selectedId;
+        private string _detailTitleSource;
+        private string _detailDescriptionSource;
 
         private readonly Dictionary<ResearchId, NodeView> _nodes = new(32);
         private readonly List<ResearchLink> _links = new(32);
@@ -105,6 +114,7 @@ namespace Code.Meta.Features.Town
             _closeButton = _townScreen.GetButton("TownResearchCloseButton");
             _detail = _townScreen.GetVisualElement("TownResearchDetail");
             _detailIcon = _townScreen.GetImage("TownResearchDetailIcon");
+            _detailFrame = _townScreen.GetVisualElement("TownResearchDetailFrame");
             _detailTitle = _townScreen.GetLabel("TownResearchDetailTitle");
             _detailDescription = _townScreen.GetLabel("TownResearchDetailDescription");
             _detailPrice = _townScreen.GetLabel("TownResearchDetailPrice");
@@ -174,7 +184,7 @@ namespace Code.Meta.Features.Town
             node.Title = title;
             node.Description = description;
             if (node.Cost != cost || string.IsNullOrEmpty(node.Price.text))
-                node.Price.text = cost.ToString();
+                node.Price.text = NumberStrings.Get(cost);
 
             SetKind(node, kind);
             node.Cost = cost;
@@ -230,14 +240,18 @@ namespace Code.Meta.Features.Town
             backdrop.SetSprite(null);
             _content.Add(backdrop);
 
-            _roads = new LevelMapRoads { Bend = RoadBend, LineWidth = 5f };
+            _roads = new LevelMapRoads { Bend = RoadBend, Solid = true, Passed = RoadOwned, Ahead = RoadAhead };
             _content.Add(_roads);
 
             _center = new VisualElement { pickingMode = PickingMode.Ignore };
             _center.AddToClassList("research-center");
+            var centerChrome = new VisualElement { pickingMode = PickingMode.Ignore };
+            centerChrome.AddToClassList("chrome");
+            centerChrome.AddToClassList("research-center__chrome");
+            _center.Add(centerChrome);
             var centerIcon = new VisualElement { pickingMode = PickingMode.Ignore };
             centerIcon.AddToClassList("research-center__icon");
-            centerIcon.AddToClassList("menu-icon-house");
+            centerIcon.AddToClassList("res-knowledge");
             _center.Add(centerIcon);
             _content.Add(_center);
 
@@ -260,6 +274,7 @@ namespace Code.Meta.Features.Town
                 return existing;
 
             var button = new Button { pickingMode = PickingMode.Position };
+            button.AddToClassList("plain-btn");
             button.AddToClassList("research-node");
 
             // Shown by USS behind a node that can be bought.
@@ -277,9 +292,14 @@ namespace Code.Meta.Features.Town
             button.Add(icon);
 
             // Shown by USS on owned nodes only.
-            var star = new LevelMapStar();
-            star.AddToClassList("research-node__star");
-            button.Add(star);
+            var check = new VisualElement { pickingMode = PickingMode.Ignore };
+            check.AddToClassList("research-node__check");
+            button.Add(check);
+
+            // Shown by USS around the node whose card is open.
+            var selection = new VisualElement { pickingMode = PickingMode.Ignore };
+            selection.AddToClassList("research-node__sel");
+            button.Add(selection);
 
             // Shown by USS while the node can be bought (or is too expensive).
             var plate = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -292,6 +312,7 @@ namespace Code.Meta.Features.Town
             plate.Add(priceIcon);
 
             var price = new Label { pickingMode = PickingMode.Ignore };
+            price.AddToClassList("commonText");
             price.AddToClassList("research-node__price-value");
             plate.Add(price);
 
@@ -551,7 +572,11 @@ namespace Code.Meta.Features.Town
             if (!_nodes.TryGetValue(id, out var node) || node.Veiled)
                 return;
 
+            if (_nodes.TryGetValue(_selectedId, out var previous))
+                previous.Button.RemoveFromClassList(SelectedClass);
+
             _selectedId = id;
+            node.Button.AddToClassList(SelectedClass);
             ShowDetail(node);
         }
 
@@ -562,14 +587,36 @@ namespace Code.Meta.Features.Town
 
             var owned = node.State == ResearchNodeState.Owned;
 
-            _detailTitle.text = node.Title;
-            _detailDescription.text = node.Description;
+            // SetNode repeats for the open card on every render pass: only new texts are converted.
+            if (!ReferenceEquals(_detailTitleSource, node.Title))
+            {
+                _detailTitleSource = node.Title;
+                _detailTitle.text = node.Title?.ToUpperInvariant();
+            }
+
+            if (!ReferenceEquals(_detailDescriptionSource, node.Description))
+            {
+                _detailDescriptionSource = node.Description;
+                _detailDescription.text = node.Description?.ToUpperInvariant();
+            }
+
+            if (_detailFrame != null && _detailKind != node.KindIndex)
+            {
+                if (_detailKind >= 0)
+                    _detailFrame.RemoveFromClassList(KindClasses[_detailKind]);
+
+                if (node.KindIndex >= 0)
+                    _detailFrame.AddToClassList(KindClasses[node.KindIndex]);
+
+                _detailKind = node.KindIndex;
+            }
+
             _detailIcon.sprite = node.Icon.sprite;
             _detailIcon.style.display = node.Icon.sprite == null ? DisplayStyle.None : DisplayStyle.Flex;
-            _detailPrice.text = owned ? "Owned" : node.Cost.ToString();
+            _detailPrice.text = owned ? "OWNED" : NumberStrings.Get(node.Cost);
 
             if (_detailBuyLabel != null)
-                _detailBuyLabel.text = owned ? "Owned" : "Buy";
+                _detailBuyLabel.text = owned ? "OWNED" : "BUY";
 
             _detailBuy.SetEnabled(node.State == ResearchNodeState.Available);
             _detail.style.display = DisplayStyle.Flex;
@@ -578,6 +625,9 @@ namespace Code.Meta.Features.Town
 
         private void HideDetail()
         {
+            if (_nodes.TryGetValue(_selectedId, out var selected))
+                selected.Button.RemoveFromClassList(SelectedClass);
+
             _selectedId = ResearchId.None;
 
             if (_detail != null)

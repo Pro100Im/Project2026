@@ -1,68 +1,270 @@
-.button {
-    translate: 0 -5%;
-    width: 500px;
-    height: 150px;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    opacity: 1;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable_Slots.png?fileID=2800000&guid=922213a7128e89d4a9e89e3f1c689ae9&type=3#WoodTable_Slots");
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    background-color: rgba(255, 255, 255, 0);
-    -unity-background-scale-mode: stretch-to-fill;
-    border-top-width: 0;
-    border-right-width: 0;
-    border-bottom-width: 0;
-    border-left-width: 0;
-    transition-property: scale, -unity-background-image-tint-color;
-    transition-duration: 0.12s;
-    transition-timing-function: ease-out-cubic;
-}
+/* Shared by every screen of the paper UI.
+   Palette: ink rgb(28, 35, 56), cream rgb(244, 236, 210), button text rgb(255, 251, 232),
+   gold rgb(242, 207, 85), paper ink rgb(58, 44, 34). */
 
-.button:hover:enabled {
-    scale: 1.04 1.04;
-    -unity-background-image-tint-color: rgb(255, 236, 210);
-}
-
-.button:active:enabled {
-    scale: 0.97 0.97;
-    -unity-background-image-tint-color: rgb(190, 160, 130);
-}
-
-.button:disabled {
-    -unity-background-image-tint-color: rgb(140, 140, 140);
-    opacity: 0.55;
-}
-
-.commonText {
-    color: rgb(82, 24, 7);
-    font-size: 40px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(214, 183, 152);
-    -unity-text-outline-width: 1.5px;
-    -unity-font-style: normal;
-    text-overflow: clip;
-}
-
-.margin {
-    margin-top: 20px;
-    margin-right: 20px;
-    margin-bottom: 20px;
-    margin-left: 20px;
-}
-
-.titleText {
-    color: rgb(82, 24, 7);
-    font-size: 113px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(214, 183, 152);
-    -unity-text-outline-width: 2px;
-}
-
+/* UIService.Show/Hide toggle .hide; .menu-fade gives the element the opacity transition they wait for. */
 .hide {
     opacity: 0;
     visibility: visible;
 }
+
+.menu-fade {
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+/* Display text: cream with an ink outline, for text over the world or over dark chrome. */
+.commonText {
+    margin: 0;
+    padding: 0;
+    color: rgb(244, 236, 210);
+    font-size: 40px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-font-style: normal;
+    -unity-text-outline-color: rgb(28, 35, 56);
+    -unity-text-outline-width: 2px;
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Text written on paper: dark ink, no outline. */
+.paperText {
+    margin: 0;
+    padding: 0;
+    color: rgb(58, 44, 34);
+    font-size: 40px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    -unity-font-style: normal;
+}
+
+/* Baked chrome (Tools/UiBake) has a 32px transparent margin around the shape for shadows and glows.
+   Put the sprite on a .chrome child so that margin stays outside the element's layout box. */
+.chrome {
+    position: absolute;
+    left: -32px;
+    top: -32px;
+    right: -32px;
+    bottom: -32px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* A Button that draws itself: no theme background, border or spacing. */
+.plain-btn,
+.plain-btn:hover,
+.plain-btn:active,
+.plain-btn:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.plain-btn {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+/* Button: a painted plate seated in a dark socket (baked at 400x116).
+   Hover lights the socket rim, pressing sinks the plate, so the label goes down with it. */
+.paper-btn,
+.paper-btn:hover,
+.paper-btn:active,
+.paper-btn:focus {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.paper-btn {
+    width: 400px;
+    height: 116px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 0 20px 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.paper-btn__label {
+    font-size: 50px;
+    color: rgb(255, 251, 232);
+}
+
+.paper-btn:active .paper-btn__label {
+    translate: 0 13px;
+}
+
+.paper-btn--blue > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBlue.png"); }
+.paper-btn--blue:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBlueHover.png"); }
+.paper-btn--blue:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBluePressed.png"); }
+
+.paper-btn--gold > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGold.png"); }
+.paper-btn--gold:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGoldHover.png"); }
+.paper-btn--gold:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGoldPressed.png"); }
+
+.paper-btn--bronze > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBronze.png"); }
+.paper-btn--bronze:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBronzeHover.png"); }
+.paper-btn--bronze:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnBronzePressed.png"); }
+
+.paper-btn--gray > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGray.png"); }
+.paper-btn--gray:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGrayHover.png"); }
+.paper-btn--gray:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnGrayPressed.png"); }
+
+/* Medium button, 280 wide (baked at 280x116): three of them fit a dialog. */
+.paper-btn--m {
+    width: 280px;
+    margin: 0 8px;
+}
+
+.paper-btn--m.paper-btn--blue > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMBlue.png"); }
+.paper-btn--m.paper-btn--blue:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMBlueHover.png"); }
+.paper-btn--m.paper-btn--blue:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMBluePressed.png"); }
+
+.paper-btn--m.paper-btn--gold > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGold.png"); }
+.paper-btn--m.paper-btn--gold:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGoldHover.png"); }
+.paper-btn--m.paper-btn--gold:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGoldPressed.png"); }
+
+.paper-btn--m.paper-btn--gray > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGray.png"); }
+.paper-btn--m.paper-btn--gray:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGrayHover.png"); }
+.paper-btn--m.paper-btn--gray:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMGrayPressed.png"); }
+
+.paper-btn--m.paper-btn--red > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMRed.png"); }
+.paper-btn--m.paper-btn--red:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMRedHover.png"); }
+.paper-btn--m.paper-btn--red:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMRedPressed.png"); }
+
+/* Large button with an icon, 384x120 (baked at that size): the town's three actions. */
+.paper-btn--l {
+    width: 384px;
+    height: 120px;
+    flex-direction: row;
+}
+
+.paper-btn--l > .paper-btn__label { font-size: 52px; }
+
+.paper-btn__icon {
+    width: 58px;
+    height: 58px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.paper-btn:active .paper-btn__icon {
+    translate: 0 13px;
+}
+
+.paper-btn--l.paper-btn--purple > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLPurple.png"); }
+.paper-btn--l.paper-btn--purple:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLPurpleHover.png"); }
+.paper-btn--l.paper-btn--purple:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLPurplePressed.png"); }
+
+.paper-btn--l.paper-btn--green > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGreen.png"); }
+.paper-btn--l.paper-btn--green:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGreenHover.png"); }
+.paper-btn--l.paper-btn--green:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGreenPressed.png"); }
+
+.paper-btn--l.paper-btn--blue > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBlue.png"); }
+.paper-btn--l.paper-btn--blue:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBlueHover.png"); }
+.paper-btn--l.paper-btn--blue:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBluePressed.png"); }
+
+/* Small button, 220x90 (baked at that size). Disabled: the plate is grey and sunk. */
+.paper-btn--s {
+    width: 220px;
+    height: 90px;
+    padding-bottom: 17px;
+}
+
+.paper-btn--s > .paper-btn__label { font-size: 38px; }
+.paper-btn--s:active > .paper-btn__label { translate: 0 10px; }
+.paper-btn--s:disabled { opacity: 1; }
+.paper-btn--s:disabled > .paper-btn__label { color: rgb(144, 151, 163); translate: 0 6px; }
+
+.paper-btn--s.paper-btn--green > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnSGreen.png"); }
+.paper-btn--s.paper-btn--green:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnSGreenHover.png"); }
+.paper-btn--s.paper-btn--green:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnSGreenPressed.png"); }
+.paper-btn--s.paper-btn--green:disabled > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnSGreenOff.png"); }
+
+/* Dialog: a sheet 1000 wide with a title tab on its top edge and a row of buttons at the bottom.
+   The sheet is baked per height, so the user sets the height and the sheet sprite on its .chrome. */
+.paper-dialog {
+    width: 1000px;
+    flex-shrink: 0;
+    padding: 98px 62px 74px 62px;
+}
+
+.paper-dialog__tab {
+    position: absolute;
+    left: 290px;
+    top: -54px;
+    width: 420px;
+    height: 104px;
+    padding-bottom: 14px;
+    align-items: center;
+    justify-content: center;
+}
+
+.paper-dialog__tab--paper > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/TabPaper.png"); }
+.paper-dialog__tab--yellow > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/TabYellow.png"); }
+.paper-dialog__tab--red > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/TabRed.png"); }
+
+.paper-dialog__title {
+    font-size: 62px;
+}
+
+.paper-dialog__buttons {
+    height: 116px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Round red close button on the top right corner of a dialog. */
+.paper-dialog__close {
+    position: absolute;
+    right: -22px;
+    top: -22px;
+    width: 76px;
+    height: 76px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 8px;
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+.paper-dialog__close:hover { scale: 1.08 1.08; }
+.paper-dialog__close:active { scale: 0.94 0.94; }
+.paper-dialog__close > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RoundRed76.png"); }
+
+.paper-close__cross {
+    width: 34px;
+    height: 34px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Cross.png");
+}
+
+/* Crest: shield, two flags and a scroll with the game name. --big 1100x520 (intro), --small 600x300 (menu). */
+.crest {
+    flex-shrink: 0;
+}
+
+.crest--big {
+    width: 1100px;
+    height: 520px;
+}
+
+.crest--small {
+    width: 600px;
+    height: 300px;
+}
+
+.crest--big > .crest__chrome { background-image: url("/Assets/Sources/My/UI/Paper/Crest.png"); }
+.crest--small > .crest__chrome { background-image: url("/Assets/Sources/My/UI/Paper/CrestSmall.png"); }
+
+.crest__title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 37%;
+    height: 21%;
+}
+
+.crest--big > .crest__title { font-size: 80px; }
+.crest--small > .crest__title { font-size: 46px; }

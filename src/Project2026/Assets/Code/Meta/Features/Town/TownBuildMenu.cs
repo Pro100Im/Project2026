@@ -124,7 +124,7 @@ namespace Code.Meta.Features.Town
 
             // Icon, title and cost come from the config and never change.
             root.Q<Image>("Icon").sprite = data.Icon;
-            root.Q<Label>("Title").text = data.Title;
+            root.Q<Label>("Title").text = data.Title.ToUpperInvariant();
             slot.HasCost = FillCost(slot.CostRow, data.Cost);
 
             slot.Button.clickable.clicked += () => BuildRequest(type);
@@ -162,7 +162,7 @@ namespace Code.Meta.Features.Town
             icon.AddToClassList("build-card__cost-icon");
             icon.AddToClassList(iconClass);
 
-            var value = new Label(amount.ToString()) { pickingMode = PickingMode.Ignore };
+            var value = new Label(NumberStrings.Get(amount)) { pickingMode = PickingMode.Ignore };
             value.AddToClassList("commonText");
             value.AddToClassList("build-card__cost-value");
 
@@ -173,10 +173,10 @@ namespace Code.Meta.Features.Town
         private static string GetStateText(TownBuildSlotState state) =>
             state switch
             {
-                TownBuildSlotState.Built => "Built",
-                TownBuildSlotState.Available => "Build",
-                TownBuildSlotState.Unaffordable => "Build",
-                _ => "Locked"
+                TownBuildSlotState.Built => "BUILT",
+                TownBuildSlotState.Available => "BUILD",
+                TownBuildSlotState.Unaffordable => "BUILD",
+                _ => "LOCKED"
             };
 
         private void BuildRequest(BuildingType type)

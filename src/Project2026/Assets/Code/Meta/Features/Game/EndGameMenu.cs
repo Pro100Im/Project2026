@@ -1,7 +1,9 @@
 using Code.Game.Common.Cameras;
 using Code.Game.Common.UI;
 using Code.Game.Common.UI.Transition;
+using Code.Game.StaticData.Configs;
 using Code.Infrastructure.Loading;
+using Code.Meta.UI.MainMenu;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -30,6 +32,9 @@ namespace Code.Meta.Features.Game
         private VisualElement _victoryGoldReward;
         private Label _victoryGoldRewardValue;
 
+        // Built once; OpenVictory only fills or empties them.
+        private readonly LevelMapStar[] _victoryStars = new LevelMapStar[LevelConfig.MaxStars];
+
         private Button _gameOverRestartButton;
         private Button _gameOverTownButton;
         private Button _gameOverExitButton;
@@ -57,6 +62,8 @@ namespace Code.Meta.Features.Game
             _gameOverGoldRewardValue = _gameOverMenu.Q<Label>("GoldRewardValue");
             _victoryGoldReward = _victoryMenu.Q<VisualElement>("GoldReward");
             _victoryGoldRewardValue = _victoryMenu.Q<Label>("GoldRewardValue");
+
+            BuildStars(_victoryMenu.Q<VisualElement>("VictoryStars"));
 
             _gameOverRestartButton = _gameOverMenu.Q<Button>("RestartButton");
             _gameOverTownButton = _gameOverMenu.Q<Button>("TownButton");
@@ -138,8 +145,42 @@ namespace Code.Meta.Features.Game
         public void OpenVictory()
         {
             BindRewards(_victoryGoldReward, _victoryGoldRewardValue);
+            BindStars();
             _uIService.Hide(_gameOverMenu).AsAsyncUnitUniTask();
             _uIService.Show(_victoryMenu).AsAsyncUnitUniTask();
+        }
+
+        private void BuildStars(VisualElement row)
+        {
+            if (row == null)
+                return;
+
+            for (var i = 0; i < _victoryStars.Length; i++)
+            {
+                var star = new LevelMapStar();
+                star.AddToClassList("battle-star");
+
+                if (i == _victoryStars.Length / 2)
+                    star.AddToClassList("battle-star--mid");
+
+                _victoryStars[i] = star;
+                row.Add(star);
+            }
+        }
+
+        // LevelStarsSystem rates the run on victory and leaves the result on the session.
+        private void BindStars()
+        {
+            var stars = 0;
+            var session = Contexts.sharedInstance.game
+                .GetGroup(GameMatcher.GameSession)
+                .GetSingleEntity();
+
+            if (session != null && session.hasLevelStars)
+                stars = session.levelStars.Value;
+
+            for (var i = 0; i < _victoryStars.Length; i++)
+                _victoryStars[i]?.SetFilled(i < stars);
         }
 
         private void BindRewards(VisualElement goldReward, Label goldRewardValue)
@@ -153,7 +194,7 @@ namespace Code.Meta.Features.Game
                 gold = session.battleTownGold.Value;
 
             if (goldRewardValue != null)
-                goldRewardValue.text = gold.ToString();
+                goldRewardValue.text = NumberStrings.Get(gold);
 
             if (goldReward == null)
                 return;

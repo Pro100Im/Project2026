@@ -1,24 +1,31 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownChrome.uss?fileID=7433441132597879392&amp;guid=f3d65b45d3f907d4c9f2c1075b401c96&amp;type=3#TownChrome"/>
     <ui:VisualElement name="ExchequerScore" picking-mode="Ignore" class="town-resources">
-        <ui:VisualElement name="WoodScore" picking-mode="Ignore" class="town-resource">
-            <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-wood"/>
-            <ui:Label text="0" name="WoodScoreValue" picking-mode="Ignore" class="town-resource__value res-wood-text"/>
+        <ui:VisualElement name="WoodScore" picking-mode="Ignore" class="town-pill">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="town-pill__icon res-wood"/>
+            <ui:Label text="0" name="WoodScoreValue" picking-mode="Ignore" class="commonText town-pill__value res-wood-text"/>
         </ui:VisualElement>
-        <ui:VisualElement name="StoneScore" picking-mode="Ignore" class="town-resource">
-            <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-stone"/>
-            <ui:Label text="0" name="StoneScoreValue" picking-mode="Ignore" class="town-resource__value res-stone-text"/>
+        <ui:VisualElement name="StoneScore" picking-mode="Ignore" class="town-pill">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="town-pill__icon res-stone"/>
+            <ui:Label text="0" name="StoneScoreValue" picking-mode="Ignore" class="commonText town-pill__value res-stone-text"/>
         </ui:VisualElement>
-        <ui:VisualElement name="DymondScore" picking-mode="Ignore" class="town-resource">
-            <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-crystal"/>
-            <ui:Label text="0" name="DymondScoreValue" picking-mode="Ignore" class="town-resource__value res-crystal-text"/>
+        <ui:VisualElement name="DymondScore" picking-mode="Ignore" class="town-pill">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="town-pill__icon res-crystal"/>
+            <ui:Label text="0" name="DymondScoreValue" picking-mode="Ignore" class="commonText town-pill__value res-crystal-text"/>
         </ui:VisualElement>
-        <ui:VisualElement name="KnowledgeScore" picking-mode="Ignore" class="town-resource">
-            <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-knowledge"/>
-            <ui:Label text="0" name="KnowledgeScoreValue" picking-mode="Ignore" class="town-resource__value res-knowledge-text"/>
+        <ui:VisualElement name="KnowledgeScore" picking-mode="Ignore" class="town-pill">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="town-pill__icon res-knowledge"/>
+            <ui:Label text="0" name="KnowledgeScoreValue" picking-mode="Ignore" class="commonText town-pill__value res-knowledge-text"/>
         </ui:VisualElement>
-        <ui:VisualElement name="GoldScore" picking-mode="Ignore" class="town-resource">
-            <ui:VisualElement picking-mode="Ignore" class="town-resource__icon res-gold"/>
-            <ui:Label text="0" name="GoldScoreValue" picking-mode="Ignore" class="town-resource__value res-gold-text"/>
+        <ui:VisualElement name="GoldScore" picking-mode="Ignore" class="town-pill">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="town-pill__icon res-gold"/>
+            <ui:Label text="0" name="GoldScoreValue" picking-mode="Ignore" class="commonText town-pill__value res-gold-text"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

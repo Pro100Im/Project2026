@@ -37,6 +37,11 @@ namespace Code.Meta.Features.Game
         private Image _towerUpgradeIcon1;
         private Image _towerUpgradeIcon2;
 
+        private VisualElement _towerUpgradePrice1;
+        private VisualElement _towerUpgradePrice2;
+        private Label _towerUpgradePriceValue1;
+        private Label _towerUpgradePriceValue2;
+
         private GameEntity _currentTowerEntity;
         private bool _upgradeLocked;
 
@@ -65,6 +70,11 @@ namespace Code.Meta.Features.Game
 
             _towerUpgradeIcon1 = _gameScreen.GetImage("UpgradeIcon1");
             _towerUpgradeIcon2 = _gameScreen.GetImage("UpgradeIcon2");
+
+            _towerUpgradePrice1 = _gameScreen.GetVisualElement("UpgradePrice1");
+            _towerUpgradePrice2 = _gameScreen.GetVisualElement("UpgradePrice2");
+            _towerUpgradePriceValue1 = _gameScreen.GetLabel("UpgradePrice1Value");
+            _towerUpgradePriceValue2 = _gameScreen.GetLabel("UpgradePrice2Value");
 
             _towerUpgrade1Button.clickable.clicked += UpgradeTower1;
             _towerUpgrade2Button.clickable.clicked += UpgradeTower2;
@@ -178,6 +188,9 @@ namespace Code.Meta.Features.Game
         {
             _currentTowerEntity = entity;
 
+            SetUpgradePrice(entity, 0, _towerUpgradePrice1, _towerUpgradePriceValue1);
+            SetUpgradePrice(entity, 1, _towerUpgradePrice2, _towerUpgradePriceValue2);
+
             if (entity.towerUpgrade.Value.Length > 1)
             {
                 _towerUpgradeIcon1.sprite = entity.towerUpgradeIcon.Value[0];
@@ -195,6 +208,19 @@ namespace Code.Meta.Features.Game
 
             _uIService.MoveToScreenToPos(screenPos, _gameScreen.GetRoot(), _towerUpgradeMenu);
             _uIService.Show(_towerUpgradeMenu).AsAsyncUnitUniTask();
+        }
+
+        private static void SetUpgradePrice(GameEntity tower, int index, VisualElement row, Label value)
+        {
+            if (row == null || value == null)
+                return;
+
+            var priced = tower.hasTowerUpgradePrice && index < tower.towerUpgradePrice.Value.Length;
+
+            row.style.visibility = priced ? Visibility.Visible : Visibility.Hidden;
+
+            if (priced)
+                value.text = NumberStrings.Get(tower.towerUpgradePrice.Value[index]);
         }
 
         public void CloseTowerUpgrades()

@@ -218,9 +218,10 @@ namespace Code.Meta.UI.MainMenu
             if (stars == null)
                 return;
 
+            // Before the value, after the pill's chrome: children are drawn in order.
             var icon = new LevelMapStar();
             icon.AddToClassList("level-map-hud__star");
-            stars.Insert(0, icon);
+            stars.Insert(_starsValue != null ? stars.IndexOf(_starsValue) : stars.childCount, icon);
         }
 
         // Backdrop and roads, then markers (further down the map drawn over the ones above), clouds on top.

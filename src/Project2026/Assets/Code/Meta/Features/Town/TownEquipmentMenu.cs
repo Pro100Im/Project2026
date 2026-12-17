@@ -10,11 +10,11 @@ using VContainer;
 
 namespace Code.Meta.Features.Town
 {
-    // Passive view: three unit slots, three magic slots and a picker drawer that slides out from under the panel.
+    // Passive view: three unit slots, three magic slots and a picker note that appears to the left of the panel.
     // Which slot is selected lives in ECS (TownEquipmentSelectedSlot); this class only renders it and sends requests.
     public class TownEquipmentMenu : MonoBehaviour
     {
-        private const string SlotClass = "equipment-slot";
+        private const string RowClass = "equipment-row";
         private const string UnitClass = "equipment-slot--unit";
         private const string MagicClass = "equipment-slot--magic";
         private const string EmptyClass = "equipment-slot--empty";
@@ -40,6 +40,7 @@ namespace Code.Meta.Features.Town
         private EquipmentSection _section;
         private int _selectedSlot = -1;
         private EquipmentSection _pickerSection;
+        private string _pickerTitleSource;
         private int _visibilityVersion;
 
         [Inject]
@@ -124,8 +125,11 @@ namespace Code.Meta.Features.Town
             if (_pickerList == null)
                 return;
 
-            if (_pickerTitle.text != title)
-                _pickerTitle.text = title;
+            if (!ReferenceEquals(_pickerTitleSource, title))
+            {
+                _pickerTitleSource = title;
+                _pickerTitle.text = title?.ToUpperInvariant();
+            }
 
             var count = choices.Count + 1;
             var sectionChanged = _pickerSection != section || _cells.Count == 0;
@@ -176,14 +180,20 @@ namespace Code.Meta.Features.Town
         private Slot CreateCell(int index)
         {
             var button = new Button();
-            button.AddToClassList(SlotClass);
+            button.AddToClassList("plain-btn");
+            button.AddToClassList(RowClass);
+
+            var chrome = new VisualElement { pickingMode = PickingMode.Ignore };
+            chrome.AddToClassList("chrome");
 
             var icon = new Image { name = "Icon", pickingMode = PickingMode.Ignore };
-            icon.AddToClassList("equipment-slot__icon");
+            icon.AddToClassList("equipment-row__icon");
 
             var title = new Label { name = "Title", pickingMode = PickingMode.Ignore };
-            title.AddToClassList("equipment-slot__title");
+            title.AddToClassList("paperText");
+            title.AddToClassList("equipment-row__title");
 
+            button.Add(chrome);
             button.Add(icon);
             button.Add(title);
             button.clickable.clicked += () => Pick(index);
@@ -292,7 +302,7 @@ namespace Code.Meta.Features.Town
                 _assigned = assigned;
 
                 _icon.sprite = sprite;
-                _title.text = text;
+                _title.text = text?.ToUpperInvariant();
                 Button.EnableInClassList(EmptyClass, !assigned);
             }
 

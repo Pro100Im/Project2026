@@ -1,331 +1,111 @@
-/* Shared look of the town screen: Tiny Swords 9-piece panels for the menus, painted HUD bars cut from the mockup. */
+/* Town screen: what every town document shares (icons, the scrim) and the town HUD.
+   Sizes are the mockup's, on the 1920x1080 reference; chrome is baked by Tools/UiBake at these sizes. */
 
-/* ---- 9-piece backgrounds (see NinePiecePanel.cs). Generated from the sheets' sprite ids. ---- */
-.nine--paper {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=-5362988147635624668&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=98452754876638009&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=3897734946540809218&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_2");
-    --nine-3: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=5788049718142669355&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_3");
-    --nine-4: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=-8582144049506258272&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_4");
-    --nine-5: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=1239301207029399486&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_5");
-    --nine-6: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=-3547821964201192611&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_6");
-    --nine-7: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=7162296141767044361&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_7");
-    --nine-8: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/RegularPaper.png?fileID=-8640408667980648964&guid=a0dd19651c1cbd4428bc194c7daa1c2d&type=3#RegularPaper_8");
-}
-
-.nine--dark {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-3662080559894829788&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-3528550575293366639&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-559158166968446499&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_2");
-    --nine-3: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-3425989083507711834&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_3");
-    --nine-4: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-7541358502943136439&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_4");
-    --nine-5: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-2500842349237177605&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_5");
-    --nine-6: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=4353327290290636131&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_6");
-    --nine-7: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-7738430037826034828&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_7");
-    --nine-8: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Papers/SpecialPaper.png?fileID=-4761550643975672150&guid=0cda3e4094f50df43a5d1bed04215979&type=3#SpecialPaper_8");
-}
-
-.nine--wood {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=1456634771012968291&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=-2984624457334693161&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=7553826016581799804&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_2");
-    --nine-3: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=-565612253562943241&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_3");
-    --nine-4: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=3108243940215872247&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_4");
-    --nine-5: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=3492093076585841537&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_5");
-    --nine-6: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=-2246418273884473086&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_6");
-    --nine-7: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=-5544660823759752318&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_7");
-    --nine-8: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Wood%20Table/WoodTable.png?fileID=3887476063807763688&guid=85eede4e62ffc744e90ac8a89aca0f5c&type=3#WoodTable_8");
-    --nine-scale: 0.5;
-}
-
-.nine--blue {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-1949353702184251499&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-8725503236033547036&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=6989699430646796906&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_2");
-    --nine-3: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=5119494457924714752&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_3");
-    --nine-4: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-4122424148886225823&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_4");
-    --nine-5: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=-1221525689955778191&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_5");
-    --nine-6: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=1078221391828244337&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_6");
-    --nine-7: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=4035496608011157673&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_7");
-    --nine-8: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigBlueButton_Regular.png?fileID=7517541412985448489&guid=9fe53f48b91123a4f8dc25f5f77f46c4&type=3#BigBlueButton_Regular_8");
-}
-
-.nine--red {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-2595442491627172692&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-1154290438257337675&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=7546687717628063387&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_2");
-    --nine-3: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=1399470472197620026&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_3");
-    --nine-4: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-643288847931846842&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_4");
-    --nine-5: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-8230944254047789737&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_5");
-    --nine-6: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-2564250544821480763&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_6");
-    --nine-7: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=2602757174432705238&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_7");
-    --nine-8: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/BigRedButton_Regular.png?fileID=-3441542177121162553&guid=fb41ef3404dbb154eac2d46ec8f9445e&type=3#BigRedButton_Regular_8");
-}
-
-.nine--ribbon-blue {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=-4892212827595964496&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_0");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=351974544103463365&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_1");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=-7536648891223242269&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_2");
-    --nine-scale: 0.8;
-}
-
-.nine--ribbon-red {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=1064086505449676317&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_3");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=-5222043051815097015&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_4");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=7388606491961418501&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_5");
-    --nine-scale: 0.8;
-}
-
-.nine--ribbon-yellow {
-    --nine-0: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=-5681883222114246646&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_6");
-    --nine-1: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=4548267888105415737&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_7");
-    --nine-2: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Ribbons/BigRibbons.png?fileID=-4724587223178234472&guid=aaca5dee9039b2f4d9da4b316e81ed26&type=3#BigRibbons_8");
-    --nine-scale: 0.8;
-}
-
-/* ---- Buttons ---- */
-.pixel-button {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    min-height: 98px;
-    margin: 0;
-    /* The bottom of the sprite is the button's lip, the face sits above it. */
-    padding: 0 26px 16px 26px;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    transition-property: scale, translate;
-    transition-duration: 0.1s;
-    transition-timing-function: ease-out-cubic;
-}
-
-.pixel-button:hover,
-.pixel-button:active,
-.pixel-button:focus,
-.pixel-button:disabled {
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.pixel-button:hover:enabled {
-    scale: 1.04 1.04;
-}
-
-.pixel-button:active:enabled {
-    scale: 1 1;
-    translate: 0 4px;
-}
-
-.pixel-button:active:enabled .nine__piece {
-    -unity-background-image-tint-color: rgb(205, 205, 215);
-}
-
-.pixel-button:disabled {
-    opacity: 1;
-}
-
-.pixel-button:disabled .nine__piece {
-    -unity-background-image-tint-color: rgb(150, 150, 150);
-}
-
-.pixel-button:disabled .pixel-button__label {
-    color: rgb(215, 215, 215);
-}
-
-.pixel-button__label {
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 34px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
-}
-
-/* ---- Ribbon title, sits on the top edge of a panel ---- */
-.panel-title-row {
+.town-root {
     position: absolute;
     left: 0;
+    top: 0;
     right: 0;
-    top: -40px;
-    align-items: center;
+    bottom: 0;
 }
 
-.ribbon-title {
-    height: 84px;
-    min-width: 340px;
-    padding: 0 96px 10px 96px;
-    align-items: center;
-    justify-content: center;
-}
-
-.ribbon-title__label {
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 40px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
-}
-
-/* ---- Resources: one compact painted bar in the top-right corner ---- */
-/* Art is cut from the town mockup (Assets/Sources/My/UI/Town). Bar image is 1040x137. */
-.town-resources {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    width: 638px;
-    height: 84px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
-    padding: 22px 28px 20px 28px;
-    background-image: url("/Assets/Sources/My/UI/Town/TownResourceBar.png");
-    -unity-background-scale-mode: stretch-to-fill;
-}
-
-.town-resource {
-    flex-direction: row;
-    align-items: center;
-    margin: 0;
-}
-
-.town-resource__icon {
-    width: 34px;
-    height: 34px;
-    margin-right: 5px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.town-resource__value {
-    min-width: 40px;
-    margin: 0;
-    padding: 0;
-    font-size: 30px;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(40, 22, 12);
-    -unity-text-outline-width: 1.5px;
-}
-
+/* Icons and the colour of each resource's number. */
 .res-wood { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_02.png?fileID=2800000&guid=4e30bae39ecc4c44f9fe6b924646dff6&type=3#Icon_02"); }
 .res-stone { background-image: url("project://database/Assets/Sources/My/Other/Misc/Rune%20Stone.png?fileID=2800000&guid=e6d5c417c1975dd4ab0783000ef7f95d&type=3#Rune Stone"); }
 .res-crystal { background-image: url("project://database/Assets/Sources/My/Other/Ore%20&%20Gem/Diamond.png?fileID=2800000&guid=33c9e896bd5e7e94cadec9bc8c1c3d59&type=3#Diamond"); }
 .res-knowledge { background-image: url("project://database/Assets/Sources/My/Other/Misc/Book%203.png?fileID=2800000&guid=9486262587cd2c743a5de378c0d39ebe&type=3#Book 3"); }
-.res-gold { background-image: url("project://database/Assets/Sources/My/Other/Misc/Golden%20Coin.png?fileID=2800000&guid=394899dbf2938874ca7d1025f7598406&type=3#Golden Coin"); }
+.res-gold { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03"); }
 
-.res-wood-text { color: rgb(226, 160, 122); }
+.res-wood-text { color: rgb(233, 169, 132); }
 .res-stone-text { color: rgb(222, 214, 202); }
 .res-crystal-text { color: rgb(158, 215, 255); }
-.res-knowledge-text { color: rgb(190, 160, 255); }
-.res-gold-text { color: rgb(243, 218, 91); }
+.res-knowledge-text { color: rgb(196, 168, 255); }
+.res-gold-text { color: rgb(242, 207, 85); }
 
-/* ---- Bottom actions: Research, Build, Equip on a painted bar ---- */
-/* Mockup pixels x1.3: bar 786x120, plates 201x77 / 230x87 / 200x77. */
-.town-actions {
+.town-icon-build { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_01.png?fileID=2800000&guid=3d7574687a3e0f74b80eaa957215e5f5&type=3#Icon_01"); }
+.town-icon-equip { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
+
+/* Top centre: resources. */
+.town-resources {
     position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 1022px;
-    height: 156px;
-    translate: -50% 0;
-    background-image: url("/Assets/Sources/My/UI/Town/TownActionBar.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    left: 0;
+    right: 0;
+    top: 22px;
+    flex-direction: row;
+    justify-content: center;
 }
 
-/* Same feel as .main-menu-plate (MainMenu.uss). */
-.town-plate,
-.town-plate:hover,
-.town-plate:active,
-.town-plate:focus {
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
-}
-
-.town-plate {
-    position: absolute;
+.town-pill {
+    width: 190px;
+    height: 78px;
+    margin: 0 6px;
+    padding: 0 22px 10px 19px;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
-    margin: 0;
-    /* The bottom of the art is the plate's lip, the face sits above it. */
-    padding: 0 0 8px 0;
-    -unity-background-scale-mode: stretch-to-fill;
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    transition-property: scale, -unity-background-image-tint-color;
-    transition-duration: 0.12s;
-    transition-timing-function: ease-out-cubic;
 }
 
-.town-plate:hover:enabled {
-    scale: 1.04 1.04;
-    -unity-background-image-tint-color: rgb(255, 236, 210);
-}
+.town-pill > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/PillRes.png"); }
 
-.town-plate:active:enabled {
-    scale: 0.97 0.97;
-    -unity-background-image-tint-color: rgb(190, 160, 130);
-}
-
-.town-plate:disabled {
-    -unity-background-image-tint-color: rgb(140, 140, 140);
-    opacity: 0.55;
-}
-
-.town-plate--research {
-    left: 74px;
-    top: 49px;
-    width: 261px;
-    height: 100px;
-    background-image: url("/Assets/Sources/My/UI/Town/TownButtonResearch.png");
-}
-
-.town-plate--build {
-    left: 361px;
-    top: 36px;
-    width: 299px;
-    height: 113px;
-    background-image: url("/Assets/Sources/My/UI/Town/TownButtonBuild.png");
-}
-
-.town-plate--equip {
-    left: 688px;
-    top: 49px;
-    width: 260px;
-    height: 100px;
-    background-image: url("/Assets/Sources/My/UI/Town/TownButtonEquip.png");
-}
-
-.town-plate__icon {
-    width: 44px;
-    height: 44px;
-    margin-right: 8px;
+.town-pill__icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.town-plate--build .town-plate__icon {
-    width: 52px;
-    height: 52px;
+.town-pill__value {
+    flex-grow: 1;
+    margin-left: 16px;
+    font-size: 42px;
 }
 
-.town-plate__label {
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 243, 214);
-    font-size: 30px;
-    white-space: nowrap;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(58, 28, 12);
-    -unity-text-outline-width: 1.5px;
+/* Top left: back to the level map. */
+.town-back {
+    position: absolute;
+    left: 22px;
+    top: 20px;
+    width: 104px;
+    height: 104px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12px;
+    transition-property: scale;
+    transition-duration: 0.08s;
 }
 
-.town-plate--build .town-plate__label {
-    font-size: 38px;
+.town-back:hover { scale: 1.06 1.06; }
+.town-back:active { scale: 0.96 0.96; }
+.town-back > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/SlotBlueBtn.png"); }
+
+.town-back__icon {
+    width: 56px;
+    height: 56px;
+    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_08.png?fileID=2800000&guid=eb11edec265f9eb42b9fee820381fede&type=3#Icon_08");
 }
 
-.town-icon-build { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/Terrain/Resources/Tools/Tool_01.png?fileID=2800000&guid=8f22800fe5b2fef4899b45d2a3e5b103&type=3#Tool_01"); }
-.town-icon-research { background-image: url("project://database/Assets/Sources/My/Other/Misc/Book%203.png?fileID=2800000&guid=9486262587cd2c743a5de378c0d39ebe&type=3#Book 3"); }
-.town-icon-equip { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
+/* Bottom centre: research, build, equip on a wooden tray. */
+.town-actions {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    translate: -50% 0;
+    width: 1240px;
+    height: 188px;
+    padding: 26px 30px 42px 30px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.town-actions > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/TrayActions.png"); }
+
+/* A town window: a scrim over the town and the window in the middle. */
+.town-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(8, 11, 24, 0.62);
+}

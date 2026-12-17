@@ -1,14 +1,22 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
-    <Style src="TownChrome.uss" />
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownChrome.uss?fileID=7433441132597879392&amp;guid=f3d65b45d3f907d4c9f2c1075b401c96&amp;type=3#TownChrome"/>
     <Style src="project://database/Assets/UI%20Toolkit/Town/TownBuildMenu.uss?fileID=7433441132597879392&amp;guid=717f716ece1640368b7d001a00317038&amp;type=3#TownBuildMenu"/>
-    <ui:VisualElement name="TownBuildMenu" picking-mode="Position" class="build-menu-overlay hide" style="display: none;">
-        <ui:VisualElement name="TownBuildPanel" picking-mode="Position" class="build-frame">
-            <ui:VisualElement name="TownBuildGrid" picking-mode="Ignore" class="build-frame__grid"/>
-            <ui:VisualElement picking-mode="Ignore" class="build-frame__title">
-                <ui:Label text="BUILD" name="TownBuildTitle" picking-mode="Ignore" class="build-frame__title-label"/>
+    <ui:VisualElement name="TownBuildMenu" picking-mode="Position" class="hide menu-fade town-overlay" style="display: none;">
+        <ui:VisualElement name="TownBuildPanel" picking-mode="Position" class="paper-dialog build-dialog">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <!-- TownBuildMenu adds one TownBuildSlot per building level; more than two rows scroll. -->
+            <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="build-scroll">
+                <ui:VisualElement name="TownBuildGrid" picking-mode="Ignore" class="build-grid"/>
+            </ui:ScrollView>
+            <ui:VisualElement picking-mode="Ignore" class="paper-dialog__tab paper-dialog__tab--paper">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:Label text="BUILD" name="TownBuildTitle" picking-mode="Ignore" class="paperText paper-dialog__title"/>
             </ui:VisualElement>
-            <ui:Button text="" name="TownBuildCloseButton" class="build-menu-close build-frame__close"/>
+            <ui:Button text="" name="TownBuildCloseButton" class="plain-btn paper-dialog__close">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="paper-close__cross"/>
+            </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>UI bake</title>
+</head>
+<body>
+<pre id="out"></pre>
+<script>
+/* Bakes the hand-drawn chrome of the "The Last Castle paper UI" mockup into PNG sprites.
+   The drawing functions below are copied from the mockup unchanged; bake.mjs feeds this page a manifest
+   in the URL hash and reads the PNGs (base64) back from #out. Run: node bake.mjs */
+const O='#1c2338', OL=O;
+const lockBody=`<path d="M20 30v-9a12 12 0 0124 0v9" fill="none" stroke="${O}" stroke-width="14"/><path d="M20 30v-9a12 12 0 0124 0v9" fill="none" stroke="#c3cbd8" stroke-width="5"/><rect x="10" y="28" width="44" height="31" rx="7" fill="#dba93a" stroke="${O}" stroke-width="5"/><path d="M16 34h30" stroke="#f8e29a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="45" r="5" fill="${O}"/>`;
+const starBody=on=>`<path d="M32 5l8.5 17.5 19 2.7-13.8 13.4 3.3 19L32 48.5 15 57.6l3.3-19L4.5 25.2l19-2.7z" fill="${on?'#e3b83c':'#3d4658'}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M30 15l-4 9" stroke="${on?'#f8e9a6':'#566074'}" stroke-width="4" stroke-linecap="round"/>`;
+const checkBody=`<path d="M12 34l14 14 26-30" fill="none" stroke="${O}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 34l14 14 26-30" fill="none" stroke="#9ada63" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+const crossBody=`<path d="M14 14L50 50M50 14L14 50" stroke="${O}" stroke-width="21" stroke-linecap="round"/><path d="M14 14L50 50M50 14L14 50" stroke="#fffbe8" stroke-width="9" stroke-linecap="round"/>`;
+
+/* ---------- hand-drawn chrome generator (from the mockup) ---------- */
+const PAL={
+ blue:{f:'#3d74b8',l:'#244a80',h:'#a3c8f2',d:'#2f5f9e',x:'#1a3560'},
+ red:{f:'#c9484a',l:'#7e2630',h:'#f6a091',d:'#a83a40',x:'#571a24'},
+ gold:{f:'#d2a53c',l:'#8a6420',h:'#f8e29a',d:'#b48a2e',x:'#5e4314'},
+ green:{f:'#5c9a45',l:'#35622c',h:'#b7df8b',d:'#4c8439',x:'#234420'},
+ purple:{f:'#7d5aa8',l:'#4a3170',h:'#c8abea',d:'#684a90',x:'#31204d'},
+ gray:{f:'#7b8794',l:'#48515e',h:'#c5ced8',d:'#68737f',x:'#30363f'},
+ bronze:{f:'#a0683f',l:'#633a22',h:'#e3ad7f',d:'#885733',x:'#432615'},
+ steel:{f:'#56617a',l:'#333c50',h:'#9dabc5',d:'#434d63',x:'#222938'},
+ off:{f:'#4b515c',l:'#2d323b',h:'#717885',d:'#40454f',x:'#1f232a'},
+};
+PAL.yellow=PAL.gold;
+let uid=0;
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rectPts(x,y,w,h,r,cbr){const p=[];r=Math.min(r,w/2,h/2);const A=(cx,cy,a0)=>{for(let k=0;k<=3;k++){const a=(a0+k*30)*Math.PI/180;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}};
+  A(x+r,y+r,180);A(x+w-r,y+r,270);if(cbr)p.push([x+w,y+h-cbr],[x+w-cbr,y+h]);else A(x+w-r,y+h-r,0);A(x+r,y+h-r,90);return p;}
+function wob(pts,R,j=1.2,step=42){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];o.push(a);const n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step);for(let k=1;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}
+  return o.map(([x,y])=>[x+(R()-.5)*2*j,y+(R()-.5)*2*j]);}
+const dP=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+const box=(R,x,y,w,h,o={})=>dP(wob(rectPts(x,y,w,h,o.r??10,o.cbr),R,o.j??1.2,o.step??42));
+function circ(R,cx,cy,r,j=1){const n=Math.max(12,Math.round(r/4)),p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*1.012+(R()-.5)*2*j;p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);}
+  const f=v=>v.toFixed(1),m=(a,b)=>f((a[0]+b[0])/2)+' '+f((a[1]+b[1])/2);let d='M'+m(p[n-1],p[0]);for(let i=0;i<n;i++)d+='Q'+f(p[i][0])+' '+f(p[i][1])+' '+m(p[i],p[(i+1)%n]);return d+'Z';}
+function hatch(R,x,y,w,h,col,n,op=.16,sw=5,len=26){if(n<1||w<10||h<6)return'';let d='';for(let i=0;i<n;i++){const l=len*(.5+R()),px=x+R()*Math.max(1,w-l),py=y+4+R()*Math.max(1,h-8);d+=`M${px.toFixed(0)} ${py.toFixed(0)}l${l.toFixed(0)} ${(-l*.1).toFixed(0)}`;}
+  return `<path d="${d}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}" fill="none"/>`;}
+const rivet=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${OL}" stroke-width="2.5"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.32}" fill="#fff" opacity=".65"/>`;
+const hi=(x1,x2,y,c,sw=4,op=.85)=>x2-x1<40?'':`<path d="M${x1} ${y}H${x2-28}M${x2-14} ${y}H${x2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`;
+const arc=(cx,cy,r,a0,a1,c,sw,op=1)=>{const q=a=>(cx+r*Math.cos(a*Math.PI/180)).toFixed(1)+' '+(cy+r*Math.sin(a*Math.PI/180)).toFixed(1);return `<path d="M${q(a0)}A${r} ${r} 0 0 1 ${q(a1)}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" fill="none" opacity="${op}"/>`;};
+const four=(c,w,h)=>c+`<g transform="translate(${w} 0) scale(-1 1)">${c}</g><g transform="translate(0 ${h}) scale(1 -1)">${c}</g><g transform="translate(${w} ${h}) scale(-1 -1)">${c}</g>`;
+const shadow=(R,w,h,r,dy=9)=>`<path d="${box(R,3,dy,w-6,h-2,{r})}" fill="rgba(5,8,16,.42)"/>`;
+/* plate: outlined slab with a face, a darker bottom lip and clipped inner detail */
+function plate(R,x,y,w,h,o){const lip=o.lip||0,sw=o.sw||6,id='c'+uid++,dO=o.pts?dP(wob(o.pts,R,o.j??1.2,o.step??42)):box(R,x,y,w,h,o),fy=y+h-lip,n=Math.round(w*(h-lip)/(o.den||5200));
+  let g=`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h-lip+6}" fill="${o.fill}"/>`;
+  if(o.hl)g+=hatch(R,x+4,y,w-8,h-lip,o.hl,n,o.hop||.16)+hatch(R,x+4,y,w-8,h-lip,o.hd||o.lipFill,n,o.hop||.16);
+  g+=o.inner||'';
+  if(lip)g+=`<path d="M${x-6} ${fy}L${(x+w*.3).toFixed(0)} ${(fy+(R()-.5)*2).toFixed(1)}L${(x+w*.7).toFixed(0)} ${(fy+(R()-.5)*2).toFixed(1)}L${x+w+6} ${fy}" stroke="${OL}" stroke-width="3" fill="none" opacity=".85"/>`;
+  return `<clipPath id="${id}"><path d="${dO}"/></clipPath><path d="${dO}" fill="${lip?o.lipFill:o.fill}"/><g clip-path="url(#${id})">${g}</g><path d="${dO}" fill="none" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"/>`;}
+
+function vine(R,x,y0,y1,dir){let d=`M${x} ${y0}`,lv='';const n=Math.max(2,Math.round((y1-y0)/46)),st=(y1-y0)/n;
+  for(let i=0;i<n;i++){const sx=(i%2?-1:1)*dir*13;d+=`q${sx} ${st/2} 0 ${st}`;const ly=y0+st*(i+.5),lx=x+sx*.55,rot=(i%2?200:-20)*dir+(R()-.5)*30;
+    lv+=`<path transform="translate(${lx.toFixed(0)} ${ly.toFixed(0)}) rotate(${rot.toFixed(0)})" d="M0 0q11 -11 24 -1q-12 11 -24 1Z" fill="${i%3?'#5fae45':'#7cc455'}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`;}
+  return `<path d="${d}" fill="none" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#4f9a3c" stroke-width="3.5" stroke-linecap="round"/>`+lv;}
+
+/* paper variant: every backing is a sheet of paper with a wobbly ink outline, no wood */
+const INK='#3a2c22';
+function dChain(R,w,h){return [w*.22,w*.78].map(x=>`<ellipse cx="${x}" cy="${h/2}" rx="6" ry="${h/2+6}" fill="none" stroke="${OL}" stroke-width="8"/><ellipse cx="${x}" cy="${h/2}" rx="6" ry="${h/2+6}" fill="none" stroke="#a9b4c6" stroke-width="3.5"/>`).join('');}
+
+function dParch(R,w,h,a){const dk=a.includes('dark'),c=dk?{f:'#8d8263',l:'#57503b',hl:'#a59977',hd:'#6f664c',b:'#6a6148',fl:'#a59977'}:{f:'#f0e5c5',l:'#a8956a',hl:'#fdf6de',hd:'#cdbb8e',b:'#c4b080',fl:'#fffaea'};
+  const lip=7,fh=h-lip,k=Math.min(28,h*.3);
+  let g=`<path d="${box(R,10,10,w-20,fh-20,{r:6,j:1.4,step:30})}" fill="none" stroke="${c.b}" stroke-width="3" opacity=".85"/>`;
+  if(h>180)g+=`<path d="M0 ${(fh*.53).toFixed(0)}L${w/2} ${(fh*.53+3).toFixed(0)}L${w} ${(fh*.53).toFixed(0)}" stroke="${c.hd}" stroke-width="3" opacity=".55" fill="none"/>`;
+  g+=`<path d="M${(w*.22).toFixed(0)} 0l4 12l-5 9M${w} ${(fh*.3).toFixed(0)}l-12 3l-7 -5M0 ${(fh*.72).toFixed(0)}l10 2l6 6" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity=".6"/>`;
+  let s=shadow(R,w,h,8,8)+plate(R,0,0,w,h,{fill:c.f,lipFill:c.l,lip,r:8,j:2.3,step:21,cbr:k,hl:c.hl,hd:c.hd,hop:.32,inner:g});
+  s+=`<path d="M${w} ${h-k}L${w-k} ${h}L${w-k-3} ${h-k-3}Z" fill="${c.fl}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  if(a.includes('nail'))s+=`<ellipse cx="${w/2+2}" cy="18" rx="8" ry="5" fill="rgba(40,25,10,.35)"/>`+rivet(w/2,13,7,'#aab4c6');
+  return s;}
+
+function dRow(R,w,h,a){const sel=a.includes('sel'),lk=a.includes('lock');
+  const c=lk?{f:'#8d8263',l:'#57503b',hl:'#a59977',hd:'#6f664c'}:sel?{f:'#efdfae',l:'#a58c4c',hl:'#fff5d2',hd:'#cdb779'}:{f:'#c9b587',l:'#8d7950',hl:'#ddcb9f',hd:'#aa956a'};
+  const g=`<path d="${box(R,7,7,w-14,h-20,{r:5,j:1,step:40})}" fill="none" stroke="${c.hd}" stroke-width="2.5" opacity=".9"/>`;
+  return (sel?`<path d="${box(R,0,0,w,h,{r:9})}" fill="none" stroke="#f2cf55" stroke-width="15" stroke-linejoin="round"/>`:'')+plate(R,0,0,w,h,{fill:c.f,lipFill:c.l,lip:6,r:9,j:1.7,step:26,hl:c.hl,hd:c.hd,hop:.3,sw:4.5,inner:g});}
+
+function dMed(R,w,h){const r=w/2-3,cx=w/2,cy=h/2-2;
+  return `<path d="${circ(R,cx,cy+5,r)}" fill="#8a6420" stroke="${OL}" stroke-width="4"/><path d="${circ(R,cx,cy,r)}" fill="#d2a53c" stroke="${OL}" stroke-width="4"/>`+arc(cx,cy,r-4,205,285,'#f8e29a',3,.9)+`<path d="${circ(R,cx,cy,r*.74)}" fill="#1e2636" stroke="${OL}" stroke-width="3.5"/>`+arc(cx,cy,r*.74-4,200,340,'#0e131d',4,.85);}
+
+function dSel(R,w,h){const L=30,d=`M2 ${L}V2H${L}M${w-L} 2H${w-2}V${L}M${w-2} ${h-L}V${h-2}H${w-L}M${L} ${h-2}H2V${h-L}`;
+  return `<path d="${d}" fill="none" stroke="${OL}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f2cf55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;}
+
+/* cartoon redesign: chunky one-colour buttons, paper title tabs, no ribbons, no dashes, no tape */
+const TAB={red:{f:'#e27d70',l:'#96403c',h:'#f9beb2',d:'#c4605a'},yellow:{f:'#f0c95a',l:'#a8802a',h:'#fdeaa6',d:'#d4aa3e'},purple:{f:'#c1a6e0',l:'#6d4c96',h:'#e6d8f6',d:'#a086c4'}};
+const TABN={f:'#dcc790',l:'#97835a',h:'#f5e9c4',d:'#bda878'};
+function dPanel(R,w,h,a){const s=a.includes('s'),lip=s?6:10,fh=h-lip,k=s?0:40,m=s?10:17,r=s?12:18;
+  let o=shadow(R,w,h,r,s?9:16);
+  if(!s)o+=`<g transform="rotate(-1.2 ${w/2} ${h/2})"><path d="${box(R,-8,6,w+13,h-4,{r,j:2.2,step:30})}" fill="#c4b083" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></g>`;
+  let g=`<path d="${box(R,m,m,w-2*m,fh-2*m,{r:Math.max(5,r-6),j:1.4,step:46})}" fill="none" stroke="${INK}" stroke-width="3" opacity=".38"/>`;
+  if(!s)g+=`<path d="M0 ${(fh*.52).toFixed(0)}L${w/2} ${(fh*.52+4).toFixed(0)}L${w} ${(fh*.52).toFixed(0)}" stroke="#b7a273" stroke-width="3" opacity=".4" fill="none"/><ellipse cx="${(w*.16).toFixed(0)}" cy="${(fh*.22).toFixed(0)}" rx="60" ry="32" fill="#fff" opacity=".2"/><ellipse cx="${(w*.8).toFixed(0)}" cy="${(fh*.8).toFixed(0)}" rx="76" ry="38" fill="#b7a273" opacity=".15"/><path d="M0 ${(fh*.3).toFixed(0)}l16 4l8 -7M${w} ${(fh*.68).toFixed(0)}l-17 3l-6 8" stroke="${OL}" stroke-width="3" fill="none" stroke-linejoin="round" opacity=".6"/>`;
+  o+=plate(R,0,0,w,h,{fill:'#e9dbb2',lipFill:'#a8956a',lip,r,j:s?1.8:2.2,step:30,cbr:k,hl:'#f8efd4',hd:'#cdbb8e',hop:.22,den:9000,inner:g});
+  if(k)o+=`<path d="M${w} ${h-k}L${w-k} ${h}L${w-k-4} ${h-k-4}Z" fill="#fbf3da" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`;
+  if(!s)for(const x of[30,w-30])o+=`<ellipse cx="${x+3}" cy="33" rx="10" ry="5" fill="rgba(40,25,10,.35)"/>`+rivet(x,26,8,'#aab4c6');
+  if(a.includes('vine'))o+=vine(R,w-5,h*.16,h*.5,1)+vine(R,5,h*.6,h-20,-1);
+  return o;}
+function dWood(R,w,h){const lip=8,fh=h-lip,k=26;
+  const g=`<path d="${box(R,12,12,w-24,fh-24,{r:8,j:1.2,step:46})}" fill="none" stroke="${INK}" stroke-width="3" opacity=".28"/><path d="M0 ${(fh*.4).toFixed(0)}l13 3l6 -6" stroke="${OL}" stroke-width="3" fill="none" opacity=".55"/>`;
+  return shadow(R,w,h,14,11)+plate(R,0,0,w,h,{fill:'#d2bf90',lipFill:'#8d7950',lip,r:14,j:2,step:30,cbr:k,hl:'#e6d7ad',hd:'#b7a273',hop:.22,den:9000,inner:g})+`<path d="M${w} ${h-k}L${w-k} ${h}L${w-k-3} ${h-k-3}Z" fill="#efe3c2" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/>`;}
+function dBar(R,w,h,a){const pc=(+a[0]||0)/100,m=+a[1]||0,y0=3,bh=h-6,x0=9,iw=w-18,fw=iw*pc,ih=bh-16;
+  let s=`<path d="${box(R,0,y0,w,bh,{r:bh/2})}" fill="#262b42" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M${bh/2} ${y0+7}H${w-bh/2}" stroke="#12162a" stroke-width="5" stroke-linecap="round"/>`;
+  if(fw>ih)s+=`<rect x="${x0}" y="${y0+8}" width="${fw.toFixed(0)}" height="${ih}" rx="${ih/2}" fill="#e2b344" stroke="${OL}" stroke-width="3"/><path d="M${x0+ih/2} ${y0+13}H${(x0+fw-ih/2).toFixed(0)}" stroke="#fbe7a2" stroke-width="4" stroke-linecap="round"/>`;
+  for(let i=1;i<=m;i++){const x=(x0+iw*i/(m+1)).toFixed(0);s+=`<path d="M${x} ${y0+9}V${y0+bh-9}" stroke="${OL}" stroke-width="4" opacity=".8"/>`;}
+  return s;}
+
+/* fantasy plaque buttons (notched corners, ink inner line, no gloss) and crest with flags + wavy banner */
+function notch(x,y,w,h,c){const q=[[0,1],[.5,.866],[.866,.5],[1,0]],p=[];
+  for(const[a,b]of q)p.push([x+c*a,y+c*b]);
+  for(const[a,b]of[...q].reverse())p.push([x+w-c*a,y+c*b]);
+  for(const[a,b]of q)p.push([x+w-c*a,y+h-c*b]);
+  for(const[a,b]of[...q].reverse())p.push([x+c*a,y+h-c*b]);return p;}
+/* v8: buttons seated in an outlined socket, flat slots in five shapes, draped flags, curled banner */
+function dBtn(R,w,h,a){const f=new Set(a),off=f.has('off'),p=off?PAL.off:(PAL[a[0]]||PAL.blue),pr=f.has('p'),sm=f.has('sm'),c=sm?13:18,so=0,g=sm?8:10,lipN=sm?11:14,m=sm?7:10;
+  const top=g-2+(pr?(sm?7:8):off?(sm?4:5):0),bot=pr||off?h-g:h-g-4,lip=pr?0:off?4:lipN,H=bot-top,fh=H-lip,W=w-2*g;
+  const sock=wob(notch(0,so,w,h-so,c+2),R,1.5,50);
+  let s=f.has('h')?`<path d="${dP(sock)}" fill="none" stroke="#fff3b0" stroke-width="15" stroke-linejoin="round"/>`:`<path d="${dP(notch(2,so+9,w-4,h-so,c+2))}" fill="rgba(5,8,16,.4)"/>`;
+  s+=`<path d="${dP(sock)}" fill="#2b3150" stroke="${OL}" stroke-width="6.5" stroke-linejoin="round"/>`;
+  let q=`<path d="${dP(wob(notch(g+m,top+m,W-2*m,fh-2*m,c*.75),R,.8,60))}" fill="${p.d}" fill-opacity="${pr?.5:.28}" stroke="${p.l}" stroke-width="3" stroke-linejoin="round" opacity=".9"/>`;
+  const my=top+fh/2,d=sm?5:7;
+  for(const x of[g+m+c*.75+d+3,w-g-m-c*.75-d-3])q+=`<path d="M${x} ${my-d}l${d} ${d}l${-d} ${d}l${-d} ${-d}Z" fill="${p.l}" opacity=".75"/>`;
+  if(pr)q+=`<rect x="${g-4}" y="${top-4}" width="${W+8}" height="12" fill="#0b0e1a" opacity=".38"/>`;
+  return s+plate(R,g,top,W,H,{pts:notch(g,top,W,H,c),j:1.1,step:50,sw:4.5,fill:pr?p.d:p.f,lipFill:p.l,lip,hl:p.h,hd:p.l,hop:.12,den:6000,inner:q});}
+
+const SH={
+  sq:(x,y,w,h)=>rectPts(x,y,w,h,h*.17),
+  round:(x,y,w,h)=>{const p=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2;p.push([x+w/2+Math.cos(a)*w/2,y+h/2+Math.sin(a)*h/2]);}return p;},
+  dia:(x,y,w,h)=>[[.44,.04],[.56,.04],[.96,.44],[.96,.56],[.56,.96],[.44,.96],[.04,.56],[.04,.44]].map(([a,b])=>[x+w*a,y+h*b]),
+  hex:(x,y,w,h)=>[[.27,.02],[.73,.02],[.99,.5],[.73,.98],[.27,.98],[.01,.5]].map(([a,b])=>[x+w*a,y+h*b]),
+  shd:(x,y,w,h)=>[[.03,.07],[.3,.05],[.5,0],[.7,.05],[.97,.07],[.97,.5],[.86,.76],[.5,1],[.14,.76],[.03,.5]].map(([a,b])=>[x+w*a,y+h*b]),
+};
+function dShape(R,w,h,a,kind){const p=PAL[a[0]]||PAL.blue,lip=Math.round(h*.09),fh=h-lip,isB=a.includes('btn'),F=SH[kind],st=kind=='round'?14:70,
+  face=wob(F(0,0,w,fh),R,1.2,st),sh=(pts,dy)=>pts.map(([x,y])=>[x,y+dy]),t=kind=='dia'?.24:kind=='sq'?.13:.17,
+  inner=wob(F(w*t,fh*t,w*(1-2*t),fh*(1-2*t)),R,.9,st);
+  let s=a.includes('sel')?`<path d="${dP(F(0,0,w,h))}" fill="none" stroke="#fff3b0" stroke-width="19" stroke-linejoin="round"/>`:`<path d="${dP(sh(face,lip+8))}" fill="rgba(5,8,16,.4)"/>`;
+  s+=`<path d="${dP(sh(face,lip))}" fill="${p.l}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="${dP(face)}" fill="${p.f}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`;
+  s+=`<path d="${dP(wob(F(w*t*.45,fh*t*.45,w*(1-.9*t),fh*(1-.9*t)),R,.8,st))}" fill="none" stroke="${p.l}" stroke-width="3" stroke-linejoin="round" opacity=".7"/>`;
+  s+=`<path d="${dP(inner)}" fill="${isB?p.d:'#262b42'}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+  return s;}
+const dSlot=(R,w,h,a)=>dShape(R,w,h,a,'sq');
+const dRound=(R,w,h,a,sock)=>dShape(R,w,h,sock?a:a.concat('btn'),'round');
+
+/* v9: paper ribbon titles, crest closer to the signboard reference */
+function ribbon(R,x,y,w,h,p,ek=.5,ak=.05){const lip=Math.round(h*.11),e=h*ek,bx=e*.62,bh=h*.84,amp=h*ak,ty=h*.2,th=h*.78,sw=Math.max(3.5,Math.min(6,h*.075)),N=10,top=[],bot=[];
+  for(let i=0;i<=N;i++){const t=i/N,px=bx+(w-2*bx)*t,b=amp-amp*Math.sin(Math.PI*t);top.push([px,b]);bot.unshift([px,bh+b]);}
+  const tail=`<path d="${dP(wob([[bx+e*.55,ty],[0,ty],[e*.36,ty+th/2],[0,ty+th],[bx+e*.55,ty+th]],R,h*.012,300))}" fill="${p.d}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M${bx.toFixed(1)} ${(bh+amp-2).toFixed(1)}L${(bx+e*.5).toFixed(1)} ${(bh+amp-2).toFixed(1)}L${(bx+e*.5).toFixed(1)} ${(ty+th).toFixed(1)}Z" fill="${p.l}" stroke="${OL}" stroke-width="${sw*.8}" stroke-linejoin="round"/>`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="${dP(top.concat(bot))}" transform="translate(0 ${(h*.1).toFixed(1)})" fill="rgba(5,8,16,.3)"/>${tail}<g transform="translate(${w} 0) scale(-1 1)">${tail}</g>`
+    +plate(R,bx,0,w-2*bx,bh+amp,{pts:top.concat(bot),j:h*.014,step:400,fill:p.f,lipFill:p.l,lip,sw,hl:p.h,hd:p.d,hop:.25,den:7000})+`</g>`;}
+function dTab(R,w,h,a){return ribbon(R,0,0,w,h,TAB[a[0]]||TABN);}
+
+function dCrest(R,w,h){const u=h/300,cx=w/2,n=v=>(v*u).toFixed(1),X=v=>(cx+v*u).toFixed(1),P=l=>l.map(([x,y])=>[cx+x*u,y*u]);
+  const flag=(col,dk)=>`<path d="M${X(-70)} ${n(150)}L${X(-232)} ${n(6)}" stroke="${OL}" stroke-width="${n(14)}" stroke-linecap="round"/><path d="M${X(-70)} ${n(150)}L${X(-232)} ${n(6)}" stroke="#8a5f3c" stroke-width="${n(5.5)}" stroke-linecap="round"/>`
+    +`<path d="M${X(-250)} ${n(-14)}l${n(30)} ${n(10)}l${n(-20)} ${n(20)}Z" fill="#b9c2cf" stroke="${OL}" stroke-width="${n(4.5)}" stroke-linejoin="round"/>`
+    +`<path d="${dP(wob(P([[-222,14],[-256,34],[-264,70],[-282,114],[-256,98],[-242,128],[-230,86],[-212,64],[-186,46]]),R,1*u,200*u))}" fill="${col}" stroke="${OL}" stroke-width="${n(5.5)}" stroke-linejoin="round"/>`
+    +`<path d="M${X(-236)} ${n(36)}Q${X(-250)} ${n(70)} ${X(-256)} ${n(98)}" stroke="${dk}" stroke-width="${n(6)}" stroke-linecap="round" fill="none" opacity=".8"/>`;
+  const S=`M${X(-106)} ${n(42)}L${X(-58)} ${n(30)}Q${X(-28)} ${n(30)} ${X(0)} ${n(14)}Q${X(28)} ${n(30)} ${X(58)} ${n(30)}L${X(106)} ${n(42)}L${X(106)} ${n(132)}Q${X(98)} ${n(212)} ${X(0)} ${n(264)}Q${X(-98)} ${n(212)} ${X(-106)} ${n(132)}Z`,id='c'+uid++;
+  let s=flag('#4f7fb5','#2f5484')+`<g transform="translate(${2*cx} 0) scale(-1 1)">${flag('#b5524a','#7c302e')}</g>`;
+  s+=`<path d="${S}" transform="translate(0 ${n(9)})" fill="#7d5220" stroke="${OL}" stroke-width="${n(7)}" stroke-linejoin="round"/><path d="${S}" fill="#d9a441" stroke="${OL}" stroke-width="${n(7)}" stroke-linejoin="round"/>`;
+  s+=`<g transform="translate(${cx} ${n(134)}) scale(.9) translate(${-cx} ${n(-134)})"><path d="${S}" fill="none" stroke="#a8742c" stroke-width="${n(4)}" stroke-linejoin="round" opacity=".8"/></g>`;
+  s+=`<clipPath id="${id}"><rect x="${cx}" y="0" width="${w}" height="${h}"/></clipPath><g transform="translate(${cx} ${n(134)}) scale(.74) translate(${-cx} ${n(-134)})"><path d="${S}" fill="#3f6fae"/><path d="${S}" fill="#ece2c6" clip-path="url(#${id})"/><path d="M${cx} ${n(16)}V${n(262)}" stroke="${OL}" stroke-width="${n(5)}"/><path d="${S}" fill="none" stroke="${OL}" stroke-width="${n(8)}" stroke-linejoin="round"/></g>`;
+  for(const[x,y]of[[0,28],[-52,40],[52,40],[-93,52],[93,52],[-94,130],[94,130],[-70,196],[70,196],[0,250]])s+=rivet(cx+x*u,y*u,5.5*u,'#f3d58a');
+  return s+ribbon(R,cx-232*u,110*u,464*u,84*u,{f:'#efe3c2',l:'#97835a',h:'#fffaea',d:'#cdbb8e'},.72,.1);}
+/* v10: note sheet instead of scroll rollers, tag stickers, pill without icon ring */
+function dScroll(R,w,h){const lip=9,fh=h-lip,k=34,m=13;
+  const g=`<path d="${box(R,m,m,w-2*m,fh-2*m,{r:7,j:1.4,step:40})}" fill="none" stroke="${INK}" stroke-width="3" opacity=".32"/><path d="M0 ${(fh*.36).toFixed(0)}l13 3l7 -6M${w} ${(fh*.7).toFixed(0)}l-14 3l-6 7" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity=".55"/>`;
+  return shadow(R,w,h,12,12)+plate(R,0,0,w,h,{fill:'#f3e9cb',lipFill:'#a8956a',lip,r:12,j:2,step:28,cbr:k,hl:'#fdf6de',hd:'#d6c598',hop:.28,den:8000,inner:g})
+    +`<path d="M${w} ${h-k}L${w-k} ${h}L${w-k-4} ${h-k-4}Z" fill="#fffaea" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/>`+rivet(w/2,15,7,'#cfd7e2');}
+function dTag(R,w,h,a){const p=TAB[a[0]]||TABN,lip=Math.round(h*.13),fh=h-lip,c=Math.round(h*.3);
+  return `<path d="${dP([[2,7],[w-c,7],[w+2,7+h/2],[w-c,h+5],[2,h+5]])}" fill="rgba(5,8,16,.28)"/>`+plate(R,0,0,w,h,{pts:[[0,0],[w-c,0],[w,fh/2],[w,fh/2+lip],[w-c,h],[0,h]],j:1.2,step:40,fill:p.f,lipFill:p.l,lip,sw:4.5,hl:p.h,hd:p.d,hop:.25,den:5000})+`<circle cx="${w-c-4}" cy="${(fh/2).toFixed(0)}" r="4" fill="${p.l}" stroke="${OL}" stroke-width="2"/>`;}
+function dPill(R,w,h){const lip=7,fh=h-lip;
+  const g=`<path d="M77 ${(fh*.26).toFixed(0)}L76 ${(fh*.76).toFixed(0)}" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".3"/>`;
+  return shadow(R,w,h,16,7)+plate(R,0,0,w,h,{fill:'#efe3c2',lipFill:'#a8956a',lip,r:16,j:1.8,step:30,hl:'#fffaea',hd:'#cdbb8e',hop:.2,den:7000,inner:g});}
+
+const DRAW={btn:dBtn,panel:dPanel,wood:dWood,parch:dParch,row:dRow,scroll:dScroll,tab:dTab,slot:dSlot,round:dRound,rsock:(R,w,h,a)=>dRound(R,w,h,a,1),med:dMed,bar:dBar,pill:dPill,sel:dSel,crest:dCrest,tag:dTag,dia:(R,w,h,a)=>dShape(R,w,h,a,'dia'),hex:(R,w,h,a)=>dShape(R,w,h,a,'hex'),shd:(R,w,h,a)=>dShape(R,w,h,a,'shd'),chain:dChain};
+
+/* ---------- baking ---------- */
+/* Icons drawn on a 64x64 grid; "glow" is the halo behind the current level node. */
+const ICON={lock:lockBody,star:starBody(1),starOff:starBody(0),check:checkBody,cross:crossBody};
+
+/* Same seed as the mockup's paint(), so a sprite of the same size and spec is drawn identically. */
+function seedOf(ui,w,h){let s=w*131+h*7;for(const ch of ui)s=(s*33+ch.charCodeAt(0))|0;return s;}
+
+function inner(item){const{w,h}=item;
+  if(item.icon)return `<g transform="scale(${w/64} ${h/64})">${ICON[item.icon]}</g>`;
+  if(item.glow){const b=item.glow.blur,r=Math.min(w,h)/2+item.glow.spread;
+    return `<filter id="gl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${b/2}"/></filter><circle cx="${w/2}" cy="${h/2}" r="${r}" fill="${item.glow.color}" filter="url(#gl)"/>`;}
+  const a=item.ui.split(':');
+  return DRAW[a[0]](rng(seedOf(item.ui,w,h)),w,h,a.slice(1));}
+
+function bakeOne(item){return new Promise((ok,fail)=>{
+  const p=item.pad,W=item.w+2*p,H=item.h+2*p;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-p} ${-p} ${W} ${H}">${inner(item)}</svg>`;
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0);ok({name:item.name,png:c.toDataURL('image/png').split(',')[1]});};
+  img.onerror=()=>fail(new Error('svg failed: '+item.name));
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});}
+
+(async()=>{
+  const out=document.getElementById('out');
+  try{
+    const manifest=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    const res=[];
+    for(const it of manifest.sprites)res.push(await bakeOne({pad:manifest.pad,...it}));
+    out.textContent='BAKED'+JSON.stringify(res)+'DEKAB';
+  }catch(e){out.textContent='FAILED '+e.message;}
+})();
+</script>
+</body>
+</html>

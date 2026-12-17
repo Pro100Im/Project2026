@@ -1,9 +1,14 @@
-/* Battle HUD, written for the 1920x1080 reference (GameScreenPanel scales with the screen).
-   Minimal pixel art: every piece is the Tiny Swords pack itself. Panels and the wave button are 9-piece
-   (NinePiecePanel, classes in Town/TownChrome.uss), slots and round buttons are the pack's small buttons.
-   Captions and numbers are live labels. */
+/* Battle HUD (GameScreen.uxml). Sizes are the mockup's, on the 1920x1080 reference.
+   Chrome sprites are baked by Tools/UiBake at exactly the sizes used here. */
 
-/* Windows over the HUD: tower menu, pause, victory, defeat. */
+.hud-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
 .hud-layer {
     position: absolute;
     left: 0;
@@ -12,167 +17,125 @@
     bottom: 0;
 }
 
-/* The pack's panels at half size (32px corners): small enough for a pill or a tray. */
-.hud-nine--small {
-    --nine-scale: 0.5;
-}
-
-/* A key cap: the hotkey of a slot or a button. */
-.hud-key {
-    position: absolute;
-    min-width: 28px;
-    height: 28px;
-    margin: 0;
-    padding: 0 6px;
-    color: rgb(255, 246, 220);
-    font-size: 22px;
-    background-color: rgb(52, 60, 82);
-    border-width: 2px;
-    border-color: rgb(28, 36, 58);
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-}
-
-.res-battle-gold { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03"); }
-.res-mana { background-image: url("project://database/Assets/Sources/My/IceShardBig.png?fileID=2800000&guid=1e7b29eddcbacaf45bb5a7d55465900d&type=3#IceShardBig"); }
+/* Icons. */
+.res-gold { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03"); }
 .res-meal { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_04.png?fileID=2800000&guid=40d2b48e8e7be2b41a7221355ddfa72b&type=3#Icon_04"); }
+.res-enemy { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
+.res-mana { background-image: url("project://database/Assets/Sources/My/IceShardBig.png?fileID=2800000&guid=1e7b29eddcbacaf45bb5a7d55465900d&type=3#IceShardBig"); }
 
-/* ---- Resources: one dark pill each ---- */
+/* Top left: resources. */
 .hud-resources {
     position: absolute;
-    left: 20px;
-    top: 20px;
+    left: 22px;
+    top: 22px;
     flex-direction: row;
 }
 
 .hud-pill {
+    width: 190px;
+    height: 78px;
+    margin-right: 12px;
+    padding: 0 22px 10px 19px;
     flex-direction: row;
     align-items: center;
-    min-width: 170px;
-    height: 72px;
-    margin-right: 12px;
-    padding: 0 26px 2px 16px;
 }
 
+.hud-pill > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/PillRes.png"); }
+
 .hud-pill__icon {
-    width: 48px;
-    height: 48px;
-    margin-right: 8px;
-    -unity-background-scale-mode: scale-to-fit;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
 }
 
 .hud-pill__value {
     flex-grow: 1;
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 40px;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
+    margin-left: 16px;
+    font-size: 46px;
 }
 
-.hud-pill__value--gold { color: rgb(243, 218, 91); }
+.hud-pill__value--gold { color: rgb(242, 207, 85); }
 .hud-pill__value--mana { color: rgb(158, 215, 255); }
-.hud-pill__value--meal { color: rgb(240, 150, 150); }
+.hud-pill__value--meal { color: rgb(246, 160, 160); }
 
-/* ---- Wave: level and wave on one line, enemies left, progress under it ---- */
+/* Top centre: wave. */
 .hud-wave {
     position: absolute;
     left: 50%;
-    top: 20px;
-    width: 520px;
-    height: 104px;
+    top: 16px;
     translate: -50% 0;
-    padding: 14px 30px 18px 30px;
+    width: 640px;
+    height: 158px;
+    padding: 28px 40px 34px 40px;
+}
+
+.hud-wave > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/WavePanel.png"); }
+
+.hud-wave__head {
+    height: 46px;
+    margin-bottom: 8px;
+    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
 }
 
-.hud-wave__head {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-}
-
 .hud-wave__title {
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 40px;
-    white-space: nowrap;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    font-size: 50px;
 }
 
 .hud-wave__level {
-    position: absolute;
-    left: 0;
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    color: rgb(160, 172, 200);
-    font-size: 26px;
-    white-space: nowrap;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+    font-size: 30px;
+    color: rgb(107, 82, 56);
 }
 
 .hud-wave__enemies {
-    position: absolute;
-    right: 0;
-    height: 40px;
+    margin-left: auto;
     flex-direction: row;
     align-items: center;
 }
 
 .hud-wave__enemy-icon {
-    width: 14px;
-    height: 14px;
-    margin-right: 10px;
-    rotate: 45deg;
-    background-color: rgb(246, 84, 84);
-    border-width: 2px;
-    border-color: rgb(28, 36, 58);
+    width: 38px;
+    height: 38px;
+    margin-right: 6px;
 }
 
 .hud-wave__count {
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 150, 140);
-    font-size: 32px;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
+    font-size: 38px;
+    color: rgb(255, 154, 142);
 }
 
-/* One mark per wave boundary; the fill reaches a mark when that wave has been called. */
+/* The track is baked; the fill and the wave marks sit in its groove (9px in, 11px down, 20px tall). */
 .hud-progress {
-    height: 18px;
-    background-color: rgb(28, 36, 58);
-    border-width: 3px;
-    border-color: rgb(20, 24, 40);
+    width: 560px;
+    height: 42px;
+}
+
+.hud-progress > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BarTrack.png"); }
+
+.hud-progress__track {
+    position: absolute;
+    left: 9px;
+    top: 11px;
+    width: 542px;
+    height: 20px;
 }
 
 .hud-progress__fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
+    height: 20px;
     width: 0;
-    background-color: rgb(243, 198, 70);
-    border-bottom-width: 4px;
-    border-bottom-color: rgb(206, 148, 48);
+    background-color: rgb(226, 179, 68);
+    border-width: 2px;
+    border-color: rgb(28, 35, 56);
+    border-radius: 10px;
+    border-top-color: rgb(251, 231, 162);
     transition-property: width;
     transition-duration: 0.3s;
-    transition-timing-function: ease-out-cubic;
 }
 
 .hud-progress__marks {
@@ -185,279 +148,202 @@
 
 .hud-progress__mark {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 1px;
     width: 4px;
-    translate: -50% 0;
-    background-color: rgb(20, 24, 40);
+    height: 18px;
+    margin-left: -2px;
+    background-color: rgba(28, 35, 56, 0.8);
 }
 
-/* ---- Pause and speed: the pack's small round button (128x128 sprite, the button itself is ~90px) ---- */
+/* Top right: speed and pause. */
 .hud-controls {
     position: absolute;
-    right: 8px;
-    top: 6px;
+    right: 22px;
+    top: 18px;
     flex-direction: row;
-}
-
-.hud-round-button,
-.hud-round-button:hover,
-.hud-round-button:active,
-.hud-round-button:focus {
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
 }
 
 .hud-round-button {
-    width: 128px;
-    height: 128px;
-    margin: 0 0 0 -22px;
-    padding: 0 0 12px 0;
+    width: 100px;
+    height: 100px;
+    margin-left: 12px;
+    padding-bottom: 12px;
     align-items: center;
     justify-content: center;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueRoundButton_Regular.png?fileID=2800000&guid=feda7e3c048b724448dda4ab2931c86b&type=3#SmallBlueRoundButton_Regular");
-    -unity-background-scale-mode: stretch-to-fill;
     transition-property: scale;
-    transition-duration: 0.1s;
-    transition-timing-function: ease-out-cubic;
+    transition-duration: 0.08s;
 }
 
-.hud-round-button:hover:enabled {
-    scale: 1.05 1.05;
-}
-
-.hud-round-button:active:enabled {
-    scale: 1 1;
-    padding-bottom: 4px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueRoundButton_Pressed.png?fileID=2800000&guid=2fb5f62d9637a5a4babbe142ca4227d1&type=3#SmallBlueRoundButton_Pressed");
-}
-
-/* The speed button while the game runs fast. */
-.hud-round-button--active {
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallRedRoundButton_Regular.png?fileID=2800000&guid=27ef53dec5948e0419e24cd757194c44&type=3#SmallRedRoundButton_Regular");
-}
-
-.hud-round-button--active:active:enabled {
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallRedRoundButton_Pressed.png?fileID=2800000&guid=c70afd3d841bd56409d057262abe53a0&type=3#SmallRedRoundButton_Pressed");
-}
+.hud-round-button > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RoundBlue.png"); }
+.hud-round-button--active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/RoundGold.png"); }
+.hud-round-button:hover { scale: 1.06 1.06; }
+.hud-round-button:active { scale: 0.96 0.96; }
 
 .hud-round-button__glyph {
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 40px;
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-    -unity-text-outline-color: rgb(28, 36, 58);
-    -unity-text-outline-width: 1.5px;
+    font-size: 44px;
+    color: rgb(255, 251, 232);
 }
 
-/* ---- Bottom row: unit tray, spell tray, wave button ---- */
+/* Bottom left: unit and magic trays. */
 .hud-bottom {
     position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
+    left: 18px;
+    bottom: 16px;
     flex-direction: row;
-    align-items: flex-end;
 }
 
 .hud-tray {
-    flex-direction: row;
-    align-items: center;
-    height: 132px;
+    width: 452px;
+    height: 216px;
     margin-right: 16px;
-    padding: 0 18px;
+    padding: 32px 34px 68px 34px;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
-/* ---- Slots: square for units, round for spells (128x128 sprites, the button itself is ~90px) ---- */
-.hud-slot,
-.hud-slot:hover,
-.hud-slot:active,
-.hud-slot:focus {
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
-}
+.hud-tray > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Tray.png"); }
 
 .hud-slot {
-    width: 128px;
-    height: 128px;
-    margin: 0 -12px;
-    padding: 0 0 12px 0;
-    align-items: center;
-    justify-content: center;
-    -unity-background-scale-mode: stretch-to-fill;
+    width: 116px;
+    height: 116px;
     transition-property: scale;
-    transition-duration: 0.1s;
-    transition-timing-function: ease-out-cubic;
+    transition-duration: 0.08s;
 }
 
-.hud-slot--unit { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueSquareButton_Regular.png?fileID=2800000&guid=871a9f4c546698d4590b6a3b1a93e53e&type=3#SmallBlueSquareButton_Regular"); }
-.hud-slot--magic { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueRoundButton_Regular.png?fileID=2800000&guid=feda7e3c048b724448dda4ab2931c86b&type=3#SmallBlueRoundButton_Regular"); }
+.hud-slot:hover { scale: 1.05 1.05; }
+.hud-slot:active { scale: 0.96 0.96; }
+.hud-slot--empty:hover { scale: 1 1; }
 
-.hud-slot:hover:enabled {
-    scale: 1.05 1.05;
-}
-
-.hud-slot--unit:active:enabled {
-    scale: 1 1;
-    padding-bottom: 4px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueSquareButton_Pressed.png?fileID=2800000&guid=840d8d496a3658a40b7c36792ca90bd8&type=3#SmallBlueSquareButton_Pressed");
-}
-
-.hud-slot--magic:active:enabled {
-    scale: 1 1;
-    padding-bottom: 4px;
-    background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Buttons/SmallBlueRoundButton_Pressed.png?fileID=2800000&guid=2fb5f62d9637a5a4babbe142ca4227d1&type=3#SmallBlueRoundButton_Pressed");
-}
-
-/* Nothing equipped: the same button, dimmed. */
-.hud-slot.hud-slot--empty,
-.hud-slot.hud-slot--empty:disabled {
-    opacity: 0.45;
-}
-
-.hud-slot:disabled {
-    opacity: 1;
-}
+.hud-slot--unit > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Slot116Blue.png"); }
+.hud-slot--unit.hud-slot--empty > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Slot116Off.png"); }
+.hud-slot--magic > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Sock116Purple.png"); }
+.hud-slot--magic.hud-slot--empty > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Sock116Off.png"); }
 
 .hud-slot__icon {
-    width: 60px;
-    height: 60px;
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    width: 76px;
+    height: 76px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.hud-slot--empty > .hud-slot__icon {
+/* Laid out for later: the game has no unit price, cooldown or lock rules yet. */
+.hud-slot__lock,
+.hud-slot__cooldown,
+.hud-slot__price {
     display: none;
+}
+
+.hud-slot__lock {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    width: 60px;
+    height: 60px;
+    background-image: url("/Assets/Sources/My/UI/Paper/Lock.png");
+}
+
+.hud-slot__cooldown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 10px;
+    font-size: 54px;
+}
+
+.hud-slot__price {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 118px;
+    font-size: 30px;
+    color: rgb(242, 207, 85);
+}
+
+/* Key hint on a slot or a button. */
+.hud-key {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 6px 2px 6px;
+    font-size: 28px;
+    color: rgb(255, 251, 232);
+    background-color: rgb(61, 116, 184);
+    border-width: 3px;
+    border-color: rgb(28, 35, 56);
+    border-radius: 9px;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
 }
 
 .hud-slot__key {
-    left: 14px;
-    top: 10px;
-}
-
-/* Reserved: a slot that opens later in the level (ResearchLock.png, 19x22). */
-.hud-slot__lock {
-    display: none;
     position: absolute;
-    left: 50%;
-    top: 46%;
-    width: 38px;
-    height: 44px;
-    translate: -50% -50%;
-    background-image: url("/Assets/Sources/My/UI/Town/ResearchLock.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    left: -8px;
+    top: -8px;
 }
 
-.hud-slot--locked > .hud-slot__lock {
-    display: flex;
-}
-
-/* Reserved: seconds until the slot can be used again. */
-.hud-slot__cooldown {
-    display: none;
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 24px;
-    bottom: 34px;
-    margin: 0;
-    padding: 0;
-    color: rgb(255, 246, 220);
-    font-size: 38px;
-    background-color: rgba(20, 24, 40, 0.7);
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-}
-
-.hud-slot--cooldown > .hud-slot__cooldown {
-    display: flex;
-}
-
-/* Reserved: what the slot costs. */
-.hud-slot__price {
-    display: none;
-    position: absolute;
-    left: 50%;
-    bottom: 2px;
-    min-width: 60px;
-    height: 28px;
-    margin: 0;
-    padding: 0 6px;
-    translate: -50% 0;
-    color: rgb(243, 218, 91);
-    font-size: 24px;
-    background-color: rgb(52, 60, 82);
-    border-width: 2px;
-    border-color: rgb(28, 36, 58);
-    -unity-text-align: middle-center;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
-}
-
-.hud-slot--priced > .hud-slot__price {
-    display: flex;
-}
-
-/* ---- Wave call: the pack's big button (.pixel-button, TownChrome.uss) ---- */
+/* Bottom right: next wave. */
 .hud-next-wave {
-    width: 340px;
-    height: 112px;
-    margin-left: auto;
-    margin-bottom: 8px;
+    position: absolute;
+    right: 30px;
+    bottom: 34px;
+    width: 450px;
+    height: 132px;
+    padding-bottom: 22px;
+    align-items: center;
+    justify-content: center;
+}
+
+.hud-next-wave:disabled { opacity: 1; }
+
+.hud-next-wave > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnWaveRed.png"); }
+.hud-next-wave:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnWaveRedHover.png"); }
+.hud-next-wave:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnWaveRedPressed.png"); }
+.hud-next-wave:disabled > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnWaveRedOff.png"); }
+
+.hud-next-wave__face {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hud-next-wave:active > .hud-next-wave__face { translate: 0 13px; }
+.hud-next-wave:disabled > .hud-next-wave__face { translate: 0 6px; opacity: 0.6; }
+
+.hud-next-wave__icon {
+    width: 52px;
+    height: 52px;
+    margin-right: 12px;
 }
 
 .hud-next-wave__action {
-    font-size: 42px;
-}
-
-/* Calling the wave while enemies are still alive pays gold: the button turns red and shows how much. */
-.hud-next-wave__plate--early {
-    display: none;
-}
-
-.hud-next-wave--early > .hud-next-wave__plate--early {
-    display: flex;
-}
-
-.hud-next-wave--early > .hud-next-wave__plate--normal {
-    display: none;
-}
-
-.hud-next-wave__key {
-    right: 22px;
-    bottom: -4px;
+    font-size: 58px;
+    color: rgb(255, 251, 232);
 }
 
 .hud-bonus {
-    display: none;
     position: absolute;
-    left: 22px;
-    top: -22px;
-    height: 40px;
+    left: 14px;
+    top: -50px;
     flex-direction: row;
     align-items: center;
-    padding: 0 12px 0 6px;
-    background-color: rgb(52, 60, 82);
-    border-width: 3px;
-    border-color: rgb(28, 36, 58);
+    display: none;
 }
 
-.hud-next-wave--early > .hud-bonus {
-    display: flex;
+.hud-next-wave--early > .hud-bonus { display: flex; }
+
+.hud-bonus__text {
+    font-size: 38px;
+    color: rgb(242, 207, 85);
 }
 
 .hud-bonus__icon {
-    width: 30px;
-    height: 30px;
-    margin-right: 4px;
-    -unity-background-scale-mode: scale-to-fit;
+    width: 38px;
+    height: 38px;
+    margin-left: 6px;
 }
 
-.hud-bonus__text {
-    margin: 0;
-    padding: 0;
-    color: rgb(243, 218, 91);
-    font-size: 30px;
-    -unity-text-align: middle-left;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/ThaleahFat%20SDF.asset?fileID=11400000&guid=4f91cd89f157d37449660700b7886222&type=2#ThaleahFat SDF");
+.hud-next-wave__key {
+    position: absolute;
+    right: -10px;
+    bottom: -6px;
 }
