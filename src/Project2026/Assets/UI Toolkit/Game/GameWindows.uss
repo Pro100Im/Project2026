@@ -1,4 +1,5 @@
-/* Battle windows: tower popups, pause, victory, defeat. Sizes are the mockup's, on the 1920x1080 reference.
+/* Battle windows: tower popups, pause, victory, defeat. Sizes are the mockup's (drawn at 1920x1080);
+   the panel shows them at 75%: its reference resolution is 2560x1440.
    The dialog frame itself (.paper-dialog) is in GlobalStyle.uss; here are the sheet heights and contents. */
 
 /* Icons. */

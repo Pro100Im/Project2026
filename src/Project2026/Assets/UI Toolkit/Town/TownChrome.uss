@@ -1,5 +1,6 @@
 /* Town screen: what every town document shares (icons, the scrim) and the town HUD.
-   Sizes are the mockup's, on the 1920x1080 reference; chrome is baked by Tools/UiBake at these sizes. */
+   Sizes are the mockup's (drawn at 1920x1080); the panel shows them at 75%: its reference resolution
+   is 2560x1440. Chrome is baked by Tools/UiBake at these sizes. */
 
 .town-root {
     position: absolute;
