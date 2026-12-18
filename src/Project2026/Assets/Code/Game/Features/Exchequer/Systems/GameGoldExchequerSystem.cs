@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Entitas;
 using System.Collections.Generic;
 
@@ -29,8 +30,17 @@ namespace Code.Game.Features.Exchequer.Systems
 
             var newValue = exchequer.exchequerGoldCapacity.Value;
 
+            var gained = false;
+
             for (var i = 0; i < entities.Count; i++)
-                newValue += entities[i].exchequerGoldChangeRequest.Value;
+            {
+                var change = entities[i].exchequerGoldChangeRequest.Value;
+                newValue += change;
+                gained |= change > 0;
+            }
+
+            if (gained)
+                AudioRequests.Play(SoundId.Gold);
 
             exchequer.ReplaceExchequerGoldCapacity(newValue);
             exchequer.gameExchequer.Value.SetGold(newValue);

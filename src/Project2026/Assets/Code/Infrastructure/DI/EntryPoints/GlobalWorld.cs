@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Features.Input;
 using Code.Infrastructure.Systems;
 using System;
@@ -13,6 +14,7 @@ namespace Code.Infrastructure.DI.EntryPoints
         private readonly ISystemFactory _systems;
 
         private InputFeature _inputFeature;
+        private AudioFeature _audioFeature;
 
         public GlobalWorld(GameObject eventSystem, GameObject audioListener, ISystemFactory systems)
         {
@@ -32,11 +34,15 @@ namespace Code.Infrastructure.DI.EntryPoints
             _inputFeature = _systems.Create<InputFeature>();
             _inputFeature.ActivateReactiveSystems();
             _inputFeature.Initialize();
+
+            _audioFeature = _systems.Create<AudioFeature>();
+            _audioFeature.Initialize();
         }
 
         public void Tick()
         {
             _inputFeature?.Execute();
+            _audioFeature?.Execute();
         }
 
         public void LateTick()
@@ -46,6 +52,9 @@ namespace Code.Infrastructure.DI.EntryPoints
 
         public void Dispose()
         {
+            _audioFeature?.TearDown();
+            _audioFeature = null;
+
             if (_inputFeature == null)
                 return;
 

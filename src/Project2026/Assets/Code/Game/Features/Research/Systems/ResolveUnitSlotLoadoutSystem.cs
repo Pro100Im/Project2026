@@ -54,6 +54,7 @@ namespace Code.Game.Features.Research.Systems
             SetKind(slot, kind);
             SetConfig(slot, unit.Config);
             SetIcon(slot, unit.Icon);
+            SetPrice(slot, unit.MealPrice);
             slot.isUnitSlotAvailable = true;
         }
 
@@ -70,6 +71,9 @@ namespace Code.Game.Features.Research.Systems
 
             if (slot.hasUnitIcon)
                 slot.RemoveUnitIcon();
+
+            if (slot.hasUnitSlotPrice)
+                slot.RemoveUnitSlotPrice();
 
             slot.isUnitSlotAvailable = false;
         }
@@ -94,6 +98,14 @@ namespace Code.Game.Features.Research.Systems
                 slot.ReplaceDefaultUnitConfig(config);
             else
                 slot.AddDefaultUnitConfig(config);
+        }
+
+        private static void SetPrice(GameEntity slot, int price)
+        {
+            if (slot.hasUnitSlotPrice && slot.unitSlotPrice.Value == price)
+                return;
+
+            slot.ReplaceUnitSlotPrice(price);
         }
 
         private static void SetIcon(GameEntity slot, Sprite icon)

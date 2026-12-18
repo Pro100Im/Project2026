@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7239c5037c45247a2ba6ead80cb092, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.AudioConfig
+  MasterVolume: 1
+  SfxVolume: 0.8
+  MusicVolume: 0.45
+  VoiceCount: 24
+  MusicFadeTime: 1.2
+  Sounds:
+  - Id: 0
+    Clips:
+    - {fileID: 8300000, guid: e8d6f683fcb36384b80730f9422eee71, type: 3}
+    - {fileID: 8300000, guid: 57a38b387f7377c44940e8a4d1fb37f4, type: 3}
+    - {fileID: 8300000, guid: 2486495d4fe4dad49bc5f5ad316edb34, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.08
+    MinInterval: 0.06
+    MaxPerFrame: 2
+  - Id: 1
+    Clips:
+    - {fileID: 8300000, guid: 9d48c56d4ce62f446b808637baf643d0, type: 3}
+    - {fileID: 8300000, guid: e3c1a79e89589be48b63414fbae1bdb6, type: 3}
+    - {fileID: 8300000, guid: 3b440be62d2a73a4fb3f25112b27e667, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.06
+    MinInterval: 0.08
+    MaxPerFrame: 2
+  - Id: 2
+    Clips:
+    - {fileID: 8300000, guid: 9638a930d2c8aa845bf67ccdbcde89a6, type: 3}
+    - {fileID: 8300000, guid: 2e47917c5020c4148b1cdb42f14c6b29, type: 3}
+    - {fileID: 8300000, guid: d70604e8617fe1945b6fb13efeba1fb5, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.1
+    MinInterval: 0.05
+    MaxPerFrame: 2
+  - Id: 3
+    Clips:
+    - {fileID: 8300000, guid: 04f279d0c2df18c41a56271a9feecb6b, type: 3}
+    - {fileID: 8300000, guid: f57d13336b305734eb9fbba4e156214b, type: 3}
+    - {fileID: 8300000, guid: ea092b02c9edb234497a44d502b33f3c, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.06
+    MinInterval: 0.1
+    MaxPerFrame: 1
+  - Id: 4
+    Clips:
+    - {fileID: 8300000, guid: 7f40f9d8086329f4c9dbe5790db2f862, type: 3}
+    - {fileID: 8300000, guid: b2d3bf496cf3ca548913d73cd8348437, type: 3}
+    - {fileID: 8300000, guid: 83f84453b5750794d87f92a3b917dba9, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.1
+    MinInterval: 0.06
+    MaxPerFrame: 2
+  - Id: 5
+    Clips:
+    - {fileID: 8300000, guid: 620f917c38c22f54e98c95a09f282868, type: 3}
+    - {fileID: 8300000, guid: 7650e6f4bb5639e498e4e8b3ee22e09e, type: 3}
+    - {fileID: 8300000, guid: a753667861e33014187d3a0d65d4fd55, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.08
+    MinInterval: 0.06
+    MaxPerFrame: 2
+  - Id: 6
+    Clips:
+    - {fileID: 8300000, guid: 94d4a7515467ab64cbf00b81a7d2ef47, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.05
+    MinInterval: 0.25
+    MaxPerFrame: 1
+  - Id: 7
+    Clips:
+    - {fileID: 8300000, guid: 7521ce9280fd3a74da97f9d1dabcbd77, type: 3}
+    Volume: 0.8
+    PitchJitter: 0
+    MinInterval: 0
+    MaxPerFrame: 1
+  - Id: 8
+    Clips:
+    - {fileID: 8300000, guid: ab36edd224d4ce643a68c41fb37b4d7c, type: 3}
+    Volume: 0.8
+    PitchJitter: 0
+    MinInterval: 0
+    MaxPerFrame: 1
+  - Id: 9
+    Clips:
+    - {fileID: 8300000, guid: 7a6c76b8f534c424c8e0aae7fb12d727, type: 3}
+    Volume: 0.35
+    PitchJitter: 0.04
+    MinInterval: 0.12
+    MaxPerFrame: 1
+  - Id: 10
+    Clips:
+    - {fileID: 8300000, guid: 4e1a5f293a1a7e446a1de13fe415bdd9, type: 3}
+    Volume: 0.8
+    PitchJitter: 0
+    MinInterval: 0.5
+    MaxPerFrame: 1
+  - Id: 11
+    Clips:
+    - {fileID: 8300000, guid: 8b3d91ec17853dd47aabdc9dd7f27734, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.03
+    MinInterval: 0.1
+    MaxPerFrame: 1
+  - Id: 12
+    Clips:
+    - {fileID: 8300000, guid: 9c1613d357689df4bb2673789d2b1855, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.04
+    MinInterval: 0.03
+    MaxPerFrame: 1
+  - Id: 13
+    Clips:
+    - {fileID: 8300000, guid: 35e0cc53f0ed1664cb0880d1a92ecdfd, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    MinInterval: 1
+    MaxPerFrame: 1
+  - Id: 14
+    Clips:
+    - {fileID: 8300000, guid: 6afdeef579ae8a043a4b2ed83c7302ea, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    MinInterval: 1
+    MaxPerFrame: 1
+  Music:
+  - Id: 1
+    Clip: {fileID: 8300000, guid: 7db866242a5a92a4fb09759f4ee785a7, type: 3}
+    Volume: 1
+  - Id: 2
+    Clip: {fileID: 8300000, guid: 977cb9af2ad6b554c905f91f1cc0fef7, type: 3}
+    Volume: 1
+  - Id: 3
+    Clip: {fileID: 8300000, guid: a84340565832641458ddb7d61da8b0a7, type: 3}
+    Volume: 1

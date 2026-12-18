@@ -33,6 +33,7 @@ namespace Code.Game.Features.Tower.Systems
                 option.isTowerOption = true;
                 option.AddTowerKind(entry.Kind);
                 option.AddTowerOptionConfig(entry.Config);
+                option.AddTowerBuildPrice(entry.BuildPrice);
                 option.isTowerOptionDefault = entry.UnlockedByDefault;
             }
         }

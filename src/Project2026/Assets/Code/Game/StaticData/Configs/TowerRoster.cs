@@ -28,5 +28,8 @@ namespace Code.Game.StaticData.Configs
 
         [Tooltip("Available without any research.")]
         [field: SerializeField] public bool UnlockedByDefault { get; private set; }
+
+        [Tooltip("Battle gold spent to build this tower on a slot.")]
+        [field: SerializeField, Min(0)] public int BuildPrice { get; private set; }
     }
 }

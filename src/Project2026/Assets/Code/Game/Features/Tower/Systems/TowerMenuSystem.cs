@@ -66,7 +66,8 @@ namespace Code.Game.Features.Tower.Systems
                             menuEntity.isTowerOpenUpgradeMenu = false;
                             menuEntity.towerMenu.Value.CloseTowerUpgrades();
                         }
-                        else if (targetEntity.hasTowerUpgrade)
+                        // A max-level tower keeps TowerUpgrade with an empty array.
+                        else if (targetEntity.hasTowerUpgrade && targetEntity.towerUpgrade.Value.Length > 0)
                         {
                             menuEntity.ReplaceTargetId(targetEntity.id.Value);
                             menuEntity.isTowerOpenUpgradeMenu = true;

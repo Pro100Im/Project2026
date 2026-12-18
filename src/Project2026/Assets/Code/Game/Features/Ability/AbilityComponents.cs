@@ -23,6 +23,8 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilitySlotConfig : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
     [Game] public class AbilityIcon : IComponent { public UnityEngine.Sprite Value; }
     [Game] public class AbilitySelectSlot : IComponent { public int Value; }
+    // Mana the cast costs: on the slot, then the select request, then the targeting entity.
+    [Game] public class AbilityManaPrice : IComponent { public int Value; }
 }
 
 public enum AbilityKind

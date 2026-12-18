@@ -65,6 +65,7 @@ namespace Code.Meta.UI.MainMenu
         private void Awake()
         {
             var root = _mainMenuDoc.rootVisualElement;
+            UiClickSound.Attach(root);
 
             _panel = root.Q<VisualElement>("LevelSelectPanel");
             _viewport = root.Q<VisualElement>("LevelMapViewport");

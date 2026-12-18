@@ -19,7 +19,7 @@
     top: 0;
 }
 
-.tower-pop--build { width: 480px; height: 236px; }
+.tower-pop--build { width: 480px; height: 268px; }
 .tower-pop--upgrade { width: 338px; height: 268px; }
 
 .tower-pop__sheet {
@@ -111,6 +111,10 @@
     height: 30px;
     margin-left: 4px;
 }
+
+/* Locked choices show no price; the system hides the row through visibility. Not enough gold: red price, button disabled. */
+.tower-choice--unaffordable .tower-choice__price-value { color: rgb(255, 143, 128); }
+.tower-choice--unaffordable:hover > .tower-choice__slot { scale: 1 1; }
 
 .tower-pop__close {
     position: absolute;

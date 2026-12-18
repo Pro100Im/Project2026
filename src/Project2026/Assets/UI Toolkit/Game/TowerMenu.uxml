@@ -13,6 +13,10 @@
                         <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:VisualElement>
                     <ui:Label text="ARCHER" picking-mode="Ignore" class="commonText tower-choice__name"/>
+                    <ui:VisualElement name="Price" picking-mode="Ignore" class="tower-choice__price">
+                        <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText tower-choice__price-value"/>
+                        <ui:VisualElement picking-mode="Ignore" class="tower-choice__price-icon res-gold"/>
+                    </ui:VisualElement>
                 </ui:Button>
                 <ui:Button text="" name="IceTower" class="plain-btn tower-choice">
                     <ui:VisualElement picking-mode="Ignore" class="tower-choice__slot">
@@ -21,6 +25,10 @@
                         <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:VisualElement>
                     <ui:Label text="ICE" picking-mode="Ignore" class="commonText tower-choice__name"/>
+                    <ui:VisualElement name="Price" picking-mode="Ignore" class="tower-choice__price">
+                        <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText tower-choice__price-value"/>
+                        <ui:VisualElement picking-mode="Ignore" class="tower-choice__price-icon res-gold"/>
+                    </ui:VisualElement>
                 </ui:Button>
                 <ui:Button text="" name="FireTower" class="plain-btn tower-choice">
                     <ui:VisualElement picking-mode="Ignore" class="tower-choice__slot">
@@ -29,6 +37,10 @@
                         <ui:VisualElement name="Lock" picking-mode="Ignore" class="tower-choice__lock"/>
                     </ui:VisualElement>
                     <ui:Label text="FIRE" picking-mode="Ignore" class="commonText tower-choice__name"/>
+                    <ui:VisualElement name="Price" picking-mode="Ignore" class="tower-choice__price">
+                        <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText tower-choice__price-value"/>
+                        <ui:VisualElement picking-mode="Ignore" class="tower-choice__price-icon res-gold"/>
+                    </ui:VisualElement>
                 </ui:Button>
             </ui:VisualElement>
             <ui:Button text="" name="TowerBuildsCloseButton" class="plain-btn tower-pop__close">

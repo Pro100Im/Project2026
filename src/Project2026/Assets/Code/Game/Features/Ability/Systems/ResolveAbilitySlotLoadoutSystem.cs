@@ -42,6 +42,7 @@ namespace Code.Game.Features.Ability.Systems
 
             SetConfig(slot, ability.Config);
             SetIcon(slot, ability.Icon);
+            SetPrice(slot, ability.ManaPrice);
             slot.isAbilitySlotAvailable = true;
         }
 
@@ -53,6 +54,9 @@ namespace Code.Game.Features.Ability.Systems
             if (slot.hasAbilityIcon)
                 slot.RemoveAbilityIcon();
 
+            if (slot.hasAbilityManaPrice)
+                slot.RemoveAbilityManaPrice();
+
             slot.isAbilitySlotAvailable = false;
         }
 
@@ -62,6 +66,14 @@ namespace Code.Game.Features.Ability.Systems
                 return;
 
             slot.ReplaceAbilitySlotConfig(config);
+        }
+
+        private static void SetPrice(GameEntity slot, int price)
+        {
+            if (slot.hasAbilityManaPrice && slot.abilityManaPrice.Value == price)
+                return;
+
+            slot.ReplaceAbilityManaPrice(price);
         }
 
         private static void SetIcon(GameEntity slot, Sprite icon)

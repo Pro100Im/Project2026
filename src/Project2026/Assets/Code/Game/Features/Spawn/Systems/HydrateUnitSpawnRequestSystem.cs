@@ -1,4 +1,5 @@
 using Assets.Code.Game.StaticData.Property;
+using Code.Game.Features.Exchequer;
 using Entitas;
 using System.Collections.Generic;
 
@@ -8,6 +9,7 @@ namespace Code.Game.Features.Spawn.Systems
     {
         private readonly IGroup<GameEntity> _requests;
         private readonly IGroup<GameEntity> _slots;
+        private readonly IGroup<MetaEntity> _exchequer;
         private readonly List<GameEntity> _requestsBuffer = new(8);
         private readonly List<GameEntity> _slotsBuffer = new(4);
 
@@ -23,6 +25,10 @@ namespace Code.Game.Features.Spawn.Systems
                 .AllOf(
                     GameMatcher.UnitSlot,
                     GameMatcher.DefaultUnitConfig));
+            _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
+                .AllOf(
+                    MetaMatcher.GameExchequer,
+                    MetaMatcher.ExchequerMealCapacity));
         }
 
         public void Execute()
@@ -53,6 +59,15 @@ namespace Code.Game.Features.Spawn.Systems
 
                 if (config == null)
                     continue;
+
+                // Paid once, here: a hydrated request is skipped above, and it stays paid while it waits for a free cell.
+                var price = slot.hasUnitSlotPrice ? slot.unitSlotPrice.Value : 0;
+
+                if (!_exchequer.GetSingleEntity().TrySpendMeal(price))
+                {
+                    request.isDestructed = true;
+                    continue;
+                }
 
                 request.AddEntityConfig(config);
 

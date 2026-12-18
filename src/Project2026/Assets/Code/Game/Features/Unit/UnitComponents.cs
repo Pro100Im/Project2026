@@ -12,6 +12,7 @@ namespace Code.Game.Features.Unit
     [Game] public class DefaultUnitConfig : IComponent { public EntityConfig Value; }
     [Game] public class ResolvedUnitConfig : IComponent { public EntityConfig Value; }
     [Game] public class UnitIcon : IComponent { public Sprite Value; }
+    [Game] public class UnitSlotPrice : IComponent { public int Value; }
     [Game] public class UnitSize : IComponent { public Vector2Int Value; }
     [Game] public class UnitAnchorPoint : IComponent { public Vector3 Value; }
     [Game] public class UnitRadius : IComponent { public float Value; }

@@ -42,5 +42,8 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public EntityConfig Config { get; private set; }
         [field: SerializeField] public Sprite Icon { get; private set; }
         [field: SerializeField] public string Title { get; private set; }
+
+        [Tooltip("Battle meal spent to summon this unit.")]
+        [field: SerializeField, Min(0)] public int MealPrice { get; private set; }
     }
 }

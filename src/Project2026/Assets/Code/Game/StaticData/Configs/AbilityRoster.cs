@@ -42,5 +42,8 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public EntityConfig Config { get; private set; }
         [field: SerializeField] public Sprite Icon { get; private set; }
         [field: SerializeField] public string Title { get; private set; }
+
+        [Tooltip("Battle mana spent when this ability is cast.")]
+        [field: SerializeField, Min(0)] public int ManaPrice { get; private set; }
     }
 }

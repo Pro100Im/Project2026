@@ -1,3 +1,4 @@
+using Code.Meta.UI.Common;
 using Code.Game.Common.Cameras;
 using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
@@ -38,6 +39,7 @@ public class TownScreen : MonoBehaviour
     private void Awake()
     {
         _root = _townDoc.rootVisualElement;
+        UiClickSound.Attach(_root);
 
         _canvas = _root.Q<VisualElement>("TowerCanvas");
         _exitButton = _root.Q<Button>("ExitButton");

@@ -18,6 +18,8 @@ namespace Code.Meta.Features.Town
         private const string UnaffordableClass = "build-card--unaffordable";
         private const string LockedClass = "build-card--locked";
         private const string HiddenClass = "build-card__hidden";
+        private const string ColumnClass = "build-column";
+        private const string LinkBuiltClass = "build-card__link--built";
 
         [SerializeField] private TownScreen _townScreen;
         [SerializeField] private VisualTreeAsset _slotTemplate;
@@ -30,8 +32,11 @@ namespace Code.Meta.Features.Town
 
         private readonly Dictionary<BuildingType, List<Slot>> _slots = new(16);
 
-        // Sort keys of the grid's children, in the grid's order: first levels of every building, then second levels...
-        private readonly List<int> _gridOrder = new(32);
+        // One column per building, its levels top to bottom.
+        private readonly Dictionary<BuildingType, VisualElement> _columns = new(16);
+
+        // Building types of the grid's columns, in the grid's order.
+        private readonly List<int> _columnOrder = new(16);
 
         private int _visibilityVersion;
 
@@ -48,6 +53,9 @@ namespace Code.Meta.Features.Town
             _closeButton = _townScreen.GetButton("TownBuildCloseButton");
 
             _closeButton.clickable.clicked += CloseRequest;
+
+            // The cards fill the window, so it has to scroll by dragging them too.
+            _menu.Q<ScrollView>("TownBuildScroll").AddManipulator(new ScrollDragManipulator());
 
             var types = (BuildingType[])Enum.GetValues(typeof(BuildingType));
 
@@ -94,6 +102,7 @@ namespace Code.Meta.Features.Town
             slot.Button.EnableInClassList(UnaffordableClass, state == TownBuildSlotState.Unaffordable);
             slot.Button.EnableInClassList(LockedClass, state == TownBuildSlotState.Locked);
             slot.Button.SetEnabled(state == TownBuildSlotState.Available);
+            slot.Link.EnableInClassList(LinkBuiltClass, state == TownBuildSlotState.Built);
         }
 
         private async UniTaskVoid HideAsync(int version)
@@ -120,7 +129,8 @@ namespace Code.Meta.Features.Town
             var slot = new Slot(
                 root.Q<Button>("Slot"),
                 root.Q<Label>("State"),
-                root.Q<VisualElement>("Cost"));
+                root.Q<VisualElement>("Cost"),
+                root.Q<VisualElement>("Link"));
 
             // Icon, title and cost come from the config and never change.
             root.Q<Image>("Icon").sprite = data.Icon;
@@ -129,17 +139,42 @@ namespace Code.Meta.Features.Town
 
             slot.Button.clickable.clicked += () => BuildRequest(type);
 
-            var key = levelIndex * 100 + (int)type;
+            // The link comes from the previous level, so the first one has none.
+            slot.Link.EnableInClassList(HiddenClass, levelIndex == 0);
+
             var index = 0;
 
-            while (index < _gridOrder.Count && _gridOrder[index] < key)
-                index++;
+            for (var i = 0; i < levelIndex; i++)
+            {
+                if (slots[i] != null)
+                    index++;
+            }
 
-            _gridOrder.Insert(index, key);
-            _grid.Insert(index, root);
+            GetOrCreateColumn(type).Insert(index, root);
 
             slots[levelIndex] = slot;
             return slot;
+        }
+
+        private VisualElement GetOrCreateColumn(BuildingType type)
+        {
+            if (_columns.TryGetValue(type, out var column))
+                return column;
+
+            column = new VisualElement { pickingMode = PickingMode.Ignore };
+            column.AddToClassList(ColumnClass);
+
+            var key = (int)type;
+            var index = 0;
+
+            while (index < _columnOrder.Count && _columnOrder[index] < key)
+                index++;
+
+            _columnOrder.Insert(index, key);
+            _grid.Insert(index, column);
+
+            _columns[type] = column;
+            return column;
         }
 
         private static bool FillCost(VisualElement row, in TownCost cost)
@@ -204,13 +239,15 @@ namespace Code.Meta.Features.Town
             public readonly Button Button;
             public readonly Label StateLabel;
             public readonly VisualElement CostRow;
+            public readonly VisualElement Link;
 
             public bool HasCost;
             public bool HasState;
             public TownBuildSlotState State;
 
-            public Slot(Button button, Label stateLabel, VisualElement costRow)
+            public Slot(Button button, Label stateLabel, VisualElement costRow, VisualElement link)
             {
+                Link = link;
                 Button = button;
                 StateLabel = stateLabel;
                 CostRow = costRow;

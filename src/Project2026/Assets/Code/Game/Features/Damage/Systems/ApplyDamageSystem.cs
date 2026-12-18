@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
@@ -44,7 +45,12 @@ namespace Code.Game.Features.Damage.Systems
                     target.ReplaceCurrentHealth(newCurrentHealth);
 
                     if (damageAmount > 0)
+                    {
                         RequestHitReaction(damage, target);
+
+                        if (target.isPlayerCastle)
+                            AudioRequests.Play(SoundId.CastleHit);
+                    }
                 }
 
                 damage.isDestructed = true;

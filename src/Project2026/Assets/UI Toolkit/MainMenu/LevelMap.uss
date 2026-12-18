@@ -177,32 +177,6 @@
     height: 36px;
 }
 
-/* "LEVEL N" sticker over the level to play next. */
-.level-marker__tag {
-    position: absolute;
-    left: -36px;
-    top: -62px;
-    width: 200px;
-    height: 52px;
-    display: none;
-    padding: 0 38px 8px 20px;
-    align-items: center;
-    justify-content: center;
-    rotate: -3deg;
-}
-
-.level-marker--available .level-marker__tag {
-    display: flex;
-}
-
-.level-marker__tag-chrome {
-    background-image: url("/Assets/Sources/My/UI/Paper/TagRed.png");
-}
-
-.level-marker__tag-label {
-    font-size: 32px;
-}
-
 /* HUD: earned stars on a paper pill, top right. */
 .level-map-hud {
     position: absolute;

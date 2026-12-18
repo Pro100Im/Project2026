@@ -18,15 +18,19 @@ MonoBehaviour:
     <Config>k__BackingField: {fileID: 11400000, guid: 5004249a1aba98f489582c13eba43155, type: 2}
     <Icon>k__BackingField: {fileID: 8816000985053885555, guid: a54bb8d01623006499878669c87c2a1f, type: 3}
     <Title>k__BackingField: Knight
+    <MealPrice>k__BackingField: 25
   - <Kind>k__BackingField: 1
     <Config>k__BackingField: {fileID: 11400000, guid: 18a01406d3defc8499815df154731fa2, type: 2}
     <Icon>k__BackingField: {fileID: -7245848890258496006, guid: bb7ce7d8e4758ef408f778df2952e0c4, type: 3}
     <Title>k__BackingField: Archer
+    <MealPrice>k__BackingField: 20
   - <Kind>k__BackingField: 2
     <Config>k__BackingField: {fileID: 11400000, guid: be813f6d4a7c9b2d3e5f60718293a4b5, type: 2}
     <Icon>k__BackingField: {fileID: -8426932590203072280, guid: 7eb338f46095cbc4c8c1303c728fb030, type: 3}
     <Title>k__BackingField: Pawn
+    <MealPrice>k__BackingField: 10
   - <Kind>k__BackingField: 3
     <Config>k__BackingField: {fileID: 11400000, guid: e38882030afca009c5bbec079f884416, type: 2}
     <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
     <Title>k__BackingField: Monk
+    <MealPrice>k__BackingField: 50

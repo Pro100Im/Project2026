@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
@@ -42,6 +43,8 @@ namespace Code.Game.Features.Attack.Systems
                     damage.AddTotalDamage(0);
                     damage.isDamageRequest = true;
                     damage.isDamageEffectRequest = true;
+
+                    AudioRequests.Play(SoundId.Hit);
 
                     // to do check
                     var damageEffect = CreateGameEntity.Empty();

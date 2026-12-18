@@ -40,6 +40,7 @@ namespace Code.Game.Features.Ability.Systems
                 }
 
                 request.AddEntityConfig(slot.abilitySlotConfig.Value);
+                request.ReplaceAbilityManaPrice(slot.hasAbilityManaPrice ? slot.abilityManaPrice.Value : 0);
             }
         }
 

@@ -1,3 +1,4 @@
+using Code.Meta.UI.Common;
 using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
 using Code.Game.Common.UI.Transition;
@@ -57,6 +58,7 @@ namespace Code.Meta.Features.Game
         private void Awake()
         {
             _root = _gameScreenDoc.rootVisualElement;
+            UiClickSound.Attach(_root);
 
             _canvas = _root.Q<VisualElement>("GameScreenCanvas");
             _startWaveButton = _root.Q<Button>("StartWaveButton");

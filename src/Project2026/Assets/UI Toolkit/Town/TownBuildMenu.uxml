@@ -5,8 +5,8 @@
     <ui:VisualElement name="TownBuildMenu" picking-mode="Position" class="hide menu-fade town-overlay" style="display: none;">
         <ui:VisualElement name="TownBuildPanel" picking-mode="Position" class="paper-dialog build-dialog">
             <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-            <!-- TownBuildMenu adds one TownBuildSlot per building level; more than two rows scroll. -->
-            <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="build-scroll">
+            <!-- TownBuildMenu adds one column per building with a TownBuildSlot per level, top to bottom; more than five columns scroll. -->
+            <ui:ScrollView name="TownBuildScroll" mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden" touch-scroll-type="Clamped" mouse-wheel-scroll-size="60" class="build-scroll">
                 <ui:VisualElement name="TownBuildGrid" picking-mode="Ignore" class="build-grid"/>
             </ui:ScrollView>
             <ui:VisualElement picking-mode="Ignore" class="paper-dialog__tab paper-dialog__tab--paper">

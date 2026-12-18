@@ -30,6 +30,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
         [SerializeField] private TowerRoster _towerRoster;
         [SerializeField] private AbilityRoster _abilityRoster;
         [SerializeField] private LevelCatalog _levelCatalog;
+        [SerializeField] private AudioConfig _audioConfig;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -68,6 +69,11 @@ namespace Code.Infrastructure.DI.LifetimeScopes
 
             if (_levelCatalog != null)
                 builder.RegisterInstance(_levelCatalog);
+
+            if (_audioConfig != null)
+                builder.RegisterInstance(_audioConfig);
+            else
+                builder.RegisterInstance(ScriptableObject.CreateInstance<AudioConfig>()); // silent until assigned
         }
 
         private void BindAssetManagementServices(IContainerBuilder builder)

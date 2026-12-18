@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Code.Game.Features.Target.Services;
 using Code.Game.StaticData.Data;
@@ -39,6 +40,8 @@ namespace Code.Game.Features.Attack
             // Splash projectiles keep homing, but must never land outside the owner's range circle.
             if (projectile.hasAreaAttack)
                 projectile.AddAimRangeLimit(GetRangeOrigin(owner), TargetService.GetPhysicalRange(owner.range.Value));
+
+            AudioRequests.Play(projectile.hasFireDamage || projectile.hasFrostDamage ? SoundId.MagicShot : SoundId.ArrowShot);
 
             return true;
         }

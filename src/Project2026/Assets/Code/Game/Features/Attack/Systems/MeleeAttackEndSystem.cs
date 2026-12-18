@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
@@ -62,6 +63,8 @@ namespace Code.Game.Features.Attack.Systems
                         damageEffect.AddTargetId(entity.targetId.Value);
                         damageEffect.AddTargetPoint(entity.targetPoint.Value);
                         damageEffect.isEffectCheckRequest = true;
+
+                        AudioRequests.Play(SoundId.MeleeHit);
 
                         attack.isAttackHitPending = false;
                     }

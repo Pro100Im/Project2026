@@ -1,3 +1,5 @@
+using Code.Game.Features.Audio;
+using Code.Game.Features.Exchequer;
 using Entitas;
 using System.Collections.Generic;
 
@@ -7,6 +9,7 @@ namespace Code.Game.Features.Tower.Systems
     {
         private readonly IGroup<GameEntity> _places;
         private readonly IGroup<GameEntity> _options;
+        private readonly IGroup<MetaEntity> _exchequer;
 
         private readonly List<GameEntity> _buffer = new(16);
         private readonly List<GameEntity> _optionsBuffer = new(4);
@@ -26,6 +29,10 @@ namespace Code.Game.Features.Tower.Systems
                     GameMatcher.TowerKind,
                     GameMatcher.TowerOptionConfig,
                     GameMatcher.TowerOptionAvailable));
+            _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
+                .AllOf(
+                    MetaMatcher.GameExchequer,
+                    MetaMatcher.ExchequerGoldCapacity));
         }
 
         public void Execute()
@@ -36,6 +43,7 @@ namespace Code.Game.Features.Tower.Systems
                 return;
 
             var options = _options.GetEntities(_optionsBuffer);
+            var exchequer = _exchequer.GetSingleEntity();
 
             for (var i = 0; i < places.Count; i++)
             {
@@ -44,16 +52,25 @@ namespace Code.Game.Features.Tower.Systems
 
                 place.RemoveTowerBuildRequest();
 
-                // A locked tower has no available option: the request is dropped.
+                // A locked tower has no available option, an unaffordable one fails TrySpend: the request is dropped.
                 for (var j = 0; j < options.Count; j++)
                 {
-                    if (options[j].towerKind.Value != kind)
+                    var option = options[j];
+
+                    if (option.towerKind.Value != kind)
                         continue;
 
-                    var properties = options[j].towerOptionConfig.Value.Properties;
+                    var price = option.hasTowerBuildPrice ? option.towerBuildPrice.Value : 0;
+
+                    if (!exchequer.TrySpendGold(price))
+                        break;
+
+                    var properties = option.towerOptionConfig.Value.Properties;
 
                     for (var k = 0; k < properties.Length; k++)
                         properties[k].Apply(place);
+
+                    AudioRequests.Play(SoundId.TowerBuild);
 
                     break;
                 }

@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Code.Game.Features.Target.Services;
 using Entitas;
@@ -46,6 +47,7 @@ namespace Code.Game.Features.Ability.Systems
                 var cast = casts[i];
 
                 ApplyAbility(cast, map);
+                AudioRequests.Play(SoundId.AbilityCast);
                 cast.isDestructed = true;
             }
         }

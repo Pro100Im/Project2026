@@ -92,11 +92,27 @@
 
 .equipment-slot--empty .equipment-slot__icon { display: none; }
 
+/* Drawn, not a font glyph, so it sits exactly in the middle of the well. */
 .equipment-slot__plus {
-    font-size: 96px;
-    color: rgb(185, 194, 210);
+    width: 56px;
+    height: 56px;
     display: none;
 }
+
+/* Ink bars underneath, light bars 3px inside them on top: an outline with no seam where they cross. */
+.equipment-slot__plus-ink,
+.equipment-slot__plus-fill {
+    position: absolute;
+    border-radius: 3px;
+}
+
+.equipment-slot__plus-ink { background-color: rgb(28, 35, 56); }
+.equipment-slot__plus-fill { background-color: rgb(185, 194, 210); border-radius: 2px; }
+
+.equipment-slot__plus-ink.equipment-slot__plus-bar--h { left: 0; right: 0; top: 20px; height: 16px; }
+.equipment-slot__plus-ink.equipment-slot__plus-bar--v { top: 0; bottom: 0; left: 20px; width: 16px; }
+.equipment-slot__plus-fill.equipment-slot__plus-bar--h { left: 3px; right: 3px; top: 23px; height: 10px; }
+.equipment-slot__plus-fill.equipment-slot__plus-bar--v { top: 3px; bottom: 3px; left: 23px; width: 10px; }
 
 .equipment-slot--empty .equipment-slot__plus { display: flex; }
 

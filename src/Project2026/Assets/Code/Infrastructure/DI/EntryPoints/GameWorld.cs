@@ -1,5 +1,6 @@
 using Code.Game.Common.Entity;
 using Code.Game.Common.Time;
+using Code.Game.Features.Audio;
 using Code.Game.Common.UI.Transition;
 using Code.Game.Features;
 using Code.Game.Features.Speed;
@@ -55,6 +56,8 @@ namespace Code.Infrastructure.DI.EntryPoints
             _gameTickFeature.ActivateReactiveSystems();
 
             _gameTickFeature.Initialize();
+
+            AudioRequests.Music(MusicId.Battle);
 
             _transitionScreen.Hide().Forget();
         }

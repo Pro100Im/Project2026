@@ -24,10 +24,10 @@
 .res-enemy { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
 .res-mana { background-image: url("project://database/Assets/Sources/My/IceShardBig.png?fileID=2800000&guid=1e7b29eddcbacaf45bb5a7d55465900d&type=3#IceShardBig"); }
 
-/* Top left: resources. */
+/* Top right: resources. */
 .hud-resources {
     position: absolute;
-    left: 22px;
+    right: 22px;
     top: 22px;
     flex-direction: row;
 }
@@ -35,7 +35,7 @@
 .hud-pill {
     width: 190px;
     height: 78px;
-    margin-right: 12px;
+    margin-left: 12px;
     padding: 0 22px 10px 19px;
     flex-direction: row;
     align-items: center;
@@ -156,10 +156,10 @@
     background-color: rgba(28, 35, 56, 0.8);
 }
 
-/* Top right: speed and pause. */
+/* Top left: pause, then speed. */
 .hud-controls {
     position: absolute;
-    right: 22px;
+    left: 22px;
     top: 18px;
     flex-direction: row;
 }
@@ -167,7 +167,7 @@
 .hud-round-button {
     width: 100px;
     height: 100px;
-    margin-left: 12px;
+    margin-right: 12px;
     padding-bottom: 12px;
     align-items: center;
     justify-content: center;
@@ -212,6 +212,7 @@
 }
 
 .hud-slot:hover { scale: 1.05 1.05; }
+.hud-slot:disabled { opacity: 1; }
 .hud-slot:active { scale: 0.96 0.96; }
 .hud-slot--empty:hover { scale: 1 1; }
 
@@ -229,10 +230,9 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* Laid out for later: the game has no unit price, cooldown or lock rules yet. */
+/* Laid out for later: the game has no cooldown or lock rules yet. */
 .hud-slot__lock,
-.hud-slot__cooldown,
-.hud-slot__price {
+.hud-slot__cooldown {
     display: none;
 }
 
@@ -254,16 +254,42 @@
     font-size: 54px;
 }
 
+/* Price under the slot: meal for units, mana for spells. */
 .hud-slot__price {
     position: absolute;
     left: 0;
     right: 0;
     top: 118px;
-    font-size: 30px;
-    color: rgb(242, 207, 85);
+    height: 34px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
-/* Key hint on a slot or a button. */
+.hud-slot__price-value {
+    font-size: 30px;
+    color: rgb(255, 226, 170);
+}
+
+.hud-slot--magic .hud-slot__price-value { color: rgb(170, 190, 255); }
+
+.hud-slot__price-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.hud-slot--empty .hud-slot__price { display: none; }
+
+/* Not enough meal or mana, the same for units and spells: slot and icon dimmed, price red and readable, no hover. */
+.hud-slot--unaffordable > .chrome,
+.hud-slot--unaffordable .hud-slot__icon { opacity: 0.5; }
+.hud-slot--unaffordable .hud-slot__price-value { color: rgb(255, 143, 128); }
+.hud-slot--unaffordable:hover,
+.hud-slot--unaffordable:active { scale: 1 1; }
+
+/* Corner tag on a button. */
 .hud-key {
     min-width: 40px;
     height: 40px;
@@ -275,12 +301,6 @@
     border-color: rgb(28, 35, 56);
     border-radius: 9px;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
-}
-
-.hud-slot__key {
-    position: absolute;
-    left: -8px;
-    top: -8px;
 }
 
 /* Bottom right: next wave. */
@@ -321,26 +341,27 @@
     color: rgb(255, 251, 232);
 }
 
+/* Early-start gold on the button's corner tag (.hud-key + .hud-next-wave__key place and frame it). */
 .hud-bonus {
-    position: absolute;
-    left: 14px;
-    top: -50px;
     flex-direction: row;
     align-items: center;
+    justify-content: center;
+    padding: 0 8px 2px 8px;
     display: none;
 }
 
 .hud-next-wave--early > .hud-bonus { display: flex; }
 
 .hud-bonus__text {
-    font-size: 38px;
+    font-size: 28px;
     color: rgb(242, 207, 85);
 }
 
 .hud-bonus__icon {
-    width: 38px;
-    height: 38px;
-    margin-left: 6px;
+    width: 26px;
+    height: 26px;
+    margin-left: 4px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .hud-next-wave__key {

@@ -22,9 +22,8 @@ namespace Code.Meta.UI.MainMenu
     }
 
     /// <summary>
-    /// A level node on the world map: a baked plate with the level number, earned stars under it and
-    /// a "LEVEL N" sticker over the level to play next. The plate follows the level's
-    /// <see cref="LevelNodeShape"/>; USS picks the sprite for the shape and state.
+    /// A level node on the world map: a baked plate with the level number and earned stars under it.
+    /// The plate follows the level's <see cref="LevelNodeShape"/>; USS picks the sprite for the shape and state.
     /// The element's pivot point (plate center) is <see cref="Anchor"/> from its top-left corner.
     /// </summary>
     public sealed class LevelMapMarker : VisualElement
@@ -36,7 +35,6 @@ namespace Code.Meta.UI.MainMenu
         private const string LockedClass = "level-marker--locked";
         private const string AvailableClass = "level-marker--available";
         private const string CompletedClass = "level-marker--completed";
-        private const string TagPrefix = "LEVEL ";
 
         // Indexed by LevelNodeShape.
         private static readonly string[] ShapeClasses =
@@ -49,7 +47,6 @@ namespace Code.Meta.UI.MainMenu
         private readonly LevelMapStar[] _stars = new LevelMapStar[3];
         private readonly VisualElement _badge;
         private readonly Label _title;
-        private readonly Label _tagLabel;
         private string _shownTitle;
         private int _shape = -1;
 
@@ -80,17 +77,6 @@ namespace Code.Meta.UI.MainMenu
                 _stars[i].AddToClassList("level-marker__star");
                 stars.Add(_stars[i]);
             }
-
-            var tag = Part("level-marker__tag");
-            var tagChrome = Part("chrome");
-            tagChrome.AddToClassList("level-marker__tag-chrome");
-            tag.Add(tagChrome);
-
-            _tagLabel = new Label { pickingMode = PickingMode.Ignore };
-            _tagLabel.AddToClassList("paperText");
-            _tagLabel.AddToClassList("level-marker__tag-label");
-            tag.Add(_tagLabel);
-            Add(tag);
 
             this.AddManipulator(new Clickable(onClick));
 
@@ -135,12 +121,11 @@ namespace Code.Meta.UI.MainMenu
 
         public void Set(string title, LevelNodeState state, int stars)
         {
-            // Set runs on every map refresh; the sticker text is rebuilt only when the title changes.
+            // Set runs on every map refresh; the label text is set only when the title changes.
             if (!ReferenceEquals(title, _shownTitle))
             {
                 _shownTitle = title;
                 _title.text = title;
-                _tagLabel.text = string.IsNullOrEmpty(title) ? string.Empty : TagPrefix + title.ToUpperInvariant();
             }
 
             style.display = state == LevelNodeState.Hidden ? DisplayStyle.None : DisplayStyle.Flex;

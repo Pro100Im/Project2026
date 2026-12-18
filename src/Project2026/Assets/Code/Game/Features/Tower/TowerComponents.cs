@@ -18,6 +18,7 @@ namespace Code.Game.Features.Tower
     [Game] public class TowerOption : IComponent { }
     [Game] public class TowerKindComponent : IComponent { public TowerKind Value; }
     [Game] public class TowerOptionConfig : IComponent { public EntityConfig Value; }
+    [Game] public class TowerBuildPrice : IComponent { public int Value; }
     [Game] public class TowerOptionDefault : IComponent { }
     [Game] public class TowerOptionAvailable : IComponent { }
 

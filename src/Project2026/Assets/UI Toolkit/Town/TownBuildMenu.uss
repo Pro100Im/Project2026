@@ -1,9 +1,10 @@
-/* Build window: a sheet 1400 wide with a grid of building cards, four in a row, two rows in view. */
+/* Build window: a sheet 1400 wide with building cards: a column per building, its levels top to bottom,
+   five columns and two levels in view. The columns scroll sideways. */
 
 .build-dialog {
     width: 1400px;
-    height: 832px;
-    padding: 82px 44px 58px 44px;
+    height: 712px;
+    padding: 82px 44px 38px 44px;
     align-items: center;
 }
 
@@ -13,27 +14,86 @@
 /* 16px wider than the cards on every side, so the cards' shadows and the hover frame are not clipped. */
 .build-scroll {
     width: 1312px;
-    height: 692px;
+    height: 592px;
 }
 
+/* The scroll bar: a thin ink track with a gold handle under the cards, no arrow buttons.
+   It is out of the flow, so the list keeps its full height. */
+.build-scroll .unity-scroller--horizontal {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 4px;
+    height: 14px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.build-scroll .unity-scroller--horizontal > .unity-scroller__low-button,
+.build-scroll .unity-scroller--horizontal > .unity-scroller__high-button { display: none; }
+
+.build-scroll .unity-scroller--horizontal > .unity-scroller__slider {
+    height: 14px;
+    margin: 0;
+}
+
+.build-scroll .unity-scroller--horizontal .unity-base-slider__tracker {
+    border-width: 0;
+    border-radius: 7px;
+    background-color: rgba(28, 35, 56, 0.35);
+}
+
+.build-scroll .unity-scroller--horizontal .unity-base-slider__dragger {
+    top: 0;
+    height: 14px;
+    border-width: 2px;
+    border-color: rgb(28, 35, 56);
+    border-radius: 7px;
+    background-color: rgb(242, 207, 85);
+}
+
+.build-scroll .unity-scroller--horizontal .unity-base-slider__dragger-border { display: none; }
+
+/* Never shrinks to the window: what does not fit scrolls. */
 .build-grid {
-    width: 1312px;
     padding: 16px;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+/* One building: its levels top to bottom, up to two. */
+.build-column {
+    flex-direction: column;
+    flex-shrink: 0;
 }
 
 /* One TownBuildSlot instance. */
-.build-grid > TemplateContainer {
-    width: 300px;
-    height: 320px;
-    margin: 0 10px 20px 10px;
+.build-column > TemplateContainer {
+    width: 240px;
+    height: 256px;
+    flex-shrink: 0;
+    margin: 0 8px 20px 8px;
 }
 
+/* A bar across the 20px gap to the previous level; green once this level is built. */
+.build-card__link {
+    position: absolute;
+    left: 112px;
+    top: -20px;
+    width: 16px;
+    height: 20px;
+    background-color: rgb(92, 84, 76);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-color: rgb(28, 35, 56);
+}
+
+.build-card__link--built { background-color: rgb(168, 224, 122); }
+
 .build-card {
-    width: 300px;
-    height: 320px;
-    padding: 24px 14px 24px 14px;
+    width: 240px;
+    height: 256px;
+    padding: 20px 10px 18px 10px;
     align-items: center;
 }
 
@@ -43,15 +103,15 @@
 .build-card--locked > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/CardDark.png"); }
 
 .build-card__pic {
-    width: 240px;
-    height: 150px;
+    width: 192px;
+    height: 120px;
     align-items: center;
     justify-content: flex-end;
 }
 
 .build-card__icon {
-    width: 240px;
-    height: 150px;
+    width: 192px;
+    height: 120px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -59,10 +119,10 @@
 
 .build-card__lock {
     position: absolute;
-    left: 88px;
-    top: 52px;
-    width: 64px;
-    height: 64px;
+    left: 70px;
+    top: 42px;
+    width: 52px;
+    height: 52px;
     background-image: url("/Assets/Sources/My/UI/Paper/Lock.png");
     display: none;
 }
@@ -70,29 +130,29 @@
 .build-card--locked .build-card__lock { display: flex; }
 
 .build-card__title {
-    margin-top: 10px;
-    font-size: 40px;
+    margin-top: 8px;
+    font-size: 32px;
 }
 
 .build-card--locked > .build-card__title { color: rgb(35, 28, 21); }
 
 .build-card__footer {
     margin-top: auto;
-    height: 56px;
+    height: 44px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
 }
 
 .build-card__state {
-    font-size: 36px;
+    font-size: 29px;
 }
 
 .build-card--built .build-card__state { color: rgb(168, 224, 122); }
 
 .build-card__check {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
     margin-right: 6px;
     background-image: url("/Assets/Sources/My/UI/Paper/Check.png");
     display: none;
@@ -108,15 +168,15 @@
 .build-card__hidden { display: none; }
 
 .build-card__cost-icon {
-    width: 34px;
-    height: 34px;
-    margin: 0 6px 0 8px;
+    width: 28px;
+    height: 28px;
+    margin: 0 4px 0 6px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .build-card__cost-value {
-    margin-right: 8px;
-    font-size: 36px;
+    margin-right: 6px;
+    font-size: 29px;
 }
 
 .build-card--unaffordable .build-card__cost-value { color: rgb(255, 143, 128); }

@@ -16,4 +16,6 @@
         </ui:VisualElement>
         <ui:VisualElement picking-mode="Ignore" class="build-card__sel"/>
     </ui:Button>
+    <!-- Joins the card to the previous level of the same building; outside the button, so it stays put when the card is pressed. -->
+    <ui:VisualElement name="Link" picking-mode="Ignore" class="build-card__link"/>
 </ui:UXML>

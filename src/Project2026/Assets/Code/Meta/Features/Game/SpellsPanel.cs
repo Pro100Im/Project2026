@@ -1,4 +1,6 @@
 using Code.Game.Common.Entity;
+using Code.Game.Common.UI;
+using Code.Game.Features.Exchequer;
 using Code.Game.StaticData.Configs;
 using Entitas;
 using System;
@@ -14,6 +16,7 @@ namespace Code.Meta.Features.Game
     {
         private const int SlotCount = AbilityRoster.SlotCount;
         private const string EmptyClass = "hud-slot--empty";
+        private const string UnaffordableClass = "hud-slot--unaffordable";
 
         private GameScreen _gameScreen;
         private VisualElement _root;
@@ -24,9 +27,13 @@ namespace Code.Meta.Features.Game
         private readonly Action[] _clicks = new Action[SlotCount];
         // The icon each slot shows; null is the empty frame, which is also how the UXML starts.
         private readonly Sprite[] _shown = new Sprite[SlotCount];
+        private readonly Label[] _prices = new Label[SlotCount];
+        private readonly int[] _shownPrice = new int[SlotCount];
+        private readonly bool[] _unaffordable = new bool[SlotCount];
         private readonly bool[] _enabled = new bool[SlotCount];
 
         private IGroup<GameEntity> _slots;
+        private IGroup<MetaEntity> _exchequer;
         private readonly List<GameEntity> _slotBuffer = new(4);
 
         [Inject]
@@ -46,6 +53,8 @@ namespace Code.Meta.Features.Game
                 _buttons[i] = button;
                 _icons[i] = button.Q<Image>("Icon");
                 _enabled[i] = true;
+                _prices[i] = button.Q<Label>("PriceValue");
+                _shownPrice[i] = -1;
 
                 var slot = i;
                 _clicks[i] = () => Select(slot);
@@ -53,16 +62,22 @@ namespace Code.Meta.Features.Game
             }
 
             _slots = Contexts.sharedInstance.game.GetGroup(GameMatcher.AbilitySlot);
+            _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
+                .AllOf(
+                    MetaMatcher.GameExchequer,
+                    MetaMatcher.ExchequerManaCapacity));
             _root.RegisterCallback<PointerDownEvent>(OnRootPointerDown, TrickleDown.TrickleDown);
         }
 
         private void Update()
         {
+            var exchequer = _exchequer?.GetSingleEntity();
+
             for (var i = 0; i < SlotCount; i++)
-                Apply(i);
+                Apply(i, exchequer);
         }
 
-        private void Apply(int index)
+        private void Apply(int index, MetaEntity exchequer)
         {
             var button = _buttons[index];
             var icon = _icons[index];
@@ -73,10 +88,29 @@ namespace Code.Meta.Features.Game
             var available = TryGetSlot(index, out var slot) && slot.isAbilitySlotAvailable;
             var sprite = available && slot.hasAbilityIcon ? slot.abilityIcon.Value : null;
 
-            if (_enabled[index] != available)
+            // The price under the slot; without enough mana it is red and the slot can't be picked.
+            var price = available && slot.hasAbilityManaPrice ? slot.abilityManaPrice.Value : 0;
+
+            if (_shownPrice[index] != price && _prices[index] != null)
             {
-                _enabled[index] = available;
-                button.SetEnabled(available);
+                _shownPrice[index] = price;
+                _prices[index].text = NumberStrings.Get(price);
+            }
+
+            var unaffordable = available && !exchequer.CanAffordMana(price);
+
+            if (_unaffordable[index] != unaffordable)
+            {
+                _unaffordable[index] = unaffordable;
+                button.EnableInClassList(UnaffordableClass, unaffordable);
+            }
+
+            var enabled = available && !unaffordable;
+
+            if (_enabled[index] != enabled)
+            {
+                _enabled[index] = enabled;
+                button.SetEnabled(enabled);
             }
 
             if (_shown[index] == sprite)

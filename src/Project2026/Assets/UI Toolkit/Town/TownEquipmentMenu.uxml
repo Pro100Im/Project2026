@@ -24,7 +24,12 @@
                         <ui:Button text="" name="EquipmentSlot0" class="plain-btn equipment-slot equipment-slot--unit equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>
@@ -32,7 +37,12 @@
                         <ui:Button text="" name="EquipmentSlot1" class="plain-btn equipment-slot equipment-slot--unit equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>
@@ -40,7 +50,12 @@
                         <ui:Button text="" name="EquipmentSlot2" class="plain-btn equipment-slot equipment-slot--unit equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>
@@ -59,7 +74,12 @@
                         <ui:Button text="" name="AbilitySlot0" class="plain-btn equipment-slot equipment-slot--magic equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>
@@ -67,7 +87,12 @@
                         <ui:Button text="" name="AbilitySlot1" class="plain-btn equipment-slot equipment-slot--magic equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>
@@ -75,7 +100,12 @@
                         <ui:Button text="" name="AbilitySlot2" class="plain-btn equipment-slot equipment-slot--magic equipment-slot--empty">
                             <ui:VisualElement picking-mode="Ignore" class="equipment-slot__box">
                                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
-                                <ui:Label text="+" picking-mode="Ignore" class="commonText equipment-slot__plus"/>
+                                <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus">
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-ink equipment-slot__plus-bar--v"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--h"/>
+                                    <ui:VisualElement picking-mode="Ignore" class="equipment-slot__plus-fill equipment-slot__plus-bar--v"/>
+                                </ui:VisualElement>
                                 <ui:Image name="Icon" picking-mode="Ignore" class="equipment-slot__icon"/>
                             </ui:VisualElement>
                             <ui:Label text="EMPTY" name="Title" picking-mode="Ignore" class="commonText equipment-slot__title"/>

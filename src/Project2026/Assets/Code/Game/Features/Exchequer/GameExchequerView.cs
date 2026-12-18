@@ -43,9 +43,21 @@ namespace Code.Game.Features.Exchequer
             SetupPopTransition(_manaScore);
             SetupPopTransition(_goldScore);
 
-            _mealScore.text = NumberStrings.Get(0);
-            _manaScore.text = NumberStrings.Get(0);
-            _goldScore.text = NumberStrings.Get(0);
+            _mealScore.text = NumberStrings.Get(_mealValue);
+            _manaScore.text = NumberStrings.Get(_manaValue);
+            _goldScore.text = NumberStrings.Get(_goldValue);
+        }
+
+        // Starting balance, without the pop; may come before Start, so the labels can still be null.
+        public void SetStart(int meal, int mana, int gold)
+        {
+            _mealValue = meal;
+            _manaValue = mana;
+            _goldValue = gold;
+
+            if (_mealScore != null) _mealScore.text = NumberStrings.Get(meal);
+            if (_manaScore != null) _manaScore.text = NumberStrings.Get(mana);
+            if (_goldScore != null) _goldScore.text = NumberStrings.Get(gold);
         }
 
         public void SetMeal(int value)

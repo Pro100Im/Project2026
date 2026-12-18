@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
@@ -47,6 +48,7 @@ namespace Code.Game.Features.Attack.Systems
                     continue;
 
                 ApplySplashDamage(attack, arena);
+                AudioRequests.Play(SoundId.Explosion);
 
                 attack.isDestructed = true;
             }

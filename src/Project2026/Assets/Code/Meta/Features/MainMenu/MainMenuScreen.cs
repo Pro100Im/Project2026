@@ -1,4 +1,5 @@
-﻿using Code.Game.Common.Cameras;
+﻿using Code.Meta.UI.Common;
+using Code.Game.Common.Cameras;
 using Code.Game.Common.UI;
 using Code.Game.Common.UI.Transition;
 using Code.Infrastructure.Loading;
@@ -51,6 +52,7 @@ namespace Code.Meta.UI.MainMenu
         private void Awake()
         {
             var root = _mainMenuDoc.rootVisualElement;
+            UiClickSound.Attach(root);
 
             _canvas = root.Q<VisualElement>("MainMenuCanvas");
 

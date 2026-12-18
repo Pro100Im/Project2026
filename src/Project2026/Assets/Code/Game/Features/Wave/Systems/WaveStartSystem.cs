@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
@@ -48,6 +49,8 @@ namespace Code.Game.Features.Wave.Systems
                     wave.currentWaveEnemies.Value.AddRange(waveDatas[wave.currentWaveNumber.Value].EntityConfigs);
                     wave.ReplaceCurrentWaveNumber(wave.currentWaveNumber.Value + 1);
                     wave.isWaveInProgress = true;
+
+                    AudioRequests.Play(SoundId.WaveStart);
 
                     GrantEarlyStartBonus(wave);
                 }

@@ -1,3 +1,4 @@
+using Code.Game.Features.Exchequer;
 using Entitas;
 using System.Collections.Generic;
 
@@ -7,6 +8,7 @@ namespace Code.Game.Features.Ability.Systems
     {
         private readonly IGroup<InputEntity> _castIntents;
         private readonly IGroup<GameEntity> _targeting;
+        private readonly IGroup<MetaEntity> _exchequer;
 
         private readonly List<InputEntity> _castBuffer = new(4);
         private readonly List<GameEntity> _targetingBuffer = new(2);
@@ -28,6 +30,11 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.Team,
                     GameMatcher.Id)
                 .NoneOf(GameMatcher.Destructed));
+
+            _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
+                .AllOf(
+                    MetaMatcher.GameExchequer,
+                    MetaMatcher.ExchequerManaCapacity));
         }
 
         public void Execute()
@@ -39,6 +46,7 @@ namespace Code.Game.Features.Ability.Systems
 
             var targeting = _targeting.GetEntities(_targetingBuffer);
             var targetPoint = casts[0].worldPointerInput.Value;
+            var exchequer = _exchequer.GetSingleEntity();
 
             for (var i = 0; i < targeting.Count; i++)
             {
@@ -46,6 +54,16 @@ namespace Code.Game.Features.Ability.Systems
 
                 entity.isAbilityTargeting = false;
                 entity.isAbilityRangeShowed = false;
+
+                // Mana may have gone below the price while aiming: the cast is called off.
+                var price = entity.hasAbilityManaPrice ? entity.abilityManaPrice.Value : 0;
+
+                if (!exchequer.TrySpendMana(price))
+                {
+                    entity.isDestructed = true;
+                    continue;
+                }
+
                 entity.AddTargetPoint(targetPoint);
                 entity.isAbilityCastRequest = true;
             }

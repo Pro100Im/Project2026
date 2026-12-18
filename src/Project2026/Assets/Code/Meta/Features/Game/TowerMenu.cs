@@ -12,6 +12,7 @@ namespace Code.Meta.Features.Game
     public class TowerMenu : MonoBehaviour
     {
         private const string LockedClass = "tower-choice--locked";
+        private const string UnaffordableClass = "tower-choice--unaffordable";
         private const string BuildButtonSuffix = "Tower";
 
         private GameScreen _gameScreen;
@@ -24,7 +25,8 @@ namespace Code.Meta.Features.Game
         private TowerKind[] _buildKinds = Array.Empty<TowerKind>();
         private Button[] _buildButtons = Array.Empty<Button>();
         private Action[] _buildClicks = Array.Empty<Action>();
-        private bool[] _buildAvailable = Array.Empty<bool>();
+        private VisualElement[] _buildPrices = Array.Empty<VisualElement>();
+        private ChoiceState[] _buildStates = Array.Empty<ChoiceState>();
 
         private Button _towerBuildsCloseButton;
 
@@ -43,7 +45,12 @@ namespace Code.Meta.Features.Game
         private Label _towerUpgradePriceValue2;
 
         private GameEntity _currentTowerEntity;
-        private bool _upgradeLocked;
+        private bool _upgradePriced1;
+        private bool _upgradePriced2;
+        private ChoiceState _upgradeState1 = ChoiceState.Unknown;
+        private ChoiceState _upgradeState2 = ChoiceState.Unknown;
+
+        private enum ChoiceState { Unknown, Available, Locked, Unaffordable }
 
         [Inject]
         public void Construct(UIService uIService, GameScreen gameScreen, TowerRoster roster)
@@ -91,7 +98,8 @@ namespace Code.Meta.Features.Game
             _buildKinds = new TowerKind[count];
             _buildButtons = new Button[count];
             _buildClicks = new Action[count];
-            _buildAvailable = new bool[count];
+            _buildPrices = new VisualElement[count];
+            _buildStates = new ChoiceState[count];
 
             for (var i = 0; i < count; i++)
             {
@@ -100,46 +108,64 @@ namespace Code.Meta.Features.Game
 
                 _buildKinds[i] = kind;
                 _buildButtons[i] = button;
-                _buildAvailable[i] = true;
+                _buildStates[i] = ChoiceState.Unknown;
 
                 if (button == null)
                     continue;
+
+                _buildPrices[i] = button.Q("Price");
+
+                var priceValue = button.Q<Label>("PriceValue");
+                if (priceValue != null)
+                    priceValue.text = NumberStrings.Get(_roster.Get(i).BuildPrice);
 
                 _buildClicks[i] = () => BuildTower(kind);
                 button.clickable.clicked += _buildClicks[i];
             }
         }
 
-        public void SetBuildOption(TowerKind kind, bool available)
+        public void SetBuildOption(TowerKind kind, bool available, bool affordable)
         {
             for (var i = 0; i < _buildKinds.Length; i++)
             {
                 if (_buildKinds[i] != kind)
                     continue;
 
-                if (_buildAvailable[i] == available || _buildButtons[i] == null)
-                    return;
+                if (_buildButtons[i] != null)
+                    _buildStates[i] = ApplyState(_buildButtons[i], _buildPrices[i], true, _buildStates[i], ToState(available, affordable));
 
-                _buildAvailable[i] = available;
-                SetLocked(_buildButtons[i], !available);
                 return;
             }
         }
 
-        public void SetUpgradeLocked(bool locked)
+        // Called every frame while the upgrade menu is open; prices are shown only once upgrades are unlocked.
+        public void SetUpgradeState(bool unlocked, bool affordable1, bool affordable2)
         {
-            if (_upgradeLocked == locked || _towerUpgrade1Button == null)
+            if (_towerUpgrade1Button == null)
                 return;
 
-            _upgradeLocked = locked;
-            SetLocked(_towerUpgrade1Button, locked);
-            SetLocked(_towerUpgrade2Button, locked);
+            _upgradeState1 = ApplyState(_towerUpgrade1Button, _towerUpgradePrice1, _upgradePriced1, _upgradeState1, ToState(unlocked, affordable1));
+            _upgradeState2 = ApplyState(_towerUpgrade2Button, _towerUpgradePrice2, _upgradePriced2, _upgradeState2, ToState(unlocked, affordable2));
         }
 
-        private static void SetLocked(Button button, bool locked)
+        private static ChoiceState ToState(bool available, bool affordable) =>
+            !available ? ChoiceState.Locked
+            : affordable ? ChoiceState.Available
+            : ChoiceState.Unaffordable;
+
+        private static ChoiceState ApplyState(Button button, VisualElement price, bool priced, ChoiceState current, ChoiceState next)
         {
-            button.SetEnabled(!locked);
-            button.EnableInClassList(LockedClass, locked);
+            if (current == next || button == null)
+                return current;
+
+            button.SetEnabled(next == ChoiceState.Available);
+            button.EnableInClassList(LockedClass, next == ChoiceState.Locked);
+            button.EnableInClassList(UnaffordableClass, next == ChoiceState.Unaffordable);
+
+            if (price != null)
+                price.style.visibility = priced && next != ChoiceState.Locked ? Visibility.Visible : Visibility.Hidden;
+
+            return next;
         }
 
         public void OpenTowerBuildMenu(Vector2 screenPos, GameEntity entity)
@@ -188,8 +214,14 @@ namespace Code.Meta.Features.Game
         {
             _currentTowerEntity = entity;
 
-            SetUpgradePrice(entity, 0, _towerUpgradePrice1, _towerUpgradePriceValue1);
-            SetUpgradePrice(entity, 1, _towerUpgradePrice2, _towerUpgradePriceValue2);
+            _upgradePriced1 = SetUpgradePrice(entity, 0, _towerUpgradePriceValue1);
+            _upgradePriced2 = SetUpgradePrice(entity, 1, _towerUpgradePriceValue2);
+
+            // Another tower may have other prices: hide them until the render system pushes this tower's state.
+            _upgradeState1 = ChoiceState.Unknown;
+            _upgradeState2 = ChoiceState.Unknown;
+            HidePrice(_towerUpgradePrice1);
+            HidePrice(_towerUpgradePrice2);
 
             if (entity.towerUpgrade.Value.Length > 1)
             {
@@ -210,17 +242,20 @@ namespace Code.Meta.Features.Game
             _uIService.Show(_towerUpgradeMenu).AsAsyncUnitUniTask();
         }
 
-        private static void SetUpgradePrice(GameEntity tower, int index, VisualElement row, Label value)
+        private static bool SetUpgradePrice(GameEntity tower, int index, Label value)
         {
-            if (row == null || value == null)
-                return;
-
             var priced = tower.hasTowerUpgradePrice && index < tower.towerUpgradePrice.Value.Length;
 
-            row.style.visibility = priced ? Visibility.Visible : Visibility.Hidden;
-
-            if (priced)
+            if (priced && value != null)
                 value.text = NumberStrings.Get(tower.towerUpgradePrice.Value[index]);
+
+            return priced;
+        }
+
+        private static void HidePrice(VisualElement price)
+        {
+            if (price != null)
+                price.style.visibility = Visibility.Hidden;
         }
 
         public void CloseTowerUpgrades()

@@ -12,6 +12,9 @@ namespace Code.Infrastructure.Persistence
         public const string SaveKey = "user";
         private const float SaveIntervalSeconds = 5f;
 
+        // Every town resource a new player starts with.
+        public const int StartResources = 100;
+
         private readonly IStorageService _storage;
 
         private UserSaveData _save;
@@ -392,7 +395,7 @@ namespace Code.Infrastructure.Persistence
 #if UNITY_EDITOR
         public void ResetResources()
         {
-            SetTownResources(0, 0, 0, 0, 0);
+            SetTownResources(StartResources, StartResources, StartResources, StartResources, StartResources);
             Flush();
         }
 
@@ -440,7 +443,7 @@ namespace Code.Infrastructure.Persistence
 
         public void ResetPlayer()
         {
-            SetTownResources(0, 0, 0, 0, 0);
+            SetTownResources(StartResources, StartResources, StartResources, StartResources, StartResources);
 
             if (_save.Campaign.Levels.Count > 0 || _save.Campaign.Seen.Count > 0)
             {
@@ -539,6 +542,13 @@ namespace Code.Infrastructure.Persistence
 
             _save.Town.AbilitySlots ??= new List<AbilitySlotProgressData>(AbilityRoster.SlotCount);
 
+            // Version 7 gave new players StartResources of each town resource. Older saves get topped up to it.
+            if (_save.Version < 7)
+            {
+                RaiseToStartResources(_save.Town);
+                mutated = true;
+            }
+
             if (string.IsNullOrEmpty(_save.UserId))
             {
                 _save.UserId = NewUserId();
@@ -583,9 +593,26 @@ namespace Code.Infrastructure.Persistence
         {
             Version = UserSaveData.CurrentVersion,
             UserId = NewUserId(),
-            Town = new TownProgressData { AbilitySlots = DefaultAbilitySlots() },
+            Town = new TownProgressData
+            {
+                Gold = StartResources,
+                Stone = StartResources,
+                Crystal = StartResources,
+                Wood = StartResources,
+                Knowledge = StartResources,
+                AbilitySlots = DefaultAbilitySlots()
+            },
             Campaign = new CampaignProgressData()
         };
+
+        private static void RaiseToStartResources(TownProgressData town)
+        {
+            town.Gold = Math.Max(town.Gold, StartResources);
+            town.Stone = Math.Max(town.Stone, StartResources);
+            town.Crystal = Math.Max(town.Crystal, StartResources);
+            town.Wood = Math.Max(town.Wood, StartResources);
+            town.Knowledge = Math.Max(town.Knowledge, StartResources);
+        }
 
         private static List<AbilitySlotProgressData> DefaultAbilitySlots() => new(AbilityRoster.SlotCount)
         {

@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Entitas;
 using System.Collections.Generic;
 
@@ -30,9 +31,15 @@ namespace Code.Game.Features.GameSession.Systems
                 }
 
                 if (entity.isVictory)
+                {
                     endGameMenuEntity.endGameMenu.Value.OpenVictory();
+                    AudioRequests.Play(SoundId.Victory);
+                }
                 else
+                {
                     endGameMenuEntity.endGameMenu.Value.OpenMenu();
+                    AudioRequests.Play(SoundId.Defeat);
+                }
             }
         }
 
