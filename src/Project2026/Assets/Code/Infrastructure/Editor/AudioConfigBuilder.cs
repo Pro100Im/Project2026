@@ -43,7 +43,7 @@ namespace Code.Infrastructure.Editor
             [SoundId.MagicShot] = (0.45f, 0.06f, 0.08f, 2),
             [SoundId.Hit] = (0.5f, 0.1f, 0.05f, 2),
             [SoundId.Explosion] = (0.6f, 0.06f, 0.1f, 1),
-            [SoundId.MeleeHit] = (0.45f, 0.1f, 0.06f, 2),
+            [SoundId.MeleeHit] = (0.3f, 0.12f, 0.12f, 1),
             [SoundId.EnemyDeath] = (0.5f, 0.08f, 0.06f, 2),
             [SoundId.CastleHit] = (0.8f, 0.05f, 0.25f, 1),
             [SoundId.TowerBuild] = (0.8f, 0f, 0f, 1),

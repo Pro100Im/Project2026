@@ -59,10 +59,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7f40f9d8086329f4c9dbe5790db2f862, type: 3}
     - {fileID: 8300000, guid: b2d3bf496cf3ca548913d73cd8348437, type: 3}
     - {fileID: 8300000, guid: 83f84453b5750794d87f92a3b917dba9, type: 3}
-    Volume: 0.45
-    PitchJitter: 0.1
-    MinInterval: 0.06
-    MaxPerFrame: 2
+    - {fileID: 8300000, guid: 79ba142d39cdbb447a1c15ae3014704a, type: 3}
+    - {fileID: 8300000, guid: e0eebaec2399c714398105fcbc60e7ac, type: 3}
+    Volume: 0.3
+    PitchJitter: 0.12
+    MinInterval: 0.12
+    MaxPerFrame: 1
   - Id: 5
     Clips:
     - {fileID: 8300000, guid: 620f917c38c22f54e98c95a09f282868, type: 3}
@@ -144,4 +146,4 @@ MonoBehaviour:
     Volume: 1
   - Id: 3
     Clip: {fileID: 8300000, guid: a84340565832641458ddb7d61da8b0a7, type: 3}
-    Volume: 1
+    Volume: 0.85
