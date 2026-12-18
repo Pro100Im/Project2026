@@ -31,6 +31,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
         [SerializeField] private AbilityRoster _abilityRoster;
         [SerializeField] private LevelCatalog _levelCatalog;
         [SerializeField] private AudioConfig _audioConfig;
+        [SerializeField] private StartingResourcesConfig _startingResources;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -53,6 +54,9 @@ namespace Code.Infrastructure.DI.LifetimeScopes
             builder.Register<UIService>(Lifetime.Singleton);
             builder.Register<IInputService, InputService>(Lifetime.Singleton);
             builder.Register<IStorageService, JsonFileStorageService>(Lifetime.Singleton);
+            builder.RegisterInstance(_startingResources != null
+                ? _startingResources
+                : ScriptableObject.CreateInstance<StartingResourcesConfig>()); // field defaults until assigned
             builder.RegisterEntryPoint<UserProgressService>().As<IUserService>().As<IUserProgressService>();
 
             if (_researchCatalog != null)

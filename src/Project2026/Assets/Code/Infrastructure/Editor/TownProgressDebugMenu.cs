@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using Code.Game.Features.Town;
+using Code.Game.StaticData.Configs;
 using Code.Infrastructure.DI.LifetimeScopes;
 using Code.Infrastructure.Persistence;
 using System;
@@ -44,7 +45,7 @@ namespace Code.Infrastructure.Editor
                         progress.ResetResearch();
                 }
 
-                ApplyLiveTown(resetResources, resetBuildings, resetResearch);
+                ApplyLiveTown(progress, resetResources, resetBuildings, resetResearch);
                 return;
             }
 
@@ -76,6 +77,7 @@ namespace Code.Infrastructure.Editor
         private static void ResetFile(bool resetResources, bool resetBuildings, bool resetResearch)
         {
             var storage = new JsonFileStorageService();
+            var start = LoadStartingResources();
 
             if (!storage.TryLoad<UserSaveData>(UserProgressService.SaveKey, out var save) || save == null)
             {
@@ -85,6 +87,7 @@ namespace Code.Infrastructure.Editor
                     UserId = Guid.NewGuid().ToString("N"),
                     Town = new TownProgressData()
                 };
+                save.Town.SetResources(start);
             }
 
             save.Town ??= new TownProgressData();
@@ -92,7 +95,7 @@ namespace Code.Infrastructure.Editor
             save.Town.Research ??= new List<ResearchProgressData>(8);
 
             if (resetResources)
-                save.Town.ClearResources();
+                save.Town.SetResources(start);
 
             if (resetBuildings)
                 save.Town.ClearBuildings();
@@ -106,12 +109,27 @@ namespace Code.Infrastructure.Editor
             storage.Save(UserProgressService.SaveKey, save);
         }
 
-        private static void ApplyLiveTown(bool resetResources, bool resetBuildings, bool resetResearch)
+        private static StartingResourcesConfig LoadStartingResources()
+        {
+            var guids = AssetDatabase.FindAssets($"t:{nameof(StartingResourcesConfig)}");
+
+            if (guids.Length > 0)
+            {
+                var config = AssetDatabase.LoadAssetAtPath<StartingResourcesConfig>(AssetDatabase.GUIDToAssetPath(guids[0]));
+
+                if (config != null)
+                    return config;
+            }
+
+            return ScriptableObject.CreateInstance<StartingResourcesConfig>();
+        }
+
+        private static void ApplyLiveTown(IUserProgressService progress, bool resetResources, bool resetBuildings, bool resetResearch)
         {
             var town = Contexts.sharedInstance.town;
 
             if (resetResources)
-                ApplyLiveResources(town);
+                ApplyLiveResources(town, progress);
 
             if (resetBuildings)
                 ApplyLiveBuildings(town);
@@ -123,7 +141,8 @@ namespace Code.Infrastructure.Editor
             }
         }
 
-        private static void ApplyLiveResources(TownContext town)
+        // The service is already reset: copy its amounts so ECS, view and save agree.
+        private static void ApplyLiveResources(TownContext town, IUserProgressService progress)
         {
             var exchequer = town.GetGroup(TownMatcher
                 .AllOf(
@@ -138,22 +157,22 @@ namespace Code.Infrastructure.Editor
             if (exchequer == null)
                 return;
 
-            exchequer.ReplaceTownGold(0);
-            exchequer.ReplaceTownStone(0);
-            exchequer.ReplaceTownCrystal(0);
-            exchequer.ReplaceTownWood(0);
-            exchequer.ReplaceTownKnowledge(0);
+            exchequer.ReplaceTownGold(progress.Gold);
+            exchequer.ReplaceTownStone(progress.Stone);
+            exchequer.ReplaceTownCrystal(progress.Crystal);
+            exchequer.ReplaceTownWood(progress.Wood);
+            exchequer.ReplaceTownKnowledge(progress.Knowledge);
 
             var view = exchequer.townExchequer.Value;
 
             if (view == null)
                 return;
 
-            view.SetGold(0, false);
-            view.SetStone(0, false);
-            view.SetCrystal(0, false);
-            view.SetWood(0, false);
-            view.SetKnowledge(0, false);
+            view.SetGold(progress.Gold, false);
+            view.SetStone(progress.Stone, false);
+            view.SetCrystal(progress.Crystal, false);
+            view.SetWood(progress.Wood, false);
+            view.SetKnowledge(progress.Knowledge, false);
         }
 
         private static void ApplyLiveBuildings(TownContext town)

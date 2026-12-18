@@ -10,7 +10,8 @@ namespace Code.Game.Features.NightLight.Systems
     /// <summary>
     /// Night lighting without Light2D. Every LightSource is one quad in a batched mesh; the mesh is drawn
     /// additively over the ambient color into one texture that covers the whole level in world space (a single
-    /// draw call for all lights). The shared sprite shader multiplies its color by that texture.
+    /// draw call for all lights). The shared sprite shader multiplies its color by that texture; the overlay
+    /// shaders (HP bars, damage numbers) fade out where it is dark, so the night hides what is not lit.
     /// The texture and the mesh are created once per level; a frame allocates nothing.
     /// By day nothing is drawn and the sprite shader skips the light (_NightLightOn = 0).
     /// </summary>
@@ -23,6 +24,8 @@ namespace Code.Game.Features.NightLight.Systems
         private static readonly int LightRectId = Shader.PropertyToID("_NightLightRect");
         private static readonly int LightOnId = Shader.PropertyToID("_NightLightOn");
         private static readonly int LightMaxId = Shader.PropertyToID("_NightLightMax");
+        private static readonly int OverlayMinId = Shader.PropertyToID("_NightOverlayMin");
+        private static readonly int OverlayFullId = Shader.PropertyToID("_NightOverlayFull");
 
         private static readonly Vector4 FullUv = new(0f, 0f, 1f, 1f);
 
@@ -198,6 +201,8 @@ namespace Code.Game.Features.NightLight.Systems
             // Globals first: SetPass captures them for the light pass.
             Shader.SetGlobalVector(LightRectId, _rect);
             Shader.SetGlobalFloat(LightMaxId, Mathf.Max(1f, _config.MaxBrightness));
+            Shader.SetGlobalFloat(OverlayMinId, _config.OverlayHideBelow);
+            Shader.SetGlobalFloat(OverlayFullId, _config.OverlayFullAt);
             Shader.SetGlobalTexture(LightTexId, _texture);
 
             var previous = RenderTexture.active;

@@ -3,18 +3,24 @@ using UnityEngine;
 namespace Code.Game.StaticData.Configs
 {
     /// <summary>
-    /// Night during a wave: how dark it gets and how the light map is drawn (see LightMapRenderSystem).
+    /// Night during a wave, dark as a fog of war: how dark it gets and how the light map is drawn (see LightMapRenderSystem).
     /// What gives light is set per entity with LightSourceProperty / LightFlashProperty.
     /// </summary>
     [CreateAssetMenu(menuName = "Rendering/NightLightConfig")]
     public class NightLightConfig : ScriptableObject
     {
         [Tooltip("Color the unlit world is multiplied by at full night.")]
-        [field: SerializeField] public Color AmbientColor { get; private set; } = new(0.2f, 0.24f, 0.42f, 1f);
+        [field: SerializeField] public Color AmbientColor { get; private set; } = new(0.05f, 0.06f, 0.1f, 1f);
         [Tooltip("Seconds of dusk and of dawn.")]
         [field: SerializeField] public float FadeDuration { get; private set; } = 2.5f;
         [Tooltip("Lit sprites never get brighter than this many times their day color.")]
-        [field: SerializeField] public float MaxBrightness { get; private set; } = 1.25f;
+        [field: SerializeField] public float MaxBrightness { get; private set; } = 1f;
+
+        [Header("HP bars and damage numbers")]
+        [Tooltip("Where the light is darker than this, bars and numbers are hidden (fog of war).")]
+        [field: SerializeField] public float OverlayHideBelow { get; private set; } = 0.12f;
+        [Tooltip("Where the light is at least this bright, bars and numbers are fully visible.")]
+        [field: SerializeField] public float OverlayFullAt { get; private set; } = 0.45f;
 
         [Header("Light map")]
         [field: SerializeField] public Material LightMaterial { get; private set; }

@@ -12,6 +12,8 @@ namespace Code.Game.Features.Health.Systems
     /// Draws every HP bar as 3 quads (frame, back fill, front fill) into one batched mesh: all bars are a single
     /// draw call, no GameObject per bar. Runs after InterpolateUnitViewSystem, so a bar sticks to the drawn
     /// (interpolated) unit position. The mesh is sized once per level from the level budget.
+    /// Every vertex of a bar carries the position of its unit in the uv: at night the shader shows or hides the
+    /// whole bar by the light at that point (see OverlayColor.shader).
     /// </summary>
     public class HpBarRenderSystem : IExecuteSystem, ITearDownSystem
     {
@@ -59,7 +61,7 @@ namespace Code.Game.Features.Health.Systems
             {
                 var bar = hpBars[i];
 
-                if (bar.isDestructed || !TryGetPosition(bar, out var position))
+                if (bar.isDestructed || !TryGetPosition(bar, out var position, out var owner))
                     continue;
 
                 var shape = bar.hpBar.Value;
@@ -70,17 +72,18 @@ namespace Code.Game.Features.Health.Systems
                 var left = position.x - halfWidth;
                 var bottom = position.y - halfHeight;
                 var top = position.y + halfHeight;
+                var lightPoint = new Vector4(owner.x, owner.y, owner.x, owner.y);
 
                 _mesh.TryAdd(
                     left - shape.Border, bottom - shape.Border,
                     position.x + halfWidth + shape.Border, top + shape.Border,
-                    _backColor, Vector4.zero);
+                    _backColor, lightPoint);
 
                 if (fill.BackFill > 0f)
-                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.BackFill)), top, _backFillColor, Vector4.zero);
+                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.BackFill)), top, _backFillColor, lightPoint);
 
                 if (fill.Fill > 0f)
-                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.Fill)), top, _frontColor, Vector4.zero);
+                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.Fill)), top, _frontColor, lightPoint);
             }
 
             _mesh.End();
@@ -106,27 +109,43 @@ namespace Code.Game.Features.Health.Systems
             _mesh.EnsureCapacity(quads);
         }
 
-        /// <summary>Same placement rules as AttachPosToTargetSystem used for the old bar GameObjects.</summary>
-        private static bool TryGetPosition(GameEntity bar, out Vector3 position)
+        /// <summary>
+        /// Same placement rules as AttachPosToTargetSystem used for the old bar GameObjects.
+        /// <paramref name="owner"/> is where the unit itself is drawn (the bar without its offset).
+        /// </summary>
+        private static bool TryGetPosition(GameEntity bar, out Vector3 position, out Vector3 owner)
         {
             var target = GetGameEntityById.Get(bar.targetId.Value);
 
             if (target == null)
             {
                 position = default;
+                owner = default;
                 return false;
             }
 
             var offset = bar.hasMovementOffset ? bar.movementOffset.Value : Vector3.zero;
 
             if (target.hasSimSlot && target.hasTransform)
-                position = target.transform.Value.position + offset;
+            {
+                owner = target.transform.Value.position;
+                position = owner + offset;
+            }
             else if (target.isMoving && target.hasWoldPos)
-                position = target.woldPos.Value + offset;
+            {
+                owner = target.woldPos.Value;
+                position = owner + offset;
+            }
             else if (bar.hasSpawnPosition)
+            {
                 position = bar.spawnPosition.Value;
+                owner = target.hasWoldPos ? target.woldPos.Value : position;
+            }
             else
-                position = (target.hasWoldPos ? target.woldPos.Value : Vector3.zero) + offset;
+            {
+                owner = target.hasWoldPos ? target.woldPos.Value : Vector3.zero;
+                position = owner + offset;
+            }
 
             return true;
         }

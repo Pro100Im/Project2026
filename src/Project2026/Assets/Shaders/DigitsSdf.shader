@@ -1,5 +1,6 @@
 // SDF glyph quads (damage numbers) sampled from a TextMeshPro font atlas. Used by BatchedQuadMesh: all numbers
 // are one draw call. Face color and fade come from the vertex color; the outline is a material setting.
+// At night the numbers fade out where the light map is dark (fog of war), like the HP bars.
 // Edge at 0.5 like TMP; the outline straddles it by _OutlineWidth (in SDF units, TMP _OutlineWidth * _ScaleRatioA).
 Shader "Project2026/DigitsSdf"
 {
@@ -49,7 +50,23 @@ Shader "Project2026/DigitsSdf"
                 float4 positionCS : SV_POSITION;
                 half4 color : COLOR;
                 float2 uv : TEXCOORD0;
+                float2 lightUv : TEXCOORD1;
             };
+
+            // Night light map (see LightMapRenderSystem): the overlay fades out where the world is dark.
+            TEXTURE2D(_NightLightTex);
+            float4 _NightLightRect; // minX, minY, 1 / width, 1 / height (world units)
+            half _NightLightOn;
+            half _NightOverlayMin;
+            half _NightOverlayFull;
+
+            half NightVisibility(float2 lightUv)
+            {
+                half3 light = SAMPLE_TEXTURE2D(_NightLightTex, sampler_LinearClamp, lightUv).rgb;
+                half lit = max(light.r, max(light.g, light.b));
+                half visibility = saturate((lit - _NightOverlayMin) / max(_NightOverlayFull - _NightOverlayMin, 0.001h));
+                return lerp(1.0h, visibility, _NightLightOn);
+            }
 
             Varyings Vert(Attributes input)
             {
@@ -61,6 +78,7 @@ Shader "Project2026/DigitsSdf"
                 o.color.rgb = SRGBToLinear(o.color.rgb);
                 #endif
                 o.uv = input.uv;
+                o.lightUv = (TransformObjectToWorld(input.positionOS).xy - _NightLightRect.xy) * _NightLightRect.zw;
                 return o;
             }
 
@@ -73,7 +91,7 @@ Shader "Project2026/DigitsSdf"
                 half shape = smoothstep(0.5h - _OutlineWidth - w, 0.5h - _OutlineWidth + w, d);
 
                 half4 color = lerp(_OutlineColor, half4(input.color.rgb, 1.0h), face);
-                color.a *= shape * input.color.a;
+                color.a *= shape * input.color.a * NightVisibility(input.lightUv);
                 return color;
             }
             ENDHLSL

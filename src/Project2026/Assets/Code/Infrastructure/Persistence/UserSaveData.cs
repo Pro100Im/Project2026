@@ -1,4 +1,6 @@
 using Code.Game.Features.Town;
+using Code.Game.StaticData.Configs;
+using System;
 using System.Collections.Generic;
 
 namespace Code.Infrastructure.Persistence
@@ -25,16 +27,26 @@ namespace Code.Infrastructure.Persistence
         public List<UnitSlotProgressData> UnitSlots = new(3);
         public List<AbilitySlotProgressData> AbilitySlots = new(3);
 
-#if UNITY_EDITOR
-        public void ClearResources()
+        public void SetResources(StartingResourcesConfig start)
         {
-            Gold = 0;
-            Stone = 0;
-            Crystal = 0;
-            Wood = 0;
-            Knowledge = 0;
+            Gold = start.Gold;
+            Stone = start.Stone;
+            Crystal = start.Crystal;
+            Wood = start.Wood;
+            Knowledge = start.Knowledge;
         }
 
+        // Older saves never drop below the starting amounts.
+        public void RaiseToResources(StartingResourcesConfig start)
+        {
+            Gold = Math.Max(Gold, start.Gold);
+            Stone = Math.Max(Stone, start.Stone);
+            Crystal = Math.Max(Crystal, start.Crystal);
+            Wood = Math.Max(Wood, start.Wood);
+            Knowledge = Math.Max(Knowledge, start.Knowledge);
+        }
+
+#if UNITY_EDITOR
         public void ClearBuildings()
         {
             Buildings ??= new List<TownBuildingProgressData>(8);

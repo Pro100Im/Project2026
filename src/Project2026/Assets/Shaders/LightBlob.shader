@@ -72,8 +72,9 @@ Shader "Project2026/LightBlob"
 
             half4 Frag(Varyings input) : SV_Target
             {
+                // Smoothstep profile: a wide bright core and a soft rim.
                 half falloff = saturate(1.0h - length(input.uv));
-                falloff *= falloff;
+                falloff = falloff * falloff * (3.0h - 2.0h * falloff);
                 return half4(input.color * falloff, 0.0h);
             }
             ENDHLSL

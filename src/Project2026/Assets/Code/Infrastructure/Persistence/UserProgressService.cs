@@ -12,10 +12,8 @@ namespace Code.Infrastructure.Persistence
         public const string SaveKey = "user";
         private const float SaveIntervalSeconds = 5f;
 
-        // Every town resource a new player starts with.
-        public const int StartResources = 100;
-
         private readonly IStorageService _storage;
+        private readonly StartingResourcesConfig _startResources;
 
         private UserSaveData _save;
         private ProgressSaveHook _hook;
@@ -23,9 +21,10 @@ namespace Code.Infrastructure.Persistence
         private bool _dirty;
         private bool _disposed;
 
-        public UserProgressService(IStorageService storage)
+        public UserProgressService(IStorageService storage, StartingResourcesConfig startResources)
         {
             _storage = storage;
+            _startResources = startResources;
             LoadOrCreate();
             _hook = CreateHook();
         }
@@ -395,7 +394,7 @@ namespace Code.Infrastructure.Persistence
 #if UNITY_EDITOR
         public void ResetResources()
         {
-            SetTownResources(StartResources, StartResources, StartResources, StartResources, StartResources);
+            SetStartResources();
             Flush();
         }
 
@@ -443,7 +442,7 @@ namespace Code.Infrastructure.Persistence
 
         public void ResetPlayer()
         {
-            SetTownResources(StartResources, StartResources, StartResources, StartResources, StartResources);
+            SetStartResources();
 
             if (_save.Campaign.Levels.Count > 0 || _save.Campaign.Seen.Count > 0)
             {
@@ -542,10 +541,10 @@ namespace Code.Infrastructure.Persistence
 
             _save.Town.AbilitySlots ??= new List<AbilitySlotProgressData>(AbilityRoster.SlotCount);
 
-            // Version 7 gave new players StartResources of each town resource. Older saves get topped up to it.
+            // Version 7 gave new players the starting resources. Older saves get topped up to them.
             if (_save.Version < 7)
             {
-                RaiseToStartResources(_save.Town);
+                _save.Town.RaiseToResources(_startResources);
                 mutated = true;
             }
 
@@ -589,30 +588,28 @@ namespace Code.Infrastructure.Persistence
             return true;
         }
 
-        private static UserSaveData CreateNew() => new()
+        private UserSaveData CreateNew()
         {
-            Version = UserSaveData.CurrentVersion,
-            UserId = NewUserId(),
-            Town = new TownProgressData
-            {
-                Gold = StartResources,
-                Stone = StartResources,
-                Crystal = StartResources,
-                Wood = StartResources,
-                Knowledge = StartResources,
-                AbilitySlots = DefaultAbilitySlots()
-            },
-            Campaign = new CampaignProgressData()
-        };
+            var town = new TownProgressData { AbilitySlots = DefaultAbilitySlots() };
+            town.SetResources(_startResources);
 
-        private static void RaiseToStartResources(TownProgressData town)
-        {
-            town.Gold = Math.Max(town.Gold, StartResources);
-            town.Stone = Math.Max(town.Stone, StartResources);
-            town.Crystal = Math.Max(town.Crystal, StartResources);
-            town.Wood = Math.Max(town.Wood, StartResources);
-            town.Knowledge = Math.Max(town.Knowledge, StartResources);
+            return new UserSaveData
+            {
+                Version = UserSaveData.CurrentVersion,
+                UserId = NewUserId(),
+                Town = town,
+                Campaign = new CampaignProgressData()
+            };
         }
+
+#if UNITY_EDITOR
+        private void SetStartResources() => SetTownResources(
+            _startResources.Gold,
+            _startResources.Stone,
+            _startResources.Crystal,
+            _startResources.Wood,
+            _startResources.Knowledge);
+#endif
 
         private static List<AbilitySlotProgressData> DefaultAbilitySlots() => new(AbilityRoster.SlotCount)
         {
