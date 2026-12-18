@@ -9,11 +9,12 @@ using UnityEngine;
 namespace Code.Game.Features.Health.Systems
 {
     /// <summary>
-    /// Draws every HP bar as 3 quads (frame, back fill, front fill) into one batched mesh: all bars are a single
+    /// Draws every HP bar as 3 rounded quads (frame, back fill, front fill) into one batched mesh: all bars are a single
     /// draw call, no GameObject per bar. Runs after InterpolateUnitViewSystem, so a bar sticks to the drawn
     /// (interpolated) unit position. The mesh is sized once per level from the level budget.
     /// Every vertex of a bar carries the position of its unit in the uv: at night the shader shows or hides the
-    /// whole bar by the light at that point (see OverlayColor.shader).
+    /// whole bar by the light at that point. The shader draws each quad as a pill, and the fills with the light top
+    /// stripe of the HUD wave bar (see OverlayColor.shader).
     /// </summary>
     public class HpBarRenderSystem : IExecuteSystem, ITearDownSystem
     {
@@ -80,10 +81,10 @@ namespace Code.Game.Features.Health.Systems
                     _backColor, lightPoint);
 
                 if (fill.BackFill > 0f)
-                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.BackFill)), top, _backFillColor, lightPoint);
+                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.BackFill)), top, _backFillColor, lightPoint, shaded: true);
 
                 if (fill.Fill > 0f)
-                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.Fill)), top, _frontColor, lightPoint);
+                    _mesh.TryAdd(left, bottom, left + (shape.Width * Mathf.Clamp01(fill.Fill)), top, _frontColor, lightPoint, shaded: true);
             }
 
             _mesh.End();
@@ -102,7 +103,7 @@ namespace Code.Game.Features.Health.Systems
                 _frontColor = _config.HpBarFrontColor;
                 _backFillColor = _config.HpBarBackFillColor;
                 _backColor = _config.HpBarBackColor;
-                _mesh = new BatchedQuadMesh("HpBars", _config.HpBarMaterial, _config.HpBarSortingOrder, quads);
+                _mesh = new BatchedQuadMesh("HpBars", _config.HpBarMaterial, _config.HpBarSortingOrder, quads, withShape: true);
                 return;
             }
 

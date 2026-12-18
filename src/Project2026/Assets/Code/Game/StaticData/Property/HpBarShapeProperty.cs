@@ -13,8 +13,8 @@ namespace Code.Game.StaticData.Property
         [field: SerializeField] public HpBarShape Shape { get; private set; } = new()
         {
             Width = 0.58f,
-            Height = 0.023f,
-            Border = 0.0015f,
+            Height = 0.05f,
+            Border = 0.006f,
             BackDelay = 0.45f,
         };
 

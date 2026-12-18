@@ -30,8 +30,8 @@ MonoBehaviour:
         <Mode>k__BackingField: 0
         <Shape>k__BackingField:
           Width: 0.58
-          Height: 0.023
-          Border: 0.0015
+          Height: 0.05
+          Border: 0.006
           BackDelay: 0.45
     - rid: 8171215579295776850
       type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
