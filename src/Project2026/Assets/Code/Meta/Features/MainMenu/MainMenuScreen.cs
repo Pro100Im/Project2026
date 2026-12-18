@@ -1,4 +1,5 @@
-﻿using Code.Meta.UI.Common;
+﻿using Code.Game.Features.Audio;
+using Code.Meta.UI.Common;
 using Code.Game.Common.Cameras;
 using Code.Game.Common.UI;
 using Code.Game.Common.UI.Transition;
@@ -91,6 +92,9 @@ namespace Code.Meta.UI.MainMenu
         {
             SceneManager.activeSceneChanged += OnActiveSceneChanged;
 
+            // Town is loaded next to the menu: the music follows the visible screen, not scene initialization.
+            AudioRequests.Music(MusicId.Menu);
+
             _transitionScreen.Hide().Forget();
         }
 
@@ -114,6 +118,7 @@ namespace Code.Meta.UI.MainMenu
             try
             {
                 _cameraService.SetActiveTownCamera();
+                AudioRequests.Music(MusicId.Town);
 
                 var townScene = SceneManager.GetSceneByName(_townSceneName);
 

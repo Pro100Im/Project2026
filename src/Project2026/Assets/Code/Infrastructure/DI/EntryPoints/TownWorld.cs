@@ -1,6 +1,5 @@
 using Code.Game.Common.Entity;
 using Code.Game.Common.Time;
-using Code.Game.Features.Audio;
 using Code.Game.Features.Town;
 using Code.Infrastructure.Identifiers;
 using Code.Infrastructure.Persistence;
@@ -44,8 +43,6 @@ namespace Code.Infrastructure.DI.EntryPoints
             _townFeature.ActivateReactiveSystems();
 
             _townFeature.Initialize();
-
-            AudioRequests.Music(MusicId.Town);
         }
 
         public void Tick()

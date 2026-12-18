@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Game.Common.Cameras;
 using Code.Game.Common.UI;
 using Code.Game.Common.UI.Transition;
@@ -96,6 +97,7 @@ namespace Code.Meta.Features.Game
                 CloseMenu();
 
                 _cameraService.SetActiveTownCamera();
+                AudioRequests.Music(MusicId.Town);
 
                 var townScene = SceneManager.GetSceneByName(_townSceneName);
 
@@ -124,6 +126,7 @@ namespace Code.Meta.Features.Game
         private async UniTaskVoid ExitAsync()
         {
             await _transitionScreen.Show();
+            AudioRequests.Music(MusicId.Menu);
             await _sceneLoader.Load(_menuSceneName, LoadSceneMode.Additive, default, true);
 
             _sceneLoader.UnLoad(_gameSceneName).Forget();

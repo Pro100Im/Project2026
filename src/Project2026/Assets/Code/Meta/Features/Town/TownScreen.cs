@@ -1,3 +1,4 @@
+using Code.Game.Features.Audio;
 using Code.Meta.UI.Common;
 using Code.Game.Common.Cameras;
 using Code.Game.Common.Entity;
@@ -133,6 +134,7 @@ public class TownScreen : MonoBehaviour
         await _transitionScreen.Show();
 
         _cameraService.SetActiveMainCamera();
+        AudioRequests.Music(MusicId.Menu);
 
         try
         {

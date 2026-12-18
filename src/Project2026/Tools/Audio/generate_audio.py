@@ -1,9 +1,9 @@
-"""Synthesizes the game's sound effects and looping music: dark-fantasy orchestral style,
-muted (non-ringing) effects. Everything is generated from scratch.
+"""Synthesizes the game's sound effects: dark-fantasy style, muted (non-ringing) effects.
+Music is built from recorded CC0 orchestra samples by compose_music.py; impacts by process_samples.py.
 
 Usage: python Tools/Audio/generate_audio.py   (run from the Unity project root; needs numpy)
-Output: Assets/Audio/Sfx/*.wav and Assets/Audio/Music/*.wav, 16-bit mono 44.1 kHz.
-File names are stable (AudioConfigBuilder maps them to SoundId / MusicId), and the fixed seed makes reruns identical.
+Output: Assets/Audio/Sfx/*.wav, 16-bit mono 44.1 kHz.
+File names are stable (AudioConfigBuilder maps them to SoundId), and the fixed seed makes reruns identical.
 """
 
 import os
@@ -17,7 +17,6 @@ import numpy as np
 SR = 44100
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 SFX_DIR = os.path.join(ROOT, "Assets", "Audio", "Sfx")
-MUSIC_DIR = os.path.join(ROOT, "Assets", "Audio", "Music")
 
 rng = np.random.default_rng(2026)
 
@@ -401,21 +400,6 @@ def tom(vel=0.6):
 
 # =============================================================== sound effects
 
-def arrow_shot(j):
-    # "Dz": a short buzzing bowstring (two detuned saws dropping in pitch), an air zip and a release click.
-    n = ns(0.09)
-    t = tt(n)
-    f0 = 200 * j
-    buzz = np.zeros(n)
-    for det in (-25, 25):
-        k = 2 ** (det / 1200)
-        buzz += saw_from_phase(phase(n, f0 * k, glide_to=f0 * 0.65 * k) + rng.uniform(0, TAU))
-    buzz = lowpass(buzz, 3500, 2) * np.exp(-t / 0.03) * np.minimum(1, t / 0.001)
-    zip_ = sweep_noise(0.07, 2000 * j, 1200 * j, 0.5) * expenv(ns(0.07), 0.02, 0.003)
-    click = highpass(white(ns(0.004)), 1500)
-    return reverb(lowpass(mix([(buzz, 0, 0.8), (zip_, 0.005, 0.3), (click, 0, 0.4)]), 5000), 0.12, 0.04)
-
-
 def magic_shot(j):
     n = ns(0.5)
     t = tt(n)
@@ -427,12 +411,6 @@ def magic_shot(j):
     return reverb(mix([(whoosh, 0, 0.8), (hum, 0, 0.6)]), 0.5, 0.2)
 
 
-def hit(j):
-    n = ns(0.2)
-    t = tt(n)
-    thud = lowpass(white(n), 700 * j) * np.exp(-t / 0.025)
-    body = np.sin(phase(n, 150 * j, glide_to=70 * j)) * np.exp(-t / 0.04)
-    return reverb(mix([(thud, 0, 1), (body, 0, 0.9)]), 0.3, 0.08)
 
 
 def explosion(j):
@@ -443,18 +421,6 @@ def explosion(j):
     return reverb(mix([(boom, 0, 1.0), (sub, 0, 1.0), (crackle(1.0, 25, 0.4, 1500), 0.03, 1)]), 0.8, 0.25)
 
 
-# Per variant: click centre (Hz), "tok" tone (Hz), click decay (s), tone decay (s). A crisp short "tk", no ring.
-MELEE_VARIANTS = [(2200, 750, 0.006, 0.015), (2600, 850, 0.005, 0.012), (1900, 650, 0.007, 0.016),
-                  (2900, 900, 0.005, 0.012), (2400, 700, 0.006, 0.014)]
-
-
-def melee_hit(k):
-    fc, tok_f, click_tau, tok_tau = MELEE_VARIANTS[k]
-    n = ns(0.06)
-    t = tt(n)
-    click = bandpass(white(n), fc, 0.5) * np.exp(-t / click_tau)
-    tok = np.sin(phase(n, tok_f, glide_to=tok_f * 0.8)) * np.exp(-t / tok_tau) * np.minimum(1, t / 0.0005)
-    return mix([(click, 0, 0.9), (tok, 0, 0.7)])
 
 
 def enemy_death(j):
@@ -572,13 +538,9 @@ def sfx_builders():
     builders = {}
     for i in range(3):
         j = 1 + 0.07 * (i - 1)
-        builders[f"arrow_shot_{i + 1}"] = lambda j=j: arrow_shot(j)
         builders[f"magic_shot_{i + 1}"] = lambda j=j: magic_shot(j)
-        builders[f"hit_{i + 1}"] = lambda j=j: hit(j)
         builders[f"explosion_{i + 1}"] = lambda j=j: explosion(j)
         builders[f"enemy_death_{i + 1}"] = lambda j=j: enemy_death(j)
-    for k in range(len(MELEE_VARIANTS)):
-        builders[f"melee_hit_{k + 1}"] = lambda k=k: melee_hit(k)
     for fn in (castle_hit, tower_build, tower_upgrade, gold, wave_start, ability_cast, ui_click, victory, defeat):
         builders[fn.__name__] = fn
     return builders
@@ -586,189 +548,6 @@ def sfx_builders():
 
 def finish_sfx(x):
     return master(trim_silence(lowpass(x, 6000, 1)), 0.89, 1.2)
-
-
-# =============================================================== music
-
-_cache = {}
-
-
-def instrument(name, m, dur, vel):
-    key = (name, m, round(dur, 3), round(vel, 2))
-    if key not in _cache:
-        if name == "brass":
-            s = brass(dur, m, vel)
-        elif name == "horn":
-            s = lowpass(brass(dur, m, vel * 0.8, attack=0.06), 1800)
-        elif name == "strings":
-            s = strings(dur, m, vel)
-        elif name == "stacc":
-            s = strings(dur * 0.6, m, vel, attack=0.012, release=0.08, voices=2)
-        elif name == "flute":
-            s = flute(dur, m, vel)
-        elif name == "pizz":
-            s = pizz(dur, m, vel) * (1.5 if m < 55 else 1.0)  # bass a bit forward * (1.5 if m < 55 else 1.0)  # bass a bit forward
-        elif name == "glock":
-            s = glock(dur, m, vel)
-        elif name == "timp":
-            s = timpani(dur, m, vel)
-        elif name == "kick":
-            s = bass_drum(vel)
-        elif name == "snare":
-            s = snare(vel)
-        elif name == "cym":
-            s = cymbal(vel)
-        elif name == "tamb":
-            s = tambourine(vel)
-        elif name.startswith("choir_"):
-            s = choir(dur, m, vel, name[-1])
-        elif name == "drone":
-            s = drone(dur, m, vel)
-        elif name == "fdrum":
-            s = frame_drum(vel)
-        elif name == "lute":
-            s = lute(dur, m, vel)
-        elif name == "wdrum":
-            s = war_drum(vel)
-        elif name == "tom":
-            s = tom(vel)
-        else:
-            raise ValueError(name)
-        _cache[key] = s
-    return _cache[key]
-
-
-GAIN = {"brass": 0.55, "horn": 0.55, "strings": 0.32, "stacc": 0.3, "flute": 0.5, "pizz": 0.55, "glock": 0.3,
-        "timp": 0.75, "kick": 0.6, "snare": 0.35, "cym": 0.3, "tamb": 0.25,
-        "choir_a": 0.3, "choir_o": 0.3, "drone": 0.25, "fdrum": 0.45,
-        "lute": 0.45, "wdrum": 0.7, "tom": 0.5}
-
-
-def render(bpm, beats, events, rt60=1.7, wet=0.3, lp=None, drive=1.3):
-    """events: (beat, instrument, midi, beats_long, velocity). Wraps around the loop end: seamless."""
-    spb = 60.0 / bpm
-    L = ns(beats * spb)
-    out = np.zeros(L)
-    for b, name, m, d, vel in events:
-        vel = float(np.clip(vel * rng.uniform(0.92, 1.05), 0.05, 1.0))
-        s = instrument(name, m, d * spb, round(vel, 2)) * GAIN[name]
-        start = int(round((b * spb + rng.normal(0, 0.004)) * SR)) % L
-        first = min(len(s), L - start)
-        out[start:start + first] += s[:first]
-        if first < len(s):
-            out[:len(s) - first] += s[first:]
-    out = reverb(out, rt60, wet, circular=True)
-    if lp:  # circular (loop-safe) low-pass
-        f = np.fft.rfftfreq(L, 1 / SR)
-        out = np.fft.irfft(np.fft.rfft(out) / np.sqrt(1 + (f / lp) ** 4), L)
-    out -= out.mean()
-    return master(out, 0.85, drive)
-
-
-def melody(notes, name, vel=0.8, shift=0, start=0.0):
-    ev, t = [], start
-    for m, d in notes:
-        if m is not None:
-            ev.append((t, name, m + shift, d, vel))
-        t += d
-    return ev
-
-
-TIMP_D, TIMP_A = 38, 45
-
-
-def timp_for(root):
-    return TIMP_A if root % 12 in (9, 4, 11) else TIMP_D
-
-
-def menu_theme():
-    """Dark tavern (Tristram-like): A minor, 84 bpm. Lute arpeggios, quiet drone, soft frame drum;
-    a low flute carries the theme in the second half. No choir."""
-    bpm = 84
-    am, f, g, em, dm, e = [57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59], [50, 53, 57], [52, 56, 59]
-    bars = [(am, 45), (f, 41), (g, 43), (em, 40), (am, 45), (f, 41), (dm, 38), (e, 40)] * 2
-    mel = [(64, 1.5), (62, 0.5), (60, 1), (64, 1), (65, 2), (64, 1), (60, 1), (62, 1.5), (59, 0.5), (62, 1), (67, 1), (64, 3), (None, 1),
-           (69, 1.5), (67, 0.5), (64, 1), (60, 1), (65, 1), (64, 1), (60, 2), (62, 1), (65, 1), (64, 1), (62, 1), (64, 2), (68, 1), (64, 1)]
-    ev = []
-    for i, (chord, bass) in enumerate(bars):
-        b = i * 4
-        arp = [bass, chord[0], chord[1], chord[2], chord[0] + 12, chord[2], chord[1], chord[0]]
-        ev += [(b + k * 0.5, "lute", arp[k], 1, 0.7 if k == 0 else (0.55 if k == 4 else 0.45)) for k in range(8)]
-        ev.append((b, "drone", 45, 4, 0.25))
-        if i % 4 == 0:
-            ev += [(b, "strings", m, 4, 0.2) for m in chord]
-        ev += [(b, "fdrum", 0, 1, 0.5), (b + 2, "fdrum", 0, 1, 0.35)]
-    ev += melody(mel, "flute", 0.6, start=32)
-    return render(bpm, 64, ev, rt60=1.8, wet=0.3)
-
-
-def town_theme():
-    """Dark village: D dorian, drone, low flute, pizzicato, frame drum."""
-    bpm = 92
-    dm, c, g, am, f = [50, 53, 57], [48, 52, 55], [47, 50, 55], [45, 48, 52], [48, 53, 57]
-    bars = [(dm, 38), (c, 36), (dm, 38), (g, 43),
-            (dm, 38), (c, 36), (am, 45), (dm, 38),
-            (f, 41), (c, 36), (g, 43), (dm, 38),
-            (f, 41), (c, 36), (am, 45), (dm, 38)]
-    mel = [(62, 1), (65, 1), (69, 1.5), (67, 0.5), (64, 2), (60, 2), (62, 1), (65, 0.5), (67, 0.5), (69, 1), (71, 1), (67, 3), (None, 1),
-           (69, 1), (72, 1), (74, 1.5), (72, 0.5), (71, 1), (69, 1), (67, 2), (69, 1), (67, 1), (64, 2), (62, 3), (None, 1),
-           (65, 1), (69, 1), (72, 1), (69, 1), (67, 1.5), (64, 0.5), (60, 2), (62, 1), (67, 1), (71, 1), (69, 1), (69, 3), (None, 1),
-           (72, 1), (74, 1), (72, 1), (69, 1), (67, 1), (64, 1), (67, 1), (69, 1), (64, 2), (60, 1), (64, 1), (62, 3), (None, 1)]
-    ev = []
-    for i, (chord, bass) in enumerate(bars):
-        b = i * 4
-        ev.append((b, "drone", 38, 4, 0.5))
-        ev += [(b, "strings", m, 4, 0.25) for m in chord]
-        ev += [(b, "pizz", bass, 1, 0.85), (b + 2, "pizz", bass + 7, 1, 0.6)]
-        ev += [(b + 1, "pizz", chord[1] + 12, 1, 0.35), (b + 3, "pizz", chord[2] + 12, 1, 0.35)]
-        ev += [(b, "fdrum", 0, 1, 0.7), (b + 2.5, "fdrum", 0, 1, 0.35), (b + 3, "fdrum", 0, 1, 0.5)]
-    ev += melody(mel, "flute", 0.75)
-    return render(bpm, 64, ev, rt60=1.5, wet=0.28)
-
-
-def battle_theme():
-    """Dynamic dark march: D minor, 138 bpm. War drums and string ostinato build up over the loop:
-    bars 1-4 drums + eighths, 5-8 sixteenths + horn stabs + timpani, 9-14 full with a low horn theme and tom
-    breaks, 15-16 a drop and a tom fill leading back to the start. No trumpet."""
-    bpm = 138
-    roots = [50, 50, 46, 48, 50, 50, 43, 45, 50, 46, 41, 48, 43, 46, 45, 45]
-    minor = {50: [50, 53, 57], 46: [46, 50, 53], 48: [48, 52, 55], 43: [43, 46, 50], 45: [45, 49, 52], 41: [41, 45, 48]}
-    mel_b = [(69, 2), (74, 2), (77, 2), (74, 1), (70, 1), (72, 2), (77, 2), (76, 3), (None, 1)]
-    mel_c = [(74, 1.5), (77, 0.5), (79, 1), (77, 1), (77, 1), (74, 1), (70, 2)]
-    ev = []
-    for i, r in enumerate(roots):
-        b = i * 4
-        intro, build, full, drop = i < 4, 4 <= i < 8, 8 <= i < 14, i >= 14
-
-        if intro or drop:
-            pattern = [r, r + 7, r + 12, r + 7]
-            ev += [(b + k * 0.5, "stacc", pattern[k % 4], 0.5, (0.5 if k % 2 == 0 else 0.4) * (0.9 if drop else 1)) for k in range(8)]
-        else:
-            pattern = [r, r + 12, r + 7, r + 12]
-            ev += [(b + k * 0.25, "stacc", pattern[k % 4], 0.25, 0.6 if k % 4 == 0 else 0.4) for k in range(16)]
-
-        if drop:
-            ev.append((b, "wdrum", 0, 1, 0.8))
-        else:
-            ev += [(b, "wdrum", 0, 1, 0.85), (b + 1.5, "wdrum", 0, 1, 0.5), (b + 2, "wdrum", 0, 1, 0.75), (b + 3, "wdrum", 0, 1, 0.4)]
-
-        if build or full:
-            ev += [(b + 3, "tom", 0, 1, 0.5), (b + 3.5, "tom", 0, 1, 0.45)]
-            ev += [(b + 1, "snare", 0, 0.25, 0.3), (b + 3, "snare", 0, 0.25, 0.3)]
-            ev += [(b, "horn", m, 0.5, 0.7) for m in minor[r]]
-            ev.append((b, "timp", timp_for(r), 1, 0.7))
-        if full:
-            ev += [(b + 2.5, "horn", m, 0.5, 0.55) for m in minor[r]]
-            ev += [(b, "strings", m + 12, 4, 0.35) for m in minor[r]]
-            if i % 2 == 1:
-                ev += [(b + 3 + k * 0.25, "tom", 0, 0.25, 0.4 + 0.12 * k) for k in range(4)]
-        if i == 15:
-            ev += [(b + 1 + k * 0.5, "tom", 0, 0.5, 0.35 + 0.05 * k) for k in range(4)]
-            ev += [(b + 3 + k * 0.25, "tom", 0, 0.25, 0.6 + 0.1 * k) for k in range(4)]
-    ev.append((32, "cym", 0, 1, 0.45))
-    ev += melody(mel_b, "horn", 0.75, shift=-12, start=32)
-    ev += melody(mel_c, "horn", 0.8, shift=-12, start=48)
-    return render(bpm, 64, ev, rt60=1.4, wet=0.22, lp=7000, drive=1.3)
 
 
 # =============================================================== output
@@ -797,10 +576,13 @@ def check(name, s, loop=False):
 # Sounds the user approved as they are: not regenerated while the file exists.
 KEEP = {"enemy_death_1", "enemy_death_2", "enemy_death_3", "wave_start"}
 
+# Made from recorded CC0 samples by process_samples.py, not synthesized here.
+SAMPLED = {f"melee_hit_{k}" for k in range(1, 6)} | {f"hit_{k}" for k in range(1, 4)} | {f"arrow_shot_{k}" for k in range(1, 4)}
+
 
 def main():
     started = time.time()
-    existing = {f for d in (SFX_DIR, MUSIC_DIR) if os.path.isdir(d) for f in os.listdir(d) if f.endswith(".wav")}
+    existing = {f for f in os.listdir(SFX_DIR) if f.endswith(".wav")} if os.path.isdir(SFX_DIR) else set()
     produced = set()
 
     for name, build in sfx_builders().items():
@@ -814,19 +596,7 @@ def main():
         write(os.path.join(SFX_DIR, name + ".wav"), s)
         produced.add(name + ".wav")
 
-    for name, fn in (("menu_theme", menu_theme), ("town_theme", town_theme), ("battle_theme", battle_theme)):
-        path = os.path.join(MUSIC_DIR, name + ".wav")
-        produced.add(name + ".wav")
-        if name in KEEP and os.path.exists(path):
-            print(f"{name:<18} kept")
-            continue
-        seed(name)
-        _cache.clear()
-        s = fn()
-        print(check(name, s, loop=True))
-        write(path, s)
-
-    stale = existing - produced
+    stale = existing - produced - {n + ".wav" for n in SAMPLED}
     if stale:
         print("WARNING: files no longer generated:", ", ".join(sorted(stale)))
     print(f"{len(produced)} files in {time.time() - started:.1f}s")

@@ -1,4 +1,3 @@
-using Code.Game.Features.Audio;
 using Code.Infrastructure.Systems;
 using Code.Meta.Features.LevelMap;
 using Entitas;
@@ -26,8 +25,6 @@ namespace Code.Infrastructure.DI.LifetimeScopes
             _levelMapFeature = _systems.Create<LevelMapFeature>();
             _levelMapFeature.ActivateReactiveSystems();
             _levelMapFeature.Initialize();
-
-            AudioRequests.Music(MusicId.Menu);
         }
 
         public void Tick()
