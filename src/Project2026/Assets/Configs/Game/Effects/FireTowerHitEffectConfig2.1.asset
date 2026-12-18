@@ -15,9 +15,22 @@ MonoBehaviour:
   Properties:
   - rid: 2286602848084688981
   - rid: 2286602848084688982
+  - rid: 7430000000000000113
   references:
     version: 2
     RefIds:
+    - rid: 7430000000000000113
+      type: {class: LightFlashProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 3
+          Color: {r: 1, g: 0.55, b: 0.2, a: 1}
+          Intensity: 2
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0
+          FlickerSpeed: 0
+        <Duration>k__BackingField: 0.4
     - rid: 2286602848084688981
       type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:

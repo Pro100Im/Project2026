@@ -1,5 +1,7 @@
 // Shared sprite shader for every SpriteRenderer / TilemapRenderer in the game (based on URP Sprite-Unlit-Default).
-// Unlit (no 2D light passes) and SRP Batcher compatible. The hit flash is a per-material value: a flashing
+// Unlit (no 2D light passes). At night the color is multiplied by the level light
+// map (global _NightLightTex, drawn by LightMapRenderSystem); by day _NightLightOn is 0 and nothing changes.
+// SRP Batcher compatible. The hit flash is a per-material value: a flashing
 // renderer temporarily swaps to one of a few shared "flash step" materials (see HitFlashMaterials), so no
 // renderer ever needs a MaterialPropertyBlock and everything at _FlashAmount = 0 batches together.
 Shader "Project2026/SpriteUnlitFlash"
@@ -44,6 +46,7 @@ Shader "Project2026/SpriteUnlitFlash"
             {
                 COMMON_2D_OUTPUTS
                 half4 color : COLOR;
+                float2 lightUv : TEXCOORD4;
             };
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
@@ -57,6 +60,12 @@ Shader "Project2026/SpriteUnlitFlash"
                 half _FlashAmount;
             CBUFFER_END
 
+            // Night light map, global: one texture over the whole level, addressed by world position.
+            TEXTURE2D(_NightLightTex);
+            float4 _NightLightRect; // minX, minY, 1 / width, 1 / height (world units)
+            half _NightLightOn;
+            half _NightLightMax;
+
             Varyings FlashVertex(Attributes input)
             {
                 UNITY_SKINNED_VERTEX_COMPUTE(input);
@@ -65,12 +74,18 @@ Shader "Project2026/SpriteUnlitFlash"
 
                 Varyings o = CommonUnlitVertex(input);
                 o.color = input.color * _Color * unity_SpriteColor;
+                o.lightUv = (TransformObjectToWorld(input.positionOS).xy - _NightLightRect.xy) * _NightLightRect.zw;
                 return o;
             }
 
             half4 FlashFragment(Varyings input) : SV_Target
             {
                 half4 color = CommonUnlitFragment(input, input.color);
+
+                half3 light = SAMPLE_TEXTURE2D(_NightLightTex, sampler_LinearClamp, input.lightUv).rgb;
+                color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), min(light, _NightLightMax), _NightLightOn);
+
+                // The hit flash comes after the light: it stays white at night.
                 color.rgb = lerp(color.rgb, half3(1.0h, 1.0h, 1.0h), saturate(_FlashAmount));
                 return color;
             }

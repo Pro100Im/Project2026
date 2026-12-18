@@ -15,6 +15,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
     {
         [SerializeField] private FloatingTextConfig _floatingTextConfig;
         [SerializeField] private BattleOverlayConfig _battleOverlayConfig;
+        [SerializeField] private NightLightConfig _nightLightConfig;
         [SerializeField] private Transform _levelRoot;
 
         protected override void Configure(IContainerBuilder builder)
@@ -45,6 +46,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
         {
             builder.RegisterInstance(_floatingTextConfig).AsSelf();
             builder.RegisterInstance(_battleOverlayConfig).AsSelf();
+            builder.RegisterInstance(_nightLightConfig).AsSelf();
         }
     }
 }

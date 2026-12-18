@@ -52,7 +52,11 @@ namespace Code.Game.Common.Render
         public int Capacity => _capacity;
         public int Count => _count;
 
-        public BatchedQuadMesh(string name, Material material, int sortingOrder, int capacity)
+        /// <summary>For a layer that is drawn by hand (see <c>visible</c> in the constructor).</summary>
+        public Mesh Mesh => _mesh;
+
+        /// <param name="visible">False: cameras do not draw the layer, the owner draws <see cref="Mesh"/> itself (light map).</param>
+        public BatchedQuadMesh(string name, Material material, int sortingOrder, int capacity, bool visible = true)
         {
             _mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave };
             _mesh.MarkDynamic();
@@ -63,6 +67,7 @@ namespace Code.Game.Common.Render
             var renderer = _gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             renderer.sortingOrder = sortingOrder;
+            renderer.enabled = visible;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
             renderer.lightProbeUsage = LightProbeUsage.Off;
