@@ -15,7 +15,7 @@ using Code.Game.Features.Health;
 using Code.Game.Features.HitReaction;
 using Code.Game.Features.Level;
 using Code.Game.Features.Movement;
-using Code.Game.Features.NightLight;
+using Code.Game.Features.NightLight.Systems;
 using Code.Game.Features.Research;
 using Code.Game.Features.Research.Systems;
 using Code.Game.Features.Rewards;
@@ -62,7 +62,8 @@ namespace Code.Game.Features
 
             Add(systemFactory.Create<HealthFeature>());
             Add(systemFactory.Create<FloatingTextFeature>());
-            Add(systemFactory.Create<NightLightFeature>());
+            // Flashes age with the battle; the night itself runs in GameTickFeature (it must fade out on game over).
+            Add(systemFactory.Create<LightFlashSystem>());
             Add(systemFactory.Create<DeathFeature>());
 
             Add(systemFactory.Create<RewardFeature>());

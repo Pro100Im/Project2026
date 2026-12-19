@@ -58,6 +58,11 @@ namespace Code.Game.Features.NightLight.Systems
             if (map == null || session == null || _config == null || _config.LightMaterial == null)
                 return;
 
+            // A normal pause keeps the last light map (lights and flicker freeze); after the battle the fade
+            // to day is still drawn.
+            if (session.isPause && !session.isForcedPause && _lit)
+                return;
+
             var night = session.hasNightAmount ? session.nightAmount.Value : 0f;
 
             if (night <= 0f)

@@ -1,6 +1,7 @@
 using Code.Game.Features.GameSession;
 using Code.Game.Features.Hotkeys;
 using Code.Game.Features.LevelLoad;
+using Code.Game.Features.NightLight;
 using Code.Game.Features.Pause;
 using Code.Game.Features.Player;
 using Code.Game.Features.Speed;
@@ -19,6 +20,8 @@ namespace Code.Game.Features
             Add(systemFactory.Create<GameSpeedFeature>());
             Add(systemFactory.Create<PlayerFeature>());
             Add(systemFactory.Create<GameplayFeature>());
+            // Outside GameplayFeature: on game over the battle stops but the night still fades back to day.
+            Add(systemFactory.Create<NightLightFeature>());
         }
     }
 }

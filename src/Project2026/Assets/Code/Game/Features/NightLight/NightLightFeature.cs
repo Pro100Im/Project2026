@@ -8,8 +8,7 @@ namespace Code.Game.Features.NightLight
         public NightLightFeature(ISystemFactory systemFactory)
         {
             Add(systemFactory.Create<NightCycleSystem>());
-            Add(systemFactory.Create<LightFlashSystem>());
-            // After MovementFeature (InterpolateUnitViewSystem): lights follow the drawn unit position.
+            // After GameplayFeature (InterpolateUnitViewSystem, LightFlashSystem): lights follow the drawn unit position.
             Add(systemFactory.Create<LightMapRenderSystem>());
         }
     }

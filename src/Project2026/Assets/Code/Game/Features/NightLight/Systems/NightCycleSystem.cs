@@ -8,6 +8,8 @@ namespace Code.Game.Features.NightLight.Systems
     /// <summary>
     /// Night falls when a wave starts and the day returns when its last enemy is dead.
     /// WaveInProgress only covers the spawning, so living and pending enemies are counted too (as the wave HUD does).
+    /// When the battle is over (ForcedPause: defeat or victory) the day returns in real time behind the end menu;
+    /// a normal pause freezes the night. Runs outside GameplayFeature, which stops on any pause.
     /// </summary>
     public class NightCycleSystem : IExecuteSystem
     {
@@ -50,14 +52,21 @@ namespace Code.Game.Features.NightLight.Systems
             if (!session.hasNightAmount)
                 session.AddNightAmount(0f);
 
-            var waveRuns = _activeWaves.count > 0 || _pendingEnemySpawns.count > 0 || _livingEnemyUnits.count > 0;
+            var battleOver = session.isForcedPause;
+
+            if (session.isPause && !battleOver)
+                return;
+
+            var waveRuns = !battleOver && (_activeWaves.count > 0 || _pendingEnemySpawns.count > 0 || _livingEnemyUnits.count > 0);
             var target = waveRuns ? 1f : 0f;
             var night = session.nightAmount;
 
             if (night.Value == target)
                 return;
 
-            var step = _config.FadeDuration > 0f ? _timeService.GameDeltaTime / _config.FadeDuration : 1f;
+            // Game time stands still once the battle is over: the day comes back in real (unscaled) time.
+            var deltaTime = battleOver ? _timeService.TownDeltaTime : _timeService.GameDeltaTime;
+            var step = _config.FadeDuration > 0f ? deltaTime / _config.FadeDuration : 1f;
 
             night.Value = Mathf.MoveTowards(night.Value, target, step);
         }

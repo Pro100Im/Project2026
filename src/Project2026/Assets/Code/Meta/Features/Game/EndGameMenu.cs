@@ -19,6 +19,8 @@ namespace Code.Meta.Features.Game
         [SerializeField] private string _gameSceneName = "Game";
         [SerializeField] private string _townSceneName = "Town";
 
+        private static readonly int NightLightOnId = Shader.PropertyToID("_NightLightOn");
+
         private GameScreen _gameScreen;
         private UIService _uIService;
         private TransitionScreen _transitionScreen;
@@ -27,6 +29,7 @@ namespace Code.Meta.Features.Game
 
         private VisualElement _gameOverMenu;
         private VisualElement _victoryMenu;
+        private CrumblingWallsElement _defeatCrumble;
 
         private VisualElement _gameOverGoldReward;
         private Label _gameOverGoldRewardValue;
@@ -58,6 +61,11 @@ namespace Code.Meta.Features.Game
         {
             _gameOverMenu = _gameScreen.GetVisualElement("GameOverMenu");
             _victoryMenu = _gameScreen.GetVisualElement("VictoryMenu");
+
+            // Between the scrim and the dialog.
+            _defeatCrumble = new CrumblingWallsElement { name = "Crumble" };
+            var mask = _gameOverMenu.Q<VisualElement>("Mask");
+            _gameOverMenu.Insert(mask != null ? _gameOverMenu.IndexOf(mask) + 1 : 0, _defeatCrumble);
 
             _gameOverGoldReward = _gameOverMenu.Q<VisualElement>("GoldReward");
             _gameOverGoldRewardValue = _gameOverMenu.Q<Label>("GoldRewardValue");
@@ -95,6 +103,7 @@ namespace Code.Meta.Features.Game
             try
             {
                 CloseMenu();
+                EndNight();
 
                 _cameraService.SetActiveTownCamera();
                 AudioRequests.Music(MusicId.Town);
@@ -108,6 +117,20 @@ namespace Code.Meta.Features.Game
             {
 
             }
+        }
+
+        // The town shares the sprite shader with the battle: if the player leaves before the day has come back
+        // (NightCycleSystem fades it after the battle), the night would stay on the town.
+        private static void EndNight()
+        {
+            var session = Contexts.sharedInstance.game
+                .GetGroup(GameMatcher.GameSession)
+                .GetSingleEntity();
+
+            if (session != null && session.hasNightAmount)
+                session.nightAmount.Value = 0f;
+
+            Shader.SetGlobalFloat(NightLightOnId, 0f);
         }
 
         private async void Restart()
@@ -134,6 +157,7 @@ namespace Code.Meta.Features.Game
 
         public void CloseMenu()
         {
+            _defeatCrumble?.Stop();
             _uIService.Hide(_gameOverMenu).AsAsyncUnitUniTask();
             _uIService.Hide(_victoryMenu).AsAsyncUnitUniTask();
         }
@@ -143,12 +167,14 @@ namespace Code.Meta.Features.Game
             BindRewards(_gameOverGoldReward, _gameOverGoldRewardValue);
             _uIService.Hide(_victoryMenu).AsAsyncUnitUniTask();
             _uIService.Show(_gameOverMenu).AsAsyncUnitUniTask();
+            _defeatCrumble?.Play();
         }
 
         public void OpenVictory()
         {
             BindRewards(_victoryGoldReward, _victoryGoldRewardValue);
             BindStars();
+            _defeatCrumble?.Stop();
             _uIService.Hide(_gameOverMenu).AsAsyncUnitUniTask();
             _uIService.Show(_victoryMenu).AsAsyncUnitUniTask();
         }

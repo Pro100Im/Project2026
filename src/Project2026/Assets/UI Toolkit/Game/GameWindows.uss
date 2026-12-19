@@ -159,7 +159,16 @@
     background-color: rgba(8, 11, 24, 0.62);
 }
 
-.battle-overlay--defeat > .battle-scrim { background-color: rgba(30, 8, 14, 0.66); }
+.battle-overlay--defeat > .battle-scrim { background-color: rgba(14, 10, 18, 0.74); }
+
+/* Cracks and crumbling walls (CrumblingWallsElement) between the defeat scrim and the dialog. */
+.battle-crumble {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
 
 .battle-dialog--pause { height: 288px; }
 .battle-dialog--victory { height: 574px; }
