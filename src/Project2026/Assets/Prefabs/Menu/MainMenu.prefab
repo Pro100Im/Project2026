@@ -81,6 +81,10 @@ MonoBehaviour:
       m_Groups: 
       m_Action: PressAnyBtn
       m_Flags: 0
+  _backdropSettings:
+    Shader: {fileID: 4800000, guid: c0cf670c4a524b359bb7654d0d917660, type: 3}
+    Background: {fileID: 2800000, guid: d43bb93aa05bc9749ac3d114332591c0, type: 3}
+    MotionMask: {fileID: 2800000, guid: 11f0951659c948bc92de058b47f98bfd, type: 3}
 --- !u!114 &5658811535841041257
 MonoBehaviour:
   m_ObjectHideFlags: 0

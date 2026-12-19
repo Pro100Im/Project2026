@@ -150,11 +150,12 @@ function ribbon(R,x,y,w,h,p,ek=.5,ak=.05){const lip=Math.round(h*.11),e=h*ek,bx=
     +plate(R,bx,0,w-2*bx,bh+amp,{pts:top.concat(bot),j:h*.014,step:400,fill:p.f,lipFill:p.l,lip,sw,hl:p.h,hd:p.d,hop:.25,den:7000})+`</g>`;}
 function dTab(R,w,h,a){return ribbon(R,0,0,w,h,TAB[a[0]]||TABN);}
 
-/* v11: flags like the one on the menu background: near-upright pole, spear tip, cloth flying outward with a torn end */
-function dCrest(R,w,h){const u=h/300,cx=w/2,n=v=>(v*u).toFixed(1),X=v=>(cx+v*u).toFixed(1),P=l=>l.map(([x,y])=>[cx+x*u,y*u]);
-  const T=[-152,30],D=[.414,.910],at=s=>[T[0]+D[0]*s,T[1]+D[1]*s],ang=(-Math.atan2(D[0],D[1])*180/Math.PI).toFixed(1);
-  const flag=(col,dk,lt)=>{const id='c'+uid++,N=12,a1=at(8),a2=at(66),ex=-252,top=[],bot=[];
-    const wv=(t,ph)=>Math.sin(t*Math.PI*3+ph)*8*t;
+/* v11: flags like the one on the menu background: near-upright pole, spear tip, cloth flying outward with a torn end.
+   v12: the flags are also baked alone as 8 looping wave frames (flag:<blue|red>:<frame>:<crest height>); crest:noflags leaves them out. */
+const FLAG_COL={blue:['#4f7fb5','#2f5484','#a3c8f2'],red:['#b5524a','#7c302e','#f6a091']};
+const FLAG_FRAMES=8,FLAG_BOX=[-268,78,0];/* flag sprite box in crest units: left x, inner x (pole foot side), top y */
+function crestFlag(R,u,X,n,P,col,dk,lt,phase=0){const T=[-152,30],D=[.414,.910],at=s=>[T[0]+D[0]*s,T[1]+D[1]*s],ang=(-Math.atan2(D[0],D[1])*180/Math.PI).toFixed(1),id='c'+uid++,N=12,a1=at(8),a2=at(66),ex=-252,top=[],bot=[];
+    const wv=(t,ph)=>Math.sin(t*Math.PI*3+ph-phase)*8*t;
     for(let i=0;i<=N;i++){const t=i/N;top.push([a1[0]+(ex-a1[0])*t,a1[1]+t*8+wv(t,0)]);bot.push([a2[0]+(ex-2-a2[0])*t,a2[1]+t*10-t*t*6+wv(t,.5)]);}
     const yT=top[N][1],yB=bot[N][1],H=yB-yT;
     const tear=[[ex-3,yT+H*.12],[ex+14,yT+H*.26],[ex+4,yT+H*.38],[ex+30,yT+H*.55],[ex+10,yT+H*.67],[ex+18,yT+H*.78],[ex+3,yT+H*.9]];
@@ -168,14 +169,24 @@ function dCrest(R,w,h){const u=h/300,cx=w/2,n=v=>(v*u).toFixed(1),X=v=>(cx+v*u).
     s+=`<path d="${pl}" stroke="${OL}" stroke-width="${n(14)}" stroke-linecap="round"/><path d="${pl}" stroke="#8a5f3c" stroke-width="${n(5.5)}" stroke-linecap="round"/>`
       +`<path d="M${X(h1[0]-1)} ${n(h1[1])}L${X(h2[0]-1)} ${n(h2[1])}" stroke="#c08f5c" stroke-width="${n(1.8)}" stroke-linecap="round" opacity=".8"/>`;
     for(const k of[10,62])s+=`<g transform="translate(${X(at(k)[0])} ${n(at(k)[1])}) rotate(${ang}) scale(${u})"><rect x="-6" y="-3" width="12" height="6" rx="2" fill="#6b4a2e" stroke="${OL}" stroke-width="2.5"/></g>`;
-    return s+`<g transform="translate(${X(T[0])} ${n(T[1])}) rotate(${ang}) scale(${u})"><path d="M0 -2Q-8 -11 0 -26Q8 -11 0 -2Z" fill="#b9c2cf" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-1.5 -8Q-4 -14 0 -21" stroke="#eef2f7" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="-6.5" y="-4" width="13" height="7" rx="2" fill="#3b4256" stroke="${OL}" stroke-width="3"/></g>`;};
+    return s+`<g transform="translate(${X(T[0])} ${n(T[1])}) rotate(${ang}) scale(${u})"><path d="M0 -2Q-8 -11 0 -26Q8 -11 0 -2Z" fill="#b9c2cf" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/><path d="M-1.5 -8Q-4 -14 0 -21" stroke="#eef2f7" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="-6.5" y="-4" width="13" height="7" rx="2" fill="#3b4256" stroke="${OL}" stroke-width="3"/></g>`;}
+function dCrest(R,w,h,a=[]){const u=h/300,cx=w/2,n=v=>(v*u).toFixed(1),X=v=>(cx+v*u).toFixed(1),P=l=>l.map(([x,y])=>[cx+x*u,y*u]);
   const S=`M${X(-106)} ${n(42)}L${X(-58)} ${n(30)}Q${X(-28)} ${n(30)} ${X(0)} ${n(14)}Q${X(28)} ${n(30)} ${X(58)} ${n(30)}L${X(106)} ${n(42)}L${X(106)} ${n(132)}Q${X(98)} ${n(212)} ${X(0)} ${n(264)}Q${X(-98)} ${n(212)} ${X(-106)} ${n(132)}Z`,id='c'+uid++;
-  let s=flag('#4f7fb5','#2f5484','#a3c8f2')+`<g transform="translate(${2*cx} 0) scale(-1 1)">${flag('#b5524a','#7c302e','#f6a091')}</g>`;
+  const flag=c=>crestFlag(R,u,X,n,P,...FLAG_COL[c]);
+  /* noflags still draws (and drops) them, so the band keeps the same random wobble. */
+  const fl=flag('blue')+`<g transform="translate(${2*cx} 0) scale(-1 1)">${flag('red')}</g>`;
+  let s=a.includes('noflags')?'':fl;
   s+=`<path d="${S}" transform="translate(0 ${n(9)})" fill="#7d5220" stroke="${OL}" stroke-width="${n(7)}" stroke-linejoin="round"/><path d="${S}" fill="#d9a441" stroke="${OL}" stroke-width="${n(7)}" stroke-linejoin="round"/>`;
   s+=`<g transform="translate(${cx} ${n(134)}) scale(.9) translate(${-cx} ${n(-134)})"><path d="${S}" fill="none" stroke="#a8742c" stroke-width="${n(4)}" stroke-linejoin="round" opacity=".8"/></g>`;
   s+=`<clipPath id="${id}"><rect x="${cx}" y="0" width="${w}" height="${h}"/></clipPath><g transform="translate(${cx} ${n(134)}) scale(.74) translate(${-cx} ${n(-134)})"><path d="${S}" fill="#3f6fae"/><path d="${S}" fill="#ece2c6" clip-path="url(#${id})"/><path d="M${cx} ${n(16)}V${n(262)}" stroke="${OL}" stroke-width="${n(5)}"/><path d="${S}" fill="none" stroke="${OL}" stroke-width="${n(8)}" stroke-linejoin="round"/></g>`;
   for(const[x,y]of[[0,28],[-52,40],[52,40],[-93,52],[93,52],[-94,130],[94,130],[-70,196],[70,196],[0,250]])s+=rivet(cx+x*u,y*u,5.5*u,'#f3d58a');
   return s+clothBand(R,cx-232*u,110*u,464*u,84*u);}
+/* One crest flag alone, in the crest's own units and scale (u = crest height / 300), cropped to FLAG_BOX.
+   Own fixed seed: every frame has the same outline wobble, only the wave moves. The red one is mirrored for the right side. */
+function dFlag(R,w,h,a){const c=a[0],k=+a[1]||0,u=(+a[2]||300)/300,ox=-FLAG_BOX[0];
+  const n=v=>(v*u).toFixed(1),X=v=>((ox+v)*u).toFixed(1),P=l=>l.map(([x,y])=>[(ox+x)*u,y*u]);
+  const g=crestFlag(rng(c==='red'?20262:10131),u,X,n,P,...FLAG_COL[c],2*Math.PI*k/FLAG_FRAMES);
+  return c==='red'?`<g transform="translate(${w} 0) scale(-1 1)">${g}</g>`:g;}
 /* Cloth band for the crest title: like ribbon() but with wavy edges, folds and torn swallowtail tails; the middle stays calm for the text. */
 function clothBand(R,x,y,w,h){const p={f:'#efe3c2',l:'#97835a',h:'#fffaea',d:'#cdbb8e'},lip=Math.round(h*.11),e=h*.72,bx=e*.62,bh=h*.84,amp=h*.1,ty=h*.2,th=h*.78,sw=Math.max(3.5,Math.min(6,h*.075)),N=24,top=[],bot=[];
   const wv=t=>{const edge=Math.pow(Math.abs(2*t-1),1.6);return Math.sin(t*Math.PI*7)*h*.05*(.25+.75*edge);};
@@ -198,7 +209,7 @@ function dPill(R,w,h){const lip=7,fh=h-lip;
   const g=`<path d="M77 ${(fh*.26).toFixed(0)}L76 ${(fh*.76).toFixed(0)}" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".3"/>`;
   return shadow(R,w,h,16,7)+plate(R,0,0,w,h,{fill:'#efe3c2',lipFill:'#a8956a',lip,r:16,j:1.8,step:30,hl:'#fffaea',hd:'#cdbb8e',hop:.2,den:7000,inner:g});}
 
-const DRAW={btn:dBtn,panel:dPanel,wood:dWood,parch:dParch,row:dRow,scroll:dScroll,tab:dTab,slot:dSlot,round:dRound,rsock:(R,w,h,a)=>dRound(R,w,h,a,1),med:dMed,bar:dBar,pill:dPill,sel:dSel,crest:dCrest,tag:dTag,dia:(R,w,h,a)=>dShape(R,w,h,a,'dia'),hex:(R,w,h,a)=>dShape(R,w,h,a,'hex'),shd:(R,w,h,a)=>dShape(R,w,h,a,'shd'),chain:dChain};
+const DRAW={btn:dBtn,panel:dPanel,wood:dWood,parch:dParch,row:dRow,scroll:dScroll,tab:dTab,slot:dSlot,round:dRound,rsock:(R,w,h,a)=>dRound(R,w,h,a,1),med:dMed,bar:dBar,pill:dPill,sel:dSel,crest:dCrest,flag:dFlag,tag:dTag,dia:(R,w,h,a)=>dShape(R,w,h,a,'dia'),hex:(R,w,h,a)=>dShape(R,w,h,a,'hex'),shd:(R,w,h,a)=>dShape(R,w,h,a,'shd'),chain:dChain};
 
 /* ---------- baking ---------- */
 /* Icons drawn on a 64x64 grid; "glow" is the halo behind the current level node. */

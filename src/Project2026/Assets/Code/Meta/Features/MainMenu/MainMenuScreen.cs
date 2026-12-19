@@ -1,4 +1,5 @@
 ﻿using Code.Game.Features.Audio;
+using Code.Game.StaticData.Configs;
 using Code.Meta.UI.Common;
 using Code.Game.Common.Cameras;
 using Code.Game.Common.UI;
@@ -24,11 +25,19 @@ namespace Code.Meta.UI.MainMenu
         [SerializeField] private LevelSelectMenu _levelSelectMenu;
         [Space]
         [SerializeField] private InputActionMap _pressAnyBtn;
+        [Space]
+        [SerializeField] private MenuBackdropSettings _backdropSettings = new();
 
         private VisualElement _canvas;
         private VisualElement _mainMenu;
         private VisualElement _intro;
         private IVisualElementScheduledItem _introBlink;
+        private MenuBackdrop _backdrop;
+        private CrestFlagWave _introFlags;
+        private CrestFlagWave _menuFlags;
+        private bool _introDone;
+        private bool _levelSelectOpen;
+        private bool _canvasShown = true;
 
         private Button _quickMatchButton;
         private Button _exitButton;
@@ -57,6 +66,11 @@ namespace Code.Meta.UI.MainMenu
 
             _canvas = root.Q<VisualElement>("MainMenuCanvas");
 
+            // Animated background over the static picture (which stays as the fallback).
+            _backdrop = new MenuBackdrop();
+            _canvas.Insert(0, _backdrop);
+            _backdrop.SetSettings(_backdropSettings);
+
             _intro = root.Q<VisualElement>("Intro");
 
             // USS has no keyframes: ping-pong the dim class, the label's opacity transition does the fade.
@@ -66,6 +80,10 @@ namespace Code.Meta.UI.MainMenu
                 .Every(700);
 
             _mainMenu = root.Q<VisualElement>("MainMenu");
+
+            _introFlags = new CrestFlagWave(_intro.Q(className: "crest"));
+            _menuFlags = new CrestFlagWave(_mainMenu.Q(className: "crest"));
+            UpdateAnimation();
 
             _quickMatchButton = root.Q<Button>("QuickPlayButton");
             _quickMatchButton.clickable.clicked += OpenLevelSelect;
@@ -103,11 +121,15 @@ namespace Code.Meta.UI.MainMenu
             if (!SceneManager.GetActiveScene().name.Equals(_homeScreenSceneName))
             {
                 _uIService.Hide(_canvas).Forget();
+                _canvasShown = false;
+                UpdateAnimation();
 
                 return;
             }
 
             _uIService.Show(_canvas).Forget();
+            _canvasShown = true;
+            UpdateAnimation();
             _transitionScreen.Hide().Forget();
         }
 
@@ -128,6 +150,8 @@ namespace Code.Meta.UI.MainMenu
                     SceneManager.SetActiveScene(townScene);
 
                 _uIService.Hide(_canvas).Forget();
+                _canvasShown = false;
+                UpdateAnimation();
             }
             finally
             {
@@ -143,6 +167,8 @@ namespace Code.Meta.UI.MainMenu
                 _pressAnyBtn.actionTriggered -= OnAnyButtonPress;
 
                 _introBlink?.Pause();
+                _introDone = true;
+                UpdateAnimation();
 
                 _uIService.Hide(_intro).AsTask();
                 _uIService.Show(_mainMenu).AsTask();
@@ -152,12 +178,16 @@ namespace Code.Meta.UI.MainMenu
         private void OpenLevelSelect()
         {
             _uIService.Hide(_mainMenu).Forget();
+            _levelSelectOpen = true;
+            UpdateAnimation();
             _levelSelectMenu?.Open();
         }
 
         private void CloseLevelSelect()
         {
             _levelSelectMenu?.Close();
+            _levelSelectOpen = false;
+            UpdateAnimation();
             _uIService.Show(_mainMenu).Forget();
         }
 
@@ -170,6 +200,15 @@ namespace Code.Meta.UI.MainMenu
             await _sceneLoader.Load(_gameSceneName, LoadSceneMode.Additive, default, true);
 
             _sceneLoader.UnLoad(_homeScreenSceneName).Forget();
+        }
+
+        // The backdrop and the flags only animate while they can be seen: not under the level map, not in town.
+        private void UpdateAnimation()
+        {
+            var backdrop = _canvasShown && !_levelSelectOpen;
+            _backdrop?.SetRunning(backdrop);
+            _introFlags?.SetRunning(backdrop && !_introDone);
+            _menuFlags?.SetRunning(backdrop && _introDone);
         }
 
         private void Exit()
@@ -190,6 +229,10 @@ namespace Code.Meta.UI.MainMenu
             }
 
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+
+            _introFlags?.SetRunning(false);
+            _menuFlags?.SetRunning(false);
+            _backdrop?.Dispose();
         }
     }
 }

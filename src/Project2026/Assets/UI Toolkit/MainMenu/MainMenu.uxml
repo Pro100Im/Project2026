@@ -24,6 +24,8 @@
                 </ui:Button>
             </ui:VisualElement>
             <ui:VisualElement picking-mode="Ignore" class="crest crest--small main-menu__crest">
+                <ui:VisualElement picking-mode="Ignore" class="crest__flag crest__flag--left crest__flag--f0"/>
+                <ui:VisualElement picking-mode="Ignore" class="crest__flag crest__flag--right crest__flag--f4"/>
                 <ui:VisualElement picking-mode="Ignore" class="chrome crest__chrome"/>
                 <ui:Label text="THE LAST CASTLE" name="Title" picking-mode="Ignore" class="paperText crest__title"/>
             </ui:VisualElement>
@@ -45,6 +47,8 @@
         </ui:VisualElement>
         <ui:VisualElement name="Intro" picking-mode="Ignore" class="menu-fade main-menu-intro">
             <ui:VisualElement picking-mode="Ignore" class="crest crest--big main-menu-intro__crest">
+                <ui:VisualElement picking-mode="Ignore" class="crest__flag crest__flag--left crest__flag--f0"/>
+                <ui:VisualElement picking-mode="Ignore" class="crest__flag crest__flag--right crest__flag--f4"/>
                 <ui:VisualElement picking-mode="Ignore" class="chrome crest__chrome"/>
                 <ui:Label text="THE LAST CASTLE" picking-mode="Ignore" class="paperText crest__title"/>
             </ui:VisualElement>

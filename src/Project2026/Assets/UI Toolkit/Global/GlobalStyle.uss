@@ -268,3 +268,32 @@
 
 .crest--big > .crest__title { font-size: 80px; }
 .crest--small > .crest__title { font-size: 46px; }
+
+/* Crest flags: baked alone (Tools/UiBake flag:*) as 8 looping wave frames at the big crest scale, under the crest chrome.
+   CrestFlagWave steps the --f0..f7 class; the left flag is blue, the right one red. Boxes include the 32px bake margin. */
+.crest__flag {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.crest--big > .crest__flag--left { left: 53.47px; top: -32.00px; width: 394.00px; height: 352.00px; }
+.crest--big > .crest__flag--right { left: 652.53px; top: -32.00px; width: 394.00px; height: 352.00px; }
+.crest--small > .crest__flag--left { left: 13.54px; top: -18.46px; width: 227.31px; height: 203.08px; }
+.crest--small > .crest__flag--right { left: 359.15px; top: -18.46px; width: 227.31px; height: 203.08px; }
+
+.crest__flag--left.crest__flag--f0 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue0.png"); }
+.crest__flag--left.crest__flag--f1 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue1.png"); }
+.crest__flag--left.crest__flag--f2 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue2.png"); }
+.crest__flag--left.crest__flag--f3 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue3.png"); }
+.crest__flag--left.crest__flag--f4 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue4.png"); }
+.crest__flag--left.crest__flag--f5 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue5.png"); }
+.crest__flag--left.crest__flag--f6 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue6.png"); }
+.crest__flag--left.crest__flag--f7 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagBlue7.png"); }
+.crest__flag--right.crest__flag--f0 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed0.png"); }
+.crest__flag--right.crest__flag--f1 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed1.png"); }
+.crest__flag--right.crest__flag--f2 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed2.png"); }
+.crest__flag--right.crest__flag--f3 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed3.png"); }
+.crest__flag--right.crest__flag--f4 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed4.png"); }
+.crest__flag--right.crest__flag--f5 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed5.png"); }
+.crest__flag--right.crest__flag--f6 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed6.png"); }
+.crest__flag--right.crest__flag--f7 { background-image: url("/Assets/Sources/My/UI/Paper/CrestFlagRed7.png"); }
