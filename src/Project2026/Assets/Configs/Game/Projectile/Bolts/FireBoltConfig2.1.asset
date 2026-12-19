@@ -19,9 +19,22 @@ MonoBehaviour:
   - rid: 2286602893353287759
   - rid: 2286603206300008448
   - rid: 7430000000000000118
+  - rid: 7430000000000000201
   references:
     version: 2
     RefIds:
+    - rid: 7430000000000000201
+      type: {class: SpriteLoopProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: 752456427352775349, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        - {fileID: 845100437001801935, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        - {fileID: 932634289208689507, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        - {fileID: 775778061959978687, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        - {fileID: 998191880982258123, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        - {fileID: 539260069113423513, guid: 25abb1d5741f7aa390e5cd7ff735ffb3, type: 3}
+        <Fps>k__BackingField: 12
     - rid: 7430000000000000118
       type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:

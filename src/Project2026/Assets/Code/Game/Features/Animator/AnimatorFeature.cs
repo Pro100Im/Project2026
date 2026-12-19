@@ -11,6 +11,7 @@ namespace Code.Game.Features.Animator
             Add(systemFactory.Create<CharacterAnimatorSystem>());
             Add(systemFactory.Create<PlayerCastleAnimatorSystem>());
             Add(systemFactory.Create<TowerAnimationSystem>());
+            Add(systemFactory.Create<SpriteLoopSystem>());
         }
     }
 }

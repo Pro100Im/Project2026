@@ -1,70 +1,61 @@
 fileFormatVersion: 2
-guid: dcf28639e4c2081459f776553125a010
+guid: 25abb1d5741f7aa390e5cd7ff735ffb3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5842120869949578648
-    second: FrostBolt_0
+      213: 468464873901141124
+    second: FireBolt_Fly_0
   - first:
-      213: 5317547101068726456
-    second: FrostBolt_1
+      213: 1050331489484505946
+    second: FireBolt_Fly_1
   - first:
-      213: -1478042064810446020
-    second: FrostBolt_2
+      213: 1006430326961840632
+    second: FireBolt_Fly_2
   - first:
-      213: -5399575815798581418
-    second: FrostBolt_3
+      213: 925615412454426922
+    second: FireBolt_Fly_3
   - first:
-      213: 9104501336583708274
-    second: FrostBolt_4
+      213: 208994420050485641
+    second: FireBolt_Fly_4
   - first:
-      213: -8009889106892338074
-    second: FrostBolt_5
+      213: 485980143498688379
+    second: FireBolt_Fly_5
   - first:
-      213: -9090467736058842744
-    second: FrostBolt_6
+      213: 629880916871246960
+    second: FireBolt2_Fly_0
   - first:
-      213: 9037597506977077383
-    second: FrostBolt_7
+      213: 927886888362204497
+    second: FireBolt2_Fly_1
   - first:
-      213: -6710139625828223877
-    second: FrostBolt_8
+      213: 1130353707996142001
+    second: FireBolt2_Fly_2
   - first:
-      213: 2430164614947016714
-    second: FrostBolt_9
+      213: 1027591245609673661
+    second: FireBolt2_Fly_3
   - first:
-      213: -2868241837944376054
-    second: FrostBolt_10
+      213: 726685467018712256
+    second: FireBolt2_Fly_4
   - first:
-      213: 6229354765134641703
-    second: FrostBolt_11
+      213: 636721733803713872
+    second: FireBolt2_Fly_5
   - first:
-      213: -5836908444260050134
-    second: FrostBolt_12
+      213: 752456427352775349
+    second: FireBolt2.1_Fly_0
   - first:
-      213: -3745832356789907625
-    second: FrostBolt_13
+      213: 845100437001801935
+    second: FireBolt2.1_Fly_1
   - first:
-      213: -3665033921590756591
-    second: FrostBolt_14
+      213: 932634289208689507
+    second: FireBolt2.1_Fly_2
   - first:
-      213: -1835464106103125074
-    second: FrostBolt_15
+      213: 775778061959978687
+    second: FireBolt2.1_Fly_3
   - first:
-      213: 2109180688815392450
-    second: FrostBolt_16
+      213: 998191880982258123
+    second: FireBolt2.1_Fly_4
   - first:
-      213: -179938327521732568
-    second: FrostBolt_17
-  - first:
-      213: 3985480106732714718
-    second: FrostBolt_18
-  - first:
-      213: -7008029413133661260
-    second: FrostBolt_19
-  - first:
-      213: -7884388494006224599
-    second: FrostBolt_20
+      213: 539260069113423513
+    second: FireBolt2.1_Fly_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -106,12 +97,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 1000
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -132,7 +123,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -173,463 +164,397 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FrostBolt_0
+      name: FireBolt_Fly_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 30
-        width: 747
-        height: 937
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 89d9d347af1631150800000000000000
-      internalID: 5842120869949578648
+      spriteID: 68052521ea0289c05d9a374ad9e0ccb7
+      internalID: 468464873901141124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_1
+      name: FireBolt_Fly_1
       rect:
         serializedVersion: 2
-        x: 441
-        y: 767
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 48
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b01c933ae8bbc940800000000000000
-      internalID: 5317547101068726456
+      spriteID: e9386ecbf217f72f64b904f13a974650
+      internalID: 1050331489484505946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_2
+      name: FireBolt_Fly_2
       rect:
         serializedVersion: 2
-        x: 519
-        y: 765
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c3373e3b290fc7be0800000000000000
-      internalID: -1478042064810446020
+      spriteID: df78f0cd1bd9e10d83f665f9ff798fdb
+      internalID: 1006430326961840632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_3
+      name: FireBolt_Fly_3
       rect:
         serializedVersion: 2
-        x: 578
-        y: 762
-        width: 12
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 144
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6571989576ad015b0800000000000000
-      internalID: -5399575815798581418
+      spriteID: cd8725041f90542244f6bc4c21ef1d40
+      internalID: 925615412454426922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_4
+      name: FireBolt_Fly_4
       rect:
         serializedVersion: 2
-        x: 391
-        y: 753
-        width: 13
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 27e14285abfa95e70800000000000000
-      internalID: 9104501336583708274
+      spriteID: 2e67f515725dda1cae03b851f2e90e9a
+      internalID: 208994420050485641
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_5
+      name: FireBolt_Fly_5
       rect:
         serializedVersion: 2
-        x: 426
-        y: 743
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 64
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 66c4965ab4827d090800000000000000
-      internalID: -8009889106892338074
+      spriteID: 6be8c5d9d21f3933629230929a2d4167
+      internalID: 485980143498688379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_6
+      name: FireBolt2_Fly_0
       rect:
         serializedVersion: 2
-        x: 636
-        y: 735
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8813016e1cb28d180800000000000000
-      internalID: -9090467736058842744
+      spriteID: 8bdc95b4ce870883a65124c08ef3b9cd
+      internalID: 629880916871246960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_7
+      name: FireBolt2_Fly_1
       rect:
         serializedVersion: 2
-        x: 756
-        y: 623
-        width: 23
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 48
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7881352ac0ffb6d70800000000000000
-      internalID: 9037597506977077383
+      spriteID: ce084357492596996859535d4de83268
+      internalID: 927886888362204497
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_8
+      name: FireBolt2_Fly_2
       rect:
         serializedVersion: 2
-        x: 257
-        y: 556
-        width: 24
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b747c39ef8bc0e2a0800000000000000
-      internalID: -6710139625828223877
+      spriteID: fafd2b563a7d5c97ddeebce07383ec75
+      internalID: 1130353707996142001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_9
+      name: FireBolt2_Fly_3
       rect:
         serializedVersion: 2
-        x: 757
-        y: 568
-        width: 12
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 144
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0014ab77dda9b120800000000000000
-      internalID: 2430164614947016714
+      spriteID: e42bccb20dd9fd5d2a24fd50f3f70ec5
+      internalID: 1027591245609673661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_10
+      name: FireBolt2_Fly_4
       rect:
         serializedVersion: 2
-        x: 775
-        y: 545
-        width: 13
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a057967be35f138d0800000000000000
-      internalID: -2868241837944376054
+      spriteID: a15b4950516d0d88b1b7fcfd4fb74d4a
+      internalID: 726685467018712256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_11
+      name: FireBolt2_Fly_5
       rect:
         serializedVersion: 2
-        x: 775
-        y: 508
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 32
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 72abcb3872d137650800000000000000
-      internalID: 6229354765134641703
+      spriteID: 8d6170b1c242168ad874b9259ab328c6
+      internalID: 636721733803713872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_12
+      name: FireBolt2.1_Fly_0
       rect:
         serializedVersion: 2
-        x: 264
-        y: 471
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a2bd669f1b22ffea0800000000000000
-      internalID: -5836908444260050134
+      spriteID: a7143224d5256cd6501d146738375a63
+      internalID: 752456427352775349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_13
+      name: FireBolt2.1_Fly_1
       rect:
         serializedVersion: 2
-        x: 759
-        y: 455
-        width: 11
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 48
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 75f8f595151240cc0800000000000000
-      internalID: -3745832356789907625
+      spriteID: bba665eb3050ce7d0a998ffda1517c30
+      internalID: 845100437001801935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_14
+      name: FireBolt2.1_Fly_2
       rect:
         serializedVersion: 2
-        x: 251
-        y: 429
-        width: 14
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 11b73d5011f232dc0800000000000000
-      internalID: -3665033921590756591
+      spriteID: cf161f1d9a1ff7b1cc6513da35cbc460
+      internalID: 932634289208689507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_15
+      name: FireBolt2.1_Fly_3
       rect:
         serializedVersion: 2
-        x: 764
-        y: 430
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 144
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eab4eb5ce1f1786e0800000000000000
-      internalID: -1835464106103125074
+      spriteID: ac41e097faa5ad7f47a8bd211b1b856d
+      internalID: 775778061959978687
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_16
+      name: FireBolt2.1_Fly_4
       rect:
         serializedVersion: 2
-        x: 234
-        y: 415
-        width: 8
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2c684fb59a0554d10800000000000000
-      internalID: 2109180688815392450
+      spriteID: dda4a3a23a05de3cbffc52152a348497
+      internalID: 998191880982258123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FrostBolt_17
+      name: FireBolt2.1_Fly_5
       rect:
         serializedVersion: 2
-        x: 759
-        y: 402
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 0
+        width: 48
+        height: 32
+      alignment: 9
+      pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 828d6926b0bb08df0800000000000000
-      internalID: -179938327521732568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FrostBolt_18
-      rect:
-        serializedVersion: 2
-        x: 415
-        y: 271
-        width: 21
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eda70358a054f4730800000000000000
-      internalID: 3985480106732714718
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FrostBolt_19
-      rect:
-        serializedVersion: 2
-        x: 564
-        y: 271
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4bbcdaef06a7ebe90800000000000000
-      internalID: -7008029413133661260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FrostBolt_20
-      rect:
-        serializedVersion: 2
-        x: 608
-        y: 271
-        width: 25
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 929f49f1076059290800000000000000
-      internalID: -7884388494006224599
+      spriteID: 77bd62cfd0ee2b109e021a8552bf3090
+      internalID: 539260069113423513
       vertices: []
       indices: 
       edges: []
@@ -638,7 +563,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 49b5e0afaf3efa7bc3695a29e3c56f27
     internalID: 0
     vertices: []
     indices: 
@@ -648,27 +573,24 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      FrostBolt_0: 5842120869949578648
-      FrostBolt_1: 5317547101068726456
-      FrostBolt_10: -2868241837944376054
-      FrostBolt_11: 6229354765134641703
-      FrostBolt_12: -5836908444260050134
-      FrostBolt_13: -3745832356789907625
-      FrostBolt_14: -3665033921590756591
-      FrostBolt_15: -1835464106103125074
-      FrostBolt_16: 2109180688815392450
-      FrostBolt_17: -179938327521732568
-      FrostBolt_18: 3985480106732714718
-      FrostBolt_19: -7008029413133661260
-      FrostBolt_2: -1478042064810446020
-      FrostBolt_20: -7884388494006224599
-      FrostBolt_3: -5399575815798581418
-      FrostBolt_4: 9104501336583708274
-      FrostBolt_5: -8009889106892338074
-      FrostBolt_6: -9090467736058842744
-      FrostBolt_7: 9037597506977077383
-      FrostBolt_8: -6710139625828223877
-      FrostBolt_9: 2430164614947016714
+      FireBolt_Fly_0: 468464873901141124
+      FireBolt_Fly_1: 1050331489484505946
+      FireBolt_Fly_2: 1006430326961840632
+      FireBolt_Fly_3: 925615412454426922
+      FireBolt_Fly_4: 208994420050485641
+      FireBolt_Fly_5: 485980143498688379
+      FireBolt2_Fly_0: 629880916871246960
+      FireBolt2_Fly_1: 927886888362204497
+      FireBolt2_Fly_2: 1130353707996142001
+      FireBolt2_Fly_3: 1027591245609673661
+      FireBolt2_Fly_4: 726685467018712256
+      FireBolt2_Fly_5: 636721733803713872
+      FireBolt2.1_Fly_0: 752456427352775349
+      FireBolt2.1_Fly_1: 845100437001801935
+      FireBolt2.1_Fly_2: 932634289208689507
+      FireBolt2.1_Fly_3: 775778061959978687
+      FireBolt2.1_Fly_4: 998191880982258123
+      FireBolt2.1_Fly_5: 539260069113423513
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
