@@ -1,4 +1,5 @@
 using Code.Game.Features.Animator.Systems;
+using Code.Game.Features.Tower.Systems;
 using Code.Infrastructure.Systems;
 
 namespace Code.Game.Features.Animator
@@ -9,6 +10,7 @@ namespace Code.Game.Features.Animator
         {
             Add(systemFactory.Create<CharacterAnimatorSystem>());
             Add(systemFactory.Create<PlayerCastleAnimatorSystem>());
+            Add(systemFactory.Create<TowerAnimationSystem>());
         }
     }
 }

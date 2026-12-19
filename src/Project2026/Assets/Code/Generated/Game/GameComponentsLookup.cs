@@ -220,40 +220,41 @@ public static class GameComponentsLookup {
     public const int TargetPoint = 209;
     public const int TargetSelected = 210;
     public const int Tower = 211;
-    public const int TowerBuildPrice = 212;
-    public const int TowerBuildRequest = 213;
-    public const int TowerKind = 214;
-    public const int TowerOption = 215;
-    public const int TowerOptionAvailable = 216;
-    public const int TowerOptionConfig = 217;
-    public const int TowerOptionDefault = 218;
-    public const int TowerPlace = 219;
-    public const int TowerUpgrade = 220;
-    public const int TowerUpgradeIcon = 221;
-    public const int TowerUpgradePrice = 222;
-    public const int TowerUpgradeRequest = 223;
-    public const int TowerUpgradeUnlocked = 224;
-    public const int DefaultUnitConfig = 225;
-    public const int ResolvedUnitConfig = 226;
-    public const int Unit = 227;
-    public const int UnitAnchorPoint = 228;
-    public const int UnitIcon = 229;
-    public const int UnitKind = 230;
-    public const int UnitRadius = 231;
-    public const int UnitSize = 232;
-    public const int UnitSlot = 233;
-    public const int UnitSlotAvailable = 234;
-    public const int UnitSlotPrice = 235;
-    public const int UnitUpgradesApplied = 236;
-    public const int CurrentWaveEnemies = 237;
-    public const int CurrentWaveNumber = 238;
-    public const int WaveEarlyStartBonus = 239;
-    public const int WaveEnemiesAlive = 240;
-    public const int WaveInProgress = 241;
-    public const int WaveStartRequsted = 242;
-    public const int Projectile = 243;
+    public const int TowerAnim = 212;
+    public const int TowerBuildPrice = 213;
+    public const int TowerBuildRequest = 214;
+    public const int TowerKind = 215;
+    public const int TowerOption = 216;
+    public const int TowerOptionAvailable = 217;
+    public const int TowerOptionConfig = 218;
+    public const int TowerOptionDefault = 219;
+    public const int TowerPlace = 220;
+    public const int TowerUpgrade = 221;
+    public const int TowerUpgradeIcon = 222;
+    public const int TowerUpgradePrice = 223;
+    public const int TowerUpgradeRequest = 224;
+    public const int TowerUpgradeUnlocked = 225;
+    public const int DefaultUnitConfig = 226;
+    public const int ResolvedUnitConfig = 227;
+    public const int Unit = 228;
+    public const int UnitAnchorPoint = 229;
+    public const int UnitIcon = 230;
+    public const int UnitKind = 231;
+    public const int UnitRadius = 232;
+    public const int UnitSize = 233;
+    public const int UnitSlot = 234;
+    public const int UnitSlotAvailable = 235;
+    public const int UnitSlotPrice = 236;
+    public const int UnitUpgradesApplied = 237;
+    public const int CurrentWaveEnemies = 238;
+    public const int CurrentWaveNumber = 239;
+    public const int WaveEarlyStartBonus = 240;
+    public const int WaveEnemiesAlive = 241;
+    public const int WaveInProgress = 242;
+    public const int WaveStartRequsted = 243;
+    public const int Projectile = 244;
 
-    public const int TotalComponents = 244;
+    public const int TotalComponents = 245;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -468,6 +469,7 @@ public static class GameComponentsLookup {
         "TargetPoint",
         "TargetSelected",
         "Tower",
+        "TowerAnim",
         "TowerBuildPrice",
         "TowerBuildRequest",
         "TowerKind",
@@ -715,6 +717,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Target.TargetPoint),
         typeof(Code.Game.Features.Target.TargetSelected),
         typeof(Code.Game.Features.Tower.Tower),
+        typeof(Code.Game.Features.Tower.TowerAnim),
         typeof(Code.Game.Features.Tower.TowerBuildPrice),
         typeof(Code.Game.Features.Tower.TowerBuildRequest),
         typeof(Code.Game.Features.Tower.TowerKindComponent),

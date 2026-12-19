@@ -24,9 +24,24 @@ MonoBehaviour:
   - rid: 2286603206300008532
   - rid: 2286603216724688993
   - rid: 7430000000000000102
+  - rid: 7430000000000000201
   references:
     version: 2
     RefIds:
+    - rid: 7430000000000000201
+      type: {class: TowerAnimationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Idle>k__BackingField:
+        - {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
+        <Windup>k__BackingField:
+        - {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
+        <Shot>k__BackingField:
+        - {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
+        <Recharge>k__BackingField:
+        - {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
+        <IdleFps>k__BackingField: 8
+        <ShotFps>k__BackingField: 14
     - rid: 7430000000000000102
       type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:

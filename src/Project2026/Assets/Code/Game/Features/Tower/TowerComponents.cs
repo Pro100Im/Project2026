@@ -14,6 +14,17 @@ namespace Code.Game.Features.Tower
     [Game] public class TowerUpgradePrice : IComponent { public int[] Value; }
     [Game] public class TowerUpgradeRequest : IComponent { public int Value; }
 
+    // Sprite frames of a tower, picked by TowerAnimationSystem from the state of its attack.
+    [Game] public class TowerAnim : IComponent
+    {
+        public Sprite[] Idle;
+        public Sprite[] Windup;
+        public Sprite[] Shot;
+        public Sprite[] Recharge;
+        public float IdleFps;
+        public float ShotFps;
+    }
+
     // A tower the build menu offers: one entity per TowerRoster entry.
     [Game] public class TowerOption : IComponent { }
     [Game] public class TowerKindComponent : IComponent { public TowerKind Value; }

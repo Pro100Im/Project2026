@@ -20,9 +20,41 @@ MonoBehaviour:
   - rid: 2286603194387136874
   - rid: 2286603194387136878
   - rid: 7430000000000000106
+  - rid: 7430000000000000201
   references:
     version: 2
     RefIds:
+    - rid: 7430000000000000201
+      type: {class: TowerAnimationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Idle>k__BackingField:
+        - {fileID: 102812167422997307, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 698407376211529207, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 314507193452984162, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 190164774811824198, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 446327970535058754, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 977506467201008003, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        <Windup>k__BackingField:
+        - {fileID: 1027711246908140831, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 1006167897107731327, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 489053081639004896, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 447276186831695043, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        <Shot>k__BackingField:
+        - {fileID: 64250803347328159, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 67849506739848792, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 911240704635631940, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        <Recharge>k__BackingField:
+        - {fileID: 1002104596392781325, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 512867728185489257, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 1134422973464238375, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 923666423603313067, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 956176939286575238, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 554826265026668295, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 366992089758365256, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        - {fileID: 141019460986414217, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+        <IdleFps>k__BackingField: 8
+        <ShotFps>k__BackingField: 14
     - rid: 7430000000000000106
       type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
