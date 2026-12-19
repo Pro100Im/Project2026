@@ -48,7 +48,7 @@ namespace Code.Infrastructure.Editor
             [SoundId.CastleHit] = (0.8f, 0.05f, 0.25f, 1),
             [SoundId.TowerBuild] = (0.8f, 0f, 0f, 1),
             [SoundId.TowerUpgrade] = (0.8f, 0f, 0f, 1),
-            [SoundId.Gold] = (0.35f, 0.04f, 0.12f, 1),
+            [SoundId.Gold] = (0.5f, 0.06f, 0.09f, 1),
             [SoundId.WaveStart] = (0.8f, 0f, 0.5f, 1),
             [SoundId.AbilityCast] = (0.8f, 0.03f, 0.1f, 1),
             [SoundId.UiClick] = (0.6f, 0.04f, 0.03f, 1),

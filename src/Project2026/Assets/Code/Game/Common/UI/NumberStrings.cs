@@ -10,12 +10,18 @@ namespace Code.Game.Common.UI
         public static string Get(int value) =>
             (uint)value < Count ? Cache[value] : value.ToString();
 
-        private static string[] Build()
+        private static readonly string[] PlusCache = Build("+");
+
+        /// <summary>"+12" for a gain.</summary>
+        public static string GetPlus(int value) =>
+            (uint)value < Count ? PlusCache[value] : "+" + value;
+
+        private static string[] Build(string prefix = "")
         {
             var cache = new string[Count];
 
             for (var i = 0; i < Count; i++)
-                cache[i] = i.ToString();
+                cache[i] = prefix + i;
 
             return cache;
         }

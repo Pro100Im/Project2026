@@ -10,6 +10,8 @@ namespace Code.Game.Features.Exchequer
     public class GameExchequerView : MonoBehaviour
     {
         private const float PopDuration = 0.15f;
+        private const long GoldGainShowMs = 900;
+        private const string GoldGainShowClass = "hud-gain--show";
         private static readonly Scale NormalScale = new(Vector2.one);
         private static readonly Scale PoppedScale = new(new Vector2(1.15f, 1.15f));
 
@@ -27,6 +29,11 @@ namespace Code.Game.Features.Exchequer
         private IVisualElementScheduledItem _manaPopReset;
         private IVisualElementScheduledItem _goldPopReset;
 
+        // "+N" under the gold counter: gains that come while it is shown add up.
+        private Label _goldGain;
+        private IVisualElementScheduledItem _goldGainHide;
+        private int _goldGainSum;
+
         [Inject]
         public void Construct(GameScreen gameScreen)
         {
@@ -38,6 +45,11 @@ namespace Code.Game.Features.Exchequer
             _mealScore = _gameScreen.GetLabel("MealScoreValue");
             _manaScore = _gameScreen.GetLabel("ManaScoreValue");
             _goldScore = _gameScreen.GetLabel("GoldScoreValue");
+
+            _goldGain = _gameScreen.GetLabel("GoldGainValue");
+            // One scheduled item for the whole battle: restarted on every gain, no closure per gain.
+            _goldGainHide = _goldGain.schedule.Execute(HideGoldGain);
+            _goldGainHide.Pause();
 
             SetupPopTransition(_mealScore);
             SetupPopTransition(_manaScore);
@@ -83,8 +95,28 @@ namespace Code.Game.Features.Exchequer
             if (value != _goldValue)
                 _goldPopReset = PlayPopAnimation(_goldScore, _goldPopReset);
 
+            if (value > _goldValue)
+                ShowGoldGain(value - _goldValue);
+
             _goldValue = value;
             _goldScore.text = NumberStrings.Get(value);
+        }
+
+        private void ShowGoldGain(int amount)
+        {
+            if (_goldGain == null)
+                return;
+
+            _goldGainSum += amount;
+            _goldGain.text = NumberStrings.GetPlus(_goldGainSum);
+            _goldGain.AddToClassList(GoldGainShowClass);
+            _goldGainHide.ExecuteLater(GoldGainShowMs);
+        }
+
+        private void HideGoldGain()
+        {
+            _goldGainSum = 0;
+            _goldGain.RemoveFromClassList(GoldGainShowClass);
         }
 
         private static void SetupPopTransition(VisualElement element)
@@ -110,6 +142,7 @@ namespace Code.Game.Features.Exchequer
             _mealPopReset?.Pause();
             _manaPopReset?.Pause();
             _goldPopReset?.Pause();
+            _goldGainHide?.Pause();
         }
     }
 }

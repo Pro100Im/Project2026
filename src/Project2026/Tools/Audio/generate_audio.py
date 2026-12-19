@@ -372,10 +372,6 @@ def horn(dur, m, vel=0.8, attack=0.06):
     return lowpass(brass(dur, m, vel * 0.8, attack=attack), 1800)
 
 
-def dull_coin(f0, vel=0.5):
-    return partials_tone(0.18, f0, [(1, 1, 0.05), (1.47, 0.6, 0.035), (2.09, 0.5, 0.03), (2.56, 0.3, 0.02)], vel)
-
-
 def lute(dur, m, vel=0.6):
     """Plucked lute / guitar (Karplus-Strong, mid register, ~1 s ring)."""
     return pluck_hz(max(dur, 1.0), hz(m), vel, tau=0.5, bright=0.7, cutoff=10)
@@ -473,17 +469,6 @@ def tower_upgrade():
         + [(horn(0.7, m, 0.8), 0.1, 0.4) for m in (45, 50, 53, 57)]), 0.8, 0.22)
 
 
-def gold():
-    items = []
-    at = 0.0
-    for _ in range(4):
-        items.append((dull_coin(rng.uniform(1200, 2000), rng.uniform(0.4, 0.6)), at, 1))
-        at += rng.uniform(0.04, 0.08)
-    n = ns(0.25)
-    items.append((lowpass(white(n), 2500) * expenv(n, 0.05, 0.01), 0, 0.3))
-    return reverb(lowpass(mix(items), 4000), 0.3, 0.1)
-
-
 def wave_start():
     roll = [(snare(0.15 + 0.85 * (k / 40) ** 1.5), k * 0.03, 0.45) for k in range(40)]
     return reverb(mix(roll + [
@@ -541,7 +526,7 @@ def sfx_builders():
         builders[f"magic_shot_{i + 1}"] = lambda j=j: magic_shot(j)
         builders[f"explosion_{i + 1}"] = lambda j=j: explosion(j)
         builders[f"enemy_death_{i + 1}"] = lambda j=j: enemy_death(j)
-    for fn in (castle_hit, tower_build, tower_upgrade, gold, wave_start, ability_cast, ui_click, victory, defeat):
+    for fn in (castle_hit, tower_build, tower_upgrade, wave_start, ability_cast, ui_click, victory, defeat):
         builders[fn.__name__] = fn
     return builders
 
@@ -578,6 +563,7 @@ KEEP = {"enemy_death_1", "enemy_death_2", "enemy_death_3", "wave_start"}
 
 # Made from recorded CC0 samples by process_samples.py, not synthesized here.
 SAMPLED = {f"melee_hit_{k}" for k in range(1, 6)} | {f"hit_{k}" for k in range(1, 4)} | {f"arrow_shot_{k}" for k in range(1, 4)}
+           | {f"gold_{k}" for k in range(1, 4)}
 
 
 def main():

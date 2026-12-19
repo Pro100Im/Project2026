@@ -56,6 +56,30 @@
 }
 
 .hud-pill__value--gold { color: rgb(242, 207, 85); }
+
+/* Gold just earned: slides in under the gold pill, then fades away upwards. */
+.hud-gain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: -6px;
+    -unity-text-align: middle-center;
+    font-size: 38px;
+    color: rgb(255, 226, 120);
+    opacity: 0;
+    translate: 0 -14px;
+    transition-property: opacity, translate;
+    transition-duration: 0.35s, 0.35s;
+    transition-timing-function: ease-in, ease-in;
+}
+
+.hud-gain--show {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.12s, 0.12s;
+    transition-timing-function: ease-out, ease-out;
+}
 .hud-pill__value--mana { color: rgb(158, 215, 255); }
 .hud-pill__value--meal { color: rgb(246, 160, 160); }
 

@@ -1,0 +1,177 @@
+"""
+Draws the gold coin of the kill reward in the style of the towers (100 PPU pixel art, dark outline, flat bands).
+
+    python Tools/Rewards/generate_coin.py [preview_dir]
+
+Writes Assets/Sources/My/Rewards/Coin.png (+ .meta): one row of 20x20 cells, the art sits in the middle 16x16
+(the 2 px margin keeps bilinear filtering from bleeding between cells):
+    0..5   the coin spinning around its vertical axis (face, turned, edge, turned, ...)
+    6..9   a sparkle (grows and fades)
+    10     a soft ground shadow
+CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtlasColumns = 11).
+With preview_dir also writes an enlarged contact sheet.
+
+The guid is derived from the name, so a re-run keeps every reference valid.
+"""
+import hashlib
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT = os.path.join(ROOT, "Assets", "Sources", "My", "Rewards", "Coin.png")
+META_TEMPLATE = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "FireTower", "FireTowerLvl1_Anim.png.meta")
+
+CELL = 20
+SPIN_FRAMES = 6
+SPARK_FRAMES = 4
+COLUMNS = SPIN_FRAMES + SPARK_FRAMES + 1
+C = (CELL - 1) / 2.0         # cell centre
+R = 6.5                      # coin radius
+
+OUTLINE = (74, 40, 18)
+GOLD_DEEP = (166, 98, 22)
+GOLD_DARK = (214, 150, 36)
+GOLD = (242, 207, 85)        # the HUD gold
+GOLD_LIGHT = (255, 232, 130)
+SHINE = (255, 250, 214)
+
+# Half width of the face per spin frame, and how far the visible edge (the coin's thickness) sticks out to the right.
+SPIN = ((6.5, 0.0), (5.2, 1.4), (3.0, 2.0), (0.0, 1.5), (3.0, -2.0), (5.2, -1.4))
+
+
+def grid():
+    ys, xs = np.mgrid[0:CELL, 0:CELL]
+    return xs - C, ys - C
+
+
+def grow(mask):
+    out = mask.copy()
+    out[1:, :] |= mask[:-1, :]
+    out[:-1, :] |= mask[1:, :]
+    out[:, 1:] |= mask[:, :-1]
+    out[:, :-1] |= mask[:, 1:]
+    return out
+
+
+def ellipse(xs, ys, rx, ry, cx=0.0, cy=0.0):
+    return ((xs - cx) / max(rx, 0.01)) ** 2 + ((ys - cy) / max(ry, 0.01)) ** 2 <= 1.0
+
+
+def put(rgba, mask, color, alpha=255):
+    rgba[mask] = (*color, alpha)
+
+
+def coin_frame(index):
+    xs, ys = grid()
+    rgba = np.zeros((CELL, CELL, 4), np.uint8)
+    half, side = SPIN[index]
+
+    if half < 0.5:  # edge on: a thin bar
+        body = (np.abs(xs) <= side) & (np.abs(ys) <= R - 0.3)
+        put(rgba, grow(body), OUTLINE)
+        put(rgba, body, GOLD_DARK)
+        put(rgba, body & (xs < -0.2), GOLD)
+        put(rgba, body & (xs < -0.2) & (ys < -3.0), GOLD_LIGHT)
+        put(rgba, body & (ys > 4.0), GOLD_DEEP)
+        return rgba
+
+    face = ellipse(xs, ys, half, R)
+    rim = ellipse(xs, ys, half, R, cx=side)   # the thickness, seen behind the face
+    put(rgba, grow(face | rim), OUTLINE)
+    put(rgba, rim, GOLD_DEEP)
+
+    put(rgba, face, GOLD_DARK)                                     # outer ring
+    inner = ellipse(xs, ys, half - 1.4, R - 1.4)
+    put(rgba, inner, GOLD)
+    put(rgba, inner & (ys > 2.4), GOLD_DARK)                       # flat shade band at the bottom
+    put(rgba, face & ~inner & (ys < -1.0) & (xs < half * 0.3), GOLD_LIGHT)   # lit top-left of the ring
+
+    # Embossed mark: a small diamond, squeezed with the face.
+    k = half / R
+    mark = (np.abs(xs / max(k, 0.01)) + np.abs(ys)) <= 2.3
+    put(rgba, mark & inner, GOLD_DARK)
+    put(rgba, mark & inner & (ys < -0.4), GOLD_DEEP)
+
+    # Highlight on the upper left; the frontal frame gets the brightest one.
+    glint = ellipse(xs, ys, max(0.9, 1.5 * k), 1.6, cx=-half * 0.45, cy=-3.2)
+    put(rgba, glint & inner, SHINE if index == 0 else GOLD_LIGHT)
+    return rgba
+
+
+def spark_frame(index):
+    xs, ys = grid()
+    rgba = np.zeros((CELL, CELL, 4), np.uint8)
+    arm = (2.0, 5.0, 7.0, 4.0)[index]
+    alpha = (255, 255, 235, 150)[index]
+    ax, ay = np.abs(xs), np.abs(ys)
+    star = ((ax <= 0.6) & (ay <= arm)) | ((ay <= 0.6) & (ax <= arm))
+    core = (ax + ay) <= (1.2, 2.4, 2.4, 1.2)[index]
+    put(rgba, star, GOLD_LIGHT, alpha)
+    put(rgba, core, SHINE, alpha)
+    put(rgba, (ax <= 0.6) & (ay <= 0.6), (255, 255, 255), alpha)
+    return rgba
+
+
+def shadow_frame():
+    xs, ys = grid()
+    rgba = np.zeros((CELL, CELL, 4), np.uint8)
+    put(rgba, ellipse(xs, ys, 7.0, 3.0), (20, 12, 10), 60)
+    put(rgba, ellipse(xs, ys, 5.5, 2.0), (20, 12, 10), 110)
+    return rgba
+
+
+def write_meta():
+    """Texture settings of the tower sheets, as a single uncompressed sprite (the system reads cells by uv)."""
+    with open(META_TEMPLATE, encoding="utf-8") as f:
+        text = f.read()
+
+    def cut(text, start, end, replacement):
+        a = text.index(start)
+        b = text.index(end, a)
+        return text[:a] + replacement + text[b:]
+
+    guid = hashlib.md5(b"Project2026/Rewards/Coin.png").hexdigest()
+    text = cut(text, "guid: ", "\n", "guid: " + guid)
+    text = cut(text, "  internalIDToNameTable:", "  externalObjects:", "  internalIDToNameTable: []\n")
+    assert "  spriteMode: 2\n" in text
+    text = text.replace("  spriteMode: 2\n", "  spriteMode: 1\n")
+    text = text.replace("    textureCompression: 1\n", "    textureCompression: 0\n")
+    sheet = (
+        "  spriteSheet:\n    serializedVersion: 2\n    sprites: []\n    outline: []\n    customData: \n"
+        "    physicsShape: []\n    bones: []\n"
+        f"    spriteID: {hashlib.md5(b'Coin.png').hexdigest()}\n"
+        "    internalID: 0\n    vertices: []\n    indices: \n    edges: []\n    weights: []\n"
+        "    secondaryTextures: []\n    spriteCustomMetadata:\n      entries: []\n    nameFileIdTable: {}\n")
+    text = cut(text, "  spriteSheet:", "  mipmapLimitGroupName:", sheet)
+
+    with open(OUT + ".meta", "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return guid
+
+
+def main():
+    cells = [coin_frame(i) for i in range(SPIN_FRAMES)]
+    cells += [spark_frame(i) for i in range(SPARK_FRAMES)]
+    cells.append(shadow_frame())
+    assert len(cells) == COLUMNS
+
+    sheet = np.concatenate(cells, axis=1)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    Image.fromarray(sheet, "RGBA").save(OUT)
+    guid = write_meta()
+    print(f"{OUT}: {sheet.shape[1]}x{sheet.shape[0]}, {COLUMNS} cells, guid {guid}")
+
+    if len(sys.argv) > 1:
+        os.makedirs(sys.argv[1], exist_ok=True)
+        back = Image.new("RGBA", (sheet.shape[1], sheet.shape[0]), (86, 122, 70, 255))
+        back.alpha_composite(Image.fromarray(sheet, "RGBA"))
+        path = os.path.join(sys.argv[1], "coin_sheet.png")
+        back.resize((sheet.shape[1] * 8, sheet.shape[0] * 8), Image.NEAREST).save(path)
+        print("preview:", path)
+
+
+if __name__ == "__main__":
+    main()

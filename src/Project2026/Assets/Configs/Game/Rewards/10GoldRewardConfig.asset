@@ -24,10 +24,10 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
     - rid: 4221333261860470867
-      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      type: {class: CoinBurstProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Prefab>k__BackingField: {fileID: -8512166233984446504, guid: 6ed3589fe076513498b9a8fdc7f21304, type: 3}
+        <Count>k__BackingField: 4
     - rid: 4221333261860470870
       type: {class: ExchequerGoldChangeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:

@@ -9,6 +9,7 @@ To try another sample, change its entry in RECIPES (the packs hold 5 variants of
 import os
 import sys
 import wave
+import zlib
 
 import numpy as np
 import soundfile as sf
@@ -41,6 +42,13 @@ SWORD_HITS = {
 # Arrow shot = synthesized buzzing bowstring ("dz") + a quiet recorded air swish.
 ARROW_SHOTS = {"arrow_shot_1": 0.93, "arrow_shot_2": 1.0, "arrow_shot_3": 1.07}
 SWISH = "knifeSlice"
+
+# Gold = a few coins spilling: a recorded coin jingle, single clinks landing after it at shrinking gaps
+# (coins bouncing to rest) and a soft synthesized "ting" on the first one. Bright on purpose: no low-pass.
+# name -> (pitch factor, clink count)
+GOLD = {"gold_1": (1.12, 3), "gold_2": (1.19, 4), "gold_3": (1.26, 3)}
+JINGLE = "handleCoins2"
+CLINK = "handleCoins"
 
 
 def load(name):
@@ -122,6 +130,45 @@ def buzz(pitch):
     return out / np.max(np.abs(out))
 
 
+def ting(f0, vel):
+    """Small bright bell: inharmonic partials with a short decay."""
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for ratio, amp, dec in ((1.0, 1.0, 0.07), (2.41, 0.45, 0.04), (3.9, 0.2, 0.025)):
+        if f0 * ratio < SR / 2.2:
+            out += amp * np.sin(2 * np.pi * f0 * ratio * t) * np.exp(-t / dec)
+    return out * np.minimum(1, t / 0.001) * vel
+
+
+def gold(name, pitch, clinks):
+    rng = np.random.default_rng(zlib.crc32(name.encode()))
+    jingle = normalize(resample(trim(load(JINGLE), 0.3), pitch), 1.0)
+    clink = trim(load(CLINK), 0.16, 0.06)
+    out = np.zeros(int(0.62 * SR))
+
+    def add(x, at, gain):
+        i = int(at * SR)
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x * gain
+
+    add(jingle, 0.0, 0.8)
+    add(ting(2350 * pitch, 1.0), 0.0, 0.16)
+    at, gap, gain = 0.07, 0.085, 0.75
+    for k in range(clinks):
+        p = pitch * rng.uniform(0.9, 1.22)
+        add(normalize(resample(clink, p), 1.0), at, gain)
+        if k == clinks - 1:
+            add(ting(3100 * pitch, 1.0), at, 0.1)  # the last coin rings a little
+        at += gap * rng.uniform(0.85, 1.15)
+        gap *= 0.72
+        gain *= 0.78
+    out = highpass(out, 600)
+    last = int(np.nonzero(np.abs(out) > 0.01 * np.max(np.abs(out)))[0][-1])
+    out = cut(out, last / SR + 0.03, 0.08)
+    return normalize(np.tanh(1.3 * out / np.max(np.abs(out))))
+
+
 def write(name, x):
     os.makedirs(SFX_DIR, exist_ok=True)
     peak = float(np.max(np.abs(x)))
@@ -152,6 +199,9 @@ def main():
         out[:len(b)] += b * 0.8
         out[int(0.005 * SR):int(0.005 * SR) + len(s)] += normalize(s, 1.0) * 0.35
         write(name, normalize(trim(out, 0.2)))
+
+    for name, (pitch, clinks) in GOLD.items():
+        write(name, gold(name, pitch, clinks))
 
 
 if __name__ == "__main__":

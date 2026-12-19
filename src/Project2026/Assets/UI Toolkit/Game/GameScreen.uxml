@@ -12,6 +12,8 @@
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                 <ui:VisualElement picking-mode="Ignore" class="hud-pill__icon res-gold"/>
                 <ui:Label text="0" name="GoldScoreValue" picking-mode="Ignore" class="commonText hud-pill__value hud-pill__value--gold"/>
+                <!-- "+N" of the gold just earned; GameExchequerView shows it for a moment. -->
+                <ui:Label text="+0" name="GoldGainValue" picking-mode="Ignore" class="commonText hud-gain"/>
             </ui:VisualElement>
             <ui:VisualElement name="ManaScore" picking-mode="Ignore" class="hud-pill">
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>

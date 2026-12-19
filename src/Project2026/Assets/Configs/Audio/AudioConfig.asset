@@ -97,10 +97,12 @@ MonoBehaviour:
     MaxPerFrame: 1
   - Id: 9
     Clips:
-    - {fileID: 8300000, guid: 7a6c76b8f534c424c8e0aae7fb12d727, type: 3}
-    Volume: 0.35
-    PitchJitter: 0.04
-    MinInterval: 0.12
+    - {fileID: 8300000, guid: 7e4ef2b5613f0cd185366db77e97eabc, type: 3}
+    - {fileID: 8300000, guid: 5abcfcb6c6073a0ef78b787e9b83f707, type: 3}
+    - {fileID: 8300000, guid: 128d13d67bbb3eb716115917f3d458b3, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.06
+    MinInterval: 0.09
     MaxPerFrame: 1
   - Id: 10
     Clips:

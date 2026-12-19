@@ -201,61 +201,63 @@ public static class GameComponentsLookup {
     public const int ResistanceBonus = 190;
     public const int BattleTownGold = 191;
     public const int BattleTownRewardsApplied = 192;
-    public const int Reward = 193;
-    public const int TownGoldReward = 194;
-    public const int SpawnPosition = 195;
-    public const int SpawnRequsted = 196;
-    public const int SpawnSlot = 197;
-    public const int WaitingToSpawn = 198;
-    public const int GameSpeed = 199;
-    public const int DefensePatrolCell = 200;
-    public const int DefensePatrolIdleDuration = 201;
-    public const int DefensePatrolWait = 202;
-    public const int RallyToCastle = 203;
-    public const int SurroundSlot = 204;
-    public const int SurroundTargetId = 205;
-    public const int Targetable = 206;
-    public const int TargetCell = 207;
-    public const int TargetCellRequest = 208;
-    public const int TargetId = 209;
-    public const int TargetPoint = 210;
-    public const int TargetSelected = 211;
-    public const int Tower = 212;
-    public const int TowerAnim = 213;
-    public const int TowerBuildPrice = 214;
-    public const int TowerBuildRequest = 215;
-    public const int TowerKind = 216;
-    public const int TowerOption = 217;
-    public const int TowerOptionAvailable = 218;
-    public const int TowerOptionConfig = 219;
-    public const int TowerOptionDefault = 220;
-    public const int TowerPlace = 221;
-    public const int TowerUpgrade = 222;
-    public const int TowerUpgradeIcon = 223;
-    public const int TowerUpgradePrice = 224;
-    public const int TowerUpgradeRequest = 225;
-    public const int TowerUpgradeUnlocked = 226;
-    public const int DefaultUnitConfig = 227;
-    public const int ResolvedUnitConfig = 228;
-    public const int Unit = 229;
-    public const int UnitAnchorPoint = 230;
-    public const int UnitIcon = 231;
-    public const int UnitKind = 232;
-    public const int UnitRadius = 233;
-    public const int UnitSize = 234;
-    public const int UnitSlot = 235;
-    public const int UnitSlotAvailable = 236;
-    public const int UnitSlotPrice = 237;
-    public const int UnitUpgradesApplied = 238;
-    public const int CurrentWaveEnemies = 239;
-    public const int CurrentWaveNumber = 240;
-    public const int WaveEarlyStartBonus = 241;
-    public const int WaveEnemiesAlive = 242;
-    public const int WaveInProgress = 243;
-    public const int WaveStartRequsted = 244;
-    public const int Projectile = 245;
+    public const int CoinBurst = 193;
+    public const int CoinBurstAge = 194;
+    public const int Reward = 195;
+    public const int TownGoldReward = 196;
+    public const int SpawnPosition = 197;
+    public const int SpawnRequsted = 198;
+    public const int SpawnSlot = 199;
+    public const int WaitingToSpawn = 200;
+    public const int GameSpeed = 201;
+    public const int DefensePatrolCell = 202;
+    public const int DefensePatrolIdleDuration = 203;
+    public const int DefensePatrolWait = 204;
+    public const int RallyToCastle = 205;
+    public const int SurroundSlot = 206;
+    public const int SurroundTargetId = 207;
+    public const int Targetable = 208;
+    public const int TargetCell = 209;
+    public const int TargetCellRequest = 210;
+    public const int TargetId = 211;
+    public const int TargetPoint = 212;
+    public const int TargetSelected = 213;
+    public const int Tower = 214;
+    public const int TowerAnim = 215;
+    public const int TowerBuildPrice = 216;
+    public const int TowerBuildRequest = 217;
+    public const int TowerKind = 218;
+    public const int TowerOption = 219;
+    public const int TowerOptionAvailable = 220;
+    public const int TowerOptionConfig = 221;
+    public const int TowerOptionDefault = 222;
+    public const int TowerPlace = 223;
+    public const int TowerUpgrade = 224;
+    public const int TowerUpgradeIcon = 225;
+    public const int TowerUpgradePrice = 226;
+    public const int TowerUpgradeRequest = 227;
+    public const int TowerUpgradeUnlocked = 228;
+    public const int DefaultUnitConfig = 229;
+    public const int ResolvedUnitConfig = 230;
+    public const int Unit = 231;
+    public const int UnitAnchorPoint = 232;
+    public const int UnitIcon = 233;
+    public const int UnitKind = 234;
+    public const int UnitRadius = 235;
+    public const int UnitSize = 236;
+    public const int UnitSlot = 237;
+    public const int UnitSlotAvailable = 238;
+    public const int UnitSlotPrice = 239;
+    public const int UnitUpgradesApplied = 240;
+    public const int CurrentWaveEnemies = 241;
+    public const int CurrentWaveNumber = 242;
+    public const int WaveEarlyStartBonus = 243;
+    public const int WaveEnemiesAlive = 244;
+    public const int WaveInProgress = 245;
+    public const int WaveStartRequsted = 246;
+    public const int Projectile = 247;
 
-    public const int TotalComponents = 246;
+    public const int TotalComponents = 248;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -451,6 +453,8 @@ public static class GameComponentsLookup {
         "ResistanceBonus",
         "BattleTownGold",
         "BattleTownRewardsApplied",
+        "CoinBurst",
+        "CoinBurstAge",
         "Reward",
         "TownGoldReward",
         "SpawnPosition",
@@ -700,6 +704,8 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Resistance.ResistanceBonus),
         typeof(Code.Game.Features.Rewards.BattleTownGold),
         typeof(Code.Game.Features.Rewards.BattleTownRewardsApplied),
+        typeof(Code.Game.Features.Rewards.CoinBurst),
+        typeof(Code.Game.Features.Rewards.CoinBurstAge),
         typeof(Code.Game.Features.Rewards.Reward),
         typeof(Code.Game.Features.Rewards.TownGoldReward),
         typeof(Code.Game.Features.Spawn.SpawnPosition),

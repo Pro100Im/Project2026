@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Code.Game.StaticData.Configs
 {
     /// <summary>
-    /// Look of the batched battle overlays: HP bars and damage numbers. Each overlay is one mesh, one draw call
+    /// Look of the batched battle overlays: HP bars, damage numbers and reward coins. Each overlay is one mesh, one draw call
     /// (see BatchedQuadMesh), instead of a GameObject per bar / per number.
     /// </summary>
     [CreateAssetMenu(menuName = "Rendering/BattleOverlayConfig")]
@@ -29,5 +29,25 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public int MaxTexts { get; private set; } = 256;
         [Tooltip("SDF padding around a glyph quad, atlas pixels (covers the outline).")]
         [field: SerializeField] public float GlyphPadding { get; private set; } = 5f;
+
+        [Header("Coin burst (kill reward)")]
+        [Tooltip("OverlaySprite material with the coin sheet made by Tools/Rewards/generate_coin.py.")]
+        [field: SerializeField] public Material CoinMaterial { get; private set; }
+        [field: SerializeField] public int CoinSortingOrder { get; private set; } = 8;
+        [Tooltip("World size of one sheet cell (20 px: the coin itself is 13 px of it).")]
+        [field: SerializeField] public float CoinSize { get; private set; } = 0.26f;
+        [field: SerializeField] public int CoinAtlasColumns { get; private set; } = 11;
+        [Tooltip("Seconds from the kill until the coins are gone; they fade over the last quarter second.")]
+        [field: SerializeField] public float CoinDuration { get; private set; } = 1.25f;
+        [field: SerializeField] public float CoinGravity { get; private set; } = 16f;
+        [Tooltip("Upward speed of a coin when it pops out: min, max.")]
+        [field: SerializeField] public Vector2 CoinJumpSpeed { get; private set; } = new(3.2f, 4.6f);
+        [Tooltip("Sideways speed of the outermost coins.")]
+        [field: SerializeField] public float CoinSpreadSpeed { get; private set; } = 1.1f;
+        [Tooltip("Part of the speed a coin keeps when it bounces.")]
+        [field: SerializeField] public float CoinBounce { get; private set; } = 0.45f;
+        [Tooltip("At most this many bursts on screen; extra ones are not drawn.")]
+        [field: SerializeField] public int MaxCoinBursts { get; private set; } = 64;
+        [field: SerializeField] public int MaxCoinsPerBurst { get; private set; } = 6;
     }
 }

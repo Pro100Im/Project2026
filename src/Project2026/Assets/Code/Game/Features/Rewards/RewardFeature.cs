@@ -8,6 +8,8 @@ namespace Code.Game.Features.Rewards
         public RewardFeature(ISystemFactory systemFactory)
         {
             Add(systemFactory.Create<KillRewardSystem>());
+            Add(systemFactory.Create<CoinBurstTickSystem>());
+            Add(systemFactory.Create<CoinBurstRenderSystem>());
             Add(systemFactory.Create<CollectTownGoldRewardSystem>());
         }
     }

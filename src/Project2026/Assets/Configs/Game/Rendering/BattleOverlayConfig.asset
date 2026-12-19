@@ -25,3 +25,14 @@ MonoBehaviour:
   <FloatDistance>k__BackingField: 1
   <MaxTexts>k__BackingField: 256
   <GlyphPadding>k__BackingField: 5
+  <CoinMaterial>k__BackingField: {fileID: 2100000, guid: 9c0d3f99f1c9c148600e16bd721fc0f5, type: 2}
+  <CoinSortingOrder>k__BackingField: 8
+  <CoinSize>k__BackingField: 0.26
+  <CoinAtlasColumns>k__BackingField: 11
+  <CoinDuration>k__BackingField: 1.25
+  <CoinGravity>k__BackingField: 16
+  <CoinJumpSpeed>k__BackingField: {x: 3.2, y: 4.6}
+  <CoinSpreadSpeed>k__BackingField: 1.1
+  <CoinBounce>k__BackingField: 0.45
+  <MaxCoinBursts>k__BackingField: 64
+  <MaxCoinsPerBurst>k__BackingField: 6
