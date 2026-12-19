@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 287050de7bcf0e7532851e7b17c756c7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 994512902209851996
+    second: ArcherTowerLvl1_Idle_0
+  - first:
+      213: 403442724827744189
+    second: ArcherTowerLvl1_Idle_1
+  - first:
+      213: 666229084439483950
+    second: ArcherTowerLvl1_Idle_2
+  - first:
+      213: 365215157480575782
+    second: ArcherTowerLvl1_Idle_3
+  - first:
+      213: 219503566966804985
+    second: ArcherTowerLvl1_Idle_4
+  - first:
+      213: 691014810918903237
+    second: ArcherTowerLvl1_Idle_5
+  - first:
+      213: 557552791448879499
+    second: ArcherTowerLvl1_Idle_6
+  - first:
+      213: 331946369959001151
+    second: ArcherTowerLvl1_Idle_7
+  - first:
+      213: 3032321330931568
+    second: ArcherTowerLvl1_Windup_0
+  - first:
+      213: 434791406427088471
+    second: ArcherTowerLvl1_Windup_1
+  - first:
+      213: 364414656702552974
+    second: ArcherTowerLvl1_Windup_2
+  - first:
+      213: 90002929660234319
+    second: ArcherTowerLvl1_Windup_3
+  - first:
+      213: 564565203232398929
+    second: ArcherTowerLvl1_Shot_0
+  - first:
+      213: 865849212834496220
+    second: ArcherTowerLvl1_Shot_1
+  - first:
+      213: 2011384990045527
+    second: ArcherTowerLvl1_Shot_2
+  - first:
+      213: 644623053258908446
+    second: ArcherTowerLvl1_Recharge_0
+  - first:
+      213: 77330601604155184
+    second: ArcherTowerLvl1_Recharge_1
+  - first:
+      213: 587975673950845470
+    second: ArcherTowerLvl1_Recharge_2
+  - first:
+      213: 294826743836357493
+    second: ArcherTowerLvl1_Recharge_3
+  - first:
+      213: 560439698033345552
+    second: ArcherTowerLvl1_Recharge_4
+  - first:
+      213: 645139820443532443
+    second: ArcherTowerLvl1_Recharge_5
+  - first:
+      213: 886799416557894585
+    second: ArcherTowerLvl1_Recharge_6
+  - first:
+      213: 380649140495058106
+    second: ArcherTowerLvl1_Recharge_7
+  - first:
+      213: 20589009202500724
+    second: ArcherTowerLvl1_Recharge_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd383724c2ce74a4c77abe2e8436f82
+      internalID: 994512902209851996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59951054c92c3d54e62c768a36e77aa5
+      internalID: 403442724827744189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93eebd28d0c9246a70dbe271c39d9fb6
+      internalID: 666229084439483950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51181403037cf3eb92e4545c6e537ba9
+      internalID: 365215157480575782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30bd554c7fcce11737a0ea40d0635fac
+      internalID: 219503566966804985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996fa4f335ad9dd8bdd1c8950ee53349
+      internalID: 691014810918903237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcd34f4dd67da399e82ee50097da09a
+      internalID: 557552791448879499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b4f76f9e2f857d1c1bce7d6588db6f
+      internalID: 331946369959001151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Windup_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ac5e153c66388e7109c25215c268a6
+      internalID: 3032321330931568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Windup_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608b07b037aa26f5415d65a5bad8256e
+      internalID: 434791406427088471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Windup_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ea93313b397a6d3299d650db6bb980
+      internalID: 364414656702552974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Windup_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fc1300b248667f1e3170ed90ecc0b6
+      internalID: 90002929660234319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Shot_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5bd0fa7369a6970d129085fde2f23a
+      internalID: 564565203232398929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Shot_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c041d45880d3af4318e5920e0b1eb41b
+      internalID: 865849212834496220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Shot_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00725580fd6916fee2eae77023fc051b
+      internalID: 2011384990045527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_0
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2294067865f364ecec4d98b43adec6
+      internalID: 644623053258908446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112bbc5bee203481d0e60d611b980f60
+      internalID: 77330601604155184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828e8c29e6936366c3a0196102f571ec
+      internalID: 587975673950845470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4176f5c88a6af8d0e46d06f6f9f50189
+      internalID: 294826743836357493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_4
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c714ef9f4e0028861d6cefb65ae42c8
+      internalID: 560439698033345552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3ff3fa3fef8b3b14a99c2a29032d19
+      internalID: 645139820443532443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_6
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e8b5ef2f4f7d1044cfed39c26a2546
+      internalID: 886799416557894585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_7
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5485660634400d2d1d098fc5a9e6d2c7
+      internalID: 380649140495058106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArcherTowerLvl1_Recharge_8
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049259843cad08cb9abc743f166876d1
+      internalID: 20589009202500724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ffecd2fdc0f5ad0ae6f51998d8aaa391
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ArcherTowerLvl1_Idle_0: 994512902209851996
+      ArcherTowerLvl1_Idle_1: 403442724827744189
+      ArcherTowerLvl1_Idle_2: 666229084439483950
+      ArcherTowerLvl1_Idle_3: 365215157480575782
+      ArcherTowerLvl1_Idle_4: 219503566966804985
+      ArcherTowerLvl1_Idle_5: 691014810918903237
+      ArcherTowerLvl1_Idle_6: 557552791448879499
+      ArcherTowerLvl1_Idle_7: 331946369959001151
+      ArcherTowerLvl1_Windup_0: 3032321330931568
+      ArcherTowerLvl1_Windup_1: 434791406427088471
+      ArcherTowerLvl1_Windup_2: 364414656702552974
+      ArcherTowerLvl1_Windup_3: 90002929660234319
+      ArcherTowerLvl1_Shot_0: 564565203232398929
+      ArcherTowerLvl1_Shot_1: 865849212834496220
+      ArcherTowerLvl1_Shot_2: 2011384990045527
+      ArcherTowerLvl1_Recharge_0: 644623053258908446
+      ArcherTowerLvl1_Recharge_1: 77330601604155184
+      ArcherTowerLvl1_Recharge_2: 587975673950845470
+      ArcherTowerLvl1_Recharge_3: 294826743836357493
+      ArcherTowerLvl1_Recharge_4: 560439698033345552
+      ArcherTowerLvl1_Recharge_5: 645139820443532443
+      ArcherTowerLvl1_Recharge_6: 886799416557894585
+      ArcherTowerLvl1_Recharge_7: 380649140495058106
+      ArcherTowerLvl1_Recharge_8: 20589009202500724
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

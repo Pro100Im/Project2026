@@ -1,0 +1,334 @@
+"""
+Builds the archer tower animation sheets from the static tower sprites.
+
+    python Tools/TowerAnim/generate_archer_tower_anim.py [preview_dir]
+
+Same layout and conventions as generate_fire_tower_anim.py (shared helpers are imported from it):
+    <name>_Anim.png / .meta   8x3 grid of 160x288 frames, pivot on the old sprite centre
+    Tools/TowerAnim/archer_tower_anim_manifest.json
+
+The tower has no crystal and no visible archer, so it acts with what it has: the roof is a lid,
+the windows carry light and shadows, the whole thing can shake.
+
+Frames, in sheet order: Idle x8, Windup x4, Shot x3, Recharge x9.
+    Idle      window light flickers, the roof breathes by a pixel, the flag waves (Lvl2)
+    Windup    the tower crouches, the windows light up, an arrow tip shows in the middle slit
+    Shot      the tower snaps up, the roof jumps (a dark gap under it), flash at the slit, the roof lands
+    Recharge  commotion inside, the tower itself stands still: shadows run between the windows, the light
+              flickers, the roof lifts by a pixel, a little dust and rattle marks; settles into Idle 0
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import generate_fire_tower_anim as base  # noqa: E402
+from generate_fire_tower_anim import (  # noqa: E402
+    BASE_Y, COLS, FH, FW, OX, OY, SH, SW, blur, over, premul, scale_about, to_image)
+
+SRC_DIR = os.path.join(base.ROOT, "Assets", "Sources", "My", "Towers", "ArcherTower")
+MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "archer_tower_anim_manifest.json")
+
+PHASES = (("Idle", 8), ("Windup", 4), ("Shot", 3), ("Recharge", 9))
+
+# lower rim of the roof, source px: everything opaque above it is the roof (with the spire and the flag)
+ROOF_EDGE = ((13, 64), (15, 77), (19, 87), (26, 93), (40, 99), (64, 103), (88, 99), (102, 93), (109, 87),
+             (113, 77), (115, 64))
+ROOF_PIVOT = (64, 100)
+# window search boxes (x0, y0, x1, y1): left, middle slit, right
+WINDOWS = ((23, 94, 38, 111), (58, 103, 70, 120), (90, 94, 105, 111))
+
+TOWERS = {
+    "ArcherTowerLvl1": dict(flag=None),
+    "ArcherTowerLvl2": dict(flag=(69, 2, 110, 34)),     # flag box, the pole is on its left side
+}
+
+WARM = np.array([1.0, 0.80, 0.38])
+GAP = np.array([0.07, 0.06, 0.11])
+DUST = (216, 208, 190)
+DUST_LIGHT = (240, 235, 222)
+MARK = (255, 244, 214)
+
+
+class ActionPainter(base.Painter):
+    def line(self, x0, y0, x1, y1, width, color, alpha=1.0):
+        def draw(d, s):
+            d.line([x0 * s, y0 * s, x1 * s, y1 * s], fill=255, width=max(int(width * s), 1))
+            r = width * s / 2
+            for x, y in ((x0, y0), (x1, y1)):
+                d.ellipse([x * s - r, y * s - r, x * s + r, y * s + r], fill=255)
+        self._layer(color, alpha, draw)
+
+    def puff(self, x, y, r, alpha):
+        self.circle(x, y, r, DUST, 0.75 * alpha)
+        self.circle(x - r * 0.25, y - r * 0.25, r * 0.55, DUST_LIGHT, 0.7 * alpha)
+
+
+def move(pm, dx=0.0, dy=0.0, angle=0.0, cx=0.0, cy=0.0):
+    """Shift and rotate (degrees, counter-clockwise) a premultiplied layer around (cx, cy)."""
+    if angle == 0 and float(dx).is_integer() and float(dy).is_integer():
+        dx, dy = int(dx), int(dy)
+        if dx == 0 and dy == 0:
+            return pm
+        out = np.zeros_like(pm)
+        h, w = pm.shape[:2]
+        out[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = \
+            pm[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+        return out
+    img = Image.fromarray((np.clip(pm, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+    img = img.rotate(angle, resample=Image.BICUBIC, center=(cx, cy), translate=(dx, dy))
+    return np.asarray(img, dtype=np.float32) / 255.0
+
+
+class ArcherTower:
+    def __init__(self, name, flag):
+        self.name = name
+        self.flag = flag
+        src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
+                         dtype=np.float32) / 255.0
+        assert src.shape[:2] == (SH, SW), src.shape
+        self.rgb = src[..., :3]
+        self.alpha = src[..., 3]
+        self.lum = self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+
+        xs = np.arange(SW, dtype=np.float32)
+        edge = np.interp(xs, [p[0] for p in ROOF_EDGE], [p[1] for p in ROOF_EDGE], left=-1, right=-1)
+        yy = np.arange(SH, dtype=np.float32)[:, None]
+        self.roof = (yy < edge[None, :]) & (self.alpha > 0.02)
+        # what shows when the roof lifts: the dark inside of the tower right under the rim
+        self.gap = self.roof & (yy >= edge[None, :] - 9) & (xs[None, :] > 21) & (xs[None, :] < 107)
+
+        self.windows = []
+        for x0, y0, x1, y1 in WINDOWS:
+            mask = np.zeros((SH, SW), dtype=bool)
+            mask[y0:y1, x0:x1] = True
+            mask &= (self.lum < 0.2) & (self.alpha > 0.6) & ~self.roof
+            self.windows.append(mask)
+
+    # ---- one frame --------------------------------------------------------
+
+    def frame(self, light=(0.45, 0.45, 0.45), shadow=(None, None, None), flag_phase=0.0,
+              roof_dy=0.0, roof_tilt=0.0, body_scale=(1.0, 1.0), sway=0.0, shift=0,
+              paint_slit=None, paint_over=None):
+        """
+        light: window light per window, 0 dark .. 1 bright. shadow: per window, None or 0..1 —
+        where across the window somebody's shadow is. roof_dy < 0 lifts the roof.
+        paint_slit is drawn on the tower (moves with it), paint_over on top of everything.
+        """
+        rgb = self.rgb.copy()
+        yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
+        spill = np.zeros((SH, SW), dtype=np.float32)
+
+        for mask, level, sh, (x0, y0, x1, y1) in zip(self.windows, light, shadow, WINDOWS):
+            lit = mask * float(level)
+            if sh is not None:
+                sx = x0 - 3 + (x1 - x0 + 6) * sh
+                lit = lit * np.clip(np.hypot((xx - sx) / 3.6, (yy - (y0 + y1) / 2 - 2) / 6.5) - 0.55, 0, 1)
+            rgb += (WARM - rgb) * (lit * 0.85)[..., None]
+            spill += lit
+
+        # a little of the light falls on the stone around the windows
+        rgb = np.clip(rgb + (blur(spill, 3) * 0.3 * ~self.roof)[..., None] * WARM * 0.6, 0, 1)
+
+        body_rgb = np.where(self.gap[..., None], GAP, rgb)
+        body_alpha = np.where(self.gap, 1.0, self.alpha * ~self.roof)
+        body = np.zeros((FH, FW, 4), dtype=np.float32)
+        body[OY:OY + SH, OX:OX + SW] = premul(body_rgb, body_alpha)
+
+        if paint_slit:
+            p = ActionPainter()
+            paint_slit(p)
+            body = over(p.out, body)
+
+        roof_rgb, roof_alpha = self._wave_flag(flag_phase)
+        roof = np.zeros((FH, FW, 4), dtype=np.float32)
+        roof[OY:OY + SH, OX:OX + SW] = premul(roof_rgb, roof_alpha)
+        roof = move(roof, 0, roof_dy, roof_tilt, OX + ROOF_PIVOT[0], OY + ROOF_PIVOT[1])
+        body = over(roof, body)
+
+        body = scale_about(body, body_scale[0], body_scale[1], OX + SW / 2, OY + BASE_Y)
+        body = move(body, shift, 0, sway, OX + SW / 2, OY + BASE_Y)
+
+        if paint_over:
+            p = ActionPainter()
+            paint_over(p)
+            body = over(p.out, body)
+
+        return to_image(np.clip(body, 0, 1))
+
+    def _wave_flag(self, phase):
+        rgb = self.rgb
+        alpha = self.alpha * self.roof
+        if not self.flag:
+            return rgb, alpha
+        x0, y0, x1, y1 = self.flag
+        rgb, alpha = rgb.copy(), alpha.copy()
+        for x in range(x0, x1):
+            k = (x - x0) / (x1 - x0)
+            dy = int(round(2.6 * k * math.sin(phase - k * 4.2)))
+            if dy:
+                rgb[y0:y1, x] = np.roll(rgb[y0:y1, x], dy, axis=0)
+                alpha[y0:y1, x] = np.roll(alpha[y0:y1, x], dy, axis=0)
+        return rgb, alpha
+
+    # ---- the clips --------------------------------------------------------
+
+    @staticmethod
+    def _idle_light(t):
+        return tuple(0.45 + 0.12 * math.sin(t * (2 if k == 1 else 1) + k * 2.1) for k in range(3))
+
+    def idle(self, i, n):
+        t = 2 * math.pi * i / n
+        return self.frame(light=self._idle_light(t), flag_phase=t,
+                          roof_dy=-1 if 2 <= i <= 4 else 0)
+
+    def windup(self, i, n):
+        q = (i + 1) / n
+
+        def arrow(p):
+            # arrow tip coming out of the middle slit
+            x, y = OX + 64, OY + 112 + 5 * q
+            p.line(x, y - 7, x, y, 1.6, (120, 92, 60))
+            p.star(x, y + 1, 3.6, 1.4, 2, (226, 236, 244), rot=0)
+            p.circle(x - 0.6, y + 0.5, 0.9, (255, 255, 255), q)
+
+        return self.frame(light=tuple(0.5 + 0.5 * q for _ in range(3)),
+                          flag_phase=q * 1.2, roof_dy=0,
+                          body_scale=(1 + 0.05 * q, 1 - 0.07 * q), paint_slit=arrow)
+
+    def shot(self, i, n):
+        sx, sy = OX + 64, OY + 112
+
+        if i == 0:
+            def flash(p):
+                y = sy - 6
+                p.star(sx, y, 19, 6, 6, (255, 196, 72), 1.0, rot=0.3)
+                p.star(sx, y, 13, 5, 6, (255, 246, 190), 1.0, rot=0.3)
+                p.circle(sx, y, 5, (255, 255, 255))
+                for a in (-2.5, -1.9, -1.2, -0.65):
+                    p.line(OX + 64 + math.cos(a) * 54, OY + 62 + math.sin(a) * 50,
+                           OX + 64 + math.cos(a) * 64, OY + 62 + math.sin(a) * 60, 1.6, MARK, 0.9)
+            return self.frame(light=(1, 1, 1), flag_phase=1.6, roof_dy=-6,
+                              body_scale=(0.95, 1.08), paint_over=flash)
+        if i == 1:
+            def land(p):
+                p.puff(OX + 20, OY + 90, 5, 0.9)
+                p.puff(OX + 108, OY + 90, 5, 0.9)
+                p.ring(sx, sy, 9, 2, (255, 230, 150), 0.55)
+            return self.frame(light=(0.8, 0.9, 0.8), flag_phase=2.2, roof_dy=1, roof_tilt=1.6,
+                              body_scale=(1.03, 0.96), paint_over=land)
+
+        def settle(p):
+            p.puff(OX + 14, OY + 86, 6.5, 0.6)
+            p.puff(OX + 114, OY + 86, 6.5, 0.6)
+        return self.frame(light=(0.6, 0.3, 0.6), flag_phase=2.8, roof_dy=-2, roof_tilt=-1.0, paint_over=settle)
+
+    def recharge(self, i, n):
+        last = n - 1
+        amp = min(1.0, (last - i) / 2.0)                 # full commotion, then two frames to settle
+        t = 2 * math.pi * i / last
+
+        if amp <= 0:
+            return self.frame(light=self._idle_light(0.0), flag_phase=0.0)
+
+        # somebody runs left -> middle -> right -> back, a shadow crosses one window per frame
+        runner = (0, 1, 2, 1, 0, 2, 1, 0)[i % 8]
+        shadow = tuple(((i * 0.37) % 1.0) if k == runner else None for k in range(3))
+        light = tuple((0.5 + 0.35 * abs(math.sin(i * 1.9 + k * 1.3))) * amp
+                      + self._idle_light(0.0)[k] * (1 - amp) for k in range(3))
+
+        def fuss(p):
+            # one small puff of dust from under the roof on each side, three frames each
+            for born, side in ((0, -1), (3, 1)):
+                age = i - born
+                if 0 <= age < 3:
+                    grow = age / 2
+                    p.puff(OX + 64 + side * (46 + 7 * grow), OY + 90 - 5 * grow,
+                           3 + 2 * grow, (0.6 - grow * 0.35) * amp)
+            # rattle marks around the roof
+            for k in range(3):
+                a = -math.pi / 2 + (k - 1) * 0.95 + math.sin(i * 2.3 + k) * 0.3
+                r0 = 50 + ((i + k) % 2) * 4
+                cx, cy = OX + 64, OY + 62
+                p.line(cx + math.cos(a) * r0, cy + math.sin(a) * r0 * 0.95,
+                       cx + math.cos(a) * (r0 + 7), cy + math.sin(a) * (r0 + 7) * 0.95, 1.7, MARK, 0.9 * amp)
+            side = 1 if i % 2 == 0 else -1
+            p.star(OX + 64 + side * 44, OY + 44 + (i % 3) * 5, 5, 1.8, 4, MARK, 0.95 * amp, rot=i * 0.5)
+
+        return self.frame(
+            light=light, shadow=shadow, flag_phase=t,
+            # the tower itself stands still: the roof only lifts by a pixel now and then
+            roof_dy=-1 if i in (1, 4, 6) else 0,
+            paint_over=fuss)
+
+    def frames(self):
+        clips = {"Idle": self.idle, "Windup": self.windup, "Shot": self.shot, "Recharge": self.recharge}
+        return [(phase, i, clips[phase](i, n)) for phase, n in PHASES for i in range(n)]
+
+
+def main():
+    preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
+    manifest = {}
+
+    for name, params in TOWERS.items():
+        tower = ArcherTower(name, params["flag"])
+        frames = tower.frames()
+        rows = math.ceil(len(frames) / COLS)
+        sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
+        sprites = []
+        entry = {"guid": base.stable_guid(name + "_Anim.png")}
+
+        for index, (phase, i, image) in enumerate(frames):
+            col, row = index % COLS, index // COLS
+            sheet.paste(image, (col * FW, row * FH))
+            sprite_name = f"{name}_{phase}_{i}"
+            sprites.append((sprite_name, base.stable_id(sprite_name), (col, row)))
+            entry.setdefault(phase, []).append(base.stable_id(sprite_name))
+
+        sheet_path = os.path.join(SRC_DIR, name + "_Anim.png")
+        sheet.save(sheet_path)
+        base.write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height)
+        manifest[name] = entry
+        print(f"{name}: {len(frames)} frames -> {sheet_path}")
+
+        if preview_dir:
+            os.makedirs(preview_dir, exist_ok=True)
+            bg = Image.new("RGBA", sheet.size, (92, 122, 72, 255))
+            bg.alpha_composite(sheet)
+            bg.save(os.path.join(preview_dir, name + "_contact.png"))
+
+            # idle x2, then the attack cycle at roughly game timing (0.6 s windup, 1.5 s cooldown)
+            timeline = [("Idle", 125)] * 16 + [("Windup", 150)] * 4 + [("Shot", 70)] * 3 + [("Recharge", 76)] * 9
+            by_phase = {}
+            for phase, i, image in frames:
+                by_phase.setdefault(phase, []).append(image)
+            counters, gif, durations = {}, [], []
+            for phase, ms in timeline:
+                k = counters.get(phase, 0)
+                counters[phase] = k + 1
+                canvas = Image.new("RGBA", (FW, FH), (92, 122, 72, 255))
+                canvas.alpha_composite(by_phase[phase][k % len(by_phase[phase])])
+                gif.append(canvas.convert("RGB").resize((FW * 2, FH * 2), Image.NEAREST))
+                durations.append(ms)
+            gif[0].save(os.path.join(preview_dir, name + ".gif"), save_all=True,
+                        append_images=gif[1:], duration=durations, loop=0)
+
+            debug = np.zeros((SH, SW, 3), dtype=np.float32)
+            debug[..., 0] = tower.lum
+            debug[..., 1] = tower.lum * (1 - 0.6 * tower.roof) + 0.5 * tower.gap
+            debug[..., 2] = np.maximum(tower.lum, sum(tower.windows))
+            Image.fromarray((np.clip(debug, 0, 1) * 255).astype(np.uint8)).resize(
+                (SW * 4, SH * 4), Image.NEAREST).crop((0, 0, SW * 4, 600)).save(
+                os.path.join(preview_dir, name + "_masks.png"))
+
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()
