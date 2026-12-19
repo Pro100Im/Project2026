@@ -72,9 +72,11 @@ Shader "Project2026/LightBlob"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                // Smoothstep profile: a wide bright core and a soft rim.
+                // Smoothstep, then squared: the light map is linear, the eye is not. Squared (about gamma 2),
+                // the brightness as seen follows the smoothstep and fades out with no visible rim.
                 half falloff = saturate(1.0h - length(input.uv));
                 falloff = falloff * falloff * (3.0h - 2.0h * falloff);
+                falloff *= falloff;
                 return half4(input.color * falloff, 0.0h);
             }
             ENDHLSL

@@ -15,6 +15,8 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float FadeDuration { get; private set; } = 2.5f;
         [Tooltip("Lit sprites never get brighter than this many times their day color.")]
         [field: SerializeField] public float MaxBrightness { get; private set; } = 1f;
+        [Tooltip("How far a light's soft tail reaches, in radii of its LightSource. The bright part stays about one radius wide.")]
+        [field: SerializeField] public float LightSpread { get; private set; } = 1.5f;
 
         [Header("HP bars and damage numbers")]
         [Tooltip("Where the light is darker than this, bars and numbers are hidden (fog of war).")]

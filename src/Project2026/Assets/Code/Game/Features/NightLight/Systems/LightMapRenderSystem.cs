@@ -143,6 +143,9 @@ namespace Code.Game.Features.NightLight.Systems
             var lights = _lights.GetEntities(LevelBuffers.Fit(_buffer, arena));
             var time = Time.time;
 
+            // The quad is wider than the radius: the falloff has a long dim tail (see LightBlob.shader).
+            var spread = Mathf.Max(1f, _config.LightSpread);
+
             _mesh.Begin();
 
             for (var i = 0; i < lights.Count; i++)
@@ -181,7 +184,9 @@ namespace Code.Game.Features.NightLight.Systems
                 var x = position.x + shape.Offset.x;
                 var y = position.y + shape.Offset.y;
 
-                if (!_mesh.TryAdd(x - shape.Radius, y - shape.Radius, x + shape.Radius, y + shape.Radius, color, FullUv))
+                var reach = shape.Radius * spread;
+
+                if (!_mesh.TryAdd(x - reach, y - reach, x + reach, y + reach, color, FullUv))
                 {
                     arena.NoteOverflow();
                     break;
