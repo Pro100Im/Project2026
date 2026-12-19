@@ -37,30 +37,34 @@ def rgb(h):
 
 CLEAR = (0, 0, 0, 0)
 
-# "dirt" colour roles: outline, edge, shadow (lower border), rim (upper border),
-# base, patch, light (rut streaks), pebble, pebble_dark.
-# "brick" colour roles: mortar, brick, brick_dark, brick_light, highlight.
+# "dirt" colour roles: edge_dark / edge (ragged damp-earth border, no outline),
+# shadow / shadow_soft (the bank's shade on the road), dark / base / light / hi
+# (surface ramp), pebble_*, tuft / tuft_dark (grass creeping over the border).
+# "brick" colour roles: mortar and the stone tones; each stone also gets a lit
+# top-left rim and a shaded bottom-right rim derived from its tone.
 # A brick sheet is an overlay: paint it on a tilemap above a dirt road. Bricks
 # are solid deep inside the paved area and drop out towards its border, so the
 # dirt underneath shows through and the paving blends into the road.
 PALETTES = {
-    # Brown dirt road from the main menu background.
+    # Warm orange-brown dirt road from the main menu background.
     "Road_dirt": {
-        "outline": "#161c2e", "edge": "#4a3028", "shadow": "#7a4b3b", "rim": "#cb8d5c",
-        "base": "#a46e40", "patch": "#8e5c3a", "light": "#d4954a",
-        "pebble": "#b8b0a0", "pebble_dark": "#6d6a66",
+        "edge_dark": "#5a3a22", "edge": "#7a4f2c", "shadow": "#96602f", "shadow_soft": "#ae7238",
+        "dark": "#b87c40", "base": "#c98a49", "light": "#d9964e", "hi": "#e9ad62",
+        "pebble": "#cfc4ae", "pebble_hi": "#f0e7d3", "pebble_dark": "#6e5a48",
+        "tuft": "#7c9a2e", "tuft_dark": "#4f6f28",
     },
     # Light, sandy dirt for drier or brighter biomes.
     "Road_dirt_light": {
-        "outline": "#161c2e", "edge": "#5e4532", "shadow": "#a88660", "rim": "#ecd6a4",
-        "base": "#d2b07a", "patch": "#bf9b66", "light": "#ebd29c",
-        "pebble": "#f2ead8", "pebble_dark": "#8f8676",
+        "edge_dark": "#6b5034", "edge": "#8c6c44", "shadow": "#b08e5c", "shadow_soft": "#c4a46e",
+        "dark": "#d0ae76", "base": "#dcbc84", "light": "#e8cc96", "hi": "#f4dfb0",
+        "pebble": "#f1e9d8", "pebble_hi": "#fffaf0", "pebble_dark": "#8f8676",
+        "tuft": "#7c9a2e", "tuft_dark": "#4f6f28",
     },
-    # Grey stone bricks in running bond, overlay for the dirt roads.
+    # Grey cobbles in running bond, overlay for the dirt roads.
     "Road_brick": {
         "style": "brick",
-        "mortar": "#474b57", "brick": "#959aa0", "brick_dark": "#7f848b",
-        "brick_light": "#a9adb2", "highlight": "#c6c9ca",
+        "mortar": "#4b4550", "brick": "#9b978f", "brick_dark": "#84817d",
+        "brick_light": "#afaba1", "brick_warm": "#a99d8a",
     },
 }
 
@@ -147,32 +151,39 @@ def blend_inside(base, other):
 
 
 def build_details(rng):
-    """Light streaks and pebbles for one tile; kept off the tile border so any
-    variant can sit next to any other tile."""
+    """Rut streaks, dark scuffs and pebbles for one tile; kept off the tile
+    border so any variant can sit next to any other tile."""
     pixels = {}
-    for _ in range(9):
-        length = rng.randint(3, 7)
+    for _ in range(7):                                  # light rut streaks
+        length = rng.randint(4, 9)
         x = rng.randint(3, TILE - 4 - length)
         y = rng.randint(3, TILE - 5)
         for i in range(length):
-            pixels[(x + i, y)] = "light"
-        if length > 4 and rng.random() < 0.6:
-            for i in range(1, length - 2):
+            pixels[(x + i, y)] = "hi"
+        if length > 5 and rng.random() < 0.6:
+            for i in range(1, length - 3):
                 pixels[(x + i + 1, y + 1)] = "light"
-    for _ in range(4):
-        x = rng.randint(4, TILE - 7)
-        y = rng.randint(4, TILE - 7)
-        wide = rng.random() < 0.5
-        w = 3 if wide else 2
+    for _ in range(6):                                  # dark scuffs
+        length = rng.randint(3, 6)
+        x = rng.randint(3, TILE - 4 - length)
+        y = rng.randint(3, TILE - 5)
+        for i in range(length):
+            pixels[(x + i, y)] = "shadow_soft"
+    for _ in range(4):                                  # pebbles: lit top, shaded base
+        x = rng.randint(4, TILE - 8)
+        y = rng.randint(4, TILE - 8)
+        w = 3 if rng.random() < 0.5 else 2
         for i in range(w):
-            pixels[(x + i, y)] = "pebble"
-            pixels[(x + i, y + 1)] = "pebble_dark"
+            pixels[(x + i, y)] = "pebble_hi" if i < w - 1 else "pebble"
+            pixels[(x + i, y + 1)] = "pebble"
+            pixels[(x + i, y + 2)] = "pebble_dark"
+        pixels[(x + w, y + 2)] = "shadow"
     return pixels
 
 
 # ---------------------------------------------------------------- bricks ---
 BRICK_W, BRICK_H = 16, 8          # running bond, periodic over 64 px
-BRICK_TONES = ("brick",) * 6 + ("brick_dark", "brick_light")
+BRICK_TONES = ("brick",) * 4 + ("brick_dark", "brick_light", "brick_warm", "brick_warm")
 
 
 def brick_at(x, y):
@@ -227,8 +238,17 @@ def brick_kept(depth, start, top, thresholds):
     return e > lo + thresholds[row][col] * (hi - lo)
 
 
-def render_brick_tile(depth, tones, thresholds, palette):
+def shade(color, k):
+    """k > 0 lightens towards white, k < 0 darkens towards black."""
+    target = 255 if k > 0 else 0
+    return tuple(int(round(c + (target - c) * abs(k))) for c in color[:3]) + (255,)
+
+
+def render_brick_tile(depth, tones, thresholds, palette, fx):
     pal = {role: rgb(h) for role, h in palette.items() if role != "style"}
+    lit = {role: shade(c, 0.28) for role, c in pal.items()}
+    dim = {role: shade(c, -0.2) for role, c in pal.items()}
+    grain = fx["grain"]
     img = Image.new("RGBA", (TILE, TILE), CLEAR)
     px = img.load()
     kept = {}
@@ -257,8 +277,17 @@ def render_brick_tile(depth, tones, thresholds, palette):
             if not is_kept(x, y):
                 continue
             tone = tones[row][col]
-            role = "highlight" if by == 0 and bx < BRICK_W - 2 and tone != "brick_dark" else tone
-            px[x, y] = pal[role]
+            last_x, last_y = BRICK_W - 2, BRICK_H - 2
+            if (bx in (0, last_x)) and (by in (0, last_y)):
+                px[x, y] = pal["mortar"]                 # rounded stone corners
+            elif by == 0 or (bx == 0 and by < last_y):
+                px[x, y] = lit[tone]
+            elif by == last_y or bx == last_x:
+                px[x, y] = dim[tone]
+            elif grain[y][x] > 0.93:
+                px[x, y] = dim[tone]                     # pits
+            else:
+                px[x, y] = pal[tone]
     return img
 
 
@@ -297,8 +326,12 @@ def depth_field(mask, cell_noise, wobble):
     return field
 
 
-def render_tile(depth, patch_noise, details, palette):
+def render_tile(depth, patch_noise, details, palette, fx):
+    """fx: tile-periodic helper fields ("grain": white noise, "tuft": blobs).
+    Everything that depends on the depth stays within 10 px of the border; the
+    round pieces rely on that to reuse the centre tile deep inside."""
     pal = {role: rgb(h) for role, h in palette.items() if role != "style"}
+    grain, tuft = fx["grain"], fx["tuft"]
     img = Image.new("RGBA", (TILE, TILE), CLEAR)
     px = img.load()
 
@@ -310,22 +343,32 @@ def render_tile(depth, patch_noise, details, palette):
             e = e_at(x, y)
             if e < 0:
                 continue
-            if e < 1.4:
-                color = pal["outline"]
-            elif e < 3.2:
-                color = pal["edge"]
+            g = grain[y][x]
+            n = patch_noise[y][x]
+            if e < 3.2:
+                # Ragged damp-earth border with grass creeping over it.
+                if tuft[y][x] > 0.66:
+                    role = "tuft_dark" if e < 1.2 or g < 0.3 else "tuft"
+                elif e < 1.4 or g < 0.22:
+                    role = "edge_dark"
+                else:
+                    role = "edge"
             else:
                 below = e_at(x, y + 5)
                 above = e_at(x, y - 5)
-                if e < 9.0 and below < e - 3.0:
-                    color = pal["shadow"]
-                elif e < 6.0 and above < e - 3.0:
-                    color = pal["rim"]
-                elif patch_noise[y][x] > 0.66:
-                    color = pal["patch"]
+                if e < 6.0 and above < e - 3.0:          # under the upper bank
+                    role = "shadow" if e < 4.6 or g < 0.25 else "shadow_soft"
+                elif e < 5.0:
+                    role = "shadow" if g < 0.18 else "shadow_soft"
+                elif e < 9.0 and below < e - 3.0:
+                    role = "dark" if e < 7.5 or g < 0.4 else "base"
+                elif n > 0.70 or (n > 0.63 and g > 0.5) or g > 0.975:
+                    role = "dark"
+                elif n < 0.24 or (n < 0.31 and g > 0.5) or g < 0.02:
+                    role = "light"
                 else:
-                    color = pal["base"]
-            px[x, y] = color
+                    role = "base"
+            px[x, y] = pal[role]
 
     # Details only where the whole neighbourhood is deep inside the road.
     for (x, y), role in details.items():
@@ -339,7 +382,7 @@ def check_sheet(sheet, depths):
     data = sheet.get_flattened_data()
     colors = {c for c in data if c[3] != 0}
     assert not [c for c in data if 0 < c[3] < 255], "semi-transparent pixels found"
-    assert len(colors) <= 10, f"too many colours: {len(colors)}"
+    assert len(colors) <= 24, f"too many colours: {len(colors)}"
 
     # Seams: the road outline a tile predicts just past its own border must
     # match what the neighbouring tile actually draws there.
@@ -499,6 +542,9 @@ def build_context():
     ctx["brick_center_tones"] = [vary_inner_bricks(brick_rng, ctx["brick_tones"])
                                  for _ in range(EXTRA_CENTERS)]
     ctx["brick_thresholds"] = build_brick_thresholds(brick_rng)
+    fx_rng = random.Random(SEED + 2)
+    ctx["fx"] = {"grain": [[fx_rng.random() for _ in range(TILE)] for _ in range(TILE)],
+                 "tuft": build_value_noise(fx_rng, 8)}
     return ctx
 
 
@@ -515,6 +561,7 @@ def main():
     brick_tones = ctx["brick_tones"]
     brick_center_tones = ctx["brick_center_tones"]
     brick_thresholds = ctx["brick_thresholds"]
+    fx = ctx["fx"]
 
     depth_cache = {}
     rendered = {}
@@ -526,13 +573,13 @@ def main():
         depths = depth_cache[wobble]
 
         if style == "brick":
-            tiles = {m: render_brick_tile(depths[m], brick_tones, brick_thresholds, palette)
+            tiles = {m: render_brick_tile(depths[m], brick_tones, brick_thresholds, palette, fx)
                      for m in MASKS}
-            centers = [render_brick_tile(depths[255], brick_center_tones[i], brick_thresholds, palette)
+            centers = [render_brick_tile(depths[255], brick_center_tones[i], brick_thresholds, palette, fx)
                        for i in range(EXTRA_CENTERS)]
         else:
-            tiles = {m: render_tile(depths[m], patch_noise, detail_sets[0], palette) for m in MASKS}
-            centers = [render_tile(depths[255], center_noise[i], detail_sets[i + 1], palette)
+            tiles = {m: render_tile(depths[m], patch_noise, detail_sets[0], palette, fx) for m in MASKS}
+            centers = [render_tile(depths[255], center_noise[i], detail_sets[i + 1], palette, fx)
                        for i in range(EXTRA_CENTERS)]
 
         sheet = Image.new("RGBA", (COLS * TILE, ROWS * TILE), CLEAR)

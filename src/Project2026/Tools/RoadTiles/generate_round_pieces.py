@@ -305,8 +305,8 @@ def build_road_variant(name, palette, ctx):
 
     def render(depth):
         if style == "brick":
-            return to_array(road.render_brick_tile(depth, ctx["brick_tones"], ctx["brick_thresholds"], palette))
-        return to_array(road.render_tile(depth, ctx["patch_noise"], ctx["detail_sets"][0], palette))
+            return to_array(road.render_brick_tile(depth, ctx["brick_tones"], ctx["brick_thresholds"], palette, ctx["fx"]))
+        return to_array(road.render_tile(depth, ctx["patch_noise"], ctx["detail_sets"][0], palette, ctx["fx"]))
 
     v.blob_depth = {m: road.depth_field(m, ctx["cell_noise"], wobble) for m in road.MASKS}
     v.blob = {m: render(v.blob_depth[m]) for m in road.MASKS}
@@ -384,6 +384,39 @@ def palette_cells(v):
     return [{"col": c, "row": r, "sprite": s} for (c, r), s in sorted(cells.items())]
 
 
+def freeze_layout(v, entry):
+    """Re-number the sprites the way round_manifest.json has them.
+
+    Sprites are found by comparing pixels, so new art can merge or split cells
+    and shift every index after them, while the tile assets and palette prefabs
+    address sprites by index. The manifest written for the previous art is the
+    reference: each cell keeps its slot and only gets a new picture."""
+    center = v.blob[255] if v.kind == "road" else v.center
+    empty = np.zeros((TILE, TILE, 4), np.uint8)
+    old = {(c["col"], c["row"]): c["sprite"] for c in entry["palette"]}
+    slots = [None] * len(entry["sprites"])
+    stray = 0                    # pixels lost where a cell must stay the brush tile
+
+    for col, row, si, k in palette_layout():
+        cells = v.cells[(si, k)]
+        for (cx, cy), cell in list(cells.items()):
+            img = empty if cell is None else center if cell[0] == "center" else v.sprites[cell[1]]
+            index = old.get((col + cx, row + cy))
+            if index is None:
+                assert cell is None, f"{v.name}: piece {si}/{k} draws into a cell the palette leaves empty"
+            elif index == -1:
+                stray += int((img != center).any(axis=2).sum())
+                cells[(cx, cy)] = ("center",)
+            else:
+                assert slots[index] is None or np.array_equal(slots[index], img), (
+                    f"{v.name}: cells sharing sprite {index} no longer look the same")
+                slots[index] = img
+                cells[(cx, cy)] = ("sprite", index)
+    assert all(s is not None for s in slots), f"{v.name}: unused sprite slot"
+    v.sprites = slots
+    return stray
+
+
 # ------------------------------------------------------------ sheet / io ---
 def write_sheet(v):
     n = len(v.sprites)
@@ -398,7 +431,7 @@ def write_sheet(v):
     assert not ((alpha > 0) & (alpha < 255)).any(), f"{v.name}: semi-transparent pixels"
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"Round_{v.name}.png")
-    Image.fromarray(sheet).save(path)
+    v.sheet = sheet             # saved by main() once the layout is verified
     opaque = sheet.reshape(-1, 4)
     colors = len(np.unique(opaque[opaque[:, 3] > 0], axis=0))
     return path, rects, colors
@@ -567,23 +600,37 @@ def write_previews(directory, variants):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", help="directory for preview images")
+    parser.add_argument("--allow-layout-change", action="store_true",
+                        help="accept a new sprite order (tile assets must be rebuilt)")
     args = parser.parse_args()
 
     ctx = road.build_context()
     variants = [build_road_variant(name, pal, ctx) for name, pal in road.PALETTES.items()]
     variants += [build_grass_variant(c) for c in GRASS_COLORS]
 
+    frozen = {}
+    if os.path.exists(MANIFEST) and not args.allow_layout_change:
+        with open(MANIFEST, encoding="utf-8") as f:
+            frozen = {e["name"]: e for e in json.load(f)["variants"]}
+        for v in variants:
+            if v.name in frozen:
+                stray = freeze_layout(v, frozen[v.name])
+                if stray:
+                    print(f"{v.name}: {stray} px differ where a piece reuses the brush tile")
+
     if args.preview:
         write_previews(args.preview, variants)
         print(f"previews in {args.preview}")
 
     manifest = {"variants": []}
+    sheets = []
     for v in variants:
         if v.kind == "road":
             for scene in (road_scene(),):   # palette pieces stand alone there, only real layouts are checked
                 worst, bad, where = check_seams(scene_cells(scene, v), v, ctx["brick_thresholds"])
                 assert worst <= 2 and bad == 0, f"{v.name}: seam mismatch {worst} px at {where}, {bad} bricks"
         path, rects, colors = write_sheet(v)
+        sheets.append((v.sheet, path))
         entry = {"name": v.name, "kind": v.kind,
                  "sheet": os.path.relpath(path, ROOT).replace("\\", "/"),
                  "sprites": rects, "palette": palette_cells(v)}
@@ -592,8 +639,17 @@ def main():
         else:
             entry["centerTile"] = f"Assets/Prefabs/Level/TilePallete/Tilemap_color{v.color}_9.asset"
         manifest["variants"].append(entry)
-        print(f"wrote {path}: {len(v.sprites)} tiles, {colors} colours")
+        print(f"built {path}: {len(v.sprites)} tiles, {colors} colours")
 
+    # The sprite order is baked into the tile assets and palette prefabs, so a
+    # repaint must not change which cell maps to which sprite.
+    if os.path.exists(MANIFEST) and not args.allow_layout_change:
+        with open(MANIFEST, encoding="utf-8") as f:
+            assert json.load(f) == manifest, (
+                "sprite layout differs from round_manifest.json; the tile assets "
+                "would point at wrong sprites (--allow-layout-change to accept)")
+    for sheet, path in sheets:
+        Image.fromarray(sheet).save(path)
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=1)
     print(f"wrote {MANIFEST}")
