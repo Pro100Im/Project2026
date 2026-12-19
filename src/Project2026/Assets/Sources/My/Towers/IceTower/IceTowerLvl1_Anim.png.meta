@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: b20ab3ae40320d4e33e0b3f97dcdba8b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 233836162586514441
+    second: IceTowerLvl1_Idle_0
+  - first:
+      213: 221248180727599400
+    second: IceTowerLvl1_Idle_1
+  - first:
+      213: 263745292204715092
+    second: IceTowerLvl1_Idle_2
+  - first:
+      213: 1135225361082950187
+    second: IceTowerLvl1_Idle_3
+  - first:
+      213: 790071180595608066
+    second: IceTowerLvl1_Idle_4
+  - first:
+      213: 13112450022610401
+    second: IceTowerLvl1_Idle_5
+  - first:
+      213: 268343169293381445
+    second: IceTowerLvl1_Idle_6
+  - first:
+      213: 422040167347772413
+    second: IceTowerLvl1_Idle_7
+  - first:
+      213: 675666861607985530
+    second: IceTowerLvl1_Windup_0
+  - first:
+      213: 875901827268471311
+    second: IceTowerLvl1_Windup_1
+  - first:
+      213: 1151955552317598486
+    second: IceTowerLvl1_Windup_2
+  - first:
+      213: 1008619567610931346
+    second: IceTowerLvl1_Windup_3
+  - first:
+      213: 707474885460458056
+    second: IceTowerLvl1_Shot_0
+  - first:
+      213: 877844851357890800
+    second: IceTowerLvl1_Shot_1
+  - first:
+      213: 1064009882722609762
+    second: IceTowerLvl1_Shot_2
+  - first:
+      213: 590728107494582449
+    second: IceTowerLvl1_Shot_3
+  - first:
+      213: 810273487753795252
+    second: IceTowerLvl1_Recharge_0
+  - first:
+      213: 503849181833732217
+    second: IceTowerLvl1_Recharge_1
+  - first:
+      213: 500585179258891129
+    second: IceTowerLvl1_Recharge_2
+  - first:
+      213: 1068941291390936368
+    second: IceTowerLvl1_Recharge_3
+  - first:
+      213: 329745778285369061
+    second: IceTowerLvl1_Recharge_4
+  - first:
+      213: 705570995490258806
+    second: IceTowerLvl1_Recharge_5
+  - first:
+      213: 374145272494646012
+    second: IceTowerLvl1_Recharge_6
+  - first:
+      213: 132085324578788855
+    second: IceTowerLvl1_Recharge_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ec0c03e9c10218fd9bace5fb226a77
+      internalID: 233836162586514441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312080c53784d40a4183b4679212bc7e
+      internalID: 221248180727599400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a902f2250b286cd7256142cdf66cb8e
+      internalID: 263745292204715092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc12173835d1e43e72b3c8c2a45ddf7d
+      internalID: 1135225361082950187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6e58d82acb61a080867eef8b4b99cf
+      internalID: 790071180595608066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e95b42dbb91f9bf0a108e109dfb338
+      internalID: 13112450022610401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b958b0d3a26b5d04a186d6f701a12cf
+      internalID: 268343169293381445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db634bcfb5d815ac0be92e4bc0ff9ee
+      internalID: 422040167347772413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Windup_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960736e48a59d92eaa96a1a2604d11fe
+      internalID: 675666861607985530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Windup_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27d4123873e62795ec132cc613bf489
+      internalID: 875901827268471311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Windup_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc9178b4ede72e9b235f95c4f5994c7
+      internalID: 1151955552317598486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Windup_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff562720f524aa748ad954403789df5
+      internalID: 1008619567610931346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Shot_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d174a8f3617660bfee8e741e31b1c7e
+      internalID: 707474885460458056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Shot_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ebb3dc517b50891168e83e003b06af
+      internalID: 877844851357890800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Shot_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec41f59d92fa67a0650515363db47345
+      internalID: 1064009882722609762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Shot_3
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 832b0157e0da4c9d623a74356a926bdd
+      internalID: 590728107494582449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3eab71b07b52cca03c64294b8800f1c
+      internalID: 810273487753795252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe08294f921c919b4df9865b320d006
+      internalID: 503849181833732217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f26f917d8d27915993a5c8aaeba4e25
+      internalID: 500585179258891129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5a470e71aa1488efa71bb3800fcc77
+      internalID: 1068941291390936368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4937e09cce252fdf98020a0c2ddf48c5
+      internalID: 329745778285369061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cab1150603fb8eae7a2538a6c38efa8
+      internalID: 705570995490258806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5313b249d6f5f14a1f967d4e3af19b74
+      internalID: 374145272494646012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceTowerLvl1_Recharge_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d542e7238f920ffc1ee3aef185d6ee6
+      internalID: 132085324578788855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7632db762e95d10e742f0dce19fff83b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IceTowerLvl1_Idle_0: 233836162586514441
+      IceTowerLvl1_Idle_1: 221248180727599400
+      IceTowerLvl1_Idle_2: 263745292204715092
+      IceTowerLvl1_Idle_3: 1135225361082950187
+      IceTowerLvl1_Idle_4: 790071180595608066
+      IceTowerLvl1_Idle_5: 13112450022610401
+      IceTowerLvl1_Idle_6: 268343169293381445
+      IceTowerLvl1_Idle_7: 422040167347772413
+      IceTowerLvl1_Windup_0: 675666861607985530
+      IceTowerLvl1_Windup_1: 875901827268471311
+      IceTowerLvl1_Windup_2: 1151955552317598486
+      IceTowerLvl1_Windup_3: 1008619567610931346
+      IceTowerLvl1_Shot_0: 707474885460458056
+      IceTowerLvl1_Shot_1: 877844851357890800
+      IceTowerLvl1_Shot_2: 1064009882722609762
+      IceTowerLvl1_Shot_3: 590728107494582449
+      IceTowerLvl1_Recharge_0: 810273487753795252
+      IceTowerLvl1_Recharge_1: 503849181833732217
+      IceTowerLvl1_Recharge_2: 500585179258891129
+      IceTowerLvl1_Recharge_3: 1068941291390936368
+      IceTowerLvl1_Recharge_4: 329745778285369061
+      IceTowerLvl1_Recharge_5: 705570995490258806
+      IceTowerLvl1_Recharge_6: 374145272494646012
+      IceTowerLvl1_Recharge_7: 132085324578788855
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

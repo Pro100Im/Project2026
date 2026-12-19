@@ -33,13 +33,33 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Idle>k__BackingField:
-        - {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+        - {fileID: 233836162586514441, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 221248180727599400, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 263745292204715092, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 1135225361082950187, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 790071180595608066, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 13112450022610401, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 268343169293381445, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 422040167347772413, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
         <Windup>k__BackingField:
-        - {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+        - {fileID: 675666861607985530, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 875901827268471311, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 1151955552317598486, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 1008619567610931346, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
         <Shot>k__BackingField:
-        - {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+        - {fileID: 707474885460458056, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 877844851357890800, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 1064009882722609762, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 590728107494582449, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
         <Recharge>k__BackingField:
-        - {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+        - {fileID: 810273487753795252, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 503849181833732217, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 500585179258891129, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 1068941291390936368, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 329745778285369061, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 705570995490258806, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 374145272494646012, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+        - {fileID: 132085324578788855, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
         <IdleFps>k__BackingField: 8
         <ShotFps>k__BackingField: 14
     - rid: 7430000000000000107
