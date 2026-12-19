@@ -40,7 +40,7 @@ Shader "Project2026/MenuBackdrop"
             float _BackTime;
 
             float4 _Water;          // x amplitude px, y speed
-            float4 _Cloth;          // x amplitude px (whole steps), y frames per s, z wave number per px
+            float4 _Cloth;          // x amplitude px (whole steps), y frames per s, z wave number per px, w frames per wave cycle
             float4 _Cloud;          // x amplitude px, y speed
 
             float4 _Glints;         // x rate (twinkles per cell per s), y strength, z cell size px
@@ -99,11 +99,13 @@ Shader "Project2026/MenuBackdrop"
                 return o;
             }
 
-            // Cloth: 4 frames, each column of the cloth shifted by whole pixels (0 at the pole, more toward the free end).
+            // Cloth: _Cloth.w frames per cycle, each column of the cloth shifted by whole pixels (0 at the pole, more toward
+            // the free end). The wave runs from the pole to the free end; few frames per cycle read as jitter, not as a wave.
             float ClothStep(float2 pp, float cloth, float t)
             {
-                float frame = fmod(floor(t * _Cloth.y), 4.0);
-                return round(cloth * _Cloth.x * sin(frame * 1.5707963 - pp.x * _Cloth.z));
+                float frames = max(2.0, _Cloth.w);
+                float frame = fmod(floor(t * _Cloth.y), frames);
+                return round(cloth * _Cloth.x * sin(frame * 6.2831853 / frames - pp.x * _Cloth.z));
             }
 
             void Over(inout float3 c, float4 s, float a) { c = lerp(c, s.rgb, saturate(s.a * a)); }

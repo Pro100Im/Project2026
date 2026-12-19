@@ -21,15 +21,20 @@ WATER = [
     [(720, 455), (1020, 470), (1020, 565), (730, 560)],
 ]
 
-# Cloth: (pole x, top, free-end x, bottom). Only the cloth inside the box moves (its light/beige fill and dark outline,
-# grown by CLOTH_GROW px so a step never leaves an edge behind). The strength ramps from 0 at the pole to 1 at the free end.
+# Cloth: (outline polygon of the cloth without its pole, pole x, free-end x, strength).
+# The polygon is grown by CLOTH_GROW px so a step never leaves an edge behind. The strength ramps from 0 at the pole
+# to `strength` at RAMP_FULL of the way to the free end. The shader multiplies it by its amplitude (2 px): 0.5 = 1 px steps.
 CLOTH = [
-    (1123, 8, 1152, 32),
-    (1058, 52, 1078, 68),
-    (1197, 68, 1215, 84),
-    (1290, 466, 1372, 548),
+    ([(1126, 11), (1137, 11), (1139, 13), (1139, 22), (1151, 24), (1152, 27), (1148, 30), (1136, 31), (1134, 27),
+      (1126, 26)], 1124, 1152, 0.5),
+    ([(1060, 56), (1077, 56), (1076, 60), (1071, 64), (1066, 66), (1060, 65)], 1058, 1077, 0.5),
+    ([(1197, 71), (1203, 72), (1213, 74), (1212, 77), (1207, 80), (1200, 81), (1197, 80)], 1195, 1213, 0.5),
+    ([(1291, 478), (1304, 478), (1326, 489), (1333, 500), (1346, 504), (1360, 503), (1370, 512), (1369, 517),
+      (1359, 516), (1357, 525), (1359, 531), (1348, 534), (1352, 543), (1348, 547), (1325, 541), (1319, 530),
+      (1311, 533), (1291, 526), (1284, 524), (1287, 505)], 1288, 1369, 1.0),
 ]
 CLOTH_GROW = 3
+RAMP_FULL = 0.6
 
 # Clouds: cloud-coloured pixels inside these boxes; the drift also moves the sky right around them.
 # The cloud behind the castle (1150..1290, 35..105) stays still: towers and the cliff hug it, a drift there leaves seams.
@@ -56,33 +61,6 @@ def dilate(a, px):
     return np.asarray(img, dtype=np.float32) / 255.0
 
 
-def largest_piece(a):
-    """Keeps the largest 8-connected piece of a 0/1 mask (the cloth; drops dark leaves and specks near it)."""
-    on = a > 0.5
-    seen = np.zeros_like(on)
-    best = []
-    for y0, x0 in zip(*np.nonzero(on)):
-        if seen[y0, x0]:
-            continue
-        piece, stack = [], [(y0, x0)]
-        seen[y0, x0] = True
-        while stack:
-            y, x = stack.pop()
-            piece.append((y, x))
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    ny, nx = y + dy, x + dx
-                    if 0 <= ny < on.shape[0] and 0 <= nx < on.shape[1] and on[ny, nx] and not seen[ny, nx]:
-                        seen[ny, nx] = True
-                        stack.append((ny, nx))
-        if len(piece) > len(best):
-            best = piece
-    out = np.zeros(a.shape, np.float32)
-    for y, x in best:
-        out[y, x] = 1.0
-    return out
-
-
 def main():
     src = Image.open(SRC).convert('RGB')
     w, h = src.size
@@ -95,16 +73,13 @@ def main():
     blue = (hue > 180) & (hue < 235) & (sat > 0.18) & (val > 0.35)
     g = blur(poly_mask((w, h), WATER) * blue, 1.5)
 
-    # B: cloth pixels in each box, grown a little, times the ramp from the pole. No blur: the shader steps it in whole pixels.
-    clothy = (val < 0.35) | ((sat < 0.3) & (val > 0.55)) | ((hue > 20) & (hue < 60) & (sat > 0.09) & (val > 0.45))
+    # B: each cloth polygon, grown a little, times the ramp from the pole. No blur: the shader steps it in whole pixels.
     b = np.zeros((h, w), np.float32)
-    for pole, top, end, bottom in CLOTH:
-        lo, hi = min(pole, end), max(pole, end)
-        inbox = np.zeros((h, w), np.float32)
-        inbox[top:bottom + 1, lo:hi + 1] = 1.0
-        cloth = dilate(largest_piece(inbox * clothy), CLOTH_GROW) * inbox
-        ramp = np.clip(np.abs(np.arange(w) - pole) / max(1, abs(end - pole)), 0, 1)[None, :]
-        b = np.maximum(b, cloth * ramp)
+    for poly, pole, end, strength in CLOTH:
+        cloth = dilate(poly_mask((w, h), [poly]), CLOTH_GROW)
+        side = (np.arange(w) - pole) * (1 if end > pole else -1)
+        ramp = np.clip(side / max(1.0, abs(end - pole) * RAMP_FULL), 0, 1)[None, :]
+        b = np.maximum(b, cloth * ramp * strength)
 
     # A: cloud pixels, grown into the sky around them, never over the castle or the mountains.
     cloudy = (((hue > 240) & (hue < 340)) | ((hue > 8) & (hue < 50))) & (sat > 0.28)

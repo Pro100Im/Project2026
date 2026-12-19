@@ -135,7 +135,7 @@ namespace Code.Meta.UI.Common
             m.SetTexture(MotionMaskId, s.MotionMask);
             m.SetVector(ArtSizeId, new Vector4(background.width, background.height, 0f, 0f));
             m.SetVector(WaterId, s.Water);
-            m.SetVector(ClothId, new Vector4(s.Cloth.x, s.Cloth.y, s.ClothWave, 0f));
+            m.SetVector(ClothId, new Vector4(s.Cloth.x, s.Cloth.y, s.ClothWave, s.ClothFrames));
             m.SetVector(CloudId, s.Clouds);
             m.SetVector(GlintsId, new Vector4(s.GlintRate, s.GlintStrength, s.GlintCell, 0f));
             m.SetColor(GlintColorId, s.GlintColor);

@@ -21,8 +21,10 @@ namespace Code.Game.StaticData.Configs
 
         [Header("Motion (amplitude px, speed)")]
         public Vector2 Water = new(1.4f, 2.2f);
-        [Tooltip("Flags: x = largest step in whole pixels, y = frames per second (4 frames, pixel-art style).")]
-        public Vector2 Cloth = new(2f, 6f);
+        [Tooltip("Flags: x = largest step in whole pixels, y = frames per second (pixel-art style).")]
+        public Vector2 Cloth = new(2f, 8f);
+        [Tooltip("Frames per wave cycle. Fewer than 8 reads as jitter instead of a wave.")]
+        [Range(4, 16)] public int ClothFrames = 8;
         [Tooltip("Cloth wave number per pixel: higher = shorter ripples.")]
         public float ClothWave = 0.12f;
         public Vector2 Clouds = new(5f, 0.22f);
@@ -53,7 +55,8 @@ namespace Code.Game.StaticData.Configs
 
         [Header("Chimney smoke")]
         public bool SmokeA = true;
-        public Vector2 SmokeAPoint = new(552f, 466f);
+        [Tooltip("The chimney opening painted by Tools/MenuBackdrop/add_chimney.py.")]
+        public Vector2 SmokeAPoint = new(584f, 462f);
         public bool SmokeB;
         public Vector2 SmokeBPoint;
         public float SmokeRise = 7f;
