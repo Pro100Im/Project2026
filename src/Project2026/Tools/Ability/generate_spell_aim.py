@@ -4,9 +4,10 @@ Draws the spell aiming marker: a magic circle and a wand tapping an open book in
     python Tools/Ability/generate_spell_aim.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities:
-    SpellAim.png (+ .meta)    SpellAimRing      rune ring, its rim is RIM pixels from the centre
+    SpellAim.png (+ .meta)    SpellAimRing      plain ring, its rim is RIM pixels from the centre
                               SpellAimStar      hexagram and the faint fill of the area, same frame as the ring
                               SpellAimCast_0..7 the wand swings down on the book, 64x64, looping
+                              SpellAimSpark     star that drifts off the ring, 16x16
 and Tools/Ability/spell_aim_manifest.json (guid + sprite ids, used to fill the prefab).
 With preview_dir also writes a contact sheet and a GIF.
 """
@@ -29,12 +30,10 @@ S = 164                      # ring and star frame
 RIM = 80.0                   # radius of the rim: the edge of the spell area
 CW = 64                      # cast frame
 CAST_FRAMES = 8
+SW = 16                      # ring spark frame
 
 # The purples of the magic slot socket (Sock116Purple).
 OUTLINE = (28, 35, 56)
-DEEP = (74, 49, 112)
-BAND = (52, 36, 92)
-MID = (89, 61, 129)
 PURPLE = (125, 90, 168)
 LIGHT = (176, 140, 224)
 PALE = (226, 206, 255)
@@ -42,19 +41,11 @@ WHITE = (255, 250, 255)
 
 PAGE = (247, 236, 205)
 PAGE_SHADE = (214, 194, 160)
-INK = (122, 100, 110)
-WOOD = (150, 96, 58)
-WOOD_DARK = (104, 62, 44)
-GOLD = (250, 204, 76)
+PAGE_LEFT = (236, 222, 188)
+LEAF = (176, 152, 130)
+DEEP = (89, 61, 129)
 
-RUNES = (
-    ("#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"),
-    ("..#..", ".###.", "#.#.#", "..#..", "..#..", "..#..", "..#.."),
-    ("###..", "#.#..", "###..", "#....", "#.##.", "#..#.", "#.##."),
-    ("#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"),
-    (".###.", "#...#", "#....", ".###.", "....#", "#...#", ".###."),
-    ("..#..", ".#.#.", "#...#", "#.#.#", "#...#", ".#.#.", "..#.."),
-)
+LINE = 1.25                  # half width of the circle lines
 
 
 def outlined(rgba):
@@ -69,42 +60,14 @@ def polar():
     xs, ys = grid(S, S)
     c = (S - 1) / 2.0
     dx, dy = xs - c, ys - c
-    return dx, dy, np.sqrt(dx ** 2 + dy ** 2), np.arctan2(dy, dx)
+    return dx, dy, np.sqrt(dx ** 2 + dy ** 2)
 
 
 def ring_frame():
-    dx, dy, r, ang = polar()
+    """One plain line along the edge of the spell area."""
+    dx, dy, r = polar()
     rgba = np.zeros((S, S, 4), dtype=np.uint8)
-
-    rgba[(r <= RIM) & (r >= RIM - 15)] = (*BAND, 215)                 # rune band
-    outer = (r <= RIM) & (r > RIM - 3.2)
-    inner = (r < RIM - 12) & (r >= RIM - 15)
-    lit = dx + dy < 0                                                 # light from the top left
-    rgba[outer] = (*PURPLE, 255)
-    rgba[outer & lit] = (*LIGHT, 255)
-    rgba[outer & (r > RIM - 1.2) & lit] = (*PALE, 255)
-    rgba[inner] = (*MID, 255)
-    rgba[inner & lit] = (*PURPLE, 255)
-
-    # runes: bitmaps bent around the band, a dot between each pair
-    mid = RIM - 7.6
-    count = 12
-    for i in range(count):
-        a = 2.0 * math.pi * i / count
-        da = (ang - a + math.pi) % (2.0 * math.pi) - math.pi
-        col = np.floor(da * mid + 2.5).astype(np.int32)
-        row = np.floor(RIM - 4.0 - r).astype(np.int32)
-        glyph = np.array([[ch == "#" for ch in line] for line in RUNES[i % len(RUNES)]])
-        ok = (col >= 0) & (col < 5) & (row >= 0) & (row < 7)
-        hit = np.zeros_like(ok)
-        hit[ok] = glyph[row[ok], col[ok]]
-        rgba[hit] = (*PALE, 255)
-
-        b = a + math.pi / count
-        db = (ang - b + math.pi) % (2.0 * math.pi) - math.pi
-        rgba[(np.abs(db * mid) < 1.1) & (np.abs(r - mid) < 1.1)] = (*LIGHT, 255)
-
-    rgba = outlined(rgba)
+    rgba[np.abs(r - (RIM - LINE)) < LINE] = (*LIGHT, 255)
     return Image.fromarray(rgba, "RGBA")
 
 
@@ -115,44 +78,36 @@ def segment_distance(dx, dy, ax, ay, bx, by):
 
 
 def star_frame():
-    dx, dy, r, ang = polar()
+    """Hexagram inscribed in the ring, the same plain lines, over a faint fill of the area."""
+    dx, dy, r = polar()
     rgba = np.zeros((S, S, 4), dtype=np.uint8)
-    rgba[r < RIM - 14] = (*PURPLE, 46)                                # faint fill of the area
+    rgba[r < RIM - LINE] = (*PURPLE, 40)
 
-    tip = RIM - 19.0
+    tip = RIM - 2.0 * LINE
     points = [(tip * math.cos(math.radians(a)), tip * math.sin(math.radians(a))) for a in range(-90, 270, 60)]
-    lines = np.zeros((S, S), dtype=bool)
     for start in (0, 1):
         tri = points[start::2]
         for k in range(3):
             (ax, ay), (bx, by) = tri[k], tri[(k + 1) % 3]
-            lines |= segment_distance(dx, dy, ax, ay, bx, by) < 1.25
-    lines |= np.abs(r - 27.0) < 1.25                                  # circle around the book
-    rgba[lines] = (*PURPLE, 255)
-    rgba[lines & (dx + dy < 0)] = (*LIGHT, 255)
-
-    for px, py in points:                                             # a gem on every tip
-        d = np.abs(dx - px) + np.abs(dy - py)
-        rgba[d < 4.2] = (*LIGHT, 255)
-        rgba[d < 2.2] = (*WHITE, 255)
-
-    rgba = outlined(rgba)
+            rgba[segment_distance(dx, dy, ax, ay, bx, by) < LINE] = (*LIGHT, 255)
     return Image.fromarray(rgba, "RGBA")
 
 
 # wand angle (degrees, from the handle to the tip), spark age (None = no sparks)
 CAST = (
-    (186, None),
-    (208, None),
-    (214, None),
-    (172, None),
-    (131, 0),
-    (136, 1),
-    (148, 2),
-    (166, 3),
+    (172, None),             # rest: the wand is held up, the game waits on this frame between the taps
+    (177, None),
+    (168, None),
+    (150, None),
+    (127, 0),
+    (130, 1),
+    (146, 2),
+    (162, 3),
 )
-HANDLE = (57.0, 21.0)
-WAND = 29.0
+HANDLE = (61.0, 3.0)
+WAND = 34.0
+GEM = 4                      # radius of the gem on the tip
+SPARKS = (205, 240, 268, 300, 335)   # directions the stars fly, degrees
 
 
 def sparkle(draw, x, y, size, colour):
@@ -161,59 +116,96 @@ def sparkle(draw, x, y, size, colour):
     draw.line((x, y - size, x, y + size), fill=colour)
 
 
+def book(rgba, drop):
+    """
+    Fat open spell book lying flat, seen a little from above: two puffy pages arch away from the spine and
+    settle on the edges, the leaves under them fan out at the sides and along the front, a wide cover below.
+    """
+    xs, ys = grid(CW, CW)
+    cx = (CW - 1) / 2.0
+    u = np.abs(xs - cx)                                               # distance from the spine
+    half = 27.0
+    k = np.clip(u / half, 0.0, 1.0)
+    top = 30.0 - 9.0 * np.clip(np.sin(math.pi * k ** 0.8), 0.0, 1.0) ** 0.9 + 2.5 * k + drop
+    bottom = 37.0 + 3.0 * (1.0 - k) ** 1.5 + drop                     # the front edge sags towards the spine
+    y = ys
+    depth = y - top
+
+    cover = (u <= half + 3.0) & (y >= top + 3.0) & (y <= bottom + 4.5)
+    block = (u <= half) & (depth >= 0) & (y <= bottom)
+    # the top page is narrower than the leaves under it: they step out at the sides
+    surface = block & (u < half - 6.0 + np.minimum(6.0, depth * 0.9)) & (y <= bottom - 4.0)
+    leaves = block & ~surface
+    rgba[cover] = (*PURPLE, 255)
+    rgba[cover & (y > bottom + 3.0)] = (*DEEP, 255)
+    rgba[leaves] = (*PAGE_SHADE, 255)
+    rgba[leaves & (y > bottom - 4.0) & (np.floor(bottom - y) % 2 == 1)] = (*LEAF, 255)       # front edges
+    rgba[leaves & (y <= bottom - 4.0) & (np.floor(half - u) % 2 == 1)] = (*LEAF, 255)        # side fan
+    rgba[surface] = (*PAGE, 255)
+    rgba[surface & (xs < cx)] = (*PAGE_LEFT, 255)                     # the left page is in the shade
+    rgba[surface & (depth < 2.0)] = (*WHITE, 255)                     # light on the top of the arches
+    rgba[surface & (u < 1.0)] = (*LEAF, 255)                          # the gutter
+
+
 def cast_frame(index):
+    """Cartoon open book and a light wand with a round gem; the wand taps the page and stars fly out."""
     angle, age = CAST[index]
-    image = Image.new("RGBA", (CW, CW), (0, 0, 0, 0))
+    rgba = np.zeros((CW, CW, 4), dtype=np.uint8)
+    book(rgba, 1.0 if age == 0 else 0.0)                              # the book dips under the hit
+    image = Image.fromarray(rgba, "RGBA")
     draw = ImageDraw.Draw(image)
 
-    # open book seen from above: the spine is low, the outer edges are raised
-    press = 1 if age == 0 else 0                                      # the page dips under the hit
-    spine_top, spine_bottom = (30, 39 + press), (30, 55 + press)
-    left_top, left_bottom = (7, 34), (7, 49)
-    right_top, right_bottom = (53, 34 + press), (53, 49 + press)
-    cover = [(5, 35), (30, 42 + press), (55, 35 + press), (55, 52 + press), (30, 59 + press), (5, 52)]
-    draw.polygon(cover, fill=(*MID, 255))
-    draw.line((5, 52, 30, 59 + press, 55, 52 + press), fill=(*DEEP, 255), width=2)
-    draw.polygon([left_top, spine_top, spine_bottom, left_bottom], fill=(*PAGE_SHADE, 255))
-    draw.polygon([spine_top, right_top, right_bottom, spine_bottom], fill=(*PAGE, 255))
-    draw.line((*spine_top, *spine_bottom), fill=(*INK, 255))
-    for k in range(3):                                                # lines of text
-        y = 40 + k * 4
-        draw.line((11, y - 3, 26, y + 1), fill=(*INK, 255))
-        draw.line((34, y + 1 + press, 49, y - 3 + press), fill=(*INK, 255))
-
-    # wand: wooden stick, golden cap, a star on the tip
+    # wand: a light stick with a round gem on the tip
     a = math.radians(angle)
     hx, hy = HANDLE
     tx, ty = hx + WAND * math.cos(a), hy + WAND * math.sin(a)
-    draw.line((hx, hy, tx, ty), fill=(*WOOD, 255), width=4)
-    draw.line((hx, hy + 1, (hx + tx) / 2, (hy + ty) / 2 + 1), fill=(*WOOD_DARK, 255), width=1)
-    cx, cy = hx + (WAND - 5) * math.cos(a), hy + (WAND - 5) * math.sin(a)
-    draw.line((cx, cy, tx, ty), fill=(*GOLD, 255), width=4)
-    draw.ellipse((hx - 3, hy - 3, hx + 3, hy + 3), fill=(*WOOD_DARK, 255))
-    sparkle(draw, tx, ty, 3, (*WHITE, 255))
+    draw.line((hx, hy, tx, ty), fill=(*PALE, 255), width=3)
+    gx, gy = int(round(tx)), int(round(ty))
+    draw.ellipse((gx - GEM, gy - GEM, gx + GEM, gy + GEM), fill=(*LIGHT, 255))
+    draw.ellipse((gx - GEM + 1, gy - GEM + 1, gx + 1, gy + 1), fill=(*PALE, 255))
+    draw.rectangle((gx - 2, gy - 2, gx - 1, gy - 1), fill=(*WHITE, 255))
 
     if age is not None:
-        px, py = tx, ty if age == 0 else HANDLE[1] + WAND * math.sin(math.radians(CAST[4][0]))
-        px = px if age == 0 else HANDLE[0] + WAND * math.cos(math.radians(CAST[4][0]))
-        if age == 0:                                                  # flash of the hit
-            draw.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(*PALE, 255))
-            draw.ellipse((px - 3, py - 3, px + 3, py + 3), fill=(*WHITE, 255))
-            sparkle(draw, px, py, 9, (*WHITE, 255))
-        # stars fly up and out of the page
-        rng = np.random.RandomState(7)
-        for _ in range(7):
-            direction = math.radians(rng.uniform(200, 340))
-            speed = rng.uniform(5.0, 8.0)
-            dist = speed * (age + 0.6)
-            x = px + dist * math.cos(direction)
-            y = py + dist * math.sin(direction) + 0.5 * age * age
-            size = (4, 3, 3, 2)[age]
-            colour = (WHITE, PALE, LIGHT, PURPLE)[age] if rng.rand() < 0.6 else (GOLD, GOLD, GOLD, WOOD)[age]
-            sparkle(draw, x, y, size, (*colour, 255))
+        hit = math.radians(CAST[4][0])
+        px, py = hx + WAND * math.cos(hit), hy + WAND * math.sin(hit)
+        if age == 0:                                                  # four-pointed flash of the hit
+            sparkle(draw, px, py, 11, (*WHITE, 255))
+            sparkle(draw, px + 1, py + 1, 6, (*WHITE, 255))
+        for k, direction in enumerate(SPARKS):                        # a few stars fly up and out
+            d = math.radians(direction)
+            dist = (6.0 + (k % 2) * 2.0) * (age + 0.7) + GEM
+            size = (3, 3, 2, 1)[age]
+            sparkle(draw, px + dist * math.cos(d), py + dist * math.sin(d), size, (*(WHITE if age < 2 else PALE), 255))
 
     rgba = outlined(np.array(image))
     return Image.fromarray(rgba, "RGBA")
+
+
+def spark_frame():
+    """Four-pointed star that drifts off the ring."""
+    xs, ys = grid(SW, SW)
+    c = (SW - 1) / 2.0
+    dx, dy = np.abs(xs - c) / (SW / 2.0), np.abs(ys - c) / (SW / 2.0)
+    shape = dx ** 0.55 + dy ** 0.55
+    rgba = np.zeros((SW, SW, 4), dtype=np.uint8)
+    rgba[shape < 1.0] = (*PALE, 255)
+    rgba[shape < 0.78] = (*WHITE, 255)
+    return Image.fromarray(rgba, "RGBA")
+
+
+def ring_sparks(canvas, spark, time, radius):
+    """Preview of the stars the game lets off the ring (AbilityTargetingPreviewSystem.ApplySparks)."""
+    for i in range(8):
+        period = 0.9 + 0.5 * ((i * 0.618) % 1.0)
+        tt = time / period + i * 0.37
+        cycle, k = math.floor(tt), tt % 1.0
+        angle = 2.0 * math.pi * ((i * 0.618 + cycle * 0.381) % 1.0)
+        dist = radius * (1.0 + 0.22 * k)
+        x = S / 2.0 + dist * math.cos(angle)
+        y = S / 2.0 - dist * math.sin(angle) - 0.12 * radius * k
+        size = max(1, int(round(SW * math.sin(math.pi * k))))
+        star = spark.resize((size, size), Image.NEAREST)
+        canvas.alpha_composite(star, (int(x - size / 2), int(y - size / 2)))
 
 
 def main():
@@ -238,6 +230,11 @@ def main():
         sprites.append((name, stable_id(name), (i * CW, S, CW, CW), (0.5, 0.5)))
         entry["Cast"].append(stable_id(name))
 
+    spark = spark_frame()
+    sheet.paste(spark, (2 * S, 0))
+    sprites.append(("SpellAimSpark", stable_id("SpellAimSpark"), (2 * S, 0, SW, SW), (0.5, 0.5)))
+    entry["SpellAimSpark"] = stable_id("SpellAimSpark")
+
     path = os.path.join(OUT_DIR, SHEET)
     sheet.save(path)
     write_meta(path, sprites, sheet.height)
@@ -256,15 +253,21 @@ def main():
             os.path.join(preview_dir, "spell_aim_contact.png"))
 
         gif = []
-        steps = CAST_FRAMES * 3
+        steps = CAST_FRAMES + 7                                       # the tap, then the rest the game adds
+        pad = 24                                                      # room for the stars around the ring
         for i in range(steps):
             canvas = Image.new("RGBA", (S, S), grass)
-            canvas.alpha_composite(star.rotate(-i * 2.5, Image.BICUBIC))
-            canvas.alpha_composite(ring.rotate(i * 1.5, Image.BICUBIC))
-            canvas.alpha_composite(casts[i % CAST_FRAMES], ((S - CW) // 2, (S - CW) // 2))
-            gif.append(canvas.convert("RGB").resize((S * 3, S * 3), Image.NEAREST))
+            canvas.alpha_composite(star.rotate(-i * 3.75, Image.BICUBIC))
+            canvas.alpha_composite(ring.rotate(i * 2.25, Image.BICUBIC))
+            canvas.alpha_composite(casts[i if i < CAST_FRAMES else 0], ((S - CW) // 2, (S - CW) // 2))
+            wide = Image.new("RGBA", (S + 2 * pad, S + 2 * pad), grass)
+            wide.alpha_composite(canvas, (pad, pad))
+            shifted = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+            ring_sparks(shifted, spark, i * 0.125, RIM * S / (S + 2.0 * pad))
+            wide.alpha_composite(shifted.resize(wide.size, Image.NEAREST))
+            gif.append(wide.convert("RGB").resize((wide.width * 3, wide.height * 3), Image.NEAREST))
         gif[0].save(os.path.join(preview_dir, "spell_aim.gif"), save_all=True, append_images=gif[1:],
-                    duration=100, loop=0)
+                    duration=125, loop=0)
         gif[4].save(os.path.join(preview_dir, "spell_aim_hit.png"))
 
 

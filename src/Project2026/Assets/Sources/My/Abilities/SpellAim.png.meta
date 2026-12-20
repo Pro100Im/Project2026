@@ -32,6 +32,9 @@ TextureImporter:
   - first:
       213: 1064219804743141554
     second: SpellAimCast_7
+  - first:
+      213: 936635784721621180
+    second: SpellAimSpark
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -359,6 +362,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: SpellAimSpark
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 212
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff9948a0405cd46de4e6b44dbfc79e4
+      internalID: 936635784721621180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -383,6 +408,7 @@ TextureImporter:
       SpellAimCast_5: 451314237840249527
       SpellAimCast_6: 604081411023469108
       SpellAimCast_7: 1064219804743141554
+      SpellAimSpark: 936635784721621180
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

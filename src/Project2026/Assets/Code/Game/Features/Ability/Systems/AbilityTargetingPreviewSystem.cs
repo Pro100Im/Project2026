@@ -18,8 +18,18 @@ namespace Code.Game.Features.Ability.Systems
         private const float StarSpeed = -30f;
         private const float PulseSpeed = 3.2f;
         private const float PulseSize = 0.025f;
-        private const float CastFps = 11f;
+        private const float CastFps = 8f;
+        private const float CastRest = 0.9f;       // the wand is held up this long between the taps
         private const float Overshoot = 1.70158f;  // the usual "back" ease
+
+        // Stars drifting off the ring.
+        private const float SparkPeriod = 0.9f;    // shortest life, seconds
+        private const float SparkPeriodSpread = 0.5f;
+        private const float SparkDrift = 0.22f;    // how far out it flies, in radii
+        private const float SparkRise = 0.12f;     // and up
+        private const float SparkScale = 1.1f;
+        private const float SparkTwinkle = 17f;
+        private const float Golden = 0.618034f;    // spreads phases and angles evenly
 
         private readonly IGroup<GameEntity> _targeting;
         private readonly IGroup<MetaEntity> _rangeViews;
@@ -108,9 +118,37 @@ namespace Code.Game.Features.Ability.Systems
             var scale = aiming ? OutBack(_appear) : _appear;
             scale *= 1f + PulseSize * Mathf.Sin(_time * PulseSpeed);
 
-            var frame = (int)(_time * CastFps) % view.CastFrameCount;
+            // One tap, then the wand rests on the first frame.
+            var tap = view.CastFrameCount / CastFps;
+            var cycle = Mathf.Repeat(_time, tap + CastRest);
+            var frame = cycle < tap ? (int)(cycle * CastFps) : 0;
 
             view.Apply(_position, _radius, scale, _appear, _time * RingSpeed, _time * StarSpeed, frame);
+            ApplySparks(view, scale);
+        }
+
+        // Each star lives its own loop: born on the ring at an angle that changes every loop, drifts out and up,
+        // swells and fades. Everything comes from the time and the index, nothing is stored.
+        private void ApplySparks(Views.AbilityAimView view, float scale)
+        {
+            var radius = _radius * scale;
+
+            for (var i = 0; i < view.SparkCount; i++)
+            {
+                var period = SparkPeriod + SparkPeriodSpread * Mathf.Repeat(i * Golden, 1f);
+                var loops = _time / period + i * 0.37f;
+                var loop = Mathf.Floor(loops);
+                var life = loops - loop;
+
+                var angle = Mathf.Repeat(i * Golden + loop * 0.381966f, 1f) * Mathf.PI * 2f;
+                var distance = radius * (1f + SparkDrift * life);
+                var offset = new Vector2(Mathf.Cos(angle) * distance, Mathf.Sin(angle) * distance + SparkRise * radius * life);
+
+                var glow = Mathf.Sin(life * Mathf.PI);
+                var twinkle = 0.8f + 0.2f * Mathf.Sin(_time * SparkTwinkle + i);
+
+                view.SetSpark(i, offset, SparkScale * glow * twinkle, _appear * glow);
+            }
         }
 
         public void TearDown() => SetCursorHidden(false);

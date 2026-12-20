@@ -16,9 +16,14 @@ namespace Code.Game.Features.Ability.Views
         [SerializeField] private SpriteRenderer _star;
         [SerializeField] private SpriteRenderer _cast;
         [SerializeField] private Sprite[] _castFrames;
+        // Stars that drift off the ring; all of them exist in the prefab, nothing is created at run time.
+        [SerializeField] private SpriteRenderer[] _sparks;
         [SerializeField] private float _castScale = 1.25f;
+        [SerializeField, Range(0f, 1f)] private float _circleOpacity = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float _castOpacity = 0.85f;
 
         public int CastFrameCount => _castFrames.Length;
+        public int SparkCount => _sparks.Length;
 
         private void Awake()
         {
@@ -49,10 +54,20 @@ namespace Code.Game.Features.Ability.Views
             _cast.transform.localScale = new Vector3(cast, cast, 1f);
             _cast.sprite = _castFrames[castFrame];
 
-            var color = new Color(1f, 1f, 1f, alpha);
-            _ring.color = color;
-            _star.color = color;
-            _cast.color = color;
+            var circleColor = new Color(1f, 1f, 1f, alpha * _circleOpacity);
+            _ring.color = circleColor;
+            _star.color = circleColor;
+            _cast.color = new Color(1f, 1f, 1f, alpha * _castOpacity);
+        }
+
+        /// <param name="offset">From the centre of the marker, world units.</param>
+        public void SetSpark(int index, Vector2 offset, float scale, float alpha)
+        {
+            var spark = _sparks[index];
+
+            spark.transform.localPosition = offset;
+            spark.transform.localScale = new Vector3(scale, scale, 1f);
+            spark.color = new Color(1f, 1f, 1f, alpha);
         }
 
         public void Hide() => SetVisible(false);
@@ -62,6 +77,9 @@ namespace Code.Game.Features.Ability.Views
             _ring.enabled = visible;
             _star.enabled = visible;
             _cast.enabled = visible;
+
+            for (var i = 0; i < _sparks.Length; i++)
+                _sparks[i].enabled = visible;
         }
     }
 }
