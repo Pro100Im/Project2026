@@ -29,7 +29,22 @@ namespace Code.Game.Features.Research
     }
 
     [Game, Town] public class ResearchUnitSlotUnlock : IComponent { public UnitKind Value; }
-    [Game, Town] public class ResearchTowerUnlock : IComponent { public TowerKind Value; }
+    [Game, Town] public class ResearchTowerUpgradeUnlock : IComponent { public EntityConfig Value; }
+    [Game, Town] public class ResearchTowerStat : IComponent
+    {
+        public TowerKind Kind;
+        public TowerStat Stat;
+        public float Value;
+    }
+
+    // Sum of the owned stat researches of one tower kind; lives on the TowerOption entity of that kind.
+    [Game] public class TowerResearchBonus : IComponent
+    {
+        public float Damage;
+        public float AttackSpeed;
+        public float Range;
+        public float Discount;
+    }
     [Game, Town] public class ResearchUnitUpgrade : IComponent
     {
         public UnitKind Kind;
@@ -87,7 +102,32 @@ public enum ResearchId
     FireTower,
     Monks,
     MonkSelfHeal,
-    MonkSmite
+    MonkSmite,
+    ArcherTower,
+    ArcherTower2,
+    IceTower2,
+    FireTower2,
+    FireTower2B,
+    ArcherDamage,
+    ArcherSpeed,
+    ArcherRange,
+    ArcherDiscount,
+    IceDamage,
+    IceSpeed,
+    IceRange,
+    IceDiscount,
+    FireTowerDamage,
+    FireTowerSpeed,
+    FireTowerRange,
+    FireTowerDiscount
+}
+
+public enum TowerStat
+{
+    Damage,      // fraction added to the damage a tower deals
+    AttackSpeed, // fraction added to the attack rate
+    Range,       // fraction added to the attack range
+    Discount     // fraction taken off build and upgrade prices
 }
 
 /// <summary>What a research is about; the tree draws each kind in its own frame.</summary>

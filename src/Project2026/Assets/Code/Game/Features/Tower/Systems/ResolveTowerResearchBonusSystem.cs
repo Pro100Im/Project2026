@@ -1,0 +1,69 @@
+using Entitas;
+using System.Collections.Generic;
+
+namespace Code.Game.Features.Tower.Systems
+{
+    // Sums the owned stat researches of each tower kind onto the TowerOption entity of that kind.
+    public class ResolveTowerResearchBonusSystem : IExecuteSystem
+    {
+        private readonly IGroup<GameEntity> _options;
+        private readonly IGroup<GameEntity> _nodes;
+        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _nodesBuffer = new(16);
+
+        public ResolveTowerResearchBonusSystem()
+        {
+            var game = Contexts.sharedInstance.game;
+            _options = TowerPrice.Options(game);
+            _nodes = game.GetGroup(GameMatcher
+                .AllOf(
+                    GameMatcher.ResearchNode,
+                    GameMatcher.ResearchLevel,
+                    GameMatcher.ResearchTowerStat));
+        }
+
+        public void Execute()
+        {
+            var options = _options.GetEntities(_optionsBuffer);
+            var nodes = _nodes.GetEntities(_nodesBuffer);
+
+            for (var i = 0; i < options.Count; i++)
+            {
+                var option = options[i];
+                var kind = option.towerKind.Value;
+                var damage = 0f;
+                var speed = 0f;
+                var range = 0f;
+                var discount = 0f;
+
+                for (var j = 0; j < nodes.Count; j++)
+                {
+                    var node = nodes[j];
+                    var stat = node.researchTowerStat;
+
+                    if (node.researchLevel.Value <= 0 || stat.Kind != kind)
+                        continue;
+
+                    switch (stat.Stat)
+                    {
+                        case TowerStat.Damage: damage += stat.Value; break;
+                        case TowerStat.AttackSpeed: speed += stat.Value; break;
+                        case TowerStat.Range: range += stat.Value; break;
+                        case TowerStat.Discount: discount += stat.Value; break;
+                    }
+                }
+
+                if (!option.hasTowerResearchBonus)
+                {
+                    option.AddTowerResearchBonus(damage, speed, range, discount);
+                    continue;
+                }
+
+                var current = option.towerResearchBonus;
+
+                if (current.Damage != damage || current.AttackSpeed != speed || current.Range != range || current.Discount != discount)
+                    option.ReplaceTowerResearchBonus(damage, speed, range, discount);
+            }
+        }
+    }
+}

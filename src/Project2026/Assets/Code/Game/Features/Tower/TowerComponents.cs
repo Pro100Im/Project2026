@@ -1,3 +1,4 @@
+using Code.Game.Features.Town;
 using Code.Game.StaticData.Configs;
 using Code.Meta.Features.Game;
 using Entitas;
@@ -33,8 +34,10 @@ namespace Code.Game.Features.Tower
     [Game] public class TowerOptionDefault : IComponent { }
     [Game] public class TowerOptionAvailable : IComponent { }
 
-    // Set while the town allows upgrading towers past level 1.
-    [Game, Unique] public class TowerUpgradeUnlocked : IComponent { }
+    [Game] public class TowerRequiredBuilding : IComponent { public BuildingType Value; }
+
+    // Set after a build or an upgrade put base attack values on the tower; research bonuses are applied on top once.
+    [Game] public class TowerStatsPending : IComponent { }
 
     [Meta] public class TowerMenuComponent : IComponent { public TowerMenu Value; }
     [Meta] public class TowerOpenBuildMenu : IComponent { }

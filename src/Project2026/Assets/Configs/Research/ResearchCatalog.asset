@@ -37,7 +37,7 @@ MonoBehaviour:
     - rid: 947547583889014884
     - rid: 9100000000000000300
   - <Name>k__BackingField: Gold
-    <Direction>k__BackingField: 0
+    <Direction>k__BackingField: 5
     Entries:
     - rid: 947547583889014864
     - rid: 947547583889014865
@@ -60,14 +60,25 @@ MonoBehaviour:
     - rid: 947547583889014876
     - rid: 947547583889014877
     - rid: 947547583889014878
-  - <Name>k__BackingField: Ice Tower
+  - <Name>k__BackingField: Archer Tower
     <Direction>k__BackingField: 1
     Entries:
-    - rid: 947547583889014888
+    - rid: 9100000000000000501
+    - rid: 9100000000000000504
+    - rid: 9100000000000000513
+  - <Name>k__BackingField: Ice Tower
+    <Direction>k__BackingField: 0
+    Entries:
+    - rid: 9100000000000000514
+    - rid: 9100000000000000517
+    - rid: 9100000000000000526
   - <Name>k__BackingField: Fire Tower
     <Direction>k__BackingField: 7
     Entries:
-    - rid: 947547583889014889
+    - rid: 9100000000000000527
+    - rid: 9100000000000000530
+    - rid: 9100000000000000533
+    - rid: 9100000000000000542
   <Nodes>k__BackingField: []
   _veteranKnight: {fileID: 11400000, guid: a7c3e1b24d5f4a6890b1c2d3e4f50617, type: 2}
   _eliteKnight: {fileID: 11400000, guid: b8d4f2c35e604b7901c2d3e4f5061728, type: 2}
@@ -665,50 +676,6 @@ MonoBehaviour:
         - rid: 947547583889014861
         - rid: 947547583889014862
         - rid: 947547583889014863
-    - rid: 947547580571058277
-      type: {class: TowerUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 2
-    - rid: 947547583889014888
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 26
-        <Title>k__BackingField: Ice Tower
-        <Description>k__BackingField: Unlocks the ice tower. Requires Towers.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 3
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 8
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 1
-        Effect:
-          rid: 947547580571058277
-    - rid: 947547580571058278
-      type: {class: TowerUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 3
-    - rid: 947547583889014889
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 27
-        <Title>k__BackingField: Fire Tower
-        <Description>k__BackingField: Unlocks the fire tower. Requires Towers.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 3
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 7
-        <RequiredBuilding>k__BackingField: 8
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 1
-        Effect:
-          rid: 947547580571058278
     - rid: 9100000000000000300
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -786,3 +753,491 @@ MonoBehaviour:
       data:
         Kind: 3
         Upgrade: {fileID: 11400000, guid: e445cb5965368e48f6965cd70ba9af18, type: 2}
+    - rid: 9100000000000000501
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 31
+        <Title>k__BackingField: Archer Tower
+        <Description>k__BackingField: Opens archer tower research. Requires Archer Tower.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 5
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 9
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000000502
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 19c13ad7104e13e4ebc4d9c7d710b758, type: 2}
+    - rid: 9100000000000000503
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 32
+        <Title>k__BackingField: Archer Tower II
+        <Description>k__BackingField: Archer towers can be upgraded in battle.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 8f238b596aa7400498ea7fdbb6b7d291, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000502
+    - rid: 9100000000000000504
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Archer Tower II
+        <Direction>k__BackingField: 2
+        Entries:
+        - rid: 9100000000000000503
+    - rid: 9100000000000000505
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 1
+        Stat: 0
+        Value: 0.1
+    - rid: 9100000000000000506
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 36
+        <Title>k__BackingField: Archer Damage
+        <Description>k__BackingField: These towers deal 10% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000505
+    - rid: 9100000000000000507
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 1
+        Stat: 1
+        Value: 0.1
+    - rid: 9100000000000000508
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 37
+        <Title>k__BackingField: Archer Speed
+        <Description>k__BackingField: These towers attack 10% faster.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000507
+    - rid: 9100000000000000509
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 1
+        Stat: 2
+        Value: 0.1
+    - rid: 9100000000000000510
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 38
+        <Title>k__BackingField: Archer Range
+        <Description>k__BackingField: These towers reach 10% farther.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000509
+    - rid: 9100000000000000511
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 1
+        Stat: 3
+        Value: 0.1
+    - rid: 9100000000000000512
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 39
+        <Title>k__BackingField: Archer Cost
+        <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000511
+    - rid: 9100000000000000513
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Archer Tower Bonuses
+        <Direction>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000506
+        - rid: 9100000000000000508
+        - rid: 9100000000000000510
+        - rid: 9100000000000000512
+    - rid: 9100000000000000514
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 26
+        <Title>k__BackingField: Ice Tower
+        <Description>k__BackingField: Opens ice tower research. Requires Ice Tower.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 10
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 10
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000000515
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 2613e1ea3b1fc3e4693e6f734f746bb3, type: 2}
+    - rid: 9100000000000000516
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 33
+        <Title>k__BackingField: Ice Tower II
+        <Description>k__BackingField: Ice towers can be upgraded in battle.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 7924b74e873967c4b8ec17158f304da6, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000515
+    - rid: 9100000000000000517
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Ice Tower II
+        <Direction>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000516
+    - rid: 9100000000000000518
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 0
+        Value: 0.1
+    - rid: 9100000000000000519
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 40
+        <Title>k__BackingField: Ice Damage
+        <Description>k__BackingField: These towers deal 10% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000518
+    - rid: 9100000000000000520
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 1
+        Value: 0.1
+    - rid: 9100000000000000521
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 41
+        <Title>k__BackingField: Ice Speed
+        <Description>k__BackingField: These towers attack 10% faster.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000520
+    - rid: 9100000000000000522
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 2
+        Value: 0.1
+    - rid: 9100000000000000523
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 42
+        <Title>k__BackingField: Ice Range
+        <Description>k__BackingField: These towers reach 10% farther.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000522
+    - rid: 9100000000000000524
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 3
+        Value: 0.1
+    - rid: 9100000000000000525
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 43
+        <Title>k__BackingField: Ice Cost
+        <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000524
+    - rid: 9100000000000000526
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Ice Tower Bonuses
+        <Direction>k__BackingField: 0
+        Entries:
+        - rid: 9100000000000000519
+        - rid: 9100000000000000521
+        - rid: 9100000000000000523
+        - rid: 9100000000000000525
+    - rid: 9100000000000000527
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 27
+        <Title>k__BackingField: Fire Tower
+        <Description>k__BackingField: Opens fire tower research. Requires Fire Tower.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 10
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 11
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000000528
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 217d5f74bd069d74f8190a49755b580e, type: 2}
+    - rid: 9100000000000000529
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 34
+        <Title>k__BackingField: Combustion Tower
+        <Description>k__BackingField: Fire towers can be upgraded to set enemies on fire.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 9f67b10ae592efe48b853292d18ac27d, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000528
+    - rid: 9100000000000000530
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Combustion Tower
+        <Direction>k__BackingField: 6
+        Entries:
+        - rid: 9100000000000000529
+    - rid: 9100000000000000531
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 626cbe556802baa4ea8e179d41bf649f, type: 2}
+    - rid: 9100000000000000532
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 35
+        <Title>k__BackingField: Fire Tower II
+        <Description>k__BackingField: Fire towers get a second upgrade.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 37c3698bae4d430468c96b085555df48, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 60
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000531
+    - rid: 9100000000000000533
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Fire Tower II
+        <Direction>k__BackingField: 0
+        Entries:
+        - rid: 9100000000000000532
+    - rid: 9100000000000000534
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 0
+        Value: 0.1
+    - rid: 9100000000000000535
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 44
+        <Title>k__BackingField: Fire Damage
+        <Description>k__BackingField: These towers deal 10% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000534
+    - rid: 9100000000000000536
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 1
+        Value: 0.1
+    - rid: 9100000000000000537
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 45
+        <Title>k__BackingField: Fire Speed
+        <Description>k__BackingField: These towers attack 10% faster.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000536
+    - rid: 9100000000000000538
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 2
+        Value: 0.1
+    - rid: 9100000000000000539
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 46
+        <Title>k__BackingField: Fire Range
+        <Description>k__BackingField: These towers reach 10% farther.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000538
+    - rid: 9100000000000000540
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 3
+        Value: 0.1
+    - rid: 9100000000000000541
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 47
+        <Title>k__BackingField: Fire Cost
+        <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000540
+    - rid: 9100000000000000542
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Fire Tower Bonuses
+        <Direction>k__BackingField: 7
+        Entries:
+        - rid: 9100000000000000535
+        - rid: 9100000000000000537
+        - rid: 9100000000000000539
+        - rid: 9100000000000000541

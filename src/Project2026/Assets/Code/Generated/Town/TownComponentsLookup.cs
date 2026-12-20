@@ -43,39 +43,40 @@ public static class TownComponentsLookup {
     public const int ResearchResistanceBonus = 32;
     public const int ResearchStartingLevel = 33;
     public const int ResearchTitle = 34;
-    public const int ResearchTowerUnlock = 35;
-    public const int ResearchUnitSlotUnlock = 36;
-    public const int ResearchUnitUpgrade = 37;
-    public const int TownResearchMenu = 38;
-    public const int TownResearchMenuOpened = 39;
-    public const int UnlockedKnight = 40;
-    public const int TownBuildEffectTargets = 41;
-    public const int TownBuilding = 42;
-    public const int TownBuildingBuilt = 43;
-    public const int TownBuildingConfig = 44;
-    public const int TownBuildingLevel = 45;
-    public const int TownBuildingMaxLevel = 46;
-    public const int TownBuildingType = 47;
-    public const int TownBuildingWorkers = 48;
-    public const int TownBuildMenu = 49;
-    public const int TownBuildMenuOpened = 50;
-    public const int TownCrystal = 51;
-    public const int TownEquipmentMenu = 52;
-    public const int TownEquipmentMenuOpened = 53;
-    public const int TownEquipmentSelectedSlot = 54;
-    public const int TownExchequer = 55;
-    public const int TownGold = 56;
-    public const int TownKnowledge = 57;
-    public const int TownProductionCooldown = 58;
-    public const int TownProductionMultiplier = 59;
-    public const int TownProductionRemainder = 60;
-    public const int TownResourceGained = 61;
-    public const int TownResources = 62;
-    public const int TownStone = 63;
-    public const int TownView = 64;
-    public const int TownWood = 65;
+    public const int ResearchTowerStat = 35;
+    public const int ResearchTowerUpgradeUnlock = 36;
+    public const int ResearchUnitSlotUnlock = 37;
+    public const int ResearchUnitUpgrade = 38;
+    public const int TownResearchMenu = 39;
+    public const int TownResearchMenuOpened = 40;
+    public const int UnlockedKnight = 41;
+    public const int TownBuildEffectTargets = 42;
+    public const int TownBuilding = 43;
+    public const int TownBuildingBuilt = 44;
+    public const int TownBuildingConfig = 45;
+    public const int TownBuildingLevel = 46;
+    public const int TownBuildingMaxLevel = 47;
+    public const int TownBuildingType = 48;
+    public const int TownBuildingWorkers = 49;
+    public const int TownBuildMenu = 50;
+    public const int TownBuildMenuOpened = 51;
+    public const int TownCrystal = 52;
+    public const int TownEquipmentMenu = 53;
+    public const int TownEquipmentMenuOpened = 54;
+    public const int TownEquipmentSelectedSlot = 55;
+    public const int TownExchequer = 56;
+    public const int TownGold = 57;
+    public const int TownKnowledge = 58;
+    public const int TownProductionCooldown = 59;
+    public const int TownProductionMultiplier = 60;
+    public const int TownProductionRemainder = 61;
+    public const int TownResourceGained = 62;
+    public const int TownResources = 63;
+    public const int TownStone = 64;
+    public const int TownView = 65;
+    public const int TownWood = 66;
 
-    public const int TotalComponents = 66;
+    public const int TotalComponents = 67;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -113,7 +114,8 @@ public static class TownComponentsLookup {
         "ResearchResistanceBonus",
         "ResearchStartingLevel",
         "ResearchTitle",
-        "ResearchTowerUnlock",
+        "ResearchTowerStat",
+        "ResearchTowerUpgradeUnlock",
         "ResearchUnitSlotUnlock",
         "ResearchUnitUpgrade",
         "TownResearchMenu",
@@ -182,7 +184,8 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.ResearchResistanceBonus),
         typeof(Code.Game.Features.Research.ResearchStartingLevel),
         typeof(Code.Game.Features.Research.ResearchTitle),
-        typeof(Code.Game.Features.Research.ResearchTowerUnlock),
+        typeof(Code.Game.Features.Research.ResearchTowerStat),
+        typeof(Code.Game.Features.Research.ResearchTowerUpgradeUnlock),
         typeof(Code.Game.Features.Research.ResearchUnitSlotUnlock),
         typeof(Code.Game.Features.Research.ResearchUnitUpgrade),
         typeof(Code.Game.Features.Research.TownResearchMenuComponent),

@@ -60,7 +60,7 @@ namespace Code.Game.Features.Tower.Systems
                     if (option.towerKind.Value != kind)
                         continue;
 
-                    var price = option.hasTowerBuildPrice ? option.towerBuildPrice.Value : 0;
+                    var price = TowerPrice.Apply(option.hasTowerBuildPrice ? option.towerBuildPrice.Value : 0, TowerPrice.Discount(option));
 
                     if (!exchequer.TrySpendGold(price))
                         break;
@@ -69,6 +69,13 @@ namespace Code.Game.Features.Tower.Systems
 
                     for (var k = 0; k < properties.Length; k++)
                         properties[k].Apply(place);
+
+                    if (place.hasTowerKind)
+                        place.ReplaceTowerKind(kind);
+                    else
+                        place.AddTowerKind(kind);
+
+                    place.isTowerStatsPending = true;
 
                     AudioRequests.Play(SoundId.TowerBuild);
 

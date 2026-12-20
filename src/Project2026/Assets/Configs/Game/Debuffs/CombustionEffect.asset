@@ -19,6 +19,8 @@ MonoBehaviour:
   - rid: 2286603167059148884
   - rid: 2286603167059148885
   - rid: 2286603167059148886
+  - rid: 7430000000000000313
+  - rid: 7430000000000000314
   references:
     version: 2
     RefIds:
@@ -35,7 +37,7 @@ MonoBehaviour:
       type: {class: MovementOffsetProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Offset>k__BackingField: {x: 0, y: 0.2, z: 0}
+        <Offset>k__BackingField: {x: 0, y: -0.2, z: 0}
     - rid: 2286603167059148884
       type: {class: CombustionCoolDownProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
@@ -52,3 +54,39 @@ MonoBehaviour:
         <Mode>k__BackingField: 0
         <Damage>k__BackingField: 5
         <HitEffect>k__BackingField: {fileID: 11400000, guid: 3c295d148209973419938951cd307d8a, type: 2}
+    - rid: 7430000000000000313
+      type: {class: DurationViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Grow>k__BackingField:
+        - {fileID: 1037157120140026450, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 4216405404417588, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 16940335879060990, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        <Hold>k__BackingField:
+        - {fileID: 809880392273283465, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 686168669658195915, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 582116361161207193, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 472262891490761225, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 218907474504217813, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 588991416973806718, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 963581259426069646, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 570345750089347135, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        <Break>k__BackingField:
+        - {fileID: 202879767348968991, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 102995370785125587, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        - {fileID: 1092111654246753357, guid: b043987ee97419d6edf75ade6fe9d9a8, type: 3}
+        <GrowTime>k__BackingField: 0.2
+        <BreakTime>k__BackingField: 0.35
+        <HoldFps>k__BackingField: 10
+        <Scale>k__BackingField: 1.2
+    - rid: 7430000000000000314
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 0.75
+          Color: {r: 1, g: 0.85, b: 0.66, a: 1}
+          Intensity: 1
+          Offset: {x: 0, y: 0.35}
+          FlickerAmount: 0.3
+          FlickerSpeed: 2.5

@@ -26,6 +26,8 @@ namespace Code.Meta.Features.Game
         private Button[] _buildButtons = Array.Empty<Button>();
         private Action[] _buildClicks = Array.Empty<Action>();
         private VisualElement[] _buildPrices = Array.Empty<VisualElement>();
+        private Label[] _buildPriceValues = Array.Empty<Label>();
+        private int[] _buildPriceShown = Array.Empty<int>();
         private ChoiceState[] _buildStates = Array.Empty<ChoiceState>();
 
         private Button _towerBuildsCloseButton;
@@ -47,6 +49,8 @@ namespace Code.Meta.Features.Game
         private GameEntity _currentTowerEntity;
         private bool _upgradePriced1;
         private bool _upgradePriced2;
+        private int _upgradePriceShown1 = -1;
+        private int _upgradePriceShown2 = -1;
         private ChoiceState _upgradeState1 = ChoiceState.Unknown;
         private ChoiceState _upgradeState2 = ChoiceState.Unknown;
 
@@ -99,6 +103,8 @@ namespace Code.Meta.Features.Game
             _buildButtons = new Button[count];
             _buildClicks = new Action[count];
             _buildPrices = new VisualElement[count];
+            _buildPriceValues = new Label[count];
+            _buildPriceShown = new int[count];
             _buildStates = new ChoiceState[count];
 
             for (var i = 0; i < count; i++)
@@ -115,21 +121,24 @@ namespace Code.Meta.Features.Game
 
                 _buildPrices[i] = button.Q("Price");
 
-                var priceValue = button.Q<Label>("PriceValue");
-                if (priceValue != null)
-                    priceValue.text = NumberStrings.Get(_roster.Get(i).BuildPrice);
+                _buildPriceValues[i] = button.Q<Label>("PriceValue");
+                _buildPriceShown[i] = -1;
+                SetPriceText(_buildPriceValues[i], ref _buildPriceShown[i], _roster.Get(i).BuildPrice);
 
                 _buildClicks[i] = () => BuildTower(kind);
                 button.clickable.clicked += _buildClicks[i];
             }
         }
 
-        public void SetBuildOption(TowerKind kind, bool available, bool affordable)
+        // price: after the research discount.
+        public void SetBuildOption(TowerKind kind, bool available, bool affordable, int price)
         {
             for (var i = 0; i < _buildKinds.Length; i++)
             {
                 if (_buildKinds[i] != kind)
                     continue;
+
+                SetPriceText(_buildPriceValues[i], ref _buildPriceShown[i], price);
 
                 if (_buildButtons[i] != null)
                     _buildStates[i] = ApplyState(_buildButtons[i], _buildPrices[i], true, _buildStates[i], ToState(available, affordable));
@@ -138,14 +147,26 @@ namespace Code.Meta.Features.Game
             }
         }
 
-        // Called every frame while the upgrade menu is open; prices are shown only once upgrades are unlocked.
-        public void SetUpgradeState(bool unlocked, bool affordable1, bool affordable2)
+        // Called every frame while the upgrade menu is open; a price is shown only once its upgrade is researched.
+        public void SetUpgradeState(bool unlocked1, bool unlocked2, int price1, int price2, bool affordable1, bool affordable2)
         {
             if (_towerUpgrade1Button == null)
                 return;
 
-            _upgradeState1 = ApplyState(_towerUpgrade1Button, _towerUpgradePrice1, _upgradePriced1, _upgradeState1, ToState(unlocked, affordable1));
-            _upgradeState2 = ApplyState(_towerUpgrade2Button, _towerUpgradePrice2, _upgradePriced2, _upgradeState2, ToState(unlocked, affordable2));
+            SetPriceText(_towerUpgradePriceValue1, ref _upgradePriceShown1, price1);
+            SetPriceText(_towerUpgradePriceValue2, ref _upgradePriceShown2, price2);
+
+            _upgradeState1 = ApplyState(_towerUpgrade1Button, _towerUpgradePrice1, _upgradePriced1, _upgradeState1, ToState(unlocked1, affordable1));
+            _upgradeState2 = ApplyState(_towerUpgrade2Button, _towerUpgradePrice2, _upgradePriced2, _upgradeState2, ToState(unlocked2, affordable2));
+        }
+
+        private static void SetPriceText(Label label, ref int shown, int price)
+        {
+            if (label == null || shown == price)
+                return;
+
+            shown = price;
+            label.text = NumberStrings.Get(price);
         }
 
         private static ChoiceState ToState(bool available, bool affordable) =>
@@ -214,8 +235,8 @@ namespace Code.Meta.Features.Game
         {
             _currentTowerEntity = entity;
 
-            _upgradePriced1 = SetUpgradePrice(entity, 0, _towerUpgradePriceValue1);
-            _upgradePriced2 = SetUpgradePrice(entity, 1, _towerUpgradePriceValue2);
+            _upgradePriced1 = HasUpgradePrice(entity, 0);
+            _upgradePriced2 = HasUpgradePrice(entity, 1);
 
             // Another tower may have other prices: hide them until the render system pushes this tower's state.
             _upgradeState1 = ChoiceState.Unknown;
@@ -242,15 +263,8 @@ namespace Code.Meta.Features.Game
             _uIService.Show(_towerUpgradeMenu).AsAsyncUnitUniTask();
         }
 
-        private static bool SetUpgradePrice(GameEntity tower, int index, Label value)
-        {
-            var priced = tower.hasTowerUpgradePrice && index < tower.towerUpgradePrice.Value.Length;
-
-            if (priced && value != null)
-                value.text = NumberStrings.Get(tower.towerUpgradePrice.Value[index]);
-
-            return priced;
-        }
+        private static bool HasUpgradePrice(GameEntity tower, int index) =>
+            tower.hasTowerUpgradePrice && index < tower.towerUpgradePrice.Value.Length;
 
         private static void HidePrice(VisualElement price)
         {

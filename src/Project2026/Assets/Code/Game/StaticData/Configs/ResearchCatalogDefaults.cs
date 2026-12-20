@@ -27,7 +27,7 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.MonkSelfHeal, "Self Heal", "Monks can heal themselves.", 30, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Defense),
                     Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack))),
 
-            Branch("Gold", ResearchLinkDirection.East,
+            Branch("Gold", ResearchLinkDirection.SouthWest,
                 Node(ResearchId.Gold1, "Gold I", "Gold income +20%.", 10, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold2, "Gold II", "Gold income +20%.", 20, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold3, "Gold III", "Gold income +20%.", 40, new GoldIncomeResearchEffect { Value = 0.2f }),
@@ -48,12 +48,56 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.Defense4, "Defense IV", "Defenders gain 4 resistance.", 80, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
                 Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense)),
 
-            Branch("Ice Tower", ResearchLinkDirection.NorthEast,
-                Node(ResearchId.IceTower, "Ice Tower", "Unlocks the ice tower. Requires Towers.", 20, new TowerUnlockResearchEffect { Kind = TowerKind.Ice }, true, BuildingType.Towers, 1, kind: ResearchNodeKind.Special)),
+            // One branch per tower: its root needs the town building, then come its upgrades and,
+            // down the middle, the bonuses for that tower kind only.
+            // The upgrade configs of the tower nodes are assigned in the catalog asset.
+            TowerBranch("Archer Tower", ResearchLinkDirection.NorthEast, TowerKind.Archer,
+                Node(ResearchId.ArcherTower, "Archer Tower", "Opens archer tower research. Requires Archer Tower.", 5, null, true, BuildingType.ArcherTower, 1, kind: ResearchNodeKind.Special),
+                ResearchId.ArcherDamage,
+                Branch("Archer Tower II", ResearchLinkDirection.North,
+                    Node(ResearchId.ArcherTower2, "Archer Tower II", "Archer towers can be upgraded in battle.", 30, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special))),
 
-            Branch("Fire Tower", ResearchLinkDirection.SouthEast,
-                Node(ResearchId.FireTower, "Fire Tower", "Unlocks the fire tower. Requires Towers.", 20, new TowerUnlockResearchEffect { Kind = TowerKind.Fire }, true, BuildingType.Towers, 1, kind: ResearchNodeKind.Special))
+            TowerBranch("Ice Tower", ResearchLinkDirection.East, TowerKind.Ice,
+                Node(ResearchId.IceTower, "Ice Tower", "Opens ice tower research. Requires Ice Tower.", 10, null, true, BuildingType.IceTower, 1, kind: ResearchNodeKind.Special),
+                ResearchId.IceDamage,
+                Branch("Ice Tower II", ResearchLinkDirection.NorthEast,
+                    Node(ResearchId.IceTower2, "Ice Tower II", "Ice towers can be upgraded in battle.", 40, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special))),
+
+            TowerBranch("Fire Tower", ResearchLinkDirection.SouthEast, TowerKind.Fire,
+                Node(ResearchId.FireTower, "Fire Tower", "Opens fire tower research. Requires Fire Tower.", 10, null, true, BuildingType.FireTower, 1, kind: ResearchNodeKind.Special),
+                ResearchId.FireTowerDamage,
+                Branch("Combustion Tower", ResearchLinkDirection.South,
+                    Node(ResearchId.FireTower2, "Combustion Tower", "Fire towers can be upgraded to set enemies on fire.", 40, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special)),
+                Branch("Fire Tower II", ResearchLinkDirection.East,
+                    Node(ResearchId.FireTower2B, "Fire Tower II", "Fire towers get a second upgrade.", 60, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special)))
         };
+
+        // root, then the upgrade branches, then the bonus chain of the kind (Damage, Speed, Range, Discount ids in a row) along the branch direction.
+        private static ResearchBranchDefinition TowerBranch(
+            string name,
+            ResearchLinkDirection direction,
+            TowerKind kind,
+            ResearchNodeDefinition root,
+            ResearchId firstBonus,
+            params ResearchBranchDefinition[] upgrades)
+        {
+            var title = name.Replace(" Tower", string.Empty);
+            var entries = new ResearchBranchEntry[upgrades.Length + 2];
+            entries[0] = root;
+
+            for (var i = 0; i < upgrades.Length; i++)
+                entries[i + 1] = upgrades[i];
+
+            entries[^1] = Branch(name + " Bonuses", direction,
+                Node(firstBonus, title + " Damage", "These towers deal 10% more damage.", 15, Stat(kind, TowerStat.Damage, 0.1f), kind: ResearchNodeKind.Attack),
+                Node(firstBonus + 1, title + " Speed", "These towers attack 10% faster.", 20, Stat(kind, TowerStat.AttackSpeed, 0.1f), kind: ResearchNodeKind.Attack),
+                Node(firstBonus + 2, title + " Range", "These towers reach 10% farther.", 25, Stat(kind, TowerStat.Range, 0.1f)),
+                Node(firstBonus + 3, title + " Cost", "These towers and their upgrades cost 10% less gold.", 30, Stat(kind, TowerStat.Discount, 0.1f)));
+
+            return new ResearchBranchDefinition(name, direction, entries);
+        }
+
+        private static TowerStatResearchEffect Stat(TowerKind kind, TowerStat stat, float value) => new() { Kind = kind, Stat = stat, Value = value };
 
         private static ResearchBranchDefinition Branch(string name, ResearchLinkDirection direction, params ResearchBranchEntry[] entries) =>
             new(name, direction, entries);

@@ -6,12 +6,12 @@
 //     the code is regenerated.
 // </auto-generated>
 //------------------------------------------------------------------------------
-public partial interface IResearchTowerUnlockEntity {
+public partial interface IResearchTowerStatEntity {
 
-    Code.Game.Features.Research.ResearchTowerUnlock researchTowerUnlock { get; }
-    bool hasResearchTowerUnlock { get; }
+    Code.Game.Features.Research.ResearchTowerStat researchTowerStat { get; }
+    bool hasResearchTowerStat { get; }
 
-    void AddResearchTowerUnlock(TowerKind newValue);
-    void ReplaceResearchTowerUnlock(TowerKind newValue);
-    void RemoveResearchTowerUnlock();
+    void AddResearchTowerStat(TowerKind newKind, TowerStat newStat, float newValue);
+    void ReplaceResearchTowerStat(TowerKind newKind, TowerStat newStat, float newValue);
+    void RemoveResearchTowerStat();
 }

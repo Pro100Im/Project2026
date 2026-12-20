@@ -194,73 +194,76 @@ public static class GameComponentsLookup {
     public const int ResearchRequiredBuildingLevel = 183;
     public const int ResearchResistanceBonus = 184;
     public const int ResearchStartingLevel = 185;
-    public const int ResearchTowerUnlock = 186;
-    public const int ResearchUnitSlotUnlock = 187;
-    public const int ResearchUnitUpgrade = 188;
-    public const int UnlockedKnight = 189;
-    public const int FireResistance = 190;
-    public const int FrostResistance = 191;
-    public const int PhysicalResistance = 192;
-    public const int ResistanceBonus = 193;
-    public const int BattleTownGold = 194;
-    public const int BattleTownRewardsApplied = 195;
-    public const int CoinBurst = 196;
-    public const int CoinBurstAge = 197;
-    public const int Reward = 198;
-    public const int TownGoldReward = 199;
-    public const int SpawnPosition = 200;
-    public const int SpawnRequsted = 201;
-    public const int SpawnSlot = 202;
-    public const int WaitingToSpawn = 203;
-    public const int GameSpeed = 204;
-    public const int DefensePatrolCell = 205;
-    public const int DefensePatrolIdleDuration = 206;
-    public const int DefensePatrolWait = 207;
-    public const int RallyToCastle = 208;
-    public const int SurroundSlot = 209;
-    public const int SurroundTargetId = 210;
-    public const int Targetable = 211;
-    public const int TargetCell = 212;
-    public const int TargetCellRequest = 213;
-    public const int TargetId = 214;
-    public const int TargetPoint = 215;
-    public const int TargetSelected = 216;
-    public const int Tower = 217;
-    public const int TowerAnim = 218;
-    public const int TowerBuildPrice = 219;
-    public const int TowerBuildRequest = 220;
-    public const int TowerKind = 221;
-    public const int TowerOption = 222;
-    public const int TowerOptionAvailable = 223;
-    public const int TowerOptionConfig = 224;
-    public const int TowerOptionDefault = 225;
-    public const int TowerPlace = 226;
-    public const int TowerUpgrade = 227;
-    public const int TowerUpgradeIcon = 228;
-    public const int TowerUpgradePrice = 229;
-    public const int TowerUpgradeRequest = 230;
-    public const int TowerUpgradeUnlocked = 231;
-    public const int DefaultUnitConfig = 232;
-    public const int ResolvedUnitConfig = 233;
-    public const int Unit = 234;
-    public const int UnitAnchorPoint = 235;
-    public const int UnitIcon = 236;
-    public const int UnitKind = 237;
-    public const int UnitRadius = 238;
-    public const int UnitSize = 239;
-    public const int UnitSlot = 240;
-    public const int UnitSlotAvailable = 241;
-    public const int UnitSlotPrice = 242;
-    public const int UnitUpgradesApplied = 243;
-    public const int CurrentWaveEnemies = 244;
-    public const int CurrentWaveNumber = 245;
-    public const int WaveEarlyStartBonus = 246;
-    public const int WaveEnemiesAlive = 247;
-    public const int WaveInProgress = 248;
-    public const int WaveStartRequsted = 249;
-    public const int Projectile = 250;
+    public const int ResearchTowerStat = 186;
+    public const int ResearchTowerUpgradeUnlock = 187;
+    public const int ResearchUnitSlotUnlock = 188;
+    public const int ResearchUnitUpgrade = 189;
+    public const int TowerResearchBonus = 190;
+    public const int UnlockedKnight = 191;
+    public const int FireResistance = 192;
+    public const int FrostResistance = 193;
+    public const int PhysicalResistance = 194;
+    public const int ResistanceBonus = 195;
+    public const int BattleTownGold = 196;
+    public const int BattleTownRewardsApplied = 197;
+    public const int CoinBurst = 198;
+    public const int CoinBurstAge = 199;
+    public const int Reward = 200;
+    public const int TownGoldReward = 201;
+    public const int SpawnPosition = 202;
+    public const int SpawnRequsted = 203;
+    public const int SpawnSlot = 204;
+    public const int WaitingToSpawn = 205;
+    public const int GameSpeed = 206;
+    public const int DefensePatrolCell = 207;
+    public const int DefensePatrolIdleDuration = 208;
+    public const int DefensePatrolWait = 209;
+    public const int RallyToCastle = 210;
+    public const int SurroundSlot = 211;
+    public const int SurroundTargetId = 212;
+    public const int Targetable = 213;
+    public const int TargetCell = 214;
+    public const int TargetCellRequest = 215;
+    public const int TargetId = 216;
+    public const int TargetPoint = 217;
+    public const int TargetSelected = 218;
+    public const int Tower = 219;
+    public const int TowerAnim = 220;
+    public const int TowerBuildPrice = 221;
+    public const int TowerBuildRequest = 222;
+    public const int TowerKind = 223;
+    public const int TowerOption = 224;
+    public const int TowerOptionAvailable = 225;
+    public const int TowerOptionConfig = 226;
+    public const int TowerOptionDefault = 227;
+    public const int TowerPlace = 228;
+    public const int TowerRequiredBuilding = 229;
+    public const int TowerStatsPending = 230;
+    public const int TowerUpgrade = 231;
+    public const int TowerUpgradeIcon = 232;
+    public const int TowerUpgradePrice = 233;
+    public const int TowerUpgradeRequest = 234;
+    public const int DefaultUnitConfig = 235;
+    public const int ResolvedUnitConfig = 236;
+    public const int Unit = 237;
+    public const int UnitAnchorPoint = 238;
+    public const int UnitIcon = 239;
+    public const int UnitKind = 240;
+    public const int UnitRadius = 241;
+    public const int UnitSize = 242;
+    public const int UnitSlot = 243;
+    public const int UnitSlotAvailable = 244;
+    public const int UnitSlotPrice = 245;
+    public const int UnitUpgradesApplied = 246;
+    public const int CurrentWaveEnemies = 247;
+    public const int CurrentWaveNumber = 248;
+    public const int WaveEarlyStartBonus = 249;
+    public const int WaveEnemiesAlive = 250;
+    public const int WaveInProgress = 251;
+    public const int WaveStartRequsted = 252;
+    public const int Projectile = 253;
 
-    public const int TotalComponents = 251;
+    public const int TotalComponents = 254;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -449,9 +452,11 @@ public static class GameComponentsLookup {
         "ResearchRequiredBuildingLevel",
         "ResearchResistanceBonus",
         "ResearchStartingLevel",
-        "ResearchTowerUnlock",
+        "ResearchTowerStat",
+        "ResearchTowerUpgradeUnlock",
         "ResearchUnitSlotUnlock",
         "ResearchUnitUpgrade",
+        "TowerResearchBonus",
         "UnlockedKnight",
         "FireResistance",
         "FrostResistance",
@@ -490,11 +495,12 @@ public static class GameComponentsLookup {
         "TowerOptionConfig",
         "TowerOptionDefault",
         "TowerPlace",
+        "TowerRequiredBuilding",
+        "TowerStatsPending",
         "TowerUpgrade",
         "TowerUpgradeIcon",
         "TowerUpgradePrice",
         "TowerUpgradeRequest",
-        "TowerUpgradeUnlocked",
         "DefaultUnitConfig",
         "ResolvedUnitConfig",
         "Unit",
@@ -703,9 +709,11 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Research.ResearchRequiredBuildingLevel),
         typeof(Code.Game.Features.Research.ResearchResistanceBonus),
         typeof(Code.Game.Features.Research.ResearchStartingLevel),
-        typeof(Code.Game.Features.Research.ResearchTowerUnlock),
+        typeof(Code.Game.Features.Research.ResearchTowerStat),
+        typeof(Code.Game.Features.Research.ResearchTowerUpgradeUnlock),
         typeof(Code.Game.Features.Research.ResearchUnitSlotUnlock),
         typeof(Code.Game.Features.Research.ResearchUnitUpgrade),
+        typeof(Code.Game.Features.Research.TowerResearchBonus),
         typeof(Code.Game.Features.Research.UnlockedKnight),
         typeof(Code.Game.Features.Resistance.FireResistance),
         typeof(Code.Game.Features.Resistance.FrostResistance),
@@ -744,11 +752,12 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Tower.TowerOptionConfig),
         typeof(Code.Game.Features.Tower.TowerOptionDefault),
         typeof(Code.Game.Features.Tower.TowerPlace),
+        typeof(Code.Game.Features.Tower.TowerRequiredBuilding),
+        typeof(Code.Game.Features.Tower.TowerStatsPending),
         typeof(Code.Game.Features.Tower.TowerUpgrade),
         typeof(Code.Game.Features.Tower.TowerUpgradeIcon),
         typeof(Code.Game.Features.Tower.TowerUpgradePrice),
         typeof(Code.Game.Features.Tower.TowerUpgradeRequest),
-        typeof(Code.Game.Features.Tower.TowerUpgradeUnlocked),
         typeof(Code.Game.Features.Unit.DefaultUnitConfig),
         typeof(Code.Game.Features.Unit.ResolvedUnitConfig),
         typeof(Code.Game.Features.Unit.Unit),

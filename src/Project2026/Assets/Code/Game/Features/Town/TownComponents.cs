@@ -82,7 +82,10 @@ namespace Code.Game.Features.Town
         Sawmill,
         Church,
         Archery,
-        Towers
+        Towers, // legacy: replaced by one building per tower, kept so saved values do not shift
+        ArcherTower,
+        IceTower,
+        FireTower
     }
 
     public enum TownBuildSlotState

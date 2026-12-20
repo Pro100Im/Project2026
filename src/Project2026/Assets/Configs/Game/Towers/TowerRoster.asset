@@ -16,14 +16,15 @@ MonoBehaviour:
   - <Kind>k__BackingField: 1
     <Config>k__BackingField: {fileID: 11400000, guid: 73f3088a3a3933840acd244ee4f29d32, type: 2}
     <UnlockedByDefault>k__BackingField: 1
+    <RequiredBuilding>k__BackingField: 9
     <BuildPrice>k__BackingField: 20
   - <Kind>k__BackingField: 2
     <Config>k__BackingField: {fileID: 11400000, guid: dfe9c98c526e0c14a93a301602b65e37, type: 2}
     <UnlockedByDefault>k__BackingField: 0
+    <RequiredBuilding>k__BackingField: 10
     <BuildPrice>k__BackingField: 30
   - <Kind>k__BackingField: 3
     <Config>k__BackingField: {fileID: 11400000, guid: 9bc3c24ddfc42204b9d3d59f88d6955d, type: 2}
     <UnlockedByDefault>k__BackingField: 0
+    <RequiredBuilding>k__BackingField: 11
     <BuildPrice>k__BackingField: 30
-  _upgradeRequiredBuilding: 8
-  _upgradeRequiredBuildingLevel: 2

@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1af465e3bec4ed98fe2dd077cb4d028, type: 3}
-  m_Name: TowersConfig
+  m_Name: ArcherTowerConfig
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownBuildingConfig
-  <Type>k__BackingField: 8
-  <Title>k__BackingField: Towers
+  <Type>k__BackingField: 9
+  <Title>k__BackingField: Archer Tower
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
   <BuildEffectScale>k__BackingField: 1
   <BuildEffectDuration>k__BackingField: 1.2
   <Levels>k__BackingField:
-  - <Title>k__BackingField: Towers
-    <Icon>k__BackingField: {fileID: 21300000, guid: 8ba215d72be9d624286b5e52e6a9b1e8, type: 3}
+  - <Title>k__BackingField: Archer Tower
+    <Icon>k__BackingField: {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
     <Cost>k__BackingField:
       Gold: 100
       Stone: 80

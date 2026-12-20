@@ -206,9 +206,29 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.Pawns:
                     return _pawnIcon;
                 case ResearchId.IceTower:
+                case ResearchId.IceTower2:
                     return _iceTowerIcon;
                 case ResearchId.FireTower:
+                case ResearchId.FireTower2:
+                case ResearchId.FireTower2B:
                     return _fireTowerIcon;
+                case ResearchId.ArcherTower:
+                case ResearchId.ArcherTower2:
+                case ResearchId.ArcherSpeed:
+                case ResearchId.ArcherRange:
+                case ResearchId.IceSpeed:
+                case ResearchId.IceRange:
+                case ResearchId.FireTowerSpeed:
+                case ResearchId.FireTowerRange:
+                    return _archerIcon;
+                case ResearchId.ArcherDamage:
+                case ResearchId.IceDamage:
+                case ResearchId.FireTowerDamage:
+                    return _fireIcon;
+                case ResearchId.ArcherDiscount:
+                case ResearchId.IceDiscount:
+                case ResearchId.FireTowerDiscount:
+                    return _goldIcon;
                 default:
                     return null;
             }
