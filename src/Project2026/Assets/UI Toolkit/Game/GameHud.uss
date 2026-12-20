@@ -22,7 +22,7 @@
 .res-gold { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_03.png?fileID=2800000&guid=4bad1840303459549948140283a41a8a&type=3#Icon_03"); }
 .res-meal { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_04.png?fileID=2800000&guid=40d2b48e8e7be2b41a7221355ddfa72b&type=3#Icon_04"); }
 .res-enemy { background-image: url("project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_05.png?fileID=2800000&guid=9fd214d87b23d4c45adcbc81b4d58dc3&type=3#Icon_05"); }
-.res-mana { background-image: url("project://database/Assets/Sources/My/IceShardBig.png?fileID=2800000&guid=1e7b29eddcbacaf45bb5a7d55465900d&type=3#IceShardBig"); }
+.res-mana { background-image: url("project://database/Assets/Sources/My/UI/Icons/ManaPotion.png?fileID=2800000&guid=a9dfc9e6fef0409aba868b15d48fef25&type=3#ManaPotion"); }
 
 /* Top right: resources. */
 .hud-resources {
@@ -244,6 +244,11 @@
 .hud-slot--unit.hud-slot--empty > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Slot116Off.png"); }
 .hud-slot--magic > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Sock116Purple.png"); }
 .hud-slot--magic.hud-slot--empty > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Sock116Off.png"); }
+
+/* The spell being aimed: gold socket, held a little larger until it is cast or cancelled. */
+.hud-slot--magic.hud-slot--selected > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Sock116Sel.png"); }
+.hud-slot--selected,
+.hud-slot--selected:hover { scale: 1.08 1.08; }
 
 .hud-slot__icon {
     position: absolute;

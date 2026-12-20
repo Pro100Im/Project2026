@@ -72,6 +72,11 @@ namespace Code.Game.Features.Ability.Systems
                 property.Apply(entity);
 
             entity.ReplaceAbilityManaPrice(GetPrice(request));
+
+            // The slot it was picked from, so the HUD can mark that slot while aiming.
+            if (request.hasAbilitySelectSlot)
+                entity.ReplaceAbilitySelectSlot(request.abilitySelectSlot.Value);
+
             entity.isAbilityTargeting = true;
         }
 

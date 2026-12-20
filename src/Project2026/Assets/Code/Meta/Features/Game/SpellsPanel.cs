@@ -17,6 +17,7 @@ namespace Code.Meta.Features.Game
         private const int SlotCount = AbilityRoster.SlotCount;
         private const string EmptyClass = "hud-slot--empty";
         private const string UnaffordableClass = "hud-slot--unaffordable";
+        private const string SelectedClass = "hud-slot--selected";
 
         private GameScreen _gameScreen;
         private VisualElement _root;
@@ -31,8 +32,12 @@ namespace Code.Meta.Features.Game
         private readonly int[] _shownPrice = new int[SlotCount];
         private readonly bool[] _unaffordable = new bool[SlotCount];
         private readonly bool[] _enabled = new bool[SlotCount];
+        private readonly bool[] _selected = new bool[SlotCount];
 
         private IGroup<GameEntity> _slots;
+        // The spell being aimed; it carries the slot it was picked from.
+        private IGroup<GameEntity> _targeting;
+        private readonly List<GameEntity> _targetingBuffer = new(2);
         private IGroup<MetaEntity> _exchequer;
         private readonly List<GameEntity> _slotBuffer = new(4);
 
@@ -62,6 +67,11 @@ namespace Code.Meta.Features.Game
             }
 
             _slots = Contexts.sharedInstance.game.GetGroup(GameMatcher.AbilitySlot);
+            _targeting = Contexts.sharedInstance.game.GetGroup(GameMatcher
+                .AllOf(
+                    GameMatcher.AbilityTargeting,
+                    GameMatcher.AbilitySelectSlot)
+                .NoneOf(GameMatcher.Destructed));
             _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
                 .AllOf(
                     MetaMatcher.GameExchequer,
@@ -73,17 +83,38 @@ namespace Code.Meta.Features.Game
         {
             var exchequer = _exchequer?.GetSingleEntity();
 
+            var selectedSlot = GetSelectedSlot();
+
             for (var i = 0; i < SlotCount; i++)
-                Apply(i, exchequer);
+                Apply(i, exchequer, selectedSlot);
         }
 
-        private void Apply(int index, MetaEntity exchequer)
+        // The slot of the spell being aimed, or -1 when nothing is aimed.
+        private int GetSelectedSlot()
+        {
+            if (_targeting == null)
+                return -1;
+
+            var targeting = _targeting.GetEntities(_targetingBuffer);
+
+            return targeting.Count > 0 ? targeting[0].abilitySelectSlot.Value : -1;
+        }
+
+        private void Apply(int index, MetaEntity exchequer, int selectedSlot)
         {
             var button = _buttons[index];
             var icon = _icons[index];
 
             if (button == null || icon == null)
                 return;
+
+            var selected = index == selectedSlot;
+
+            if (_selected[index] != selected)
+            {
+                _selected[index] = selected;
+                button.EnableInClassList(SelectedClass, selected);
+            }
 
             var available = TryGetSlot(index, out var slot) && slot.isAbilitySlotAvailable;
             var sprite = available && slot.hasAbilityIcon ? slot.abilityIcon.Value : null;

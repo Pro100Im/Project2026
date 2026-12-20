@@ -17,6 +17,8 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilityTargetFilter : IComponent { public AbilityTargetType Value; }
 
     [Game, Meta] public class AbilityRangeShowed : IComponent { }
+    // The aiming marker in the scene: magic circle with the wand and the book.
+    [Meta] public class AbilityAimViewComponent : IComponent { public Code.Game.Features.Ability.Views.AbilityAimView Value; }
 
     [Game] public class AbilitySlot : IComponent { public int Value; }
     [Game] public class AbilitySlotAvailable : IComponent { }

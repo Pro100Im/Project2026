@@ -13,44 +13,45 @@ public static class MetaComponentsLookup {
     public const int PauseMenu = 2;
     public const int DelayDestruct = 3;
     public const int Destructed = 4;
-    public const int AbilityRangeShowed = 5;
-    public const int ExchequerGoldCapacity = 6;
-    public const int ExchequerGoldChangeRequest = 7;
-    public const int ExchequerManaCapacity = 8;
-    public const int ExchequerManaChangeRequest = 9;
-    public const int ExchequerMealCapacity = 10;
-    public const int ExchequerMealChangeRequest = 11;
-    public const int GameExchequer = 12;
-    public const int EndGameMenu = 13;
-    public const int Reward = 14;
-    public const int TargetId = 15;
-    public const int TowerMenuCloseRequest = 16;
-    public const int TowerMenu = 17;
-    public const int TowerOpenBuildMenu = 18;
-    public const int TowerOpenUpgradeMenu = 19;
-    public const int UnitRangeShowed = 20;
-    public const int UnitRangeView = 21;
-    public const int UnitSelectedView = 22;
-    public const int LevelMapBackground = 23;
-    public const int LevelMapDirty = 24;
-    public const int LevelMapMenu = 25;
-    public const int LevelMapMenuOpened = 26;
-    public const int LevelMapSize = 27;
-    public const int LevelMapVeil = 28;
-    public const int LevelNode = 29;
-    public const int LevelNodeCompleted = 30;
-    public const int LevelNodeIcon = 31;
-    public const int LevelNodeId = 32;
-    public const int LevelNodePosition = 33;
-    public const int LevelNodeRequireAll = 34;
-    public const int LevelNodeRequires = 35;
-    public const int LevelNodeSeenState = 36;
-    public const int LevelNodeShape = 37;
-    public const int LevelNodeStars = 38;
-    public const int LevelNodeState = 39;
-    public const int LevelNodeTitle = 40;
+    public const int AbilityAimView = 5;
+    public const int AbilityRangeShowed = 6;
+    public const int ExchequerGoldCapacity = 7;
+    public const int ExchequerGoldChangeRequest = 8;
+    public const int ExchequerManaCapacity = 9;
+    public const int ExchequerManaChangeRequest = 10;
+    public const int ExchequerMealCapacity = 11;
+    public const int ExchequerMealChangeRequest = 12;
+    public const int GameExchequer = 13;
+    public const int EndGameMenu = 14;
+    public const int Reward = 15;
+    public const int TargetId = 16;
+    public const int TowerMenuCloseRequest = 17;
+    public const int TowerMenu = 18;
+    public const int TowerOpenBuildMenu = 19;
+    public const int TowerOpenUpgradeMenu = 20;
+    public const int UnitRangeShowed = 21;
+    public const int UnitRangeView = 22;
+    public const int UnitSelectedView = 23;
+    public const int LevelMapBackground = 24;
+    public const int LevelMapDirty = 25;
+    public const int LevelMapMenu = 26;
+    public const int LevelMapMenuOpened = 27;
+    public const int LevelMapSize = 28;
+    public const int LevelMapVeil = 29;
+    public const int LevelNode = 30;
+    public const int LevelNodeCompleted = 31;
+    public const int LevelNodeIcon = 32;
+    public const int LevelNodeId = 33;
+    public const int LevelNodePosition = 34;
+    public const int LevelNodeRequireAll = 35;
+    public const int LevelNodeRequires = 36;
+    public const int LevelNodeSeenState = 37;
+    public const int LevelNodeShape = 38;
+    public const int LevelNodeStars = 39;
+    public const int LevelNodeState = 40;
+    public const int LevelNodeTitle = 41;
 
-    public const int TotalComponents = 41;
+    public const int TotalComponents = 42;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -58,6 +59,7 @@ public static class MetaComponentsLookup {
         "PauseMenu",
         "DelayDestruct",
         "Destructed",
+        "AbilityAimView",
         "AbilityRangeShowed",
         "ExchequerGoldCapacity",
         "ExchequerGoldChangeRequest",
@@ -102,6 +104,7 @@ public static class MetaComponentsLookup {
         typeof(Assets.Code.Game.Features.Pause.PauseMenuComponent),
         typeof(Code.Game.Common.DelayDestruct),
         typeof(Code.Game.Common.Destructed),
+        typeof(Code.Game.Features.Ability.AbilityAimViewComponent),
         typeof(Code.Game.Features.Ability.AbilityRangeShowed),
         typeof(Code.Game.Features.Exchequer.ExchequerGoldCapacity),
         typeof(Code.Game.Features.Exchequer.ExchequerGoldChangeRequest),
