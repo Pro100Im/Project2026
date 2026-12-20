@@ -55,7 +55,7 @@ namespace Code.Game.Features.Attack.Systems
                 if (aimer.hasUnitAnchorPoint)
                     attackOriginPos += aimer.unitAnchorPoint.Value;
 
-                var targetPoint = TargetService.GetClosestPoint(target, arena, attackOriginPos);
+                var targetPoint = TargetService.GetImpactPoint(target, arena, attackOriginPos);
 
                 aimer.ReplaceAttackerPoint(attackOriginPos);
                 aimer.ReplaceTargetPoint(targetPoint);

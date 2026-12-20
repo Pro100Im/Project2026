@@ -130,9 +130,8 @@ namespace Code.Game.Features.Movement.Systems
             arena.UnitPrevPos[slot] = position;
             arena.UnitRadius[slot] = radius;
             arena.UnitWallRadius[slot] = wallRadius;
-            arena.UnitViewOffset[slot] = new Vector2(
-                offset.x - ((size.x - 1) * cellSize * 0.5f),
-                offset.y - ((size.y - 1) * cellSize * 0.5f));
+            // Offset of the view from the footprint center, the same meaning for every footprint size.
+            arena.UnitViewOffset[slot] = new Vector2(offset.x, offset.y);
 
             // Width of the body in cells picks the navigation field: 1x1, 2x2 or 3x3 footprint.
             arena.UnitClearance[slot] = (byte)Mathf.Clamp(

@@ -86,8 +86,8 @@ namespace Code.Game.Features.Attack.Systems
                 if (other == null || other.isDead || !other.hasTeam || other.team.Value == attack.team.Value || !other.hasCurrentCell)
                     continue;
 
-                // Same closest-point metric as targeting and projectile aim, so a direct hit on the target is distance 0.
-                var hitPoint = TargetService.GetClosestPoint(other, arena, impactPos);
+                // Same impact-point metric as projectile aim, so a direct hit on the target is distance 0.
+                var hitPoint = TargetService.GetImpactPoint(other, arena, impactPos);
 
                 if ((hitPoint - impactPos).sqrMagnitude <= sqrSplash)
                     CreateDamageRequest(attack, unitId, hitPoint);

@@ -137,6 +137,19 @@ namespace Code.Game.Features.Target.Services
             return footprintSqr <= boundsSqr ? footprintPoint : boundsPoint;
         }
 
+        /// <summary>
+        /// Point where a hit lands: on the visible body (bounds) when the target has one, so aim, projectiles
+        /// and hit effects stay on the sprite. Range and slot logic keep <see cref="GetClosestPoint(GameEntity, LevelArena, Vector2)"/>,
+        /// which also counts the footprint.
+        /// </summary>
+        public static Vector2 GetImpactPoint(
+            GameEntity target,
+            LevelArena arena,
+            Vector2 fromPoint) =>
+            target.hasBounds
+                ? GetClosestPoint(target, fromPoint)
+                : GetClosestPoint(target, arena, fromPoint);
+
         private static bool TryGetFootprintClosestPoint(
             GameEntity target,
             LevelArena arena,

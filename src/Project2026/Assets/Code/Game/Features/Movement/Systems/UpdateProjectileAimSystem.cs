@@ -46,7 +46,7 @@ namespace Code.Game.Features.Movement.Systems
                     continue;
 
                 var firePoint = projectile.attackerPoint.Value;
-                var targetPoint = TargetService.GetClosestPoint(target, arena, firePoint);
+                var targetPoint = TargetService.GetImpactPoint(target, arena, firePoint);
 
                 if (projectile.hasAimRangeLimit)
                     targetPoint = ClampToCircle(targetPoint, projectile.aimRangeLimit.Center, projectile.aimRangeLimit.Radius);
