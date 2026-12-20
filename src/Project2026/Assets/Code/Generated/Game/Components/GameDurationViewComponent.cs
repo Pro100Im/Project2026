@@ -8,12 +8,12 @@
 //------------------------------------------------------------------------------
 public partial class GameEntity {
 
-    public Code.Game.Features.Effect.FreezeView freezeView { get { return (Code.Game.Features.Effect.FreezeView)GetComponent(GameComponentsLookup.FreezeView); } }
-    public bool hasFreezeView { get { return HasComponent(GameComponentsLookup.FreezeView); } }
+    public Code.Game.Features.Effect.DurationView durationView { get { return (Code.Game.Features.Effect.DurationView)GetComponent(GameComponentsLookup.DurationView); } }
+    public bool hasDurationView { get { return HasComponent(GameComponentsLookup.DurationView); } }
 
-    public void AddFreezeView(UnityEngine.Sprite[] newGrow, UnityEngine.Sprite[] newHold, UnityEngine.Sprite[] newBreak, float newGrowTime, float newBreakTime, float newHoldFps, float newScale) {
-        var index = GameComponentsLookup.FreezeView;
-        var component = (Code.Game.Features.Effect.FreezeView)CreateComponent(index, typeof(Code.Game.Features.Effect.FreezeView));
+    public void AddDurationView(UnityEngine.Sprite[] newGrow, UnityEngine.Sprite[] newHold, UnityEngine.Sprite[] newBreak, float newGrowTime, float newBreakTime, float newHoldFps, float newScale, float newTime) {
+        var index = GameComponentsLookup.DurationView;
+        var component = (Code.Game.Features.Effect.DurationView)CreateComponent(index, typeof(Code.Game.Features.Effect.DurationView));
         component.Grow = newGrow;
         component.Hold = newHold;
         component.Break = newBreak;
@@ -21,12 +21,13 @@ public partial class GameEntity {
         component.BreakTime = newBreakTime;
         component.HoldFps = newHoldFps;
         component.Scale = newScale;
+        component.Time = newTime;
         AddComponent(index, component);
     }
 
-    public void ReplaceFreezeView(UnityEngine.Sprite[] newGrow, UnityEngine.Sprite[] newHold, UnityEngine.Sprite[] newBreak, float newGrowTime, float newBreakTime, float newHoldFps, float newScale) {
-        var index = GameComponentsLookup.FreezeView;
-        var component = (Code.Game.Features.Effect.FreezeView)CreateComponent(index, typeof(Code.Game.Features.Effect.FreezeView));
+    public void ReplaceDurationView(UnityEngine.Sprite[] newGrow, UnityEngine.Sprite[] newHold, UnityEngine.Sprite[] newBreak, float newGrowTime, float newBreakTime, float newHoldFps, float newScale, float newTime) {
+        var index = GameComponentsLookup.DurationView;
+        var component = (Code.Game.Features.Effect.DurationView)CreateComponent(index, typeof(Code.Game.Features.Effect.DurationView));
         component.Grow = newGrow;
         component.Hold = newHold;
         component.Break = newBreak;
@@ -34,11 +35,12 @@ public partial class GameEntity {
         component.BreakTime = newBreakTime;
         component.HoldFps = newHoldFps;
         component.Scale = newScale;
+        component.Time = newTime;
         ReplaceComponent(index, component);
     }
 
-    public void RemoveFreezeView() {
-        RemoveComponent(GameComponentsLookup.FreezeView);
+    public void RemoveDurationView() {
+        RemoveComponent(GameComponentsLookup.DurationView);
     }
 }
 
@@ -52,17 +54,17 @@ public partial class GameEntity {
 //------------------------------------------------------------------------------
 public sealed partial class GameMatcher {
 
-    static Entitas.IMatcher<GameEntity> _matcherFreezeView;
+    static Entitas.IMatcher<GameEntity> _matcherDurationView;
 
-    public static Entitas.IMatcher<GameEntity> FreezeView {
+    public static Entitas.IMatcher<GameEntity> DurationView {
         get {
-            if (_matcherFreezeView == null) {
-                var matcher = (Entitas.Matcher<GameEntity>)Entitas.Matcher<GameEntity>.AllOf(GameComponentsLookup.FreezeView);
+            if (_matcherDurationView == null) {
+                var matcher = (Entitas.Matcher<GameEntity>)Entitas.Matcher<GameEntity>.AllOf(GameComponentsLookup.DurationView);
                 matcher.componentNames = GameComponentsLookup.componentNames;
-                _matcherFreezeView = matcher;
+                _matcherDurationView = matcher;
             }
 
-            return _matcherFreezeView;
+            return _matcherDurationView;
         }
     }
 }

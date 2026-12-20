@@ -41,7 +41,7 @@ MonoBehaviour:
         <Mode>k__BackingField: 0
         <Offset>k__BackingField: {x: 0, y: -0.2, z: 0}
     - rid: 7430000000000000311
-      type: {class: FreezeViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      type: {class: DurationViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
         <Grow>k__BackingField:

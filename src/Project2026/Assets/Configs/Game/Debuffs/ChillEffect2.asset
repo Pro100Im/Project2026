@@ -18,6 +18,7 @@ MonoBehaviour:
   - rid: 2286603081204367464
   - rid: 2286603105874477135
   - rid: 2286603115984584792
+  - rid: 7430000000000000312
   references:
     version: 2
     RefIds:
@@ -45,3 +46,28 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Offset>k__BackingField: {x: 0, y: -0.2, z: 0}
+    - rid: 7430000000000000312
+      type: {class: DurationViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Grow>k__BackingField:
+        - {fileID: 51370844222680120, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 469874489278530525, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 317148660929156791, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        <Hold>k__BackingField:
+        - {fileID: 745223478502455904, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 185421267418070288, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 54358958867673647, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 452393456032212276, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 197800765384790400, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 744565745076567354, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 360607212926117328, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 278167853354867982, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        <Break>k__BackingField:
+        - {fileID: 651121079512385611, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 279499421046818397, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        - {fileID: 833869536935721336, guid: 38ac20bd290e40182039df96b6f252b6, type: 3}
+        <GrowTime>k__BackingField: 0.2
+        <BreakTime>k__BackingField: 0.3
+        <HoldFps>k__BackingField: 8
+        <Scale>k__BackingField: 1.2

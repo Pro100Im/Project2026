@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Common.Time;
 using Entitas;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,22 +7,26 @@ using UnityEngine;
 namespace Code.Game.Features.Effect.Systems
 {
     /// <summary>
-    /// Ice on a frozen unit: picks the frame of FreezeView from how long the freeze has lasted and how much is left.
+    /// Sprite of a timed effect on a unit (ice of the freeze, frost of the chill): picks the frame of DurationView
+    /// from how long the effect has been shown and how much of its Duration is left.
     /// </summary>
-    public class FreezeViewSystem : IExecuteSystem
+    public class DurationViewSystem : IExecuteSystem
     {
-        private const float SizeStep = 0.6f;       // extra ice per cell of unit size above one
+        private const float SizeStep = 0.6f;       // extra size per cell of unit size above one
+
+        private readonly ITimeService _timeService;
 
         private readonly IGroup<GameEntity> _effects;
 
         private readonly List<GameEntity> _buffer = new(64);
 
-        public FreezeViewSystem()
+        public DurationViewSystem(ITimeService timeService)
         {
+            _timeService = timeService;
+
             _effects = Contexts.sharedInstance.game.GetGroup(GameMatcher
                 .AllOf(
-                    GameMatcher.FreezeView,
-                    GameMatcher.FreezeDuration,
+                    GameMatcher.DurationView,
                     GameMatcher.Duration,
                     GameMatcher.TargetId,
                     GameMatcher.SpriteRenderer));
@@ -30,13 +35,18 @@ namespace Code.Game.Features.Effect.Systems
         public void Execute()
         {
             var effects = _effects.GetEntities(_buffer);
+            var deltaTime = _timeService.DeltaTime;
 
             for (var i = 0; i < effects.Count; i++)
             {
                 var effect = effects[i];
-                var view = effect.freezeView;
+                var view = effect.durationView;
                 var left = effect.duration.Value;
-                var elapsed = effect.freezeDuration.Value - left;
+                var elapsed = view.Time;
+
+                // Only this system reads the time, so it is advanced in place. It is not derived from the duration:
+                // an effect that gets prolonged must stay in Hold and not grow again.
+                view.Time += deltaTime;
 
                 Sprite frame;
 

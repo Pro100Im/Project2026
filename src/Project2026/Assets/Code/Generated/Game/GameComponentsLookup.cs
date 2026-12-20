@@ -96,11 +96,11 @@ public static class GameComponentsLookup {
     public const int CombustionCoolDown = 85;
     public const int CombustionDuration = 86;
     public const int CombustionEffect = 87;
-    public const int Effect = 88;
-    public const int EffectCheckRequest = 89;
-    public const int FreezeDuration = 90;
-    public const int FreezeEffect = 91;
-    public const int FreezeView = 92;
+    public const int DurationView = 88;
+    public const int Effect = 89;
+    public const int EffectCheckRequest = 90;
+    public const int FreezeDuration = 91;
+    public const int FreezeEffect = 92;
     public const int Stackable = 93;
     public const int Enemy = 94;
     public const int ExchequerGoldCapacity = 95;
@@ -351,11 +351,11 @@ public static class GameComponentsLookup {
         "CombustionCoolDown",
         "CombustionDuration",
         "CombustionEffect",
+        "DurationView",
         "Effect",
         "EffectCheckRequest",
         "FreezeDuration",
         "FreezeEffect",
-        "FreezeView",
         "Stackable",
         "Enemy",
         "ExchequerGoldCapacity",
@@ -605,11 +605,11 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Effect.CombustionCoolDown),
         typeof(Code.Game.Features.Effect.CombustionDuration),
         typeof(Code.Game.Features.Effect.CombustionEffect),
+        typeof(Code.Game.Features.Effect.DurationView),
         typeof(Code.Game.Features.Effect.Effect),
         typeof(Code.Game.Features.Effect.EffectCheckRequest),
         typeof(Code.Game.Features.Effect.FreezeDuration),
         typeof(Code.Game.Features.Effect.FreezeEffect),
-        typeof(Code.Game.Features.Effect.FreezeView),
         typeof(Code.Game.Features.Effect.Stackable),
         typeof(Code.Game.Features.Enemy.EnemyComponent),
         typeof(Code.Game.Features.Exchequer.ExchequerGoldCapacity),
