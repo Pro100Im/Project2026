@@ -14,6 +14,7 @@ namespace Code.Game.Features.Effect
 
             Add(systemFactory.Create<ChillEffectEndSystem>());
             Add(systemFactory.Create<CombustionEffectEndSystem>());
+            Add(systemFactory.Create<FreezeViewSystem>());
             Add(systemFactory.Create<FreezeEffectEndSystem>());
         }
     }

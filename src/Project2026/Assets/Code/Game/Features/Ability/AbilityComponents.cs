@@ -15,6 +15,8 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilityCastRequest : IComponent { }
     [Game] public class AbilityRadius : IComponent { public float Value; }
     [Game] public class AbilityTargetFilter : IComponent { public AbilityTargetType Value; }
+    // Effect spawned at the point the spell is cast on.
+    [Game] public class AbilityCastEffect : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
 
     [Game, Meta] public class AbilityRangeShowed : IComponent { }
     // The aiming marker in the scene: magic circle with the wand and the book.

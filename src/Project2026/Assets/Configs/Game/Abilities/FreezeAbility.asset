@@ -18,6 +18,7 @@ MonoBehaviour:
   - rid: 4221333628207759446
   - rid: 4221333628207759447
   - rid: 4221333628207759448
+  - rid: 7430000000000000321
   references:
     version: 2
     RefIds:
@@ -45,3 +46,8 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Config>k__BackingField: {fileID: 11400000, guid: 7183c56514f1e7341aa40546a6da8ff9, type: 2}
+    - rid: 7430000000000000321
+      type: {class: AbilityCastEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 0939bca8d15a508b4ba14faa39f49817, type: 2}

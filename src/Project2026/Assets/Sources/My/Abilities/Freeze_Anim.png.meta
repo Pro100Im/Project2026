@@ -1,67 +1,73 @@
 fileFormatVersion: 2
-guid: 29eb51e39f48bc24fa308bd0a272a308
+guid: a66eb670891d7fe054e9a90274ba9bc9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 258313238724436310
-    second: Freez_0
+      213: 905346647220648299
+    second: FreezeIce_Grow_0
   - first:
-      213: 7443949279741475979
-    second: Freez_1
+      213: 826558587889437206
+    second: FreezeIce_Grow_1
   - first:
-      213: -5443311059677087096
-    second: Freez_2
+      213: 1034944255087405910
+    second: FreezeIce_Grow_2
   - first:
-      213: -5813812961676746420
-    second: Freez_3
+      213: 1128874567318558223
+    second: FreezeIce_Grow_3
   - first:
-      213: -7323797714196074856
-    second: Freez_4
+      213: 636292750090176068
+    second: FreezeIce_Hold_0
   - first:
-      213: 8703750992048723582
-    second: Freez_5
+      213: 999039019350127562
+    second: FreezeIce_Hold_1
   - first:
-      213: 4866670880539083389
-    second: Freez_6
+      213: 1048058932850702745
+    second: FreezeIce_Hold_2
   - first:
-      213: 4435139076310622118
-    second: Freez_7
+      213: 150140257655845375
+    second: FreezeIce_Hold_3
   - first:
-      213: 217505213745031182
-    second: Freez_8
+      213: 502807784477805521
+    second: FreezeIce_Hold_4
   - first:
-      213: 2782006840284210404
-    second: Freez_9
+      213: 235727471679974489
+    second: FreezeIce_Hold_5
   - first:
-      213: -4339671310218600881
-    second: Freez_10
+      213: 76722219021069064
+    second: FreezeIce_Break_0
   - first:
-      213: -2442095537445408923
-    second: Freez_11
+      213: 547862424738365314
+    second: FreezeIce_Break_1
   - first:
-      213: 6150862103096171100
-    second: Freez_12
+      213: 520436202770635018
+    second: FreezeIce_Break_2
   - first:
-      213: -4548394551806491020
-    second: Freez_13
+      213: 892480479231710652
+    second: FreezeIce_Break_3
   - first:
-      213: -2078251331638523807
-    second: Freez_14
+      213: 686349245281831590
+    second: FreezeBurst_0
   - first:
-      213: 9093949833363908908
-    second: Freez_15
+      213: 747729259456658093
+    second: FreezeBurst_1
   - first:
-      213: -2551525501870976500
-    second: Freez_16
+      213: 398874264008026037
+    second: FreezeBurst_2
   - first:
-      213: 8371011469961343772
-    second: Freez_17
+      213: 732537650797000836
+    second: FreezeBurst_3
   - first:
-      213: 2593642591992032091
-    second: Freez_18
+      213: 903569848333647407
+    second: FreezeBurst_4
   - first:
-      213: -5833933828969116042
-    second: Freez_19
+      213: 207055628540953415
+    second: FreezeBurst_5
+  - first:
+      213: 578825219896267668
+    second: FreezeBurst_6
+  - first:
+      213: 157181746116293970
+    second: FreezeBurst_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,12 +109,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 600
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -129,7 +135,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 256
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -170,441 +176,485 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Freez_0
+      name: FreezeIce_Grow_0
       rect:
         serializedVersion: 2
-        x: 179
-        y: 276
-        width: 666
-        height: 524
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65163f2a586b59300800000000000000
-      internalID: 258313238724436310
+      spriteID: c906ffa9a2d7583de0cfa981e139ef06
+      internalID: 905346647220648299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_1
+      name: FreezeIce_Grow_1
       rect:
         serializedVersion: 2
-        x: 815
-        y: 629
-        width: 17
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 48
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8cf3012e683e4760800000000000000
-      internalID: 7443949279741475979
+      spriteID: b7886a80932c62e73b74fe40580614c1
+      internalID: 826558587889437206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_2
+      name: FreezeIce_Grow_2
       rect:
         serializedVersion: 2
-        x: 157
-        y: 583
-        width: 36
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 88afdfd5e697574b0800000000000000
-      internalID: -5443311059677087096
+      spriteID: e5cdc510ed0e76e538a1b241b53f8e8b
+      internalID: 1034944255087405910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_3
+      name: FreezeIce_Grow_3
       rect:
         serializedVersion: 2
-        x: 823
-        y: 559
-        width: 11
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 144
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c4122bc0aef215fa0800000000000000
-      internalID: -5813812961676746420
+      spriteID: faa91701cfed227dd852d605d96df7bb
+      internalID: 1128874567318558223
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_4
+      name: FreezeIce_Hold_0
       rect:
         serializedVersion: 2
-        x: 831
-        y: 534
-        width: 37
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 89e668638c4ac5a90800000000000000
-      internalID: -7323797714196074856
+      spriteID: 8d490e28e48025c31f03d528e9c2fb07
+      internalID: 636292750090176068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_5
+      name: FreezeIce_Hold_1
       rect:
         serializedVersion: 2
-        x: 159
-        y: 528
-        width: 21
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e76948ea96fe9c870800000000000000
-      internalID: 8703750992048723582
+      spriteID: ddd4cb1e91e6fe2a8ddea9af16552e62
+      internalID: 999039019350127562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_6
+      name: FreezeIce_Hold_2
       rect:
         serializedVersion: 2
-        x: 161
-        y: 517
-        width: 19
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7205419163e98340800000000000000
-      internalID: 4866670880539083389
+      spriteID: e8b740bec3db5b140bcdb57bc1d16da5
+      internalID: 1048058932850702745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_7
+      name: FreezeIce_Hold_3
       rect:
         serializedVersion: 2
-        x: 146
-        y: 510
-        width: 11
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 336
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6afd2f4dd77cc8d30800000000000000
-      internalID: 4435139076310622118
+      spriteID: 21567c4d40fee1721a83d35cb60b5c34
+      internalID: 150140257655845375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_8
+      name: FreezeIce_Hold_4
       rect:
         serializedVersion: 2
-        x: 170
-        y: 511
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e08611ae6dbb40300800000000000000
-      internalID: 217505213745031182
+      spriteID: 6fa55041819c7e9f5ef02515ffb3be80
+      internalID: 502807784477805521
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_9
+      name: FreezeIce_Hold_5
       rect:
         serializedVersion: 2
-        x: 822
-        y: 509
-        width: 17
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 432
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e4e8d54b7cab9620800000000000000
-      internalID: 2782006840284210404
+      spriteID: 34578e2f5492871404c6dc4b12f9fbbf
+      internalID: 235727471679974489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_10
+      name: FreezeIce_Break_0
       rect:
         serializedVersion: 2
-        x: 167
-        y: 479
-        width: 24
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f4e57789fe366c3c0800000000000000
-      internalID: -4339671310218600881
+      spriteID: 1109273a32167206069ebb6cb312389f
+      internalID: 76722219021069064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_11
+      name: FreezeIce_Break_1
       rect:
         serializedVersion: 2
-        x: 815
-        y: 463
-        width: 23
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 528
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 56feff62c0feb1ed0800000000000000
-      internalID: -2442095537445408923
+      spriteID: 79a65f8fc507b9a4d03c49958a621a68
+      internalID: 547862424738365314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_12
+      name: FreezeIce_Break_2
       rect:
         serializedVersion: 2
-        x: 842
-        y: 487
-        width: 7
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5a957d7e704c5550800000000000000
-      internalID: 6150862103096171100
+      spriteID: 738f5f8126595223f3c38367a2ececfa
+      internalID: 520436202770635018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_13
+      name: FreezeIce_Break_3
       rect:
         serializedVersion: 2
-        x: 823
-        y: 442
-        width: 13
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 624
+        y: 328
+        width: 48
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4768049e04bd0e0c0800000000000000
-      internalID: -4548394551806491020
+      spriteID: c62ba446d9391d4b541cf7d88a088fa1
+      internalID: 892480479231710652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_14
+      name: FreezeBurst_0
       rect:
         serializedVersion: 2
-        x: 829
-        y: 455
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 164
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16804b7cc619823e0800000000000000
-      internalID: -2078251331638523807
+      spriteID: 98667008ce186be4413c7b352969dd40
+      internalID: 686349245281831590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_15
+      name: FreezeBurst_1
       rect:
         serializedVersion: 2
-        x: 843
-        y: 451
-        width: 15
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 164
+        y: 164
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c29e0ee0133343e70800000000000000
-      internalID: 9093949833363908908
+      spriteID: a6077ccc21476c5b8f20d5e9e5ca9241
+      internalID: 747729259456658093
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_16
+      name: FreezeBurst_2
       rect:
         serializedVersion: 2
-        x: 175
-        y: 422
-        width: 12
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 328
+        y: 164
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c0251a91319279cd0800000000000000
-      internalID: -2551525501870976500
+      spriteID: 5891607a03e63cd589e2b97edc501d98
+      internalID: 398874264008026037
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_17
+      name: FreezeBurst_3
       rect:
         serializedVersion: 2
-        x: 830
-        y: 402
-        width: 19
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 492
+        y: 164
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1334c5949ecb2470800000000000000
-      internalID: 8371011469961343772
+      spriteID: a2a7f1cbc5ab49c207dccf2c35b31314
+      internalID: 732537650797000836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_18
+      name: FreezeBurst_4
       rect:
         serializedVersion: 2
-        x: 182
-        y: 357
-        width: 17
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b5b220a12387ef320800000000000000
-      internalID: 2593642591992032091
+      spriteID: c8a1ffd5fae3a478347dc6cb98ad2ff8
+      internalID: 903569848333647407
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Freez_19
+      name: FreezeBurst_5
       rect:
         serializedVersion: 2
-        x: 817
-        y: 359
-        width: 17
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 164
+        y: 0
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 67e49219714b90fa0800000000000000
-      internalID: -5833933828969116042
+      spriteID: 2df9bff43edbf5fda57987ffc6f161de
+      internalID: 207055628540953415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FreezeBurst_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808667882f44fac2c664ea362ee315bc
+      internalID: 578825219896267668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FreezeBurst_7
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 0
+        width: 164
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e6bf71e6ff16ae3fcd93832fa721be
+      internalID: 157181746116293970
       vertices: []
       indices: 
       edges: []
@@ -613,7 +663,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 024b0328918c1028de35131d63580898
     internalID: 0
     vertices: []
     indices: 
@@ -623,26 +673,28 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Freez_0: 258313238724436310
-      Freez_1: 7443949279741475979
-      Freez_10: -4339671310218600881
-      Freez_11: -2442095537445408923
-      Freez_12: 6150862103096171100
-      Freez_13: -4548394551806491020
-      Freez_14: -2078251331638523807
-      Freez_15: 9093949833363908908
-      Freez_16: -2551525501870976500
-      Freez_17: 8371011469961343772
-      Freez_18: 2593642591992032091
-      Freez_19: -5833933828969116042
-      Freez_2: -5443311059677087096
-      Freez_3: -5813812961676746420
-      Freez_4: -7323797714196074856
-      Freez_5: 8703750992048723582
-      Freez_6: 4866670880539083389
-      Freez_7: 4435139076310622118
-      Freez_8: 217505213745031182
-      Freez_9: 2782006840284210404
+      FreezeIce_Grow_0: 905346647220648299
+      FreezeIce_Grow_1: 826558587889437206
+      FreezeIce_Grow_2: 1034944255087405910
+      FreezeIce_Grow_3: 1128874567318558223
+      FreezeIce_Hold_0: 636292750090176068
+      FreezeIce_Hold_1: 999039019350127562
+      FreezeIce_Hold_2: 1048058932850702745
+      FreezeIce_Hold_3: 150140257655845375
+      FreezeIce_Hold_4: 502807784477805521
+      FreezeIce_Hold_5: 235727471679974489
+      FreezeIce_Break_0: 76722219021069064
+      FreezeIce_Break_1: 547862424738365314
+      FreezeIce_Break_2: 520436202770635018
+      FreezeIce_Break_3: 892480479231710652
+      FreezeBurst_0: 686349245281831590
+      FreezeBurst_1: 747729259456658093
+      FreezeBurst_2: 398874264008026037
+      FreezeBurst_3: 732537650797000836
+      FreezeBurst_4: 903569848333647407
+      FreezeBurst_5: 207055628540953415
+      FreezeBurst_6: 578825219896267668
+      FreezeBurst_7: 157181746116293970
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

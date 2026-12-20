@@ -17,6 +17,7 @@ MonoBehaviour:
   - rid: 4221333628207759441
   - rid: 4221333628207759442
   - rid: 4221333628207759443
+  - rid: 7430000000000000311
   references:
     version: 2
     RefIds:
@@ -39,3 +40,28 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Offset>k__BackingField: {x: 0, y: -0.2, z: 0}
+    - rid: 7430000000000000311
+      type: {class: FreezeViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Grow>k__BackingField:
+        - {fileID: 905346647220648299, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 826558587889437206, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 1034944255087405910, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 1128874567318558223, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        <Hold>k__BackingField:
+        - {fileID: 636292750090176068, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 999039019350127562, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 1048058932850702745, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 150140257655845375, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 502807784477805521, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 235727471679974489, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        <Break>k__BackingField:
+        - {fileID: 76722219021069064, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 547862424738365314, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 520436202770635018, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 892480479231710652, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        <GrowTime>k__BackingField: 0.28
+        <BreakTime>k__BackingField: 0.36
+        <HoldFps>k__BackingField: 8
+        <Scale>k__BackingField: 1.2

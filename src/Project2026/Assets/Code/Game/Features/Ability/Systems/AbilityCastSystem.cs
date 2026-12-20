@@ -59,6 +59,8 @@ namespace Code.Game.Features.Ability.Systems
             var physicalRadius = cast.abilityRadius.Value * TargetService.CellSize;
             var sqrRadius = physicalRadius * physicalRadius;
 
+            SpawnCastEffect(cast, center, physicalRadius);
+
             // Units are registered by cell footprint while their sprite position is offset from it,
             // so the search box is padded by a couple of cells.
             var searchRange = physicalRadius + (arena.CellSize * 2f);
@@ -71,6 +73,21 @@ namespace Code.Game.Features.Ability.Systems
 
             for (var j = 0; j < candidates; j++)
                 TryApplyToTarget(cast, arena.QueryResults[j], sqrRadius);
+        }
+
+        // The burst over the spell area; its view scales itself to AreaRadius.
+        private static void SpawnCastEffect(GameEntity cast, Vector3 center, float physicalRadius)
+        {
+            if (!cast.hasAbilityCastEffect || cast.abilityCastEffect.Value == null)
+                return;
+
+            var effect = CreateGameEntity.Empty();
+
+            effect.AddSpawnPosition(center);
+            effect.AddAreaRadius(physicalRadius);
+
+            foreach (var property in cast.abilityCastEffect.Value.Properties)
+                property.Apply(effect);
         }
 
         private void TryApplyToTarget(GameEntity cast, int targetId, float sqrRadius)

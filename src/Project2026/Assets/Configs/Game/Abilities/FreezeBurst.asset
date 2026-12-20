@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: FreezeBurst
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7430000000000000301
+  - rid: 7430000000000000302
+  - rid: 7430000000000000303
+  references:
+    version: 2
+    RefIds:
+    - rid: 7430000000000000301
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7430000000000000302
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 6200000000000000004, guid: 31bdcde7ac81cf23022faf35b7dde8ba, type: 3}
+    - rid: 7430000000000000303
+      type: {class: SpriteOnceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: 686349245281831590, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 747729259456658093, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 398874264008026037, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 732537650797000836, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 903569848333647407, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 207055628540953415, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 578825219896267668, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        - {fileID: 157181746116293970, guid: a66eb670891d7fe054e9a90274ba9bc9, type: 3}
+        <Fps>k__BackingField: 12
