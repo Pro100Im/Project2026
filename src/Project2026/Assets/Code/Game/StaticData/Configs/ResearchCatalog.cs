@@ -103,13 +103,16 @@ namespace Code.Game.StaticData.Configs
                 return;
 
             var previous = anchor;
+            // Only the first node of the branch sits farther from the anchor.
+            var linkLength = branch.Distance;
 
             for (var i = 0; i < branch.Entries.Length; i++)
             {
                 switch (branch.Entries[i])
                 {
                     case ResearchNodeDefinition node:
-                        node.Bind(previous, branch.Direction);
+                        node.Bind(previous, branch.Direction, linkLength);
+                        linkLength = 1;
                         result.Add(node);
                         previous = node.Id;
                         break;
@@ -208,6 +211,8 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.IceTower:
                 case ResearchId.IceTower2:
                     return _iceTowerIcon;
+                case ResearchId.MagicFire:
+                    return _fireIcon;
                 case ResearchId.FireTower:
                 case ResearchId.FireTower2:
                 case ResearchId.FireTower2B:

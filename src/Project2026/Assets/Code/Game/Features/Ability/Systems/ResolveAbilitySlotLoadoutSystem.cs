@@ -1,3 +1,4 @@
+using Code.Game.Features.Research;
 using Code.Game.StaticData.Configs;
 using Code.Infrastructure.Persistence;
 using Entitas;
@@ -6,19 +7,29 @@ using UnityEngine;
 
 namespace Code.Game.Features.Ability.Systems
 {
-    // Fills the battle's ability slots from the saved loadout. Writes only when something changed.
+    // Fills the battle's ability slots from the saved loadout; an ability whose research is not owned leaves its slot empty.
+    // Writes only when something changed.
     public class ResolveAbilitySlotLoadoutSystem : IExecuteSystem
     {
         private readonly IUserProgressService _progress;
         private readonly AbilityRoster _roster;
         private readonly IGroup<GameEntity> _slots;
+        private readonly IGroup<GameEntity> _nodes;
         private readonly List<GameEntity> _slotsBuffer = new(4);
+        private readonly List<GameEntity> _nodesBuffer = new(8);
 
         public ResolveAbilitySlotLoadoutSystem(IUserProgressService progress, AbilityRoster roster)
         {
             _progress = progress;
             _roster = roster;
-            _slots = Contexts.sharedInstance.game.GetGroup(GameMatcher.AbilitySlot);
+
+            var game = Contexts.sharedInstance.game;
+            _slots = game.GetGroup(GameMatcher.AbilitySlot);
+            _nodes = game.GetGroup(GameMatcher
+                .AllOf(
+                    GameMatcher.ResearchNode,
+                    GameMatcher.ResearchLevel,
+                    GameMatcher.ResearchAbilityUnlock));
         }
 
         public void Execute()
@@ -27,14 +38,17 @@ namespace Code.Game.Features.Ability.Systems
                 return;
 
             var slots = _slots.GetEntities(_slotsBuffer);
+            var nodes = _nodes.GetEntities(_nodesBuffer);
 
             for (var i = 0; i < slots.Count; i++)
-                Apply(slots[i]);
+                Apply(slots[i], nodes);
         }
 
-        private void Apply(GameEntity slot)
+        private void Apply(GameEntity slot, List<GameEntity> nodes)
         {
-            if (!_progress.TryGetAbilitySlot(slot.abilitySlot.Value, out var kind) || !_roster.TryGet(kind, out var ability))
+            if (!_progress.TryGetAbilitySlot(slot.abilitySlot.Value, out var kind)
+                || !_roster.TryGet(kind, out var ability)
+                || !AbilityUnlockQuery.IsReady(kind, nodes))
             {
                 Clear(slot);
                 return;

@@ -14,6 +14,8 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchCost : IComponent { public int Value; }
     [Game, Town] public class ResearchParent : IComponent { public ResearchId Value; }
     [Town] public class ResearchDirection : IComponent { public ResearchLinkDirection Value; }
+    // Steps of the link to the parent when it is longer than one.
+    [Town] public class ResearchLinkLength : IComponent { public int Value; }
     [Town] public class ResearchKind : IComponent { public ResearchNodeKind Value; }
     [Game, Town] public class ResearchRequiredBuilding : IComponent { public BuildingType Value; }
     [Game, Town] public class ResearchRequiredBuildingLevel : IComponent { public int Value; }
@@ -29,6 +31,7 @@ namespace Code.Game.Features.Research
     }
 
     [Game, Town] public class ResearchUnitSlotUnlock : IComponent { public UnitKind Value; }
+    [Game, Town] public class ResearchAbilityUnlock : IComponent { public AbilityKind Value; }
     [Game, Town] public class ResearchTowerUpgradeUnlock : IComponent { public EntityConfig Value; }
     [Game, Town] public class ResearchTowerStat : IComponent
     {
@@ -119,7 +122,14 @@ public enum ResearchId
     FireTowerDamage,
     FireTowerSpeed,
     FireTowerRange,
-    FireTowerDiscount
+    FireTowerDiscount,
+    MageTower,
+    MagicFire,
+    MagicIce,
+    MagicLightning,
+    MagicDark,
+    MagicLight,
+    IceFreeze1
 }
 
 public enum TowerStat

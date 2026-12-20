@@ -79,6 +79,16 @@ MonoBehaviour:
     - rid: 9100000000000000530
     - rid: 9100000000000000533
     - rid: 9100000000000000542
+  - <Name>k__BackingField: Magic
+    <Direction>k__BackingField: 3
+    <Distance>k__BackingField: 2
+    Entries:
+    - rid: 9100000000000000601
+    - rid: 9100000000000000602
+    - rid: 9100000000000000604
+    - rid: 9100000000000000606
+    - rid: 9100000000000000610
+    - rid: 9100000000000000612
   <Nodes>k__BackingField: []
   _veteranKnight: {fileID: 11400000, guid: a7c3e1b24d5f4a6890b1c2d3e4f50617, type: 2}
   _eliteKnight: {fileID: 11400000, guid: b8d4f2c35e604b7901c2d3e4f5061728, type: 2}
@@ -1241,3 +1251,174 @@ MonoBehaviour:
         - rid: 9100000000000000537
         - rid: 9100000000000000539
         - rid: 9100000000000000541
+    - rid: 9100000000000000601
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 48
+        <Title>k__BackingField: Mage Tower
+        <Description>k__BackingField: Opens magic research. Requires the Mage Tower, the second level of the Church.
+        <Icon>k__BackingField: {fileID: 9080485990912184260, guid: 55509c12f4f024f458e4a5d33e6d628d, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000000602
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Dark Magic
+        <Direction>k__BackingField: 5
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000603
+    - rid: 9100000000000000603
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 52
+        <Title>k__BackingField: Dark Magic
+        <Description>k__BackingField: Opens dark magic research.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: -2
+    - rid: 9100000000000000604
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Lightning Magic
+        <Direction>k__BackingField: 4
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000605
+    - rid: 9100000000000000605
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 51
+        <Title>k__BackingField: Lightning Magic
+        <Description>k__BackingField: Opens lightning magic research.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 4
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: -2
+    - rid: 9100000000000000606
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Ice Magic
+        <Direction>k__BackingField: 3
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000607
+        - rid: 9100000000000000608
+    - rid: 9100000000000000607
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 50
+        <Title>k__BackingField: Ice Magic
+        <Description>k__BackingField: Opens ice magic research.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 85240d2d34f9853211ebb584bebdbc9b, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: -2
+    - rid: 9100000000000000608
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 54
+        <Title>k__BackingField: Freeze I
+        <Description>k__BackingField: Unlocks the Freeze spell. Equip it in a magic slot.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 85240d2d34f9853211ebb584bebdbc9b, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000609
+    - rid: 9100000000000000609
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 0
+    - rid: 9100000000000000610
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Light Magic
+        <Direction>k__BackingField: 2
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000611
+    - rid: 9100000000000000611
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 53
+        <Title>k__BackingField: Light Magic
+        <Description>k__BackingField: Opens light magic research.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: -2
+    - rid: 9100000000000000612
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Fire Magic
+        <Direction>k__BackingField: 1
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000613
+    - rid: 9100000000000000613
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 49
+        <Title>k__BackingField: Fire Magic
+        <Description>k__BackingField: Opens fire magic research.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: -2

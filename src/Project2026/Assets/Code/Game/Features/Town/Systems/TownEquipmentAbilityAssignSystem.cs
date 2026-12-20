@@ -1,3 +1,4 @@
+using Code.Game.Features.Research;
 using Code.Game.StaticData.Configs;
 using Code.Infrastructure.Persistence;
 using Entitas;
@@ -10,12 +11,21 @@ namespace Code.Game.Features.Town.Systems
         private readonly IUserProgressService _progress;
         private readonly AbilityRoster _roster;
         private readonly IGroup<TownEntity> _menus;
+        private readonly IGroup<TownEntity> _nodes;
+        private readonly List<TownEntity> _nodesBuffer = new(8);
 
         public TownEquipmentAbilityAssignSystem(IUserProgressService progress, AbilityRoster roster) : base(Contexts.sharedInstance.input)
         {
             _progress = progress;
             _roster = roster;
-            _menus = Contexts.sharedInstance.town.GetGroup(TownMatcher.TownEquipmentMenu);
+
+            var town = Contexts.sharedInstance.town;
+            _menus = town.GetGroup(TownMatcher.TownEquipmentMenu);
+            _nodes = town.GetGroup(TownMatcher
+                .AllOf(
+                    TownMatcher.ResearchNode,
+                    TownMatcher.ResearchLevel,
+                    TownMatcher.ResearchAbilityUnlock));
         }
 
         protected override ICollector<InputEntity> GetTrigger(IContext<InputEntity> context) =>
@@ -60,6 +70,9 @@ namespace Code.Game.Features.Town.Systems
                 return false;
 
             if (!_roster.TryGet(kind, out _))
+                return false;
+
+            if (!AbilityUnlockQuery.IsReady(kind, _nodes.GetEntities(_nodesBuffer)))
                 return false;
 
             var hadPrevious = _progress.TryGetAbilitySlot(slot, out var previous);

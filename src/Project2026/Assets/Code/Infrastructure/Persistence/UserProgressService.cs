@@ -469,8 +469,8 @@ namespace Code.Infrastructure.Persistence
                 MarkDirty();
             }
 
-            // A reset player starts like a new one: the default spell in the first magic slot.
-            _save.Town.AbilitySlots = DefaultAbilitySlots();
+            // A reset player starts like a new one: no magic until it is researched.
+            _save.Town.AbilitySlots = new List<AbilitySlotProgressData>(AbilityRoster.SlotCount);
             MarkDirty();
 
             Flush();
@@ -532,10 +532,10 @@ namespace Code.Infrastructure.Persistence
 
             var mutated = MigrateCompletedLevels();
 
-            // Before version 6 battles always had Freeze. Keep it equipped after the update.
+            // Before version 6 battles always had Freeze. Keep it in its slot; it shows once its research is owned.
             if (_save.Version < 6 && (_save.Town.AbilitySlots == null || _save.Town.AbilitySlots.Count == 0))
             {
-                _save.Town.AbilitySlots = DefaultAbilitySlots();
+                _save.Town.AbilitySlots = LegacyAbilitySlots();
                 mutated = true;
             }
 
@@ -590,7 +590,7 @@ namespace Code.Infrastructure.Persistence
 
         private UserSaveData CreateNew()
         {
-            var town = new TownProgressData { AbilitySlots = DefaultAbilitySlots() };
+            var town = new TownProgressData { AbilitySlots = new List<AbilitySlotProgressData>(AbilityRoster.SlotCount) };
             town.SetResources(_startResources);
 
             return new UserSaveData
@@ -611,7 +611,7 @@ namespace Code.Infrastructure.Persistence
             _startResources.Knowledge);
 #endif
 
-        private static List<AbilitySlotProgressData> DefaultAbilitySlots() => new(AbilityRoster.SlotCount)
+        private static List<AbilitySlotProgressData> LegacyAbilitySlots() => new(AbilityRoster.SlotCount)
         {
             new AbilitySlotProgressData { Slot = 0, Kind = AbilityKind.Freeze }
         };

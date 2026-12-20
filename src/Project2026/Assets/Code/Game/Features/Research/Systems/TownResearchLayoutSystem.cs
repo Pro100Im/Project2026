@@ -66,6 +66,9 @@ namespace Code.Game.Features.Research.Systems
                         step++;
                     }
 
+                    if (nodes[i].hasResearchLinkLength)
+                        step += nodes[i].researchLinkLength.Value - 1;
+
                     positions[i] = origin + DirectionStep(direction) * (spacing * step * StepLength(direction));
                     placed[i] = true;
                     progress = true;

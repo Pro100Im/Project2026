@@ -179,91 +179,92 @@ public static class GameComponentsLookup {
     public const int FireDamageBonus = 168;
     public const int GoldIncomeBonus = 169;
     public const int KnightBlockBonus = 170;
-    public const int ResearchBlockBonus = 171;
-    public const int ResearchBonus = 172;
-    public const int ResearchCost = 173;
-    public const int ResearchFireBonus = 174;
-    public const int ResearchGoldBonus = 175;
-    public const int ResearchId = 176;
-    public const int ResearchKnightUnlock = 177;
-    public const int ResearchLevel = 178;
-    public const int ResearchMaxLevel = 179;
-    public const int ResearchNode = 180;
-    public const int ResearchParent = 181;
-    public const int ResearchRequiredBuilding = 182;
-    public const int ResearchRequiredBuildingLevel = 183;
-    public const int ResearchResistanceBonus = 184;
-    public const int ResearchStartingLevel = 185;
-    public const int ResearchTowerStat = 186;
-    public const int ResearchTowerUpgradeUnlock = 187;
-    public const int ResearchUnitSlotUnlock = 188;
-    public const int ResearchUnitUpgrade = 189;
-    public const int TowerResearchBonus = 190;
-    public const int UnlockedKnight = 191;
-    public const int FireResistance = 192;
-    public const int FrostResistance = 193;
-    public const int PhysicalResistance = 194;
-    public const int ResistanceBonus = 195;
-    public const int BattleTownGold = 196;
-    public const int BattleTownRewardsApplied = 197;
-    public const int CoinBurst = 198;
-    public const int CoinBurstAge = 199;
-    public const int Reward = 200;
-    public const int TownGoldReward = 201;
-    public const int SpawnPosition = 202;
-    public const int SpawnRequsted = 203;
-    public const int SpawnSlot = 204;
-    public const int WaitingToSpawn = 205;
-    public const int GameSpeed = 206;
-    public const int DefensePatrolCell = 207;
-    public const int DefensePatrolIdleDuration = 208;
-    public const int DefensePatrolWait = 209;
-    public const int RallyToCastle = 210;
-    public const int SurroundSlot = 211;
-    public const int SurroundTargetId = 212;
-    public const int Targetable = 213;
-    public const int TargetCell = 214;
-    public const int TargetCellRequest = 215;
-    public const int TargetId = 216;
-    public const int TargetPoint = 217;
-    public const int TargetSelected = 218;
-    public const int Tower = 219;
-    public const int TowerAnim = 220;
-    public const int TowerBuildPrice = 221;
-    public const int TowerBuildRequest = 222;
-    public const int TowerKind = 223;
-    public const int TowerOption = 224;
-    public const int TowerOptionAvailable = 225;
-    public const int TowerOptionConfig = 226;
-    public const int TowerOptionDefault = 227;
-    public const int TowerPlace = 228;
-    public const int TowerRequiredBuilding = 229;
-    public const int TowerStatsPending = 230;
-    public const int TowerUpgrade = 231;
-    public const int TowerUpgradeIcon = 232;
-    public const int TowerUpgradePrice = 233;
-    public const int TowerUpgradeRequest = 234;
-    public const int DefaultUnitConfig = 235;
-    public const int ResolvedUnitConfig = 236;
-    public const int Unit = 237;
-    public const int UnitAnchorPoint = 238;
-    public const int UnitIcon = 239;
-    public const int UnitKind = 240;
-    public const int UnitRadius = 241;
-    public const int UnitSize = 242;
-    public const int UnitSlot = 243;
-    public const int UnitSlotAvailable = 244;
-    public const int UnitSlotPrice = 245;
-    public const int UnitUpgradesApplied = 246;
-    public const int CurrentWaveEnemies = 247;
-    public const int CurrentWaveNumber = 248;
-    public const int WaveEarlyStartBonus = 249;
-    public const int WaveEnemiesAlive = 250;
-    public const int WaveInProgress = 251;
-    public const int WaveStartRequsted = 252;
-    public const int Projectile = 253;
+    public const int ResearchAbilityUnlock = 171;
+    public const int ResearchBlockBonus = 172;
+    public const int ResearchBonus = 173;
+    public const int ResearchCost = 174;
+    public const int ResearchFireBonus = 175;
+    public const int ResearchGoldBonus = 176;
+    public const int ResearchId = 177;
+    public const int ResearchKnightUnlock = 178;
+    public const int ResearchLevel = 179;
+    public const int ResearchMaxLevel = 180;
+    public const int ResearchNode = 181;
+    public const int ResearchParent = 182;
+    public const int ResearchRequiredBuilding = 183;
+    public const int ResearchRequiredBuildingLevel = 184;
+    public const int ResearchResistanceBonus = 185;
+    public const int ResearchStartingLevel = 186;
+    public const int ResearchTowerStat = 187;
+    public const int ResearchTowerUpgradeUnlock = 188;
+    public const int ResearchUnitSlotUnlock = 189;
+    public const int ResearchUnitUpgrade = 190;
+    public const int TowerResearchBonus = 191;
+    public const int UnlockedKnight = 192;
+    public const int FireResistance = 193;
+    public const int FrostResistance = 194;
+    public const int PhysicalResistance = 195;
+    public const int ResistanceBonus = 196;
+    public const int BattleTownGold = 197;
+    public const int BattleTownRewardsApplied = 198;
+    public const int CoinBurst = 199;
+    public const int CoinBurstAge = 200;
+    public const int Reward = 201;
+    public const int TownGoldReward = 202;
+    public const int SpawnPosition = 203;
+    public const int SpawnRequsted = 204;
+    public const int SpawnSlot = 205;
+    public const int WaitingToSpawn = 206;
+    public const int GameSpeed = 207;
+    public const int DefensePatrolCell = 208;
+    public const int DefensePatrolIdleDuration = 209;
+    public const int DefensePatrolWait = 210;
+    public const int RallyToCastle = 211;
+    public const int SurroundSlot = 212;
+    public const int SurroundTargetId = 213;
+    public const int Targetable = 214;
+    public const int TargetCell = 215;
+    public const int TargetCellRequest = 216;
+    public const int TargetId = 217;
+    public const int TargetPoint = 218;
+    public const int TargetSelected = 219;
+    public const int Tower = 220;
+    public const int TowerAnim = 221;
+    public const int TowerBuildPrice = 222;
+    public const int TowerBuildRequest = 223;
+    public const int TowerKind = 224;
+    public const int TowerOption = 225;
+    public const int TowerOptionAvailable = 226;
+    public const int TowerOptionConfig = 227;
+    public const int TowerOptionDefault = 228;
+    public const int TowerPlace = 229;
+    public const int TowerRequiredBuilding = 230;
+    public const int TowerStatsPending = 231;
+    public const int TowerUpgrade = 232;
+    public const int TowerUpgradeIcon = 233;
+    public const int TowerUpgradePrice = 234;
+    public const int TowerUpgradeRequest = 235;
+    public const int DefaultUnitConfig = 236;
+    public const int ResolvedUnitConfig = 237;
+    public const int Unit = 238;
+    public const int UnitAnchorPoint = 239;
+    public const int UnitIcon = 240;
+    public const int UnitKind = 241;
+    public const int UnitRadius = 242;
+    public const int UnitSize = 243;
+    public const int UnitSlot = 244;
+    public const int UnitSlotAvailable = 245;
+    public const int UnitSlotPrice = 246;
+    public const int UnitUpgradesApplied = 247;
+    public const int CurrentWaveEnemies = 248;
+    public const int CurrentWaveNumber = 249;
+    public const int WaveEarlyStartBonus = 250;
+    public const int WaveEnemiesAlive = 251;
+    public const int WaveInProgress = 252;
+    public const int WaveStartRequsted = 253;
+    public const int Projectile = 254;
 
-    public const int TotalComponents = 254;
+    public const int TotalComponents = 255;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -437,6 +438,7 @@ public static class GameComponentsLookup {
         "FireDamageBonus",
         "GoldIncomeBonus",
         "KnightBlockBonus",
+        "ResearchAbilityUnlock",
         "ResearchBlockBonus",
         "ResearchBonus",
         "ResearchCost",
@@ -694,6 +696,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Research.FireDamageBonus),
         typeof(Code.Game.Features.Research.GoldIncomeBonus),
         typeof(Code.Game.Features.Research.KnightBlockBonus),
+        typeof(Code.Game.Features.Research.ResearchAbilityUnlock),
         typeof(Code.Game.Features.Research.ResearchBlockBonus),
         typeof(Code.Game.Features.Research.ResearchBonus),
         typeof(Code.Game.Features.Research.ResearchCost),

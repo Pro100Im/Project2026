@@ -19,7 +19,9 @@ namespace Code.Game.Features.Town.Systems
         private readonly IGroup<TownEntity> _menus;
         private readonly IGroup<TownEntity> _nodes;
         private readonly IGroup<TownEntity> _buildings;
+        private readonly IGroup<TownEntity> _abilityNodes;
         private readonly List<TownEntity> _nodesBuffer = new(32);
+        private readonly List<TownEntity> _abilityNodesBuffer = new(8);
         private readonly List<TownEntity> _buildingsBuffer = new(16);
         private readonly List<TownEquipmentMenu.EquipmentChoice> _choices = new(8);
 
@@ -41,6 +43,11 @@ namespace Code.Game.Features.Town.Systems
                     TownMatcher.TownBuilding,
                     TownMatcher.TownBuildingType,
                     TownMatcher.TownBuildingLevel));
+            _abilityNodes = town.GetGroup(TownMatcher
+                .AllOf(
+                    TownMatcher.ResearchNode,
+                    TownMatcher.ResearchLevel,
+                    TownMatcher.ResearchAbilityUnlock));
         }
 
         public void Execute()
@@ -58,7 +65,8 @@ namespace Code.Game.Features.Town.Systems
             var buildings = _buildings.GetEntities(_buildingsBuffer);
 
             RenderUnitSlots(menu, nodes, buildings);
-            RenderAbilitySlots(menu);
+            var abilityNodes = _abilityNodes.GetEntities(_abilityNodesBuffer);
+            RenderAbilitySlots(menu, abilityNodes);
 
             if (!menuEntity.hasTownEquipmentSelectedSlot)
             {
@@ -71,7 +79,7 @@ namespace Code.Game.Features.Town.Systems
             if (selected.Section == EquipmentSection.Units)
                 RenderUnitPicker(menu, nodes, buildings);
             else
-                RenderAbilityPicker(menu);
+                RenderAbilityPicker(menu, abilityNodes);
 
             menu.SetSelection(true, selected.Section, selected.Slot);
         }
@@ -92,11 +100,13 @@ namespace Code.Game.Features.Town.Systems
             }
         }
 
-        private void RenderAbilitySlots(TownEquipmentMenu menu)
+        private void RenderAbilitySlots(TownEquipmentMenu menu, List<TownEntity> nodes)
         {
             for (var i = 0; i < AbilityRoster.SlotCount; i++)
             {
-                if (_progress.TryGetAbilitySlot(i, out var kind) && _abilities.TryGet(kind, out var entry))
+                if (_progress.TryGetAbilitySlot(i, out var kind)
+                    && _abilities.TryGet(kind, out var entry)
+                    && AbilityUnlockQuery.IsReady(kind, nodes))
                 {
                     menu.SetAbilitySlot(i, entry.Icon, entry.Title, true);
                     continue;
@@ -123,7 +133,7 @@ namespace Code.Game.Features.Town.Systems
             menu.SetPicker(EquipmentSection.Units, UnitPickerTitle, EmptyTitle, _choices);
         }
 
-        private void RenderAbilityPicker(TownEquipmentMenu menu)
+        private void RenderAbilityPicker(TownEquipmentMenu menu, List<TownEntity> nodes)
         {
             _choices.Clear();
 
@@ -131,7 +141,7 @@ namespace Code.Game.Features.Town.Systems
             {
                 var entry = _abilities.Get(i);
 
-                if (entry == null || entry.Config == null)
+                if (entry == null || entry.Config == null || !AbilityUnlockQuery.IsReady(entry.Kind, nodes))
                     continue;
 
                 _choices.Add(new TownEquipmentMenu.EquipmentChoice((int)entry.Kind, entry.Icon, entry.Title));

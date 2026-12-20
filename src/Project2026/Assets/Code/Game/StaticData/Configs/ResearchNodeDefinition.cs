@@ -28,6 +28,9 @@ namespace Code.Game.StaticData.Configs
 
         [SerializeReference] public ResearchEffect Effect;
 
+        // Bound from the branch on every collect, like the parent and the direction.
+        [NonSerialized] private int _linkLength = 1;
+
         public ResearchNodeDefinition()
         {
             MaxLevel = 1;
@@ -58,10 +61,11 @@ namespace Code.Game.StaticData.Configs
             Kind = kind;
         }
 
-        public void Bind(ResearchId parent, ResearchLinkDirection direction)
+        public void Bind(ResearchId parent, ResearchLinkDirection direction, int linkLength = 1)
         {
             Parent = parent;
             Direction = direction;
+            _linkLength = linkLength;
         }
 
         public int ResolveLevel(IUserProgressService progress)
@@ -86,6 +90,9 @@ namespace Code.Game.StaticData.Configs
             node.AddResearchStartingLevel(StartingLevel);
             node.AddResearchCost(Cost);
             node.AddResearchDirection(Direction);
+
+            if (_linkLength > 1)
+                node.AddResearchLinkLength(_linkLength);
             node.AddResearchKind(Kind);
             node.AddResearchTitle(Title);
             node.AddResearchDescription(Description ?? string.Empty);

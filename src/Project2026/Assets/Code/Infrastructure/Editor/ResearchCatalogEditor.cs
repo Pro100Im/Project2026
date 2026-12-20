@@ -103,6 +103,11 @@ namespace Code.Infrastructure.Editor
             EditorGUILayout.PropertyField(name, new GUIContent("Name"));
             EditorGUILayout.PropertyField(direction, new GUIContent("Direction"));
 
+            var distance = branch.FindPropertyRelative("<Distance>k__BackingField");
+
+            if (distance != null)
+                EditorGUILayout.PropertyField(distance, new GUIContent("Distance"));
+
             var entries = branch.FindPropertyRelative("Entries");
 
             if (entries != null)

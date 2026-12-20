@@ -48,6 +48,24 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.Defense4, "Defense IV", "Defenders gain 4 resistance.", 80, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
                 Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense)),
 
+            // The mage tower is the church's second level. It sits two steps out so its five elements can fan around it;
+            // the skills of an element go on along the element's own branch.
+            new ResearchBranchDefinition("Magic", ResearchLinkDirection.NorthWest, new ResearchBranchEntry[]
+            {
+                Node(ResearchId.MageTower, "Mage Tower", "Opens magic research. Requires the Mage Tower, the second level of the Church.", 20, null, true, BuildingType.Church, 2, kind: ResearchNodeKind.Special),
+                Branch("Dark Magic", ResearchLinkDirection.SouthWest,
+                    Node(ResearchId.MagicDark, "Dark Magic", "Opens dark magic research.", 15, kind: ResearchNodeKind.Special)),
+                Branch("Lightning Magic", ResearchLinkDirection.West,
+                    Node(ResearchId.MagicLightning, "Lightning Magic", "Opens lightning magic research.", 15, kind: ResearchNodeKind.Special)),
+                Branch("Ice Magic", ResearchLinkDirection.NorthWest,
+                    Node(ResearchId.MagicIce, "Ice Magic", "Opens ice magic research.", 15, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.IceFreeze1, "Freeze I", "Unlocks the Freeze spell. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Freeze }, kind: ResearchNodeKind.Attack)),
+                Branch("Light Magic", ResearchLinkDirection.North,
+                    Node(ResearchId.MagicLight, "Light Magic", "Opens light magic research.", 15, kind: ResearchNodeKind.Special)),
+                Branch("Fire Magic", ResearchLinkDirection.NorthEast,
+                    Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special))
+            }, 2),
+
             // One branch per tower: its root needs the town building, then come its upgrades and,
             // down the middle, the bonuses for that tower kind only.
             // The upgrade configs of the tower nodes are assigned in the catalog asset.
