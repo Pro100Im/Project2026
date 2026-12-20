@@ -1,4 +1,5 @@
-﻿using Code.Game.Features.Attack;
+﻿using Code.Game.Common.Entity;
+using Code.Game.Features.Attack;
 using Code.Game.Features.Level;
 using Entitas;
 using System.Collections.Generic;
@@ -149,6 +150,85 @@ namespace Code.Game.Features.Target.Services
             target.hasBounds
                 ? GetClosestPoint(target, fromPoint)
                 : GetClosestPoint(target, arena, fromPoint);
+
+        public static bool IsValidCombatTarget(GameEntity target, Team myTeam) =>
+            target != null
+            && target.hasTeam
+            && target.team.Value != myTeam
+            && target.isTargetable
+            && !target.isDead
+            && target.hasCurrentCell;
+
+        /// <summary>Point attacks are measured from: the attacker's position plus its anchor.</summary>
+        public static Vector2 GetAttackOrigin(GameEntity attacker)
+        {
+            var origin = attacker.woldPos.Value;
+
+            if (attacker.hasUnitAnchorPoint)
+                origin += attacker.unitAnchorPoint.Value;
+
+            return origin;
+        }
+
+        /// <summary>Points the attacker's aim (AttackerPoint, TargetPoint) at the target.</summary>
+        public static void UpdateAim(GameEntity attacker, GameEntity target, LevelArena arena)
+        {
+            var attackOriginPos = attacker.woldPos.Value;
+
+            if (attacker.hasUnitAnchorPoint)
+                attackOriginPos += attacker.unitAnchorPoint.Value;
+
+            attacker.ReplaceAttackerPoint(attackOriginPos);
+            attacker.ReplaceTargetPoint(GetImpactPoint(target, arena, attackOriginPos));
+        }
+
+        /// <summary>
+        /// Closest enemy whose impact point lies inside the attacker's fire range: the same check a ranged shot
+        /// makes before it leaves. Returns -1 when there is none.
+        /// </summary>
+        public static int FindClosestShootableTarget(GameEntity attacker, LevelArena arena)
+        {
+            var origin = GetAttackOrigin(attacker);
+            var myTeam = attacker.team.Value;
+            var firePhysical = GetPhysicalRange(attacker.range.Value);
+            var fireSqr = firePhysical * firePhysical;
+            var scanHalf = (Mathf.CeilToInt(GetEffectiveRange(attacker.range.Value)) + 1.5f) * arena.CellSize;
+
+            var candidates = arena.Query(
+                origin.x - scanHalf,
+                origin.y - scanHalf,
+                origin.x + scanHalf,
+                origin.y + scanHalf);
+
+            var bestTargetId = -1;
+            var bestSqr = float.MaxValue;
+
+            for (var i = 0; i < candidates; i++)
+            {
+                var targetId = arena.QueryResults[i];
+
+                if (targetId == attacker.id.Value)
+                    continue;
+
+                var target = GetGameEntityById.Get(targetId);
+
+                if (!IsValidCombatTarget(target, myTeam))
+                    continue;
+
+                var impact = GetImpactPoint(target, arena, origin);
+                var dx = impact.x - origin.x;
+                var dy = impact.y - origin.y;
+                var sqr = (dx * dx) + (dy * dy);
+
+                if (sqr > fireSqr || sqr >= bestSqr)
+                    continue;
+
+                bestSqr = sqr;
+                bestTargetId = targetId;
+            }
+
+            return bestTargetId;
+        }
 
         private static bool TryGetFootprintClosestPoint(
             GameEntity target,

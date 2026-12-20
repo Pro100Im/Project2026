@@ -179,25 +179,10 @@ namespace Code.Game.Features.Target.Systems
             }
         }
 
-        private static Vector2 GetAttackOrigin(GameEntity attacker)
-        {
-            var origin = attacker.woldPos.Value;
+        private static Vector2 GetAttackOrigin(GameEntity attacker) => TargetService.GetAttackOrigin(attacker);
 
-            if (attacker.hasUnitAnchorPoint)
-                origin += attacker.unitAnchorPoint.Value;
-
-            return origin;
-        }
-
-        private static bool IsValidCombatTarget(GameEntity target, Team myTeam)
-        {
-            return target != null
-                && target.hasTeam
-                && target.team.Value != myTeam
-                && target.isTargetable
-                && !target.isDead
-                && target.hasCurrentCell;
-        }
+        private static bool IsValidCombatTarget(GameEntity target, Team myTeam) =>
+            TargetService.IsValidCombatTarget(target, myTeam);
 
         private static float GetSqrDistToTarget(Vector2 attackOriginPos, GameEntity target, LevelArena arena)
         {

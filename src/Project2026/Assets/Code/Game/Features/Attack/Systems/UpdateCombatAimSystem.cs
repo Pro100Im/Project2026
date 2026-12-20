@@ -50,15 +50,7 @@ namespace Code.Game.Features.Attack.Systems
                 if (target == null || target.isDead || !target.hasCurrentCell)
                     continue;
 
-                var attackOriginPos = aimer.woldPos.Value;
-
-                if (aimer.hasUnitAnchorPoint)
-                    attackOriginPos += aimer.unitAnchorPoint.Value;
-
-                var targetPoint = TargetService.GetImpactPoint(target, arena, attackOriginPos);
-
-                aimer.ReplaceAttackerPoint(attackOriginPos);
-                aimer.ReplaceTargetPoint(targetPoint);
+                TargetService.UpdateAim(aimer, target, arena);
             }
         }
     }
