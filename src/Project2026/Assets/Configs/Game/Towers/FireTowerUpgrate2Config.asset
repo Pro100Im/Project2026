@@ -100,7 +100,9 @@ MonoBehaviour:
     - rid: 2286603194387136878
       type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
-        <Mode>k__BackingField: 2
-        <Prices>k__BackingField: 
-        <UpgradeIcons>k__BackingField: []
-        <Upgrades>k__BackingField: []
+        <Mode>k__BackingField: 1
+        <Prices>k__BackingField: 0f000000
+        <UpgradeIcons>k__BackingField:
+        - {fileID: 21300000, guid: 37c3698bae4d430468c96b085555df48, type: 3}
+        <Upgrades>k__BackingField:
+        - {fileID: 11400000, guid: 626cbe556802baa4ea8e179d41bf649f, type: 2}

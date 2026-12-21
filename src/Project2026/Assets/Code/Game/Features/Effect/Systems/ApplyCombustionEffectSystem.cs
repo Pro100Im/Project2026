@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Features.Tower;
 using Code.Game.StaticData.Configs;
 using Code.Game.StaticData.Property;
 using Entitas;
@@ -9,14 +10,17 @@ namespace Code.Game.Features.Effect.Systems
     /// <summary>
     /// A burning unit carries one combustion effect: another hit prolongs it instead of putting a second effect
     /// and a second view on the unit. Its damage ticks keep their rhythm.
+    /// The burn duration research of the tower that fired the projectile lengthens the burn.
     /// </summary>
     public class ApplyCombustionEffectSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _effectRequests;
         private readonly IGroup<GameEntity> _combustions;
+        private readonly IGroup<GameEntity> _options;
 
         private readonly List<GameEntity> _effectRequestsBuffer = new(124);
         private readonly List<GameEntity> _combustionsBuffer = new(124);
+        private readonly List<GameEntity> _optionsBuffer = new(4);
 
         public ApplyCombustionEffectSystem()
         {
@@ -33,11 +37,18 @@ namespace Code.Game.Features.Effect.Systems
                     GameMatcher.Duration,
                     GameMatcher.CombustionDuration,
                     GameMatcher.Effect));
+
+            _options = TowerPrice.Options(Contexts.sharedInstance.game);
         }
 
         public void Execute()
         {
             var effectRequests = _effectRequests.GetEntities(_effectRequestsBuffer);
+
+            if (effectRequests.Count == 0)
+                return;
+
+            var options = _options.GetEntities(_optionsBuffer);
 
             for (var i = 0; i < effectRequests.Count; i++)
             {
@@ -49,11 +60,12 @@ namespace Code.Game.Features.Effect.Systems
                     continue;
 
                 var config = effectEntity.combustionEffect.Value;
+                var durationScale = DurationScale(effectEntity, options);
                 var active = targetEntity.isCombustionDebuff ? ActiveCombustion(targetEntity.id.Value) : null;
 
                 if (active != null)
                 {
-                    Prolong(active, config);
+                    Prolong(active, config, durationScale);
                 }
                 else
                 {
@@ -68,7 +80,7 @@ namespace Code.Game.Features.Effect.Systems
                     foreach (var property in config.Properties)
                         property.Apply(entity);
 
-                    entity.AddDuration(entity.combustionDuration.Value);
+                    entity.AddDuration(entity.combustionDuration.Value * durationScale);
                     entity.AddCooldown(entity.combustionCoolDown.Value);
 
                     targetEntity.isCombustionDebuff = true;
@@ -94,15 +106,28 @@ namespace Code.Game.Features.Effect.Systems
             return null;
         }
 
-        private static void Prolong(GameEntity active, EntityConfig config)
+        private static void Prolong(GameEntity active, EntityConfig config, float durationScale)
         {
             // The duration of the new combustion is read from its config, no entity is created for it.
             foreach (var property in config.Properties)
             {
-                if (property is CombustionDurationProperty combustionDuration
-                    && combustionDuration.Duration > active.duration.Value)
-                    active.ReplaceDuration(combustionDuration.Duration);
+                if (property is not CombustionDurationProperty combustionDuration)
+                    continue;
+
+                var duration = combustionDuration.Duration * durationScale;
+
+                if (duration > active.duration.Value)
+                    active.ReplaceDuration(duration);
             }
+        }
+
+        // The projectile's owner is the tower that fired it.
+        private static float DurationScale(GameEntity projectile, List<GameEntity> options)
+        {
+            var tower = projectile.hasOwnerId ? GetGameEntityById.Get(projectile.ownerId.Value) : null;
+            var bonus = tower != null && tower.isTower ? TowerPrice.Bonus(tower, options) : null;
+
+            return bonus == null ? 1f : 1f + bonus.BurnDuration;
         }
     }
 }

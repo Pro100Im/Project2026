@@ -2,6 +2,7 @@ using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
+using Code.Game.Features.Tower;
 using Entitas;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,8 +13,10 @@ namespace Code.Game.Features.Attack.Systems
     {
         private readonly IGroup<GameEntity> _maps;
         private readonly IGroup<GameEntity> _attacks;
+        private readonly IGroup<GameEntity> _options;
 
         private readonly List<GameEntity> _attacksBuffer = new(Code.Game.Features.Level.LevelBuffers.DefaultCapacity);
+        private readonly List<GameEntity> _optionsBuffer = new(4);
 
         public RangeAreaAttackHitSystem()
         {
@@ -28,6 +31,8 @@ namespace Code.Game.Features.Attack.Systems
                     GameMatcher.Team,
                     GameMatcher.TrajectoryPathProgress,
                     GameMatcher.AreaAttack));
+
+            _options = TowerPrice.Options(gameContext);
         }
 
         public void Execute()
@@ -39,6 +44,7 @@ namespace Code.Game.Features.Attack.Systems
 
             var arena = mapEntity.arena.Value;
             var attacks = _attacks.GetEntities(_attacksBuffer);
+            var options = _options.GetEntities(_optionsBuffer);
 
             for (int i = 0; i < attacks.Count; i++)
             {
@@ -47,17 +53,26 @@ namespace Code.Game.Features.Attack.Systems
                 if (attack.trajectoryPathProgress.Value < 1)
                     continue;
 
-                ApplySplashDamage(attack, arena);
+                ApplySplashDamage(attack, arena, RadiusScale(attack, options));
                 AudioRequests.Play(SoundId.Explosion);
 
                 attack.isDestructed = true;
             }
         }
 
-        private void ApplySplashDamage(GameEntity attack, LevelArena arena)
+        // The area radius research of the tower that fired the projectile widens the explosion.
+        private static float RadiusScale(GameEntity attack, List<GameEntity> options)
+        {
+            var tower = GetGameEntityById.Get(attack.ownerId.Value);
+            var bonus = tower != null && tower.isTower ? TowerPrice.Bonus(tower, options) : null;
+
+            return bonus == null ? 1f : 1f + bonus.AreaRadius;
+        }
+
+        private void ApplySplashDamage(GameEntity attack, LevelArena arena, float radiusScale)
         {
             // AreaAttack is configured in cells (same as AbilityRadius); everything below works in world units.
-            var worldRadius = attack.areaAttack.Value * arena.CellSize;
+            var worldRadius = attack.areaAttack.Value * radiusScale * arena.CellSize;
             var sqrSplash = worldRadius * worldRadius;
             Vector2 impactPos = attack.targetPoint.Value;
 

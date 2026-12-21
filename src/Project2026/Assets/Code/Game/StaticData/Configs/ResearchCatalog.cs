@@ -215,8 +215,16 @@ namespace Code.Game.StaticData.Configs
                     return _fireIcon;
                 case ResearchId.FireTower:
                 case ResearchId.FireTower2:
-                case ResearchId.FireTower2B:
+                case ResearchId.FireTower3:
+                case ResearchId.FireArea1:
+                case ResearchId.FireArea2:
+                case ResearchId.FireArea3:
                     return _fireTowerIcon;
+                case ResearchId.FireBurnDamage1:
+                case ResearchId.FireBurnDamage2:
+                case ResearchId.FireBurnDuration1:
+                case ResearchId.FireBurnDuration2:
+                    return _fireIcon;
                 case ResearchId.ArcherTower:
                 case ResearchId.ArcherTower2:
                 case ResearchId.ArcherSpeed:

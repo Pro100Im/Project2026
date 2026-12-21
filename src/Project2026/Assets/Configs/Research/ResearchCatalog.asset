@@ -76,9 +76,11 @@ MonoBehaviour:
     <Direction>k__BackingField: 7
     Entries:
     - rid: 9100000000000000527
-    - rid: 9100000000000000530
-    - rid: 9100000000000000533
     - rid: 9100000000000000542
+    - rid: 9100000000000000529
+    - rid: 9100000000000000551
+    - rid: 9100000000000000532
+    - rid: 9100000000000000558
   - <Name>k__BackingField: Magic
     <Direction>k__BackingField: 3
     <Distance>k__BackingField: 2
@@ -1096,26 +1098,19 @@ MonoBehaviour:
       data:
         <Id>k__BackingField: 34
         <Title>k__BackingField: Combustion Tower
-        <Description>k__BackingField: Fire towers can be upgraded to set enemies on fire.
+        <Description>k__BackingField: Fire towers can be upgraded to level 2 and set enemies on fire. Requires the Combustion Tower, the second level of the Fire Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 9f67b10ae592efe48b853292d18ac27d, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 40
         <Kind>k__BackingField: 3
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 11
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000000528
-    - rid: 9100000000000000530
-      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Name>k__BackingField: Combustion Tower
-        <Direction>k__BackingField: 6
-        Entries:
-        - rid: 9100000000000000529
     - rid: 9100000000000000531
       type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1124,27 +1119,20 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 35
-        <Title>k__BackingField: Fire Tower II
-        <Description>k__BackingField: Fire towers get a second upgrade.
+        <Title>k__BackingField: Inferno Tower
+        <Description>k__BackingField: 'Fire towers can be upgraded to level 3: their fireballs explode and set every enemy around on fire. Requires the Inferno Tower, the third level of the Fire Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 37c3698bae4d430468c96b085555df48, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 60
         <Kind>k__BackingField: 3
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 11
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000000531
-    - rid: 9100000000000000533
-      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Name>k__BackingField: Fire Tower II
-        <Direction>k__BackingField: 0
-        Entries:
-        - rid: 9100000000000000532
     - rid: 9100000000000000534
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1163,7 +1151,7 @@ MonoBehaviour:
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 7
+        <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
         <RequiredBuildingLevel>k__BackingField: 0
         <HasBuildingRequirement>k__BackingField: 0
@@ -1187,7 +1175,7 @@ MonoBehaviour:
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 7
+        <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
         <RequiredBuildingLevel>k__BackingField: 0
         <HasBuildingRequirement>k__BackingField: 0
@@ -1211,7 +1199,7 @@ MonoBehaviour:
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 7
+        <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
         <RequiredBuildingLevel>k__BackingField: 0
         <HasBuildingRequirement>k__BackingField: 0
@@ -1235,7 +1223,7 @@ MonoBehaviour:
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
         <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 7
+        <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
         <RequiredBuildingLevel>k__BackingField: 0
         <HasBuildingRequirement>k__BackingField: 0
@@ -1245,12 +1233,201 @@ MonoBehaviour:
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Fire Tower Bonuses
-        <Direction>k__BackingField: 7
+        <Direction>k__BackingField: 0
         Entries:
         - rid: 9100000000000000535
         - rid: 9100000000000000537
         - rid: 9100000000000000539
         - rid: 9100000000000000541
+    - rid: 9100000000000000543
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 4
+        Value: 0.25
+    - rid: 9100000000000000544
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 55
+        <Title>k__BackingField: Burn Damage I
+        <Description>k__BackingField: Burns set by fire towers deal 25% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000543
+    - rid: 9100000000000000545
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 4
+        Value: 0.25
+    - rid: 9100000000000000546
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 56
+        <Title>k__BackingField: Burn Damage II
+        <Description>k__BackingField: Burns set by fire towers deal 25% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 45
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000545
+    - rid: 9100000000000000547
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 5
+        Value: 0.25
+    - rid: 9100000000000000548
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 57
+        <Title>k__BackingField: Burn Duration I
+        <Description>k__BackingField: Burns set by fire towers last 25% longer.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 55
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000547
+    - rid: 9100000000000000549
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 5
+        Value: 0.25
+    - rid: 9100000000000000550
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 58
+        <Title>k__BackingField: Burn Duration II
+        <Description>k__BackingField: Burns set by fire towers last 25% longer.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 70
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000549
+    - rid: 9100000000000000551
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Burn
+        <Direction>k__BackingField: 0
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000544
+        - rid: 9100000000000000546
+        - rid: 9100000000000000548
+        - rid: 9100000000000000550
+    - rid: 9100000000000000552
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000553
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 59
+        <Title>k__BackingField: Area Radius I
+        <Description>k__BackingField: Fire tower explosions are 15% wider.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 50
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000552
+    - rid: 9100000000000000554
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000555
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 60
+        <Title>k__BackingField: Area Radius II
+        <Description>k__BackingField: Fire tower explosions are 15% wider.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 70
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000554
+    - rid: 9100000000000000556
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000557
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 61
+        <Title>k__BackingField: Area Radius III
+        <Description>k__BackingField: Fire tower explosions are 15% wider.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 90
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000556
+    - rid: 9100000000000000558
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Area
+        <Direction>k__BackingField: 0
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000000553
+        - rid: 9100000000000000555
+        - rid: 9100000000000000557
     - rid: 9100000000000000601
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

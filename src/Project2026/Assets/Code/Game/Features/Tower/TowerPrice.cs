@@ -28,6 +28,13 @@ namespace Code.Game.Features.Tower
         public static GameEntity FindOption(GameEntity tower, List<GameEntity> options) =>
             tower != null && tower.hasTowerKind ? FindOption(tower.towerKind.Value, options) : null;
 
+        // The research bonus of the tower's kind, or null when the tower has none.
+        public static Code.Game.Features.Research.TowerResearchBonus Bonus(GameEntity tower, List<GameEntity> options)
+        {
+            var option = FindOption(tower, options);
+            return option != null && option.hasTowerResearchBonus ? option.towerResearchBonus : null;
+        }
+
         public static IGroup<GameEntity> Options(GameContext game) =>
             game.GetGroup(GameMatcher
                 .AllOf(

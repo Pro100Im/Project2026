@@ -18,6 +18,7 @@ MonoBehaviour:
   - rid: 2286602853080629326
   - rid: 2286602893353287759
   - rid: 2286603206300008448
+  - rid: 7430000000000000401
   - rid: 7430000000000000118
   - rid: 7430000000000000201
   references:
@@ -103,3 +104,8 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Area>k__BackingField: 2
+    - rid: 7430000000000000401
+      type: {class: CombustionEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 627b622d3659ba348bb523693cfef421, type: 2}

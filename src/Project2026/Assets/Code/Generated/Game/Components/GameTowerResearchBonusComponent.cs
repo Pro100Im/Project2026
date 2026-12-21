@@ -11,23 +11,29 @@ public partial class GameEntity {
     public Code.Game.Features.Research.TowerResearchBonus towerResearchBonus { get { return (Code.Game.Features.Research.TowerResearchBonus)GetComponent(GameComponentsLookup.TowerResearchBonus); } }
     public bool hasTowerResearchBonus { get { return HasComponent(GameComponentsLookup.TowerResearchBonus); } }
 
-    public void AddTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount) {
+    public void AddTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius) {
         var index = GameComponentsLookup.TowerResearchBonus;
         var component = (Code.Game.Features.Research.TowerResearchBonus)CreateComponent(index, typeof(Code.Game.Features.Research.TowerResearchBonus));
         component.Damage = newDamage;
         component.AttackSpeed = newAttackSpeed;
         component.Range = newRange;
         component.Discount = newDiscount;
+        component.BurnDamage = newBurnDamage;
+        component.BurnDuration = newBurnDuration;
+        component.AreaRadius = newAreaRadius;
         AddComponent(index, component);
     }
 
-    public void ReplaceTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount) {
+    public void ReplaceTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius) {
         var index = GameComponentsLookup.TowerResearchBonus;
         var component = (Code.Game.Features.Research.TowerResearchBonus)CreateComponent(index, typeof(Code.Game.Features.Research.TowerResearchBonus));
         component.Damage = newDamage;
         component.AttackSpeed = newAttackSpeed;
         component.Range = newRange;
         component.Discount = newDiscount;
+        component.BurnDamage = newBurnDamage;
+        component.BurnDuration = newBurnDuration;
+        component.AreaRadius = newAreaRadius;
         ReplaceComponent(index, component);
     }
 

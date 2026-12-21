@@ -47,6 +47,9 @@ namespace Code.Game.Features.Research
         public float AttackSpeed;
         public float Range;
         public float Discount;
+        public float BurnDamage;
+        public float BurnDuration;
+        public float AreaRadius;
     }
     [Game, Town] public class ResearchUnitUpgrade : IComponent
     {
@@ -110,7 +113,7 @@ public enum ResearchId
     ArcherTower2,
     IceTower2,
     FireTower2,
-    FireTower2B,
+    FireTower3,
     ArcherDamage,
     ArcherSpeed,
     ArcherRange,
@@ -129,7 +132,14 @@ public enum ResearchId
     MagicLightning,
     MagicDark,
     MagicLight,
-    IceFreeze1
+    IceFreeze1,
+    FireBurnDamage1,
+    FireBurnDamage2,
+    FireBurnDuration1,
+    FireBurnDuration2,
+    FireArea1,
+    FireArea2,
+    FireArea3
 }
 
 public enum TowerStat
@@ -137,7 +147,10 @@ public enum TowerStat
     Damage,      // fraction added to the damage a tower deals
     AttackSpeed, // fraction added to the attack rate
     Range,       // fraction added to the attack range
-    Discount     // fraction taken off build and upgrade prices
+    Discount,    // fraction taken off build and upgrade prices
+    BurnDamage,  // fraction added to the damage of the burns a tower sets
+    BurnDuration,// fraction added to the time those burns last
+    AreaRadius   // fraction added to the radius of a tower's area attack
 }
 
 /// <summary>What a research is about; the tree draws each kind in its own frame.</summary>

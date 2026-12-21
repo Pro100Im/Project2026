@@ -6,7 +6,8 @@ using UnityEngine;
 
 namespace Code.Game.Features.Damage.Systems
 {
-    // Scales the damage a tower deals by the research damage bonus of its kind; runs after the damage is summed up.
+    // Scales the damage a tower deals by the research damage bonus of its kind, and the ticks of the burns it set
+    // by the burn damage bonus; runs after the damage is summed up.
     public class TowerDamageBonusSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _damages;
@@ -43,15 +44,23 @@ namespace Code.Game.Features.Damage.Systems
 
                 var attacker = GetGameEntityById.Get(damage.ownerId.Value);
 
-                if (attacker == null || !attacker.isTower)
+                if (attacker == null)
                     continue;
 
-                var option = TowerPrice.FindOption(attacker, options);
+                // A burn deals its ticks itself; the tower that set it is the burn's owner.
+                var burn = attacker.hasCombustionCoolDown && attacker.hasOwnerId;
+                var tower = burn ? GetGameEntityById.Get(attacker.ownerId.Value) : attacker;
 
-                if (option == null || !option.hasTowerResearchBonus || option.towerResearchBonus.Damage <= 0f)
+                if (tower == null || !tower.isTower)
                     continue;
 
-                damage.ReplaceTotalDamage(Mathf.RoundToInt(total * (1f + option.towerResearchBonus.Damage)));
+                var bonus = TowerPrice.Bonus(tower, options);
+                var value = bonus == null ? 0f : burn ? bonus.BurnDamage : bonus.Damage;
+
+                if (value <= 0f)
+                    continue;
+
+                damage.ReplaceTotalDamage(Mathf.RoundToInt(total * (1f + value)));
             }
         }
     }

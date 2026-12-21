@@ -81,13 +81,24 @@ namespace Code.Game.StaticData.Configs
                 Branch("Ice Tower II", ResearchLinkDirection.NorthEast,
                     Node(ResearchId.IceTower2, "Ice Tower II", "Ice towers can be upgraded in battle.", 40, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special))),
 
-            TowerBranch("Fire Tower", ResearchLinkDirection.SouthEast, TowerKind.Fire,
+            // The fire tower grows in a line, each level needs the same level of the town building;
+            // every level has its own bonus chain to the side.
+            new ResearchBranchDefinition("Fire Tower", ResearchLinkDirection.SouthEast, new ResearchBranchEntry[]
+            {
                 Node(ResearchId.FireTower, "Fire Tower", "Opens fire tower research. Requires Fire Tower.", 10, null, true, BuildingType.FireTower, 1, kind: ResearchNodeKind.Special),
-                ResearchId.FireTowerDamage,
-                Branch("Combustion Tower", ResearchLinkDirection.South,
-                    Node(ResearchId.FireTower2, "Combustion Tower", "Fire towers can be upgraded to set enemies on fire.", 40, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special)),
-                Branch("Fire Tower II", ResearchLinkDirection.East,
-                    Node(ResearchId.FireTower2B, "Fire Tower II", "Fire towers get a second upgrade.", 60, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special)))
+                Bonuses("Fire Tower", ResearchLinkDirection.East, TowerKind.Fire, ResearchId.FireTowerDamage),
+                Node(ResearchId.FireTower2, "Combustion Tower", "Fire towers can be upgraded to level 2 and set enemies on fire. Requires the Combustion Tower, the second level of the Fire Tower.", 40, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.FireTower, 2, kind: ResearchNodeKind.Special),
+                Branch("Burn", ResearchLinkDirection.East,
+                    Node(ResearchId.FireBurnDamage1, "Burn Damage I", "Burns set by fire towers deal 25% more damage.", 30, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.FireBurnDamage2, "Burn Damage II", "Burns set by fire towers deal 25% more damage.", 45, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.FireBurnDuration1, "Burn Duration I", "Burns set by fire towers last 25% longer.", 55, Stat(TowerKind.Fire, TowerStat.BurnDuration, 0.25f), kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.FireBurnDuration2, "Burn Duration II", "Burns set by fire towers last 25% longer.", 70, Stat(TowerKind.Fire, TowerStat.BurnDuration, 0.25f), kind: ResearchNodeKind.Attack)),
+                Node(ResearchId.FireTower3, "Inferno Tower", "Fire towers can be upgraded to level 3: their fireballs explode and set every enemy around on fire. Requires the Inferno Tower, the third level of the Fire Tower.", 60, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.FireTower, 3, kind: ResearchNodeKind.Special),
+                Branch("Area", ResearchLinkDirection.East,
+                    Node(ResearchId.FireArea1, "Area Radius I", "Fire tower explosions are 15% wider.", 50, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.FireArea2, "Area Radius II", "Fire tower explosions are 15% wider.", 70, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.FireArea3, "Area Radius III", "Fire tower explosions are 15% wider.", 90, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack))
+            })
         };
 
         // root, then the upgrade branches, then the bonus chain of the kind (Damage, Speed, Range, Discount ids in a row) along the branch direction.
@@ -99,20 +110,27 @@ namespace Code.Game.StaticData.Configs
             ResearchId firstBonus,
             params ResearchBranchDefinition[] upgrades)
         {
-            var title = name.Replace(" Tower", string.Empty);
             var entries = new ResearchBranchEntry[upgrades.Length + 2];
             entries[0] = root;
 
             for (var i = 0; i < upgrades.Length; i++)
                 entries[i + 1] = upgrades[i];
 
-            entries[^1] = Branch(name + " Bonuses", direction,
+            entries[^1] = Bonuses(name, direction, kind, firstBonus);
+
+            return new ResearchBranchDefinition(name, direction, entries);
+        }
+
+        // The bonus chain of a tower kind: Damage, Speed, Range, Discount ids in a row.
+        private static ResearchBranchDefinition Bonuses(string name, ResearchLinkDirection direction, TowerKind kind, ResearchId firstBonus)
+        {
+            var title = name.Replace(" Tower", string.Empty);
+
+            return Branch(name + " Bonuses", direction,
                 Node(firstBonus, title + " Damage", "These towers deal 10% more damage.", 15, Stat(kind, TowerStat.Damage, 0.1f), kind: ResearchNodeKind.Attack),
                 Node(firstBonus + 1, title + " Speed", "These towers attack 10% faster.", 20, Stat(kind, TowerStat.AttackSpeed, 0.1f), kind: ResearchNodeKind.Attack),
                 Node(firstBonus + 2, title + " Range", "These towers reach 10% farther.", 25, Stat(kind, TowerStat.Range, 0.1f)),
                 Node(firstBonus + 3, title + " Cost", "These towers and their upgrades cost 10% less gold.", 30, Stat(kind, TowerStat.Discount, 0.1f)));
-
-            return new ResearchBranchDefinition(name, direction, entries);
         }
 
         private static TowerStatResearchEffect Stat(TowerKind kind, TowerStat stat, float value) => new() { Kind = kind, Stat = stat, Value = value };
