@@ -305,10 +305,8 @@ namespace Code.Game.Features.Level
             if (_block.IsCreated)
                 _block.Dispose();
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (Overflows > 0)
+            if (Overflows > 0 && Debug.isDebugBuild)
                 Debug.LogWarning($"[LevelArena] Level budget ran out {Overflows} times. Raise LevelConfig.MaxUnits.");
-#endif
         }
 
         public bool IsDisposed => _disposed;
@@ -316,10 +314,8 @@ namespace Code.Game.Features.Level
         /// <summary>A fixed budget ran out (unit slots, spatial grid, heap): the request is dropped, never grown.</summary>
         public void NoteOverflow()
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (Overflows == 0)
+            if (Overflows == 0 && Debug.isDebugBuild)
                 Debug.LogWarning("[LevelArena] Level budget exceeded, requests are dropped. Raise LevelConfig.MaxUnits.");
-#endif
             Overflows++;
         }
 

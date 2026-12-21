@@ -89,7 +89,6 @@ namespace Code.Game.Common.Render
             renderer.receiveShadows = false;
             renderer.lightProbeUsage = LightProbeUsage.Off;
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            renderer.allowOcclusionWhenDynamic = false;
 
             Allocate(Mathf.Max(1, capacity));
         }
