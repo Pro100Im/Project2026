@@ -9,6 +9,8 @@ namespace Code.Game.Features.Town.Views
         [SerializeField] private SpriteRenderer[] _views;
         [SerializeField] private TownViewData[] _viewsData;
 
+        public IReadOnlyList<SpriteRenderer> Renderers => _views;
+
         public void SetViews(int level)
         {
             if (level < 0 || level >= _viewsData.Length)

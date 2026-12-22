@@ -53,33 +53,43 @@ public static class TownComponentsLookup {
     public const int TownResearchMenu = 42;
     public const int TownResearchMenuOpened = 43;
     public const int UnlockedKnight = 44;
-    public const int TownBuildEffectTargets = 45;
-    public const int TownBuilding = 46;
-    public const int TownBuildingBuilt = 47;
-    public const int TownBuildingConfig = 48;
-    public const int TownBuildingLevel = 49;
-    public const int TownBuildingMaxLevel = 50;
-    public const int TownBuildingType = 51;
-    public const int TownBuildingWorkers = 52;
-    public const int TownBuildMenu = 53;
-    public const int TownBuildMenuOpened = 54;
-    public const int TownCrystal = 55;
-    public const int TownEquipmentMenu = 56;
-    public const int TownEquipmentMenuOpened = 57;
-    public const int TownEquipmentSelectedSlot = 58;
-    public const int TownExchequer = 59;
-    public const int TownGold = 60;
-    public const int TownKnowledge = 61;
-    public const int TownProductionCooldown = 62;
-    public const int TownProductionMultiplier = 63;
-    public const int TownProductionRemainder = 64;
-    public const int TownResourceGained = 65;
-    public const int TownResources = 66;
-    public const int TownStone = 67;
-    public const int TownView = 68;
-    public const int TownWood = 69;
+    public const int TownCitizen = 45;
+    public const int TownCitizenFacingLeft = 46;
+    public const int TownCitizenPath = 47;
+    public const int TownCitizenPosition = 48;
+    public const int TownCitizenRepairSpot = 49;
+    public const int TownCitizenState = 50;
+    public const int TownCitizenTimer = 51;
+    public const int TownCitizenView = 52;
+    public const int TownWalkArea = 53;
+    public const int TownWalkMap = 54;
+    public const int TownBuildEffectTargets = 55;
+    public const int TownBuilding = 56;
+    public const int TownBuildingBuilt = 57;
+    public const int TownBuildingConfig = 58;
+    public const int TownBuildingLevel = 59;
+    public const int TownBuildingMaxLevel = 60;
+    public const int TownBuildingType = 61;
+    public const int TownBuildingWorkers = 62;
+    public const int TownBuildMenu = 63;
+    public const int TownBuildMenuOpened = 64;
+    public const int TownCrystal = 65;
+    public const int TownEquipmentMenu = 66;
+    public const int TownEquipmentMenuOpened = 67;
+    public const int TownEquipmentSelectedSlot = 68;
+    public const int TownExchequer = 69;
+    public const int TownGold = 70;
+    public const int TownKnowledge = 71;
+    public const int TownProductionCooldown = 72;
+    public const int TownProductionMultiplier = 73;
+    public const int TownProductionRemainder = 74;
+    public const int TownResourceGained = 75;
+    public const int TownResources = 76;
+    public const int TownStone = 77;
+    public const int TownView = 78;
+    public const int TownWood = 79;
 
-    public const int TotalComponents = 70;
+    public const int TotalComponents = 80;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -127,6 +137,16 @@ public static class TownComponentsLookup {
         "TownResearchMenu",
         "TownResearchMenuOpened",
         "UnlockedKnight",
+        "TownCitizen",
+        "TownCitizenFacingLeft",
+        "TownCitizenPath",
+        "TownCitizenPosition",
+        "TownCitizenRepairSpot",
+        "TownCitizenState",
+        "TownCitizenTimer",
+        "TownCitizenView",
+        "TownWalkArea",
+        "TownWalkMap",
         "TownBuildEffectTargets",
         "TownBuilding",
         "TownBuildingBuilt",
@@ -200,6 +220,16 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.TownResearchMenuComponent),
         typeof(Code.Game.Features.Research.TownResearchMenuOpened),
         typeof(Code.Game.Features.Research.UnlockedKnight),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizen),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenFacingLeft),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenPath),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenPosition),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenRepairSpot),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenStateComponent),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenTimer),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenViewComponent),
+        typeof(Code.Game.Features.Town.Citizens.TownWalkAreaComponent),
+        typeof(Code.Game.Features.Town.Citizens.TownWalkMapComponent),
         typeof(Code.Game.Features.Town.TownBuildEffectTargets),
         typeof(Code.Game.Features.Town.TownBuilding),
         typeof(Code.Game.Features.Town.TownBuildingBuilt),
