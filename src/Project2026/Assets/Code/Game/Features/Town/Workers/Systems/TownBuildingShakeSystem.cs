@@ -6,7 +6,9 @@ using UnityEngine;
 
 namespace Code.Game.Features.Town.Workers.Systems
 {
-    /// <summary>Makes a building twitch with every strike of a worker inside it.</summary>
+    /// <summary>
+    /// Makes a building twitch with every strike of a worker inside it, and a target outside with every strike at it.
+    /// </summary>
     public class TownBuildingShakeSystem : IExecuteSystem
     {
         private const float Swings = 2f;
@@ -29,10 +31,7 @@ namespace Code.Game.Features.Town.Workers.Systems
                     TownMatcher.TownBuildingType,
                     TownMatcher.TownBuildingConfig,
                     TownMatcher.TownView));
-            _workers = town.GetGroup(TownMatcher
-                .AllOf(
-                    TownMatcher.TownWorker,
-                    TownMatcher.TownWorkerInside));
+            _workers = town.GetGroup(TownMatcher.TownWorker);
         }
 
         public void Execute()
@@ -49,60 +48,84 @@ namespace Code.Game.Features.Town.Workers.Systems
                 if (!config)
                     continue;
 
-                if (IsStruck(building.townBuildingType.Value, config, workers, deltaTime))
+                for (var w = 0; w < workers.Count; w++)
                 {
-                    var origin = building.hasTownBuildingShake
-                        ? building.townBuildingShake.Origin
-                        : building.townView.Value.transform.position;
-
-                    building.ReplaceTownBuildingShake(origin, config.ShakeDuration);
+                    if (workers[w].townWorkerHome.Building == building.townBuildingType.Value &&
+                        IsStriking(config, workers[w], deltaTime))
+                        Strike(building, config, workers[w]);
                 }
 
                 if (building.hasTownBuildingShake)
-                    Shake(building, config, deltaTime);
+                    ShakeBuilding(building, config, deltaTime);
+
+                if (building.hasTownWorkerTargets)
+                    ShakeTargets(building.townWorkerTargets.Value, config, deltaTime);
             }
         }
 
-        private static bool IsStruck(
-            BuildingType type, TownWorkerConfig config, List<TownEntity> workers, float deltaTime)
+        private static bool IsStriking(TownWorkerConfig config, TownEntity worker, float deltaTime)
         {
-            for (var i = 0; i < workers.Count; i++)
-            {
-                var worker = workers[i];
+            if (worker.townWorkerState.Value != TownWorkerState.Work)
+                return false;
 
-                if (worker.townWorkerHome.Building != type || worker.townWorkerState.Value != TownWorkerState.Work)
-                    continue;
+            var time = config.WorkDuration - worker.townWorkerTimer.Value;
 
-                var time = config.WorkDuration - worker.townWorkerTimer.Value;
-
-                if (GetStrikes(config, time) > GetStrikes(config, time - deltaTime))
-                    return true;
-            }
-
-            return false;
+            return GetStrikes(config, time) > GetStrikes(config, time - deltaTime);
         }
 
         private static int GetStrikes(TownWorkerConfig config, float time) =>
             Mathf.FloorToInt(((time * config.Work.Fps) - config.StrikeFrame) / Mathf.Max(1, config.Work.Frames.Length));
 
-        private static void Shake(TownEntity building, TownWorkerConfig config, float deltaTime)
+        private static void Strike(TownEntity building, TownWorkerConfig config, TownEntity worker)
         {
-            var shake = building.townBuildingShake;
-            var transform = building.townView.Value.transform;
-            var left = shake.Left - deltaTime;
-
-            if (left <= 0f)
+            if (worker.isTownWorkerInside)
             {
-                transform.position = shake.Origin;
-                building.RemoveTownBuildingShake();
+                var origin = building.hasTownBuildingShake
+                    ? building.townBuildingShake.Origin
+                    : building.townView.Value.transform.position;
+
+                building.ReplaceTownBuildingShake(origin, config.ShakeDuration);
                 return;
             }
+
+            if (TownWorkerPlaces.TryGetTarget(building, worker.townWorkerHome.Slot, out var index))
+                building.townWorkerTargets.Value[index].ShakeLeft = config.ShakeDuration;
+        }
+
+        private static void ShakeBuilding(TownEntity building, TownWorkerConfig config, float deltaTime)
+        {
+            var shake = building.townBuildingShake;
+            var left = shake.Left - deltaTime;
+
+            building.townView.Value.transform.position = GetShaken(shake.Origin, config, left);
+
+            if (left > 0f)
+                building.ReplaceTownBuildingShake(shake.Origin, left);
+            else
+                building.RemoveTownBuildingShake();
+        }
+
+        private static void ShakeTargets(TownWorkerTarget[] targets, TownWorkerConfig config, float deltaTime)
+        {
+            for (var i = 0; i < targets.Length; i++)
+            {
+                if (targets[i].ShakeLeft <= 0f || !targets[i].View)
+                    continue;
+
+                targets[i].ShakeLeft -= deltaTime;
+                targets[i].View.position = GetShaken(targets[i].Origin, config, targets[i].ShakeLeft);
+            }
+        }
+
+        private static Vector3 GetShaken(Vector3 origin, TownWorkerConfig config, float left)
+        {
+            if (left <= 0f)
+                return origin;
 
             var fade = left / config.ShakeDuration;
             var offset = Mathf.Sin((1f - fade) * Swings * 2f * Mathf.PI) * fade * config.ShakeStrength;
 
-            transform.position = shake.Origin + new Vector3(offset, 0f, 0f);
-            building.ReplaceTownBuildingShake(shake.Origin, left);
+            return origin + new Vector3(offset, 0f, 0f);
         }
     }
 }

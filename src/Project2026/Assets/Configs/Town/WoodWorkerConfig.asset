@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307c3c2069b6e534e9245b9b50905b6c, type: 3}
+  m_Name: WoodWorkerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownWorkerConfig
+  <Prefab>k__BackingField: {fileID: 1927911541490624322, guid: 2674c77d5f8fe4d488892602456172ef, type: 3}
+  <WorkDuration>k__BackingField: 2
+  <RunDuration>k__BackingField: 3.5
+  <WorkPlaces>k__BackingField:
+  - Offset: {x: -0.33, y: -0.27}
+    FaceLeft: 0
+  - Offset: {x: -0.33, y: -0.27}
+    FaceLeft: 0
+  - Offset: {x: 0.33, y: -0.4}
+    FaceLeft: 1
+  <Entrance>k__BackingField: {x: -0.76, y: -0.32}
+  <Approach>k__BackingField: {x: -1.1, y: -0.6}
+  <DropOffset>k__BackingField: {x: 0.75, y: -0.5}
+  <InsideChance>k__BackingField: 0.5
+  <StrikeFrame>k__BackingField: 2
+  <ShakeStrength>k__BackingField: 0.02
+  <ShakeDuration>k__BackingField: 0.2
+  <Work>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: 4690516624981630074, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    - {fileID: 4820607410664315775, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    - {fileID: 499994813579836661, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    - {fileID: 5281750946635039065, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    - {fileID: 6324080537177615244, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    - {fileID: 3960961710712497688, guid: ea65c83351f3d894f8181306cae589d7, type: 3}
+    <Fps>k__BackingField: 9
+  <Carry>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: -5097743339310255245, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    - {fileID: -3302185561732527826, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    - {fileID: -4551020046694785269, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    - {fileID: 380357489539277280, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    - {fileID: 7805829573303494951, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    - {fileID: -2686608414429815781, guid: 0dc84163630aa9e4dab669c5592ba351, type: 3}
+    <Fps>k__BackingField: 12
+  <Return>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: -958176161520186388, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    - {fileID: 6045000162924369486, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    - {fileID: 3947637296732879053, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    - {fileID: 8699398848657469395, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    - {fileID: -691361357135129492, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    - {fileID: -2113163453966986137, guid: 520beded87f378f47b04dda18ba09edc, type: 3}
+    <Fps>k__BackingField: 12

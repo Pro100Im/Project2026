@@ -27,6 +27,16 @@ namespace Code.Game.Features.Town.Workers
         public float Left;
     }
 
+    // On a building whose workers strike something else outside.
+    [Town] public class TownWorkerTargets : IComponent { public TownWorkerTarget[] Value; }
+
+    public struct TownWorkerTarget
+    {
+        public Transform View;
+        public Vector3 Origin; // not the shaken position
+        public float ShakeLeft;
+    }
+
     public enum TownWorkerState
     {
         Work,

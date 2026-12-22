@@ -15,6 +15,7 @@ MonoBehaviour:
   <Type>k__BackingField: 5
   <Title>k__BackingField: Sawmill
   <Resource>k__BackingField: 4
+  <Worker>k__BackingField: {fileID: 11400000, guid: 57da43cadc33f2946926439a7e86a3c0, type: 2}
   <GainColor>k__BackingField: {r: 0.6784314, g: 0.42745098, b: 0.32156864, a: 1}
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
@@ -23,8 +24,11 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Sawmill
     <Icon>k__BackingField: {fileID: 21300000, guid: 983c11389b437f441b7510c75e109763, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
     <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 1
     <Cost>k__BackingField:
       Gold: 50
       Stone: 0
@@ -35,8 +39,11 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 1
   - <Title>k__BackingField: Sawmill II
     <Icon>k__BackingField: {fileID: 21300000, guid: 39bdd05bbf567f68be261cb60561820d, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
-    <ProductionAmount>k__BackingField: 2
+    <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 2
     <Cost>k__BackingField:
       Gold: 100
       Stone: 60
@@ -47,8 +54,11 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 2
   - <Title>k__BackingField: Sawmill III
     <Icon>k__BackingField: {fileID: 21300000, guid: 928920269467b4cd0327bfd3f0654eb9, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
-    <ProductionAmount>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 3
     <Cost>k__BackingField:
       Gold: 200
       Stone: 140

@@ -9945,6 +9945,7 @@ GameObject:
   - component: {fileID: 91000000061}
   - component: {fileID: 91000000062}
   - component: {fileID: 91000000063}
+  - component: {fileID: 91000000064}
   m_Layer: 0
   m_Name: Sawmill
   m_TagString: Untagged
@@ -15016,6 +15017,23 @@ MonoBehaviour:
   EntityView: {fileID: 91000000061}
   _config: {fileID: 11400000, guid: 60a9fa410b904865a7bbd0413f471bd8, type: 2}
   _view: {fileID: 1595850078}
+--- !u!114 &91000000064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595850075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0097ba6807788044ba24388e0a8a3f2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Town.Workers.TownWorkerTargetsRegistrar
+  EntityView: {fileID: 91000000061}
+  _targets:
+  - {fileID: 207828814}
+  - {fileID: 894527512}
+  - {fileID: 207828814}
 --- !u!114 &91000000071
 MonoBehaviour:
   m_ObjectHideFlags: 0

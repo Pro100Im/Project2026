@@ -169,6 +169,15 @@ namespace Code.Game.Features.Town.Citizens
             return cell >= 0;
         }
 
+        /// <summary>May be behind something tall: only to pass by.</summary>
+        public bool TryGetNearestWalkable(Vector2 position, out Vector2 nearest)
+        {
+            var cell = FindNearest(_walkableCells, WalkableCount, position, float.MaxValue);
+            nearest = cell >= 0 ? GetPosition(cell) : position;
+
+            return cell >= 0;
+        }
+
         public bool TryFindPath(Vector2 from, Vector2 to, TownCitizenPath path)
         {
             path.Length = 0;
@@ -244,13 +253,6 @@ namespace Code.Game.Features.Town.Citizens
             }
 
             return true;
-        }
-
-        public bool IsWalkable(Vector2 position)
-        {
-            var p = (position - _origin) / CellSize;
-
-            return IsWalkable(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
         }
 
         private bool IsWalkable(int x, int y) =>

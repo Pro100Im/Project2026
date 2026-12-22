@@ -20,6 +20,13 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public TownWorkerPlace[] WorkPlaces { get; private set; } = Array.Empty<TownWorkerPlace>();
         [field: SerializeField] public Vector2 Entrance { get; private set; }
 
+        // Where the workers leave the front of the building for the walk map. Set it when decor closes the front:
+        // they go along the base to this side. Zero means straight down from each place.
+        [field: SerializeField] public Vector2 Approach { get; private set; }
+
+        // From the gate of the castle, so the workers of different buildings do not stand in one place.
+        [field: SerializeField] public Vector2 DropOffset { get; private set; }
+
         [field: Header("Work inside")]
         [field: SerializeField, Range(0f, 1f)] public float InsideChance { get; private set; } = 0.5f;
         [field: SerializeField, Min(0)] public int StrikeFrame { get; private set; } = 2; // of Work, from zero

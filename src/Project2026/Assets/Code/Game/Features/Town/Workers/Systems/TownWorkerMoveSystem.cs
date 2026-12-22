@@ -17,8 +17,8 @@ namespace Code.Game.Features.Town.Workers.Systems
         // Almost vertical steps keep the side the worker already looks at.
         private const float TurnThreshold = 0.05f;
 
-        // This near to the front of the building the worker is between it and the work place, off the walk map.
-        private const float ApproachDistance = 1f;
+        // This near to the line between the work place and the approach the worker is on it and keeps to it.
+        private const float ApproachDistance = 0.3f;
 
         private readonly ITimeService _time;
         private readonly IRandomService _random;
@@ -113,7 +113,8 @@ namespace Code.Game.Features.Town.Workers.Systems
             var path = worker.townCitizenPath;
 
             path.Points[0] = worker.townWorkerState.Value == TownWorkerState.Carry &&
-                TownWorkerPlaces.TryGetDrop(map, area, worker.townWorkerHome.Slot, out var drop)
+                TownWorkerPlaces.TryGetDrop(
+                    map, area, building.townBuildingConfig.Value.Worker, worker.townWorkerHome.Slot, out var drop)
                     ? drop
                     : TownWorkerPlaces.GetWork(building, worker, out _);
             path.Length = 1;
@@ -235,11 +236,10 @@ namespace Code.Game.Features.Town.Workers.Systems
             var position = worker.townCitizenPosition.Value;
             var work = TownWorkerPlaces.GetWork(building, worker, out _);
 
-            if (!TownWorkerPlaces.TryGetApproach(map, building, work, out var approach))
+            if (!TownWorkerPlaces.TryGetApproach(map, building, worker, work, out var approach))
                 return false;
 
-            var isAtBuilding =
-                !map.IsWalkable(position) && Vector2.Distance(position, approach) < ApproachDistance;
+            var isAtBuilding = GetDistance(position, work, approach) < ApproachDistance;
 
             if (state == TownWorkerState.Return)
             {
@@ -260,7 +260,8 @@ namespace Code.Game.Features.Town.Workers.Systems
                 return true;
             }
 
-            if (!TownWorkerPlaces.TryGetDrop(map, area, worker.townWorkerHome.Slot, out var drop) ||
+            if (!TownWorkerPlaces.TryGetDrop(
+                    map, area, building.townBuildingConfig.Value.Worker, worker.townWorkerHome.Slot, out var drop) ||
                 !map.TryFindPath(isAtBuilding ? approach : position, drop, path))
                 return false;
 
@@ -274,6 +275,14 @@ namespace Code.Game.Features.Town.Workers.Systems
             path.Points[0] = approach;
             path.Length++;
             return true;
+        }
+
+        private static float GetDistance(Vector2 point, Vector2 from, Vector2 to)
+        {
+            var line = to - from;
+            var t = line.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(point - from, line) / line.sqrMagnitude) : 0f;
+
+            return Vector2.Distance(point, from + (line * t));
         }
 
         // The timer is a bit below zero here; keeping that makes every round exactly as long as configured.

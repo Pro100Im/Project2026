@@ -95,9 +95,10 @@ public static class TownComponentsLookup {
     public const int TownWorkerInside = 84;
     public const int TownWorkerMapVersion = 85;
     public const int TownWorkerState = 86;
-    public const int TownWorkerTimer = 87;
+    public const int TownWorkerTargets = 87;
+    public const int TownWorkerTimer = 88;
 
-    public const int TotalComponents = 88;
+    public const int TotalComponents = 89;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -187,6 +188,7 @@ public static class TownComponentsLookup {
         "TownWorkerInside",
         "TownWorkerMapVersion",
         "TownWorkerState",
+        "TownWorkerTargets",
         "TownWorkerTimer"
     };
 
@@ -278,6 +280,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.Workers.TownWorkerInside),
         typeof(Code.Game.Features.Town.Workers.TownWorkerMapVersion),
         typeof(Code.Game.Features.Town.Workers.TownWorkerStateComponent),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerTargets),
         typeof(Code.Game.Features.Town.Workers.TownWorkerTimer)
     };
 }
