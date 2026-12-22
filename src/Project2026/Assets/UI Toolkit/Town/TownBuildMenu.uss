@@ -1,9 +1,9 @@
 /* Build window: a sheet 1400 wide with building cards: a column per building, its levels top to bottom,
-   five columns and two levels in view. The columns scroll sideways. */
+   five columns and three levels in view. The columns scroll sideways. */
 
 .build-dialog {
     width: 1400px;
-    height: 712px;
+    height: 988px;
     padding: 82px 44px 38px 44px;
     align-items: center;
 }
@@ -14,7 +14,7 @@
 /* 16px wider than the cards on every side, so the cards' shadows and the hover frame are not clipped. */
 .build-scroll {
     width: 1312px;
-    height: 592px;
+    height: 868px;
 }
 
 /* The scroll bar: a thin ink track with a gold handle under the cards, no arrow buttons.
@@ -61,7 +61,7 @@
     flex-shrink: 0;
 }
 
-/* One building: its levels top to bottom, up to two. */
+/* One building: its levels top to bottom, up to three. */
 .build-column {
     flex-direction: column;
     flex-shrink: 0;
