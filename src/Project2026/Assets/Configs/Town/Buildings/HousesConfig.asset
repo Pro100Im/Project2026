@@ -27,6 +27,8 @@ MonoBehaviour:
       Crystal: 0
       Wood: 0
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
   - <Title>k__BackingField: Houses II
     <Icon>k__BackingField: {fileID: -6871032511782127585, guid: bd8488faf20faa2469ca28baf489a3dd, type: 3}
     <Cost>k__BackingField:
@@ -35,3 +37,17 @@ MonoBehaviour:
       Crystal: 0
       Wood: 60
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
+  - <Title>k__BackingField: Houses III
+    <Icon>k__BackingField: {fileID: -8882018789552535208, guid: ed85e67bc469bed4eb7724c1d993126e, type: 3}
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 300
+      Stone: 0
+      Crystal: 0
+      Wood: 150
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0

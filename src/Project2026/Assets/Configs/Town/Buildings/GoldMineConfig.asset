@@ -31,3 +31,29 @@ MonoBehaviour:
       Crystal: 0
       Wood: 30
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 1
+  - <Title>k__BackingField: Gold Mine II
+    <Icon>k__BackingField: {fileID: 21300000, guid: a8befa3c8465f1c41a6078b610af6043, type: 3}
+    <ProductionInterval>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 2
+    <Cost>k__BackingField:
+      Gold: 0
+      Stone: 60
+      Crystal: 0
+      Wood: 80
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 2
+  - <Title>k__BackingField: Gold Mine III
+    <Icon>k__BackingField: {fileID: 21300000, guid: 677bc408bc0696fc95ce233b94808373, type: 3}
+    <ProductionInterval>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 3
+    <Cost>k__BackingField:
+      Gold: 0
+      Stone: 140
+      Crystal: 0
+      Wood: 160
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 3

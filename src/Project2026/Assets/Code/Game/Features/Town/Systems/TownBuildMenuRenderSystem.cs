@@ -65,12 +65,18 @@ namespace Code.Game.Features.Town.Systems
                 for (var levelIndex = 0; levelIndex < levels.Length; levelIndex++)
                 {
                     var data = levels[levelIndex];
+                    string missing = null;
+
+                    // What is built stays built, even without the building it needs now.
+                    var isReady = level > levelIndex
+                        || TownBuildingRequirement.IsMet(data, buildings, out missing);
 
                     menu.townBuildMenu.Value.SetSlot(
                         building.townBuildingType.Value,
                         levelIndex,
                         data,
-                        GetSlotState(level, levelIndex, exchequer, data.Cost));
+                        isReady ? GetSlotState(level, levelIndex, exchequer, data.Cost) : TownBuildSlotState.Locked,
+                        missing);
                 }
             }
         }

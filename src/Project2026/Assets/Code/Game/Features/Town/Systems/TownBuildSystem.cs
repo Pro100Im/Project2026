@@ -85,6 +85,10 @@ namespace Code.Game.Features.Town.Systems
                     continue;
 
                 var levels = building.townBuildingConfig.Value.Levels;
+
+                if (level < levels.Length && !TownBuildingRequirement.IsMet(levels[level], buildings, out _))
+                    return false;
+
                 var cost = level < levels.Length ? levels[level].Cost : default;
 
                 if (!exchequer.CanAfford(cost))

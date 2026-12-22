@@ -54,6 +54,10 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float ProductionInterval { get; private set; }
         [field: SerializeField] public int ProductionAmount { get; private set; }
         [field: SerializeField] public TownCost Cost { get; private set; }
+
+        // Another building the town needs first; level 0 means no requirement.
+        [field: SerializeField] public BuildingType RequiredBuilding { get; private set; }
+        [field: SerializeField] public int RequiredBuildingLevel { get; private set; }
     }
 
     [Serializable]

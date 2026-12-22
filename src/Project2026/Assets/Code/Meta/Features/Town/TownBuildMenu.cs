@@ -79,21 +79,30 @@ namespace Code.Meta.Features.Town
             HideAsync(++_visibilityVersion).Forget();
         }
 
-        public void SetSlot(BuildingType type, int levelIndex, TownBuildingLevelData data, TownBuildSlotState state)
+        /// <param name="missing">Title of the building level to build first; null or empty when nothing is missing.</param>
+        public void SetSlot(
+            BuildingType type,
+            int levelIndex,
+            TownBuildingLevelData data,
+            TownBuildSlotState state,
+            string missing)
         {
             var slot = GetOrCreateSlot(type, levelIndex, data);
 
-            // Rendered on every change of the stock while the menu is open; nothing to do unless the state changed.
-            if (slot.HasState && slot.State == state)
+            // Rendered on every change of the stock while the menu is open; nothing to do unless the slot changed.
+            if (slot.HasState && slot.State == state && slot.Missing == missing)
                 return;
 
             slot.HasState = true;
             slot.State = state;
+            slot.Missing = missing;
 
             var showCost = slot.HasCost
                 && (state == TownBuildSlotState.Available || state == TownBuildSlotState.Unaffordable);
 
-            slot.StateLabel.text = GetStateText(state);
+            slot.StateLabel.text = string.IsNullOrEmpty(missing)
+                ? GetStateText(state)
+                : $"NEED {missing.ToUpperInvariant()}";
             slot.StateLabel.EnableInClassList(HiddenClass, showCost);
             slot.CostRow.EnableInClassList(HiddenClass, !showCost);
 
@@ -244,6 +253,7 @@ namespace Code.Meta.Features.Town
             public bool HasCost;
             public bool HasState;
             public TownBuildSlotState State;
+            public string Missing;
 
             public Slot(Button button, Label stateLabel, VisualElement costRow, VisualElement link)
             {

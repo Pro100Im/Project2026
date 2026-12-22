@@ -40,7 +40,7 @@ static class TmpBuildCheck
             {
                 var s = cfg.Type == BuildingType.Houses ? TownBuildSlotState.Built : cfg.Type == BuildingType.GoldMine ? TownBuildSlotState.Unaffordable : cfg.Type == BuildingType.StoneMine ? TownBuildSlotState.Locked : TownBuildSlotState.Available;
                 if (docs.Count == 0 && cfg.Type == BuildingType.Houses && i == 1) s = TownBuildSlotState.Available;
-                c.SetSlot(cfg.Type, i, cfg.Levels[i], s);
+                c.SetSlot(cfg.Type, i, cfg.Levels[i], s, null);
             }
         }
         d.buttons = d.root.Query<Button>("Slot").ToList();

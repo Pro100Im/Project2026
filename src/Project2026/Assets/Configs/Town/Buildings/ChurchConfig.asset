@@ -31,6 +31,8 @@ MonoBehaviour:
       Crystal: 0
       Wood: 60
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 1
   - <Title>k__BackingField: Mage Tower
     <Icon>k__BackingField: {fileID: 8914311643168696518, guid: 29624e6c015d48b38bc3373c03973b30, type: 3}
     <ProductionInterval>k__BackingField: 3
@@ -41,3 +43,5 @@ MonoBehaviour:
       Crystal: 40
       Wood: 120
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0

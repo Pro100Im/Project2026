@@ -31,3 +31,29 @@ MonoBehaviour:
       Crystal: 0
       Wood: 0
       Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 1
+  - <Title>k__BackingField: Sawmill II
+    <Icon>k__BackingField: {fileID: 21300000, guid: 39bdd05bbf567f68be261cb60561820d, type: 3}
+    <ProductionInterval>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 2
+    <Cost>k__BackingField:
+      Gold: 100
+      Stone: 60
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 2
+  - <Title>k__BackingField: Sawmill III
+    <Icon>k__BackingField: {fileID: 21300000, guid: 928920269467b4cd0327bfd3f0654eb9, type: 3}
+    <ProductionInterval>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 3
+    <Cost>k__BackingField:
+      Gold: 200
+      Stone: 140
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 3
