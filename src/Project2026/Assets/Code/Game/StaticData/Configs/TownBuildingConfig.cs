@@ -21,6 +21,8 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public BuildingType Type { get; private set; }
         [field: SerializeField] public string Title { get; private set; }
         [field: SerializeField] public TownResource Resource { get; private set; }
+        // Workers bring the resource to the castle; empty means it comes by the production interval.
+        [field: SerializeField] public TownWorkerConfig Worker { get; private set; }
         [field: SerializeField] public Color GainColor { get; private set; } = Color.white;
         [field: SerializeField] public EntityBehaviour BuildEffectPrefab { get; private set; }
         [field: SerializeField] public Vector3 BuildEffectOffset { get; private set; }
@@ -42,8 +44,11 @@ namespace Code.Game.StaticData.Configs
             interval = data.ProductionInterval;
             amount = data.ProductionAmount;
 
-            return interval > 0f && amount > 0;
+            return amount > 0 && (interval > 0f || Worker);
         }
+
+        public int GetWorkerCount(int level) =>
+            Levels != null && level > 0 && level <= Levels.Length ? Levels[level - 1].WorkerCount : 0;
     }
 
     [Serializable]
@@ -57,7 +62,8 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float IdleFps { get; private set; } = 8f;
 
         [field: SerializeField] public float ProductionInterval { get; private set; }
-        [field: SerializeField] public int ProductionAmount { get; private set; }
+        [field: SerializeField] public int ProductionAmount { get; private set; } // per interval, or per trip of a worker
+        [field: SerializeField] public int WorkerCount { get; private set; }
         [field: SerializeField] public TownCost Cost { get; private set; }
 
         // Another building the town needs first; level 0 means no requirement.

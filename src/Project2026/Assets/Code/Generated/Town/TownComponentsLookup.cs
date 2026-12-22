@@ -88,8 +88,16 @@ public static class TownComponentsLookup {
     public const int TownStone = 77;
     public const int TownView = 78;
     public const int TownWood = 79;
+    public const int TownBuildingShake = 80;
+    public const int TownResourceGainPosition = 81;
+    public const int TownWorker = 82;
+    public const int TownWorkerHome = 83;
+    public const int TownWorkerInside = 84;
+    public const int TownWorkerMapVersion = 85;
+    public const int TownWorkerState = 86;
+    public const int TownWorkerTimer = 87;
 
-    public const int TotalComponents = 80;
+    public const int TotalComponents = 88;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -171,7 +179,15 @@ public static class TownComponentsLookup {
         "TownResources",
         "TownStone",
         "TownView",
-        "TownWood"
+        "TownWood",
+        "TownBuildingShake",
+        "TownResourceGainPosition",
+        "TownWorker",
+        "TownWorkerHome",
+        "TownWorkerInside",
+        "TownWorkerMapVersion",
+        "TownWorkerState",
+        "TownWorkerTimer"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -254,6 +270,14 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.TownResources),
         typeof(Code.Game.Features.Town.TownStone),
         typeof(Code.Game.Features.Town.TownViewComponent),
-        typeof(Code.Game.Features.Town.TownWood)
+        typeof(Code.Game.Features.Town.TownWood),
+        typeof(Code.Game.Features.Town.Workers.TownBuildingShake),
+        typeof(Code.Game.Features.Town.Workers.TownResourceGainPosition),
+        typeof(Code.Game.Features.Town.Workers.TownWorker),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerHome),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerInside),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerMapVersion),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerStateComponent),
+        typeof(Code.Game.Features.Town.Workers.TownWorkerTimer)
     };
 }

@@ -30,6 +30,7 @@ namespace Code.Game.Features.Town.Citizens
         private static readonly int[] StepY = { 0, 0, 1, -1, 1, -1, 1, -1 };
 
         public readonly TownRepairSpot[] Spots = new TownRepairSpot[MaxSpots];
+        public int Version { get; private set; } // changes with every rebuild
         public int SpotCount { get; private set; }
         public int WalkableCount { get; private set; }
         public int OpenCount { get; private set; }
@@ -111,6 +112,7 @@ namespace Code.Game.Features.Town.Citizens
         /// <summary>Keeps only the largest connected region, so every walkable cell can be reached.</summary>
         public void End()
         {
+            Version++;
             Array.Clear(_region, 0, _region.Length);
 
             var regions = 0;
@@ -242,6 +244,13 @@ namespace Code.Game.Features.Town.Citizens
             }
 
             return true;
+        }
+
+        public bool IsWalkable(Vector2 position)
+        {
+            var p = (position - _origin) / CellSize;
+
+            return IsWalkable(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
         }
 
         private bool IsWalkable(int x, int y) =>

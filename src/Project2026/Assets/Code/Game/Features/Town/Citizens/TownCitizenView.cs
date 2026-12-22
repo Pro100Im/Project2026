@@ -11,6 +11,12 @@ namespace Code.Game.Features.Town.Citizens
 
         public void SetPosition(Vector2 position) => transform.position = position;
 
+        public void SetVisible(bool visible)
+        {
+            if (_renderer.enabled != visible)
+                _renderer.enabled = visible;
+        }
+
         public void SetFrame(Sprite frame, bool facingLeft)
         {
             if (_renderer.sprite != frame)

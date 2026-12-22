@@ -46,6 +46,10 @@ namespace Code.Game.Features.Town.Registrars
                 Entity.RemoveTownProductionCooldown();
             if (Entity.hasTownResourceGained)
                 Entity.RemoveTownResourceGained();
+            if (Entity.hasTownBuildingShake)
+                Entity.RemoveTownBuildingShake();
+            if (Entity.hasTownResourceGainPosition)
+                Entity.RemoveTownResourceGainPosition();
             if (Entity.hasTownBuildEffectTargets)
                 Entity.RemoveTownBuildEffectTargets();
             if (Entity.hasSpriteLoop)

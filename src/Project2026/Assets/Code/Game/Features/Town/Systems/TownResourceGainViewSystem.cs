@@ -43,9 +43,13 @@ namespace Code.Game.Features.Town.Systems
 
         private void ShowGain(TownEntity building)
         {
+            var position = building.hasTownResourceGainPosition
+                ? (Vector3)building.townResourceGainPosition.Value
+                : building.townView.Value.transform.position;
+
             var view = _pool.Get(
                 _floatingTextPrefab,
-                building.townView.Value.transform.position,
+                position,
                 _floatingTextPrefab.transform.rotation);
 
             view.gameObject.SetActive(true);

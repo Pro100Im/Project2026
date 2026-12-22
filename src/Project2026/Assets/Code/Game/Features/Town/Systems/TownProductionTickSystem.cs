@@ -1,5 +1,4 @@
 using Code.Game.Common.Time;
-using UnityEngine;
 using Code.Game.StaticData.Configs;
 using Entitas;
 using System.Collections.Generic;
@@ -40,6 +39,10 @@ namespace Code.Game.Features.Town.Systems
                 if (building.townBuildingConfig.Value.Resource == TownResource.None)
                     continue;
 
+                // Brought by the workers instead, see TownWorkerMoveSystem.
+                if (building.townBuildingConfig.Value.Worker)
+                    continue;
+
                 if (!building.townBuildingConfig.Value.TryGetProduction(
                         building.townBuildingLevel.Value,
                         out var interval,
@@ -56,28 +59,7 @@ namespace Code.Game.Features.Town.Systems
 
                 building.ReplaceTownProductionCooldown(interval);
 
-                var gain = building.townBuildingWorkers.Value * amount;
-                var multiplier = building.hasTownProductionMultiplier ? building.townProductionMultiplier.Value : 1f;
-                var scaled = gain * multiplier;
-
-                if (building.hasTownProductionRemainder)
-                    scaled += building.townProductionRemainder.Value;
-
-                var whole = Mathf.FloorToInt(scaled);
-                var remainder = scaled - whole;
-
-                if (building.hasTownProductionRemainder)
-                    building.ReplaceTownProductionRemainder(remainder);
-                else
-                    building.AddTownProductionRemainder(remainder);
-
-                if (whole <= 0)
-                    continue;
-
-                if (building.hasTownResourceGained)
-                    building.ReplaceTownResourceGained(building.townResourceGained.Value + whole);
-                else
-                    building.AddTownResourceGained(whole);
+                building.AddProduction(building.townBuildingWorkers.Value * amount);
             }
         }
     }

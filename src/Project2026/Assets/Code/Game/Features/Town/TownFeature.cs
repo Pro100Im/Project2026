@@ -1,6 +1,7 @@
 using Code.Game.Features.Research.Systems;
 using Code.Game.Features.Town.Citizens.Systems;
 using Code.Game.Features.Town.Systems;
+using Code.Game.Features.Town.Workers.Systems;
 using Code.Infrastructure.Systems;
 
 namespace Code.Game.Features.Town
@@ -27,6 +28,10 @@ namespace Code.Game.Features.Town
             Add(systemFactory.Create<TownCitizenDecisionSystem>());
             Add(systemFactory.Create<TownCitizenMoveSystem>());
             Add(systemFactory.Create<TownCitizenAnimationSystem>());
+            Add(systemFactory.Create<TownWorkerSpawnSystem>());
+            Add(systemFactory.Create<TownWorkerMoveSystem>());
+            Add(systemFactory.Create<TownWorkerAnimationSystem>());
+            Add(systemFactory.Create<TownBuildingShakeSystem>());
             Add(systemFactory.Create<TownBuildingIdleSystem>());
             Add(systemFactory.Create<TownSpriteLoopSystem>());
             Add(systemFactory.Create<TownBuildEffectSystem>());

@@ -15,6 +15,7 @@ MonoBehaviour:
   <Type>k__BackingField: 2
   <Title>k__BackingField: Gold Mine
   <Resource>k__BackingField: 1
+  <Worker>k__BackingField: {fileID: 11400000, guid: 44be202132f73bf47849f402aae80949, type: 2}
   <GainColor>k__BackingField: {r: 0.9529412, g: 0.854902, b: 0.35686275, a: 1}
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
@@ -23,8 +24,11 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Gold Mine
     <Icon>k__BackingField: {fileID: 21300000, guid: ddd9fa73d6a9152438ce26d07a8770df, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
     <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 1
     <Cost>k__BackingField:
       Gold: 30
       Stone: 0
@@ -35,8 +39,11 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 1
   - <Title>k__BackingField: Gold Mine II
     <Icon>k__BackingField: {fileID: 21300000, guid: a8befa3c8465f1c41a6078b610af6043, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
-    <ProductionAmount>k__BackingField: 2
+    <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 2
     <Cost>k__BackingField:
       Gold: 0
       Stone: 60
@@ -47,8 +54,11 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 2
   - <Title>k__BackingField: Gold Mine III
     <Icon>k__BackingField: {fileID: 21300000, guid: 677bc408bc0696fc95ce233b94808373, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
-    <ProductionAmount>k__BackingField: 3
+    <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 3
     <Cost>k__BackingField:
       Gold: 0
       Stone: 140

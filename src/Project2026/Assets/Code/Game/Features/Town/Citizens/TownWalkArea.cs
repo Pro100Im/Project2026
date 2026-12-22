@@ -18,6 +18,9 @@ namespace Code.Game.Features.Town.Citizens
         // Every SpriteRenderer under these roots is an obstacle.
         [field: SerializeField] public Transform[] ObstacleRoots { get; private set; } = Array.Empty<Transform>();
 
+        // Workers bring what they carry to its front.
+        [field: SerializeField] public SpriteRenderer Castle { get; private set; }
+
         public bool IsGround(Vector2 position)
         {
             var tile = Ground.GetTile(Ground.WorldToCell(position));

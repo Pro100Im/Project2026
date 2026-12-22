@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307c3c2069b6e534e9245b9b50905b6c, type: 3}
+  m_Name: GoldWorkerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownWorkerConfig
+  <Prefab>k__BackingField: {fileID: 1927911541490624322, guid: 2674c77d5f8fe4d488892602456172ef, type: 3}
+  <WorkDuration>k__BackingField: 2
+  <RunDuration>k__BackingField: 3.5
+  <WorkPlaces>k__BackingField:
+  - Offset: {x: -1.1, y: -0.48}
+    FaceLeft: 0
+  - Offset: {x: 1.08, y: -0.55}
+    FaceLeft: 1
+  - Offset: {x: -0.38, y: -0.54}
+    FaceLeft: 1
+  <Entrance>k__BackingField: {x: 0, y: -0.5}
+  <InsideChance>k__BackingField: 0.5
+  <StrikeFrame>k__BackingField: 2
+  <ShakeStrength>k__BackingField: 0.02
+  <ShakeDuration>k__BackingField: 0.2
+  <Work>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: 3610887024250832725, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    - {fileID: 3041927701802748533, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    - {fileID: -7342292582612877463, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    - {fileID: -7587094757669406146, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    - {fileID: 8139064838421837713, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    - {fileID: 4547151455874041825, guid: e900cabb123165341a1e9644948153a4, type: 3}
+    <Fps>k__BackingField: 9
+  <Carry>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: 2932321786322880735, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    - {fileID: 7068027714915083470, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    - {fileID: 8904474459742203427, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    - {fileID: 1725903354682961715, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    - {fileID: -1169541222142315381, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    - {fileID: 3329887467678335695, guid: 4f5fd961062479c468da158bc44d53dd, type: 3}
+    <Fps>k__BackingField: 12
+  <Return>k__BackingField:
+    <Frames>k__BackingField:
+    - {fileID: -1348428937980183284, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    - {fileID: -7533202399423498502, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    - {fileID: -3305531190619353509, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    - {fileID: 7770006171748745673, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    - {fileID: -2373823074695700615, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    - {fileID: 309191157347331178, guid: cfc38317d246ccb429f03f6e6a4ac382, type: 3}
+    <Fps>k__BackingField: 12
