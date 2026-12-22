@@ -562,8 +562,8 @@ def check(name, s, loop=False):
 KEEP = {"enemy_death_1", "enemy_death_2", "enemy_death_3", "wave_start"}
 
 # Made from recorded CC0 samples by process_samples.py, not synthesized here.
-SAMPLED = {f"melee_hit_{k}" for k in range(1, 6)} | {f"hit_{k}" for k in range(1, 4)} | {f"arrow_shot_{k}" for k in range(1, 4)}
-           | {f"gold_{k}" for k in range(1, 4)}
+SAMPLED = ({f"melee_hit_{k}" for k in range(1, 6)} | {f"hit_{k}" for k in range(1, 4)} | {f"arrow_shot_{k}" for k in range(1, 4)}
+           | {f"gold_{k}" for k in range(1, 4)})
 
 
 def main():

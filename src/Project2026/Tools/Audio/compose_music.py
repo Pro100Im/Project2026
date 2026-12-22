@@ -7,7 +7,7 @@ They are not stored in the repo (~700 MB). Get only the folders listed in INSTRU
     cd <dir> && git sparse-checkout set --no-cone "/Keys/Upright Piano/" "/Strings/Violin Section/susVib/" ...
     (on Git Bash prefix with MSYS_NO_PATHCONV=1 so the paths are not rewritten)
 
-Usage: python Tools/Audio/compose_music.py <VSCO-2-CE dir>   (run from the Unity project root;
+Usage: python Tools/Audio/compose_music.py <VSCO-2-CE dir> [menu,town,battle]   (run from the Unity project root;
 needs numpy and soundfile). Writes Assets/Audio/Music/{menu,town,battle}_theme.wav, 16-bit mono 44.1 kHz,
 seamless loops (note tails and reverb wrap around into the start). The fixed seed makes reruns identical.
 
@@ -40,7 +40,7 @@ DYN = {"ppp": 0, "pp": 1, "p": 2, "mp": 3, "mf": 4, "f": 5, "ff": 6, "fff": 7}
 NOTE = r"(?P<note>[A-G]#?)(?P<oct>\d)"
 INSTRUMENTS = {
     "piano": ("Keys/Upright Piano", r"Player_dyn(?P<layer>\d)_rr(?P<rr>\d)_(?P<key>\d{3})\.wav", 0, "sus", 0.35, 0.0, 1.0),
-    "vln": ("Strings/Violin Section/susVib", r"VlnEns_susVib_" + NOTE + r"_v(?P<layer>\d)\.wav", 1, "sus", 0.3, 0.07, 0.9),
+    "vln": ("Strings/Violin Section/susVib", r"VlnEns_susVib_" + NOTE + r"_v(?P<layer>\d)\.wav", 1, "sus", 0.3, 0.07, 0.6),
     "vln_pizz": ("Strings/Violin Section/Pizz", r"VlnEns_Pizz_" + NOTE + r"_v(?P<layer>\d)_rr(?P<rr>\d)\.wav", 1, "shot", 0.6, 0.0, 0.75),
     "vln_spic": ("Strings/Violin Section/Spic", r"VlnEns_Spic_" + NOTE + r"_v(?P<layer>\d)_rr(?P<rr>\d)\.wav", 1, "shot", 0.4, 0.0, 0.7),
     "vc": ("Strings/Cello Section/susvib", r"susvib_" + NOTE + r"_v(?P<layer>\d)_(?P<rr>\d)\.wav", 1, "sus", 0.3, 0.06, 1.1),
@@ -51,12 +51,20 @@ INSTRUMENTS = {
     "horn_stac": ("Brass/F Horn/stac", r"MOHorn_stac_" + NOTE + r"_v(?P<layer>\d)_rr(?P<rr>\d)\.wav", 1, "shot", 0.6, 0.0, 0.7),
     "glock": ("Percussion/Glock", r"glock_medium_" + NOTE + r"\.wav", 1, "shot", 2.0, 0.0, 0.3),
     "bassoon": ("Woodwinds/Bassoon/stac", r"PSBassoon_" + NOTE + r"_v(?P<layer>\d)_rr(?P<rr>\d)\.wav", 1, "shot", 0.4, 0.0, 0.8),
-    "flute": ("Woodwinds/Flute/susvib", r"LDFlute_susvib_" + NOTE + r"_v(?P<layer>\d)_(?P<rr>\d)\.wav", 1, "sus", 0.2, 0.04, 0.6),
+    "flute": ("Woodwinds/Flute/susvib", r"LDFlute_susvib_" + NOTE + r"_v(?P<layer>\d)_(?P<rr>\d)\.wav", 1, "sus", 0.2, 0.04, 0.2),
     "timp": ("Percussion/Timpani", r"Timpani(?P<drum>\d)_Hit_v(?P<layer>\d)_rr(?P<rr>\d)_Sum\.wav", 0, "shot", 2.5, 0.0, 0.8),
     "snare": ("Percussion", r"timp-?snare_?(?P<layer>[a-z]+)\.wav", 0, "shot", 0.6, 0.0, 0.35),
     "cymbal": ("Percussion", r"cymbal-crash1_(?P<layer>[a-z]+)_rr(?P<rr>\d)\.wav", 0, "shot", 3.0, 0.0, 0.35),
 }
 UNPITCHED = {"snare", "cymbal"}
+
+# Optional tone shaping per instrument: attack = fade-in s (softens the bow bite), lowpass = high cut Hz
+# (removes bow noise), max_layer = highest dynamic layer used (the loud violin layer is bright and scratchy).
+TONE = {
+    "vln": {"attack": 0.2, "lowpass": 5000, "max_layer": 0},
+    "vc": {"attack": 0.12},
+    "flute": {"attack": 0.08, "lowpass": 6000},  # an octave above the tune it doubles: keep it a soft halo
+}
 
 
 # =============================================================== sampler
@@ -92,6 +100,10 @@ class Instrument:
     def __init__(self, name, base):
         folder, pattern, octfix, self.kind, self.release, self.predelay, self.mix = INSTRUMENTS[name]
         self.name = name
+        tone = TONE.get(name, {})
+        self.attack = tone.get("attack", 0.0)
+        self.lowpass = tone.get("lowpass")
+        self.max_layer = tone.get("max_layer")
         directory = os.path.join(base, folder)
         rx = re.compile(pattern)
         keymap = self._piano_keys(directory) if name == "piano" else None
@@ -155,13 +167,16 @@ class Instrument:
 
     def note(self, midi, dur_s, vel):
         want = min(self.layers - 1, int(vel * self.layers))
+        if self.max_layer is not None:
+            want = min(want, self.max_layer)
         if self.name in UNPITCHED:
             zmidi, paths = self.zones[want][0]
             ratio = 1.0
         else:
             # nearest recording in pitch, preferring the wanted dynamic layer (layers are sampled unevenly)
             _, layer, zmidi, paths = min(((abs(z[0] - midi) + 1.5 * abs(layer - want) + 0.01 * (z[0] < midi), layer, z[0], z[1])
-                                          for layer, zones in self.zones.items() for z in zones), key=lambda c: c[0])
+                                          for layer, zones in self.zones.items() for z in zones
+                                          if self.max_layer is None or layer <= self.max_layer), key=lambda c: c[0])
             want = layer
             ratio = 2 ** ((midi - zmidi) / 12)
         x = self.load(paths[self.rr % len(paths)])
@@ -172,6 +187,11 @@ class Instrument:
             n = int((dur_s + self.release) * SR)
         n = min(n, int(len(x) / ratio) - 1)
         y = np.interp(np.arange(n) * ratio, np.arange(len(x)), x) if abs(ratio - 1) > 1e-4 else x[:n].copy()
+        if self.lowpass:
+            y = ga.lowpass(y, self.lowpass)
+        a = min(n, int(self.attack * SR))
+        if a > 0:
+            y[:a] *= np.sin(np.linspace(0, np.pi / 2, a)) ** 2
         k = min(n, int(self.release * SR))
         if self.kind == "sus" and k > 0:
             y[-k:] *= np.linspace(1, 0, k) ** 2
@@ -303,7 +323,7 @@ def menu_theme(I):
         s.add(i * 3, "vc_pizz", bass(chords[i], 38), 1, 0.55)
         if i % 2:
             s.add(i * 3 + 2, "glock", tones(chords[i], 79, 91)[1], 1, 0.35)
-    melody(12, mel_a, "vln", 0.6, 12, end=mel_a_end, legato=1.05)
+    melody(12, mel_a, "vln", 0.45, 12, end=mel_a_end, legato=1.05)
     gliss(19, 2, 0.4)
     # B (20-27) and B2 (28-35): relative major, violins sing, then the flute doubles an octave up
     for i in range(20, 36):
@@ -311,23 +331,23 @@ def menu_theme(I):
         s.add(i * 3, "vc", bass(chords[i], 38), 3.0, 0.4)
         if i >= 28:
             harp_arp(i, chords[i], 0.35, 12)
-    melody(20, mel_b, "vln", 0.65, legato=1.05)
-    melody(28, mel_b, "vln", 0.75, legato=1.05)
-    melody(28, mel_b, "flute", 0.5, 12, legato=1.05)
+    melody(20, mel_b, "vln", 0.48, legato=1.05)
+    melody(28, mel_b, "vln", 0.52, legato=1.05)
+    melody(28, mel_b, "flute", 0.4, 12, legato=1.05)
     gliss(35, 2, 0.45)
     # A3 (36-43): the tune in full: violins high, cellos an octave below
     for i in range(36, 44):
         waltz(i, chords[i], 0.5)
         harp_arp(i, chords[i], 0.3, 12)
-    melody(36, mel_a, "vln", 0.8, 12, end=mel_a_end, legato=1.05)
-    melody(36, mel_a, "vc", 0.6, -12, end=mel_a_end, legato=1.05)
+    melody(36, mel_a, "vln", 0.55, 12, end=mel_a_end, legato=1.05)
+    melody(36, mel_a, "vc", 0.45, -12, end=mel_a_end, legato=1.05)
     s.add(36 * 3, "cymbal", 0, 3, 0.15)
     # coda (44-47): fades back towards the intro
     for i in range(44, 48):
         waltz(i, chords[i], 0.3)
         s.add(i * 3, "vln", tones(chords[i], 69, 80)[0], 3.0, 0.3)
     gliss(47, 1, 0.3)
-    return finish(s.render(I, rt60=1.9, wet=0.22), -18.0)
+    return finish(s.render(I, rt60=1.9, wet=0.22), -22.0)
 
 
 def battle_theme(I):
@@ -423,18 +443,18 @@ def town_theme(I):
         s.add(i * 4, "harp", bass(sym, 53), 2, 0.4)
     # A (4-11) violins sing the leitmotif in major
     for k, notes in enumerate(mel_a):
-        s.line(4 + k, "vln", notes, 0.6, legato=1.05)
+        s.line(4 + k, "vln", notes, 0.45, legato=1.05)
     s.line(11, "horn", [(None, 1), (60, 1), (65, 1), (69, 1)], 0.45)  # horn answer in the held note
     # B (12-19) minor shadow: the original minor motif returns in bar 16
     for k, notes in enumerate(mel_b):
-        s.line(12 + k, "vln", notes, 0.65, legato=1.05)
+        s.line(12 + k, "vln", notes, 0.48, legato=1.05)
     s.line(15, "horn", [(None, 2), (57, 1), (61, 1)], 0.45)
     s.line(19, "horn", [(None, 1), (60, 1), (65, 1), (67, 1)], 0.5)
     s.add(16 * 4, "timp", bass("Dm", 41), 1, 0.4)
     # A' (20-27) fuller: flute doubles an octave up, harp plucks the beats
     for k, notes in enumerate(mel_a):
-        s.line(20 + k, "vln", notes, 0.75, legato=1.05)
-        s.line(20 + k, "flute", notes, 0.45, 12, legato=1.05)
+        s.line(20 + k, "vln", notes, 0.52, legato=1.05)
+        s.line(20 + k, "flute", notes, 0.38, 12, legato=1.05)
     for i in range(20, 28):
         sym = chords[i]
         for beat in range(4):
@@ -444,9 +464,9 @@ def town_theme(I):
     # tag (28-31): long violin chords, horn quotes the motif head, leads back to F
     for i in range(28, 32):
         for m in tones(chords[i], 64, 76)[:2]:
-            s.add(i * 4, "vln", m, 4, 0.4)
+            s.add(i * 4, "vln", m, 4, 0.35)
     s.line(29, "horn", [(65, 1), (69, 1), (72, 2)], 0.4, -12)
-    return finish(s.render(I, rt60=1.7, wet=0.22), -18.5)
+    return finish(s.render(I, rt60=1.7, wet=0.22), -21.4)
 
 
 # =============================================================== main
@@ -455,8 +475,11 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     base = sys.argv[1]
+    only = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None  # e.g. "menu,town"
     insts = {name: Instrument(name, base) for name in INSTRUMENTS}
     for name, fn in (("menu_theme", menu_theme), ("town_theme", town_theme), ("battle_theme", battle_theme)):
+        if only and name.split("_")[0] not in only:
+            continue
         for inst in insts.values():
             inst.rr = 0
         s = fn(insts)
