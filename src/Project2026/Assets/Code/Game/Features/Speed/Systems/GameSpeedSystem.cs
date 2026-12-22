@@ -27,8 +27,7 @@ namespace Code.Game.Features.Speed.Systems
                     GameMatcher.GameSpeed));
 
             _animators = gameContext.GetGroup(GameMatcher
-                .AllOf(GameMatcher.Animator)
-                .NoneOf(GameMatcher.PlayerCastle));
+                .AllOf(GameMatcher.Animator));
         }
 
         protected override void Execute(List<InputEntity> entities)

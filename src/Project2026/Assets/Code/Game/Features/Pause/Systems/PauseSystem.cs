@@ -20,8 +20,7 @@ namespace Code.Game.Features.Pause.Systems
                     GameMatcher.GameSession));
 
             _animators = gameContext.GetGroup(GameMatcher
-                .AllOf(GameMatcher.Animator)
-                .NoneOf(GameMatcher.PlayerCastle));
+                .AllOf(GameMatcher.Animator));
             _timeService = timeService;
         }
 

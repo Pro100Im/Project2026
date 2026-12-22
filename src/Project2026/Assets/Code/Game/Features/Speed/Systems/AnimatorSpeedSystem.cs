@@ -34,7 +34,7 @@ namespace Code.Game.Features.Speed.Systems
             }
         }
 
-        protected override bool Filter(GameEntity entity) => entity.hasAnimator && !entity.isPlayerCastle;
+        protected override bool Filter(GameEntity entity) => entity.hasAnimator;
 
         protected override ICollector<GameEntity> GetTrigger(IContext<GameEntity> context) =>
             context.CreateCollector(GameMatcher.Animator.Added());

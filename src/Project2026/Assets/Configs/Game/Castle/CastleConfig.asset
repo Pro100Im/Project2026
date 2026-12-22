@@ -24,20 +24,10 @@ MonoBehaviour:
   - rid: 2286603056206053554
   - rid: 2286603056206053670
   - rid: 7430000000000000101
+  - rid: 8000749699403350108
   references:
     version: 2
     RefIds:
-    - rid: 7430000000000000101
-      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
-      data:
-        <Mode>k__BackingField: 0
-        <Shape>k__BackingField:
-          Radius: 7
-          Color: {r: 0.8, g: 0.88, b: 1, a: 1}
-          Intensity: 1.3
-          Offset: {x: 0, y: 0.5}
-          FlickerAmount: 0.08
-          FlickerSpeed: 0.6
     - rid: 2286602737992335447
       type: {class: TeamProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
@@ -58,6 +48,197 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Resistance>k__BackingField: 1
+    - rid: 7430000000000000101
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 7
+          Color: {r: 0.8, g: 0.88, b: 1, a: 1}
+          Intensity: 1.3
+          Offset: {x: 0, y: 0.5}
+          FlickerAmount: 0.08
+          FlickerSpeed: 0.6
+    - rid: 8000749699403350108
+      type: {class: CastleFxProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <StageHpFractions>k__BackingField:
+        - 0.75
+        - 0.5
+        - 0.25
+        <StageBodies>k__BackingField:
+        - {fileID: 21300000, guid: 8dd0af98183719a4fbed245309d96525, type: 3}
+        - {fileID: 21300000, guid: 8dd0af98183719a4fbed245309d96525, type: 3}
+        - {fileID: 21300000, guid: 36cee26bbdd6e6746aa90b0156e66029, type: 3}
+        - {fileID: 21300000, guid: 36cee26bbdd6e6746aa90b0156e66029, type: 3}
+        - {fileID: 21300000, guid: d2945aa261bff9742ac775e0f3e84621, type: 3}
+        <StageShakes>k__BackingField:
+        - Amplitude: 0
+          Duration: 0
+        - Amplitude: 0.04
+          Duration: 0.3
+        - Amplitude: 0.05
+          Duration: 0.35
+        - Amplitude: 0.06
+          Duration: 0.4
+        - Amplitude: 0.12
+          Duration: 1
+        <Slots>k__BackingField:
+        - Name: Burst1
+          Frames:
+          - {fileID: -3777264317062036557, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -8905821008626868714, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -24568505368720062, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 196447884637387898, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 6230661102287994122, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 3570182968233781638, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 7073276248712390129, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -4795900648182059264, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 1
+          ToStage: 1
+          Once: 1
+          Delay: 0
+        - Name: Burst2
+          Frames:
+          - {fileID: -3981084935166230369, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -4641516227613644353, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6407341049617763974, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6009888827652310880, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2785567299067377396, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 5503448903286402839, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 8211731000041547530, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -298610668743593142, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 4004436269926165681, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2322230881309171775, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 2
+          ToStage: 2
+          Once: 1
+          Delay: 0
+        - Name: Burst3
+          Frames:
+          - {fileID: -3777264317062036557, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -8905821008626868714, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -24568505368720062, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 196447884637387898, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 6230661102287994122, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 3570182968233781638, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 7073276248712390129, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -4795900648182059264, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 3
+          ToStage: 3
+          Once: 1
+          Delay: 0
+        - Name: Death1
+          Frames:
+          - {fileID: -3981084935166230369, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -4641516227613644353, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6407341049617763974, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6009888827652310880, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2785567299067377396, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 5503448903286402839, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 8211731000041547530, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -298610668743593142, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 4004436269926165681, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2322230881309171775, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0
+        - Name: Death2
+          Frames:
+          - {fileID: -3777264317062036557, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -8905821008626868714, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -24568505368720062, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 196447884637387898, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 6230661102287994122, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 3570182968233781638, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 7073276248712390129, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -4795900648182059264, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0.15
+        - Name: Death3
+          Frames:
+          - {fileID: -3777264317062036557, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -8905821008626868714, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -24568505368720062, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 196447884637387898, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 6230661102287994122, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 3570182968233781638, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 7073276248712390129, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -4795900648182059264, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0.3
+        - Name: Death4
+          Frames:
+          - {fileID: -3981084935166230369, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -4641516227613644353, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6407341049617763974, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -6009888827652310880, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2785567299067377396, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 5503448903286402839, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 8211731000041547530, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -298610668743593142, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: 4004436269926165681, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          - {fileID: -2322230881309171775, guid: 3bc74bd25f88a8a478752b0079190070, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0.45
+        - Name: Death5
+          Frames:
+          - {fileID: -3777264317062036557, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -8905821008626868714, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -24568505368720062, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 196447884637387898, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 6230661102287994122, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 3570182968233781638, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: 7073276248712390129, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          - {fileID: -4795900648182059264, guid: 0554e34fa71cf2044afd0bcec8534cd9, type: 3}
+          Fps: 16
+          Tint: {r: 1, g: 1, b: 1, a: 1}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0.6
+        - Name: CollapseDust
+          Frames:
+          - {fileID: -3576349319718145830, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: -336182768100978910, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: -521178889245730421, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: -9023332617294862073, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 6756538174615098042, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 5304963239135485083, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 2385180732412888464, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 484442472995630301, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 4375796775069511875, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          - {fileID: 8076629422360611036, guid: 3afe0de57356fb64c92b08fd326af6d4, type: 3}
+          Fps: 10
+          Tint: {r: 0.85, g: 0.8, b: 0.7, a: 0.6}
+          FromStage: 4
+          ToStage: 4
+          Once: 1
+          Delay: 0.5
+        <BreathAmplitude>k__BackingField: 0
+        <BreathSpeed>k__BackingField: 0.8
     - rid: 8171215588330831956
       type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
