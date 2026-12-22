@@ -48,6 +48,8 @@ namespace Code.Game.Features.Town.Registrars
                 Entity.RemoveTownResourceGained();
             if (Entity.hasTownBuildEffectTargets)
                 Entity.RemoveTownBuildEffectTargets();
+            if (Entity.hasSpriteLoop)
+                Entity.RemoveSpriteLoop();
 
             Entity.isTownBuildingBuilt = false;
         }

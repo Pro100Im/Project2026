@@ -51,6 +51,11 @@ namespace Code.Game.StaticData.Configs
     {
         [field: SerializeField] public string Title { get; private set; }
         [field: SerializeField] public Sprite Icon { get; private set; }
+
+        // Frames looped on the building in the town; empty means the building is static.
+        [field: SerializeField] public Sprite[] IdleFrames { get; private set; } = Array.Empty<Sprite>();
+        [field: SerializeField] public float IdleFps { get; private set; } = 8f;
+
         [field: SerializeField] public float ProductionInterval { get; private set; }
         [field: SerializeField] public int ProductionAmount { get; private set; }
         [field: SerializeField] public TownCost Cost { get; private set; }

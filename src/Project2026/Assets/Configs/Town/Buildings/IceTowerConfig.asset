@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownBuildingConfig
   <Type>k__BackingField: 10
   <Title>k__BackingField: Ice Tower
+  <Resource>k__BackingField: 0
+  <GainColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
   <BuildEffectScale>k__BackingField: 1
@@ -21,6 +23,18 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Ice Tower
     <Icon>k__BackingField: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 233836162586514441, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 221248180727599400, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 263745292204715092, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 1135225361082950187, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 790071180595608066, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 13112450022610401, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 268343169293381445, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    - {fileID: 422040167347772413, guid: b20ab3ae40320d4e33e0b3f97dcdba8b, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
     <Cost>k__BackingField:
       Gold: 150
       Stone: 100

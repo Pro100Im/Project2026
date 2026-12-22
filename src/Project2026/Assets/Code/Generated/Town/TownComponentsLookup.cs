@@ -18,67 +18,68 @@ public static class TownComponentsLookup {
     public const int SpriteRenderer = 7;
     public const int UIDocument = 8;
     public const int View = 9;
-    public const int FireDamageBonus = 10;
-    public const int GoldIncomeBonus = 11;
-    public const int KnightBlockBonus = 12;
-    public const int ResearchAbilityUnlock = 13;
-    public const int ResearchBlockBonus = 14;
-    public const int ResearchBonus = 15;
-    public const int ResearchCost = 16;
-    public const int ResearchDescription = 17;
-    public const int ResearchDirection = 18;
-    public const int ResearchFireBonus = 19;
-    public const int ResearchGoldBonus = 20;
-    public const int ResearchIcon = 21;
-    public const int ResearchId = 22;
-    public const int ResearchKind = 23;
-    public const int ResearchKnightUnlock = 24;
-    public const int ResearchLevel = 25;
-    public const int ResearchLinkLength = 26;
-    public const int ResearchMaxLevel = 27;
-    public const int ResearchNode = 28;
-    public const int ResearchNodePosition = 29;
-    public const int ResearchNodeState = 30;
-    public const int ResearchParent = 31;
-    public const int ResearchRequiredBuilding = 32;
-    public const int ResearchRequiredBuildingLevel = 33;
-    public const int ResearchResistanceBonus = 34;
-    public const int ResearchStartingLevel = 35;
-    public const int ResearchTitle = 36;
-    public const int ResearchTowerStat = 37;
-    public const int ResearchTowerUpgradeUnlock = 38;
-    public const int ResearchUnitSlotUnlock = 39;
-    public const int ResearchUnitUpgrade = 40;
-    public const int TownResearchMenu = 41;
-    public const int TownResearchMenuOpened = 42;
-    public const int UnlockedKnight = 43;
-    public const int TownBuildEffectTargets = 44;
-    public const int TownBuilding = 45;
-    public const int TownBuildingBuilt = 46;
-    public const int TownBuildingConfig = 47;
-    public const int TownBuildingLevel = 48;
-    public const int TownBuildingMaxLevel = 49;
-    public const int TownBuildingType = 50;
-    public const int TownBuildingWorkers = 51;
-    public const int TownBuildMenu = 52;
-    public const int TownBuildMenuOpened = 53;
-    public const int TownCrystal = 54;
-    public const int TownEquipmentMenu = 55;
-    public const int TownEquipmentMenuOpened = 56;
-    public const int TownEquipmentSelectedSlot = 57;
-    public const int TownExchequer = 58;
-    public const int TownGold = 59;
-    public const int TownKnowledge = 60;
-    public const int TownProductionCooldown = 61;
-    public const int TownProductionMultiplier = 62;
-    public const int TownProductionRemainder = 63;
-    public const int TownResourceGained = 64;
-    public const int TownResources = 65;
-    public const int TownStone = 66;
-    public const int TownView = 67;
-    public const int TownWood = 68;
+    public const int SpriteLoop = 10;
+    public const int FireDamageBonus = 11;
+    public const int GoldIncomeBonus = 12;
+    public const int KnightBlockBonus = 13;
+    public const int ResearchAbilityUnlock = 14;
+    public const int ResearchBlockBonus = 15;
+    public const int ResearchBonus = 16;
+    public const int ResearchCost = 17;
+    public const int ResearchDescription = 18;
+    public const int ResearchDirection = 19;
+    public const int ResearchFireBonus = 20;
+    public const int ResearchGoldBonus = 21;
+    public const int ResearchIcon = 22;
+    public const int ResearchId = 23;
+    public const int ResearchKind = 24;
+    public const int ResearchKnightUnlock = 25;
+    public const int ResearchLevel = 26;
+    public const int ResearchLinkLength = 27;
+    public const int ResearchMaxLevel = 28;
+    public const int ResearchNode = 29;
+    public const int ResearchNodePosition = 30;
+    public const int ResearchNodeState = 31;
+    public const int ResearchParent = 32;
+    public const int ResearchRequiredBuilding = 33;
+    public const int ResearchRequiredBuildingLevel = 34;
+    public const int ResearchResistanceBonus = 35;
+    public const int ResearchStartingLevel = 36;
+    public const int ResearchTitle = 37;
+    public const int ResearchTowerStat = 38;
+    public const int ResearchTowerUpgradeUnlock = 39;
+    public const int ResearchUnitSlotUnlock = 40;
+    public const int ResearchUnitUpgrade = 41;
+    public const int TownResearchMenu = 42;
+    public const int TownResearchMenuOpened = 43;
+    public const int UnlockedKnight = 44;
+    public const int TownBuildEffectTargets = 45;
+    public const int TownBuilding = 46;
+    public const int TownBuildingBuilt = 47;
+    public const int TownBuildingConfig = 48;
+    public const int TownBuildingLevel = 49;
+    public const int TownBuildingMaxLevel = 50;
+    public const int TownBuildingType = 51;
+    public const int TownBuildingWorkers = 52;
+    public const int TownBuildMenu = 53;
+    public const int TownBuildMenuOpened = 54;
+    public const int TownCrystal = 55;
+    public const int TownEquipmentMenu = 56;
+    public const int TownEquipmentMenuOpened = 57;
+    public const int TownEquipmentSelectedSlot = 58;
+    public const int TownExchequer = 59;
+    public const int TownGold = 60;
+    public const int TownKnowledge = 61;
+    public const int TownProductionCooldown = 62;
+    public const int TownProductionMultiplier = 63;
+    public const int TownProductionRemainder = 64;
+    public const int TownResourceGained = 65;
+    public const int TownResources = 66;
+    public const int TownStone = 67;
+    public const int TownView = 68;
+    public const int TownWood = 69;
 
-    public const int TotalComponents = 69;
+    public const int TotalComponents = 70;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -91,6 +92,7 @@ public static class TownComponentsLookup {
         "SpriteRenderer",
         "UIDocument",
         "View",
+        "SpriteLoop",
         "FireDamageBonus",
         "GoldIncomeBonus",
         "KnightBlockBonus",
@@ -163,6 +165,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Common.SpriteRendererComponent),
         typeof(Code.Game.Common.UIDocumentComponent),
         typeof(Code.Game.Common.View),
+        typeof(Code.Game.Features.Animator.SpriteLoop),
         typeof(Code.Game.Features.Research.FireDamageBonus),
         typeof(Code.Game.Features.Research.GoldIncomeBonus),
         typeof(Code.Game.Features.Research.KnightBlockBonus),

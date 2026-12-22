@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownBuildingConfig
   <Type>k__BackingField: 11
   <Title>k__BackingField: Fire Tower
+  <Resource>k__BackingField: 0
+  <GainColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
   <BuildEffectScale>k__BackingField: 1
@@ -21,6 +23,16 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Fire Tower
     <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 948218445311691030, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    - {fileID: 776334298892801849, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    - {fileID: 549160475243701326, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    - {fileID: 1080516111707760197, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    - {fileID: 147038260474457188, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    - {fileID: 289166257447845233, guid: 0629abdcb540856d04bd8cebeda71fc3, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
     <Cost>k__BackingField:
       Gold: 200
       Stone: 150
@@ -31,6 +43,16 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 1
   - <Title>k__BackingField: Combustion Tower
     <Icon>k__BackingField: {fileID: 21300000, guid: 9f67b10ae592efe48b853292d18ac27d, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 47830737264682543, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    - {fileID: 276864425440690422, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    - {fileID: 795262545435229916, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    - {fileID: 448294236251828618, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    - {fileID: 932128207348881247, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    - {fileID: 483459644372945664, guid: c8bc22ec3af3187300eb8109b148fc18, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
     <Cost>k__BackingField:
       Gold: 400
       Stone: 300
@@ -41,6 +63,16 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 0
   - <Title>k__BackingField: Inferno Tower
     <Icon>k__BackingField: {fileID: 21300000, guid: 37c3698bae4d430468c96b085555df48, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 102812167422997307, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    - {fileID: 698407376211529207, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    - {fileID: 314507193452984162, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    - {fileID: 190164774811824198, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    - {fileID: 446327970535058754, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    - {fileID: 977506467201008003, guid: 64d6010593b1a991759a010480ffc728, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
     <Cost>k__BackingField:
       Gold: 700
       Stone: 500

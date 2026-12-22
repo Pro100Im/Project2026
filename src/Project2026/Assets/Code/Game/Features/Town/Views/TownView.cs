@@ -41,6 +41,17 @@ namespace Code.Game.Features.Town.Views
                 changed.Add(view.transform);
             }
         }
+
+        public void SetFrame(Sprite frame)
+        {
+            if (_views.Length == 0)
+                return;
+
+            var view = _views[0];
+
+            if (view.sprite != frame)
+                view.sprite = frame;
+        }
     }
 
     [Serializable]

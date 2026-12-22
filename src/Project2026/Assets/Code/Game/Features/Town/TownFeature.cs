@@ -21,6 +21,8 @@ namespace Code.Game.Features.Town
             Add(systemFactory.Create<TownBuildMenuOpenSystem>());
             Add(systemFactory.Create<TownEquipmentMenuOpenSystem>());
             Add(systemFactory.Create<TownBuildingViewSystem>());
+            Add(systemFactory.Create<TownBuildingIdleSystem>());
+            Add(systemFactory.Create<TownSpriteLoopSystem>());
             Add(systemFactory.Create<TownBuildEffectSystem>());
             Add(systemFactory.Create<TownBuildMenuRenderSystem>());
             Add(systemFactory.Create<TownProductionLevelSystem>());
