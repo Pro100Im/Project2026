@@ -20,8 +20,9 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public TownWorkerPlace[] WorkPlaces { get; private set; } = Array.Empty<TownWorkerPlace>();
         [field: SerializeField] public Vector2 Entrance { get; private set; }
 
-        // Where the workers leave the front of the building for the walk map. Set it when decor closes the front:
-        // they go along the base to this side. Zero means straight down from each place.
+        // Where the workers leave the building for the walk map: those from inside, and those outside whose place has
+        // no approach of its own. The last step from it to the place is straight, so keep it in front of the place.
+        // Zero means straight down from each place.
         [field: SerializeField] public Vector2 Approach { get; private set; }
 
         // From the gate of the castle, so the workers of different buildings do not stand in one place.
@@ -37,6 +38,9 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public TownCitizenAnimation Work { get; private set; }
         [field: SerializeField] public TownCitizenAnimation Carry { get; private set; }
         [field: SerializeField] public TownCitizenAnimation Return { get; private set; }
+
+        // Nobody works outside: a new worker starts inside too, and no places outside are needed.
+        public bool IsAlwaysInside => InsideChance >= 1f;
 
         public float GetDuration(TownWorkerState state) =>
             state == TownWorkerState.Work ? WorkDuration : RunDuration;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownWorkerConfig
   <Prefab>k__BackingField: {fileID: 1927911541490624322, guid: 2674c77d5f8fe4d488892602456172ef, type: 3}
   <WorkDuration>k__BackingField: 2
-  <RunDuration>k__BackingField: 3.5
+  <RunDuration>k__BackingField: 4.25
   <WorkPlaces>k__BackingField:
   - Offset: {x: -0.33, y: -0.27}
     FaceLeft: 0
@@ -24,7 +24,7 @@ MonoBehaviour:
     FaceLeft: 1
   <Entrance>k__BackingField: {x: -0.76, y: -0.32}
   <Approach>k__BackingField: {x: -1.1, y: -0.6}
-  <DropOffset>k__BackingField: {x: 0.75, y: -0.5}
+  <DropOffset>k__BackingField: {x: 0, y: 0}
   <InsideChance>k__BackingField: 0.5
   <StrikeFrame>k__BackingField: 2
   <ShakeStrength>k__BackingField: 0.02

@@ -180,7 +180,8 @@ namespace Code.Game.Features.Town.Workers.Systems
 
                 case TownWorkerState.Carry:
                     Deliver(building, worker);
-                    worker.isTownWorkerInside = _random.GetGlobalRandom(0f, 1f) < config.InsideChance;
+                    worker.isTownWorkerInside =
+                        config.IsAlwaysInside || _random.GetGlobalRandom(0f, 1f) < config.InsideChance;
 
                     if (TryRun(map, area, building, worker, TownWorkerState.Return))
                         AddTime(worker, config.RunDuration);

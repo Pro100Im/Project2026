@@ -14,17 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownWorkerConfig
   <Prefab>k__BackingField: {fileID: 1927911541490624322, guid: 2674c77d5f8fe4d488892602456172ef, type: 3}
   <WorkDuration>k__BackingField: 2
-  <RunDuration>k__BackingField: 3.5
+  <RunDuration>k__BackingField: 4.25
   <WorkPlaces>k__BackingField:
   - Offset: {x: -1.25, y: -0.5}
+    Approach: {x: -1.3, y: -0.55}
     FaceLeft: 0
   - Offset: {x: 1.2, y: -0.6}
+    Approach: {x: 0.85, y: -0.95}
     FaceLeft: 1
   - Offset: {x: -0.38, y: -0.6}
+    Approach: {x: -0.38, y: -0.95}
     FaceLeft: 1
   <Entrance>k__BackingField: {x: 0, y: -0.5}
-  <Approach>k__BackingField: {x: -1.25, y: -0.55}
-  <DropOffset>k__BackingField: {x: 0.9, y: 0}
+  <Approach>k__BackingField: {x: 0, y: -0.95}
+  <DropOffset>k__BackingField: {x: 0, y: 0}
   <InsideChance>k__BackingField: 0.5
   <StrikeFrame>k__BackingField: 2
   <ShakeStrength>k__BackingField: 0.02

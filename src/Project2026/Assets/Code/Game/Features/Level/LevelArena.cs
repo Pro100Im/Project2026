@@ -141,6 +141,7 @@ namespace Code.Game.Features.Level
         public NativeArray<Vector2> UnitVel;
         public NativeArray<Vector2> UnitGoal;
         public NativeArray<Vector2> UnitViewOffset;
+        public NativeArray<float> UnitSortY;
         public NativeArray<float> UnitRadius;
         public NativeArray<float> UnitWallRadius;
         public NativeArray<float> UnitSpeed;
@@ -263,6 +264,7 @@ namespace Code.Game.Features.Level
             UnitVel = Take<Vector2>(MaxUnits);
             UnitGoal = Take<Vector2>(MaxUnits);
             UnitViewOffset = Take<Vector2>(MaxUnits);
+            UnitSortY = Take<float>(MaxUnits);
             UnitRadius = Take<float>(MaxUnits);
             UnitWallRadius = Take<float>(MaxUnits);
             UnitSpeed = Take<float>(MaxUnits);

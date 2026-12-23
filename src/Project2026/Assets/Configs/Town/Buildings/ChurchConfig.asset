@@ -15,6 +15,7 @@ MonoBehaviour:
   <Type>k__BackingField: 6
   <Title>k__BackingField: Church
   <Resource>k__BackingField: 5
+  <Worker>k__BackingField: {fileID: 11400000, guid: 0aaadfe093327a8448b0dcb980d13063, type: 2}
   <GainColor>k__BackingField: {r: 0.54901963, g: 0.37254903, b: 1, a: 1}
   <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
   <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
@@ -23,8 +24,11 @@ MonoBehaviour:
   <Levels>k__BackingField:
   - <Title>k__BackingField: Church
     <Icon>k__BackingField: {fileID: 9080485990912184260, guid: 55509c12f4f024f458e4a5d33e6d628d, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
     <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 1
     <Cost>k__BackingField:
       Gold: 0
       Stone: 60
@@ -35,8 +39,11 @@ MonoBehaviour:
     <RequiredBuildingLevel>k__BackingField: 1
   - <Title>k__BackingField: Mage Tower
     <Icon>k__BackingField: {fileID: 8914311643168696518, guid: 29624e6c015d48b38bc3373c03973b30, type: 3}
+    <IdleFrames>k__BackingField: []
+    <IdleFps>k__BackingField: 8
     <ProductionInterval>k__BackingField: 3
     <ProductionAmount>k__BackingField: 1
+    <WorkerCount>k__BackingField: 2
     <Cost>k__BackingField:
       Gold: 0
       Stone: 120

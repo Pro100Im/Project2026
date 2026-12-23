@@ -9,9 +9,13 @@ namespace Code.Game.Features.Movement.Systems
     /// <summary>
     /// Runs every rendered frame: places unit views between the previous and the current simulation position,
     /// so movement is smooth at any frame rate although the simulation ticks at a fixed step.
+    /// The drawing order follows the height of a unit with a dead zone, otherwise neighbours in a crowd that push
+    /// each other up and down would flicker. The difference goes into z: the sort axis of Renderer2D counts y + z.
     /// </summary>
     public class InterpolateUnitViewSystem : IExecuteSystem
     {
+        private const float SortDeadZone = 0.06f;
+
         private readonly ITimeService _timeService;
         private readonly IGroup<GameEntity> _maps;
         private readonly IGroup<GameEntity> _units;
@@ -54,7 +58,10 @@ namespace Code.Game.Features.Movement.Systems
                 var position = Vector2.LerpUnclamped(arena.UnitPrevPos[slot], arena.UnitPos[slot], alpha)
                     + arena.UnitViewOffset[slot];
 
-                unit.transform.Value.position = new Vector3(position.x, position.y, unit.woldPos.Value.z);
+                var sortY = Mathf.Clamp(arena.UnitSortY[slot], position.y - SortDeadZone, position.y + SortDeadZone);
+                arena.UnitSortY[slot] = sortY;
+
+                unit.transform.Value.position = new Vector3(position.x, position.y, sortY - position.y);
             }
         }
     }

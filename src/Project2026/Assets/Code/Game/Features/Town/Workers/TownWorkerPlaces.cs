@@ -9,6 +9,7 @@ namespace Code.Game.Features.Town.Workers
     public struct TownWorkerPlace
     {
         public Vector2 Offset; // of the feet from the center of the building, or from the target of the place
+        public Vector2 Approach; // from the center of the building; zero means the common one of the config
         public bool FaceLeft;
     }
 
@@ -82,7 +83,17 @@ namespace Code.Game.Features.Town.Workers
                 return map.TryGetNearestOpen(
                     building.townWorkerTargets.Value[target].Origin, SearchRadius, out position);
 
-            var configured = building.townBuildingConfig.Value.Worker.Approach;
+            var config = building.townBuildingConfig.Value.Worker;
+            var configured = config.Approach;
+
+            // Each worker outside comes from the side of the own place, so nobody runs across the front.
+            if (!worker.isTownWorkerInside && config.WorkPlaces.Length > 0)
+            {
+                var place = config.WorkPlaces[worker.townWorkerHome.Slot % config.WorkPlaces.Length];
+
+                if (place.Approach != Vector2.zero)
+                    configured = place.Approach;
+            }
 
             if (configured != Vector2.zero)
                 return map.TryGetNearestWalkable((Vector2)GetOrigin(building) + configured, out position);

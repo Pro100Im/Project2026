@@ -100,7 +100,6 @@ namespace Code.Game.Features.Town.Workers.Systems
 
         private static void Spawn(TownWalkMap map, Transform parent, TownEntity building, int slot, int count)
         {
-            var position = TownWorkerPlaces.GetOutside(building, slot, out var faceLeft);
             var config = building.townBuildingConfig.Value.Worker;
 
             // Spread over the whole trip, so the workers do not run in a row.
@@ -108,8 +107,11 @@ namespace Code.Game.Features.Town.Workers.Systems
 
             var worker = CreateTownEntity.Empty();
             worker.isTownWorker = true;
-            worker.isTownCitizenFacingLeft = faceLeft;
+            worker.isTownWorkerInside = config.IsAlwaysInside;
             worker.AddTownWorkerHome(building.townBuildingType.Value, slot);
+
+            var position = TownWorkerPlaces.GetWork(building, worker, out var faceLeft);
+            worker.isTownCitizenFacingLeft = faceLeft;
             worker.AddTownWorkerState(TownWorkerState.Work);
             worker.AddTownWorkerTimer(config.WorkDuration + delay);
             worker.AddTownWorkerMapVersion(map.Version);
