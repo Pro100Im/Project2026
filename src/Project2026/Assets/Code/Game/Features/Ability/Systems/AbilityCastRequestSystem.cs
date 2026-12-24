@@ -1,4 +1,6 @@
+using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
+using Code.Game.StaticData.Configs;
 using Entitas;
 using System.Collections.Generic;
 
@@ -6,15 +8,20 @@ namespace Code.Game.Features.Ability.Systems
 {
     public class AbilityCastRequestSystem : IExecuteSystem
     {
+        private readonly AbilityRoster _roster;
         private readonly IGroup<InputEntity> _castIntents;
         private readonly IGroup<GameEntity> _targeting;
+        private readonly IGroup<GameEntity> _slots;
         private readonly IGroup<MetaEntity> _exchequer;
 
         private readonly List<InputEntity> _castBuffer = new(4);
         private readonly List<GameEntity> _targetingBuffer = new(2);
+        private readonly List<GameEntity> _slotsBuffer = new(4);
 
-        public AbilityCastRequestSystem()
+        public AbilityCastRequestSystem(AbilityRoster roster)
         {
+            _roster = roster;
+
             _castIntents = Contexts.sharedInstance.input.GetGroup(InputMatcher
                 .AllOf(
                     InputMatcher.AbilityCastIntent,
@@ -30,6 +37,8 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.Team,
                     GameMatcher.Id)
                 .NoneOf(GameMatcher.Destructed));
+
+            _slots = Contexts.sharedInstance.game.GetGroup(GameMatcher.AbilitySlot);
 
             _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
                 .AllOf(
@@ -64,8 +73,26 @@ namespace Code.Game.Features.Ability.Systems
                     continue;
                 }
 
+                if (entity.hasAbilitySelectSlot)
+                    StartCooldown(entity.abilitySelectSlot.Value);
+
                 entity.AddTargetPoint(targetPoint);
                 entity.isAbilityCastRequest = true;
+            }
+        }
+
+        // Only the slot the spell was picked from recharges.
+        private void StartCooldown(int index)
+        {
+            var slots = _slots.GetEntities(_slotsBuffer);
+
+            for (var i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].abilitySlot.Value != index)
+                    continue;
+
+                slots[i].ReplaceCooldown(_roster.SlotCooldown);
+                return;
             }
         }
     }

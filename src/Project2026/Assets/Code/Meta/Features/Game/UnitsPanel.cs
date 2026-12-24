@@ -1,5 +1,6 @@
 using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
+using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
 using Code.Game.StaticData.Configs;
 using Entitas;
@@ -16,8 +17,10 @@ namespace Code.Meta.Features.Game
         private const int SlotCount = UnitRoster.SlotCount;
         private const string EmptyClass = "hud-slot--empty";
         private const string UnaffordableClass = "hud-slot--unaffordable";
+        private const string CooldownClass = "hud-slot--cooldown";
 
         private GameScreen _gameScreen;
+        private UnitRoster _roster;
 
         private readonly Button[] _buttons = new Button[SlotCount];
         private readonly Image[] _icons = new Image[SlotCount];
@@ -27,15 +30,19 @@ namespace Code.Meta.Features.Game
         private readonly Label[] _prices = new Label[SlotCount];
         private readonly int[] _shownPrice = new int[SlotCount];
         private readonly bool[] _unaffordable = new bool[SlotCount];
+        private readonly CooldownSweepElement[] _cooldowns = new CooldownSweepElement[SlotCount];
+        private readonly bool[] _recharging = new bool[SlotCount];
+        private readonly bool[] _enabled = new bool[SlotCount];
 
         private IGroup<GameEntity> _slots;
         private IGroup<MetaEntity> _exchequer;
         private readonly List<GameEntity> _slotBuffer = new(4);
 
         [Inject]
-        public void Construct(GameScreen gameScreen)
+        public void Construct(GameScreen gameScreen, UnitRoster roster)
         {
             _gameScreen = gameScreen;
+            _roster = roster;
         }
 
         private void Start()
@@ -47,6 +54,8 @@ namespace Code.Meta.Features.Game
                 _icons[i] = button.Q<Image>("Icon");
                 _prices[i] = button.Q<Label>("PriceValue");
                 _shownPrice[i] = -1;
+                _cooldowns[i] = button.Q<CooldownSweepElement>("Cooldown");
+                _enabled[i] = true;
 
                 var slot = i;
                 _clicks[i] = () => Spawn(slot);
@@ -67,13 +76,13 @@ namespace Code.Meta.Features.Game
             for (var i = 0; i < SlotCount; i++)
             {
                 Apply(i);
-                ApplyPrice(i, exchequer);
+                ApplyState(i, exchequer);
             }
         }
 
         // The price under the slot; without enough meal it is red and the slot can't be clicked, like a spell without mana.
-        // The spawn system makes the same check for the hotkeys.
-        private void ApplyPrice(int index, MetaEntity exchequer)
+        // A recharging slot can't be clicked either. The spawn system makes the same checks for the hotkeys.
+        private void ApplyState(int index, MetaEntity exchequer)
         {
             var price = TryGetSlot(index, out var slot) && slot.hasUnitSlotPrice ? slot.unitSlotPrice.Value : 0;
 
@@ -85,12 +94,38 @@ namespace Code.Meta.Features.Game
 
             var unaffordable = !exchequer.CanAffordMeal(price);
 
-            if (_unaffordable[index] == unaffordable)
+            if (_unaffordable[index] != unaffordable)
+            {
+                _unaffordable[index] = unaffordable;
+                _buttons[index].EnableInClassList(UnaffordableClass, unaffordable);
+            }
+
+            var left = slot != null && slot.isUnitSlotAvailable && slot.IsOnCooldown() ? slot.cooldown.Value : 0f;
+            var recharging = ApplyCooldown(index, left);
+            var enabled = !unaffordable && !recharging;
+
+            if (_enabled[index] == enabled)
                 return;
 
-            _unaffordable[index] = unaffordable;
-            _buttons[index].EnableInClassList(UnaffordableClass, unaffordable);
-            _buttons[index].SetEnabled(!unaffordable);
+            _enabled[index] = enabled;
+            _buttons[index].SetEnabled(enabled);
+        }
+
+        // Turns the dark sweep over the slot. True while the slot recharges.
+        private bool ApplyCooldown(int index, float left)
+        {
+            var recharging = left > 0f;
+
+            if (_recharging[index] != recharging)
+            {
+                _recharging[index] = recharging;
+                _buttons[index].EnableInClassList(CooldownClass, recharging);
+            }
+
+            var full = _roster.SlotCooldown;
+            _cooldowns[index]?.SetLeft(recharging && full > 0f ? left / full : 0f);
+
+            return recharging;
         }
 
         private void Apply(int index)

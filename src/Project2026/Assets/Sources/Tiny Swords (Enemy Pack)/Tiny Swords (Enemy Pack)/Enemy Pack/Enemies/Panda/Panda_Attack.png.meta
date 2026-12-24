@@ -137,7 +137,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -197,12 +199,12 @@ TextureImporter:
       name: Panda_Attack_0
       rect:
         serializedVersion: 2
-        x: 72
-        y: 83
-        width: 107
-        height: 94
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -219,12 +221,12 @@ TextureImporter:
       name: Panda_Attack_1
       rect:
         serializedVersion: 2
-        x: 319
-        y: 83
-        width: 106
-        height: 99
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -241,12 +243,12 @@ TextureImporter:
       name: Panda_Attack_2
       rect:
         serializedVersion: 2
-        x: 571
-        y: 83
-        width: 106
-        height: 101
+        x: 512
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -263,12 +265,12 @@ TextureImporter:
       name: Panda_Attack_3
       rect:
         serializedVersion: 2
-        x: 826
-        y: 83
-        width: 105
-        height: 101
+        x: 768
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -285,12 +287,12 @@ TextureImporter:
       name: Panda_Attack_4
       rect:
         serializedVersion: 2
-        x: 1079
-        y: 83
-        width: 109
-        height: 104
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -307,12 +309,12 @@ TextureImporter:
       name: Panda_Attack_5
       rect:
         serializedVersion: 2
-        x: 1347
-        y: 169
-        width: 34
-        height: 14
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -329,12 +331,12 @@ TextureImporter:
       name: Panda_Attack_6
       rect:
         serializedVersion: 2
-        x: 1373
-        y: 83
-        width: 114
-        height: 86
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -351,12 +353,12 @@ TextureImporter:
       name: Panda_Attack_7
       rect:
         serializedVersion: 2
-        x: 1395
-        y: 70
-        width: 136
-        height: 114
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -373,12 +375,12 @@ TextureImporter:
       name: Panda_Attack_8
       rect:
         serializedVersion: 2
-        x: 1629
-        y: 53
-        width: 160
-        height: 119
+        x: 2048
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -395,12 +397,12 @@ TextureImporter:
       name: Panda_Attack_9
       rect:
         serializedVersion: 2
-        x: 1708
-        y: 152
-        width: 33
-        height: 25
+        x: 2304
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -417,12 +419,12 @@ TextureImporter:
       name: Panda_Attack_10
       rect:
         serializedVersion: 2
-        x: 1885
-        y: 51
-        width: 157
-        height: 120
+        x: 2560
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -439,12 +441,12 @@ TextureImporter:
       name: Panda_Attack_11
       rect:
         serializedVersion: 2
-        x: 2141
-        y: 52
-        width: 157
-        height: 120
+        x: 2816
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -461,12 +463,12 @@ TextureImporter:
       name: Panda_Attack_12
       rect:
         serializedVersion: 2
-        x: 2397
-        y: 55
-        width: 156
-        height: 116
+        x: 3072
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -479,341 +481,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_13
-      rect:
-        serializedVersion: 2
-        x: 2653
-        y: 83
-        width: 108
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 41fbbfdcef6884b40800000000000000
-      internalID: 5424734180103405332
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_14
-      rect:
-        serializedVersion: 2
-        x: 2896
-        y: 77
-        width: 102
-        height: 100
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 348a3fd065f6a84a0800000000000000
-      internalID: -6590332689311356861
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_15
-      rect:
-        serializedVersion: 2
-        x: 3146
-        y: 82
-        width: 106
-        height: 97
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a4bcb30c07062f270800000000000000
-      internalID: 8282788702065511242
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_16
-      rect:
-        serializedVersion: 2
-        x: 421
-        y: 125
-        width: 16
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4adc3ba425aead680800000000000000
-      internalID: -8729407288542769756
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_17
-      rect:
-        serializedVersion: 2
-        x: 570
-        y: 124
-        width: 11
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 370f7b45eef988ac0800000000000000
-      internalID: -3852653635243085709
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_18
-      rect:
-        serializedVersion: 2
-        x: 815
-        y: 127
-        width: 14
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1cb591418a1b7a50800000000000000
-      internalID: 6519834028002360347
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_19
-      rect:
-        serializedVersion: 2
-        x: 1051
-        y: 146
-        width: 24
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 74f1166aa6d6a5bc0800000000000000
-      internalID: -3793599431280877753
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_20
-      rect:
-        serializedVersion: 2
-        x: 2758
-        y: 145
-        width: 15
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 284494ca39158c300800000000000000
-      internalID: 272557472148440194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_21
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 92
-        width: 11
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e16351719643145e0800000000000000
-      internalID: -1927201539574385122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_22
-      rect:
-        serializedVersion: 2
-        x: 172
-        y: 92
-        width: 11
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5bee5e39880850e10800000000000000
-      internalID: 2163276520106618549
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_23
-      rect:
-        serializedVersion: 2
-        x: 2732
-        y: 77
-        width: 71
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63aa120a147038360800000000000000
-      internalID: 7170583010144791094
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_24
-      rect:
-        serializedVersion: 2
-        x: 3009
-        y: 109
-        width: 20
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd9fb9f9158cb69f0800000000000000
-      internalID: -474065082861749795
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_25
-      rect:
-        serializedVersion: 2
-        x: 3045
-        y: 118
-        width: 12
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8ca44d47b7e797f90800000000000000
-      internalID: -6955389080790873400
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_26
-      rect:
-        serializedVersion: 2
-        x: 3001
-        y: 88
-        width: 27
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 687f64d0cfd87d130800000000000000
-      internalID: 3591495341545289606
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Panda_Attack_27
-      rect:
-        serializedVersion: 2
-        x: 3248
-        y: 88
-        width: 13
-        height: 27
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fb694d80d2663fb10800000000000000
-      internalID: 2014065801972455103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 433d7cb6da1633a43a36aeb21b98426e
     internalID: 0
     vertices: []
     indices: 
@@ -821,29 +493,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":13.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Panda_Attack_0: 158003165143877128
       Panda_Attack_1: 1126506391666030408
       Panda_Attack_10: -4922884865592866655
       Panda_Attack_11: -4306013704929678411
       Panda_Attack_12: -3545663009709488715
-      Panda_Attack_13: 5424734180103405332
-      Panda_Attack_14: -6590332689311356861
-      Panda_Attack_15: 8282788702065511242
-      Panda_Attack_16: -8729407288542769756
-      Panda_Attack_17: -3852653635243085709
-      Panda_Attack_18: 6519834028002360347
-      Panda_Attack_19: -3793599431280877753
       Panda_Attack_2: -4083268701511690494
-      Panda_Attack_20: 272557472148440194
-      Panda_Attack_21: -1927201539574385122
-      Panda_Attack_22: 2163276520106618549
-      Panda_Attack_23: 7170583010144791094
-      Panda_Attack_24: -474065082861749795
-      Panda_Attack_25: -6955389080790873400
-      Panda_Attack_26: 3591495341545289606
-      Panda_Attack_27: 2014065801972455103
       Panda_Attack_3: 3170853755713148873
       Panda_Attack_4: -3497400840786891600
       Panda_Attack_5: 5863409225404250627
@@ -856,3 +515,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

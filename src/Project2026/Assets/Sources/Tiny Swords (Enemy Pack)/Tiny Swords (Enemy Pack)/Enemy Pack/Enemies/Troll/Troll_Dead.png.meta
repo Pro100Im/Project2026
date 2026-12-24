@@ -104,7 +104,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -164,12 +166,12 @@ TextureImporter:
       name: Troll_Dead_0
       rect:
         serializedVersion: 2
-        x: 117
-        y: 86
-        width: 150
-        height: 195
+        x: 0
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -186,12 +188,12 @@ TextureImporter:
       name: Troll_Dead_1
       rect:
         serializedVersion: 2
-        x: 495
-        y: 86
-        width: 158
-        height: 213
+        x: 384
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -208,12 +210,12 @@ TextureImporter:
       name: Troll_Dead_2
       rect:
         serializedVersion: 2
-        x: 869
-        y: 86
-        width: 174
-        height: 193
+        x: 768
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -230,12 +232,12 @@ TextureImporter:
       name: Troll_Dead_3
       rect:
         serializedVersion: 2
-        x: 1216
-        y: 86
-        width: 197
-        height: 187
+        x: 1152
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -252,12 +254,12 @@ TextureImporter:
       name: Troll_Dead_4
       rect:
         serializedVersion: 2
-        x: 1582
-        y: 86
-        width: 213
-        height: 142
+        x: 1536
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -274,12 +276,12 @@ TextureImporter:
       name: Troll_Dead_5
       rect:
         serializedVersion: 2
-        x: 1959
-        y: 82
-        width: 210
-        height: 126
+        x: 1920
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -296,12 +298,12 @@ TextureImporter:
       name: Troll_Dead_6
       rect:
         serializedVersion: 2
-        x: 2167
-        y: 136
-        width: 8
-        height: 8
+        x: 2304
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -318,12 +320,12 @@ TextureImporter:
       name: Troll_Dead_7
       rect:
         serializedVersion: 2
-        x: 2349
-        y: 81
-        width: 195
-        height: 142
+        x: 2688
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -340,12 +342,12 @@ TextureImporter:
       name: Troll_Dead_8
       rect:
         serializedVersion: 2
-        x: 2548
-        y: 137
-        width: 14
-        height: 16
+        x: 3072
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -362,12 +364,12 @@ TextureImporter:
       name: Troll_Dead_9
       rect:
         serializedVersion: 2
-        x: 2733
-        y: 72
-        width: 193
-        height: 147
+        x: 3456
+        y: 0
+        width: 384
+        height: 384
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -380,165 +382,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_10
-      rect:
-        serializedVersion: 2
-        x: 2936
-        y: 142
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9cf5027ef79265140800000000000000
-      internalID: 4707996089777676233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_11
-      rect:
-        serializedVersion: 2
-        x: 3116
-        y: 79
-        width: 209
-        height: 138
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 56803e54da016f910800000000000000
-      internalID: 1870701031606913125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_12
-      rect:
-        serializedVersion: 2
-        x: 3500
-        y: 87
-        width: 194
-        height: 130
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e522f232210983a70800000000000000
-      internalID: 8806947478897107550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_13
-      rect:
-        serializedVersion: 2
-        x: 2097
-        y: 77
-        width: 16
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0fc75f1cdb3bae620800000000000000
-      internalID: 2804251345575836912
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_14
-      rect:
-        serializedVersion: 2
-        x: 2460
-        y: 75
-        width: 7
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b39711ab23ecb9670800000000000000
-      internalID: 8546651435131042107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_15
-      rect:
-        serializedVersion: 2
-        x: 2489
-        y: 77
-        width: 9
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5f751ae6c8a491360800000000000000
-      internalID: 7140820651184576501
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Troll_Dead_16
-      rect:
-        serializedVersion: 2
-        x: 2871
-        y: 79
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 722de9261cc8602b0800000000000000
-      internalID: -5618648722886962649
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 982ad3b78fdb82a4bb83d89e42b29a21
     internalID: 0
     vertices: []
     indices: 
@@ -546,17 +394,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":384.0,"y":384.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Troll_Dead_0: -6954100555721609758
       Troll_Dead_1: 1576912287648024516
-      Troll_Dead_10: 4707996089777676233
-      Troll_Dead_11: 1870701031606913125
-      Troll_Dead_12: 8806947478897107550
-      Troll_Dead_13: 2804251345575836912
-      Troll_Dead_14: 8546651435131042107
-      Troll_Dead_15: 7140820651184576501
-      Troll_Dead_16: -5618648722886962649
       Troll_Dead_2: -8973113328519082999
       Troll_Dead_3: 4831364281884084511
       Troll_Dead_4: 6955004092497268851
@@ -570,3 +413,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

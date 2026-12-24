@@ -80,7 +80,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -140,12 +142,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 41
-        width: 110
-        height: 107
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -162,12 +164,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_1
       rect:
         serializedVersion: 2
-        x: 226
-        y: 42
-        width: 110
-        height: 106
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -184,12 +186,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_2
       rect:
         serializedVersion: 2
-        x: 279
-        y: 41
-        width: 24
-        height: 20
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,12 +208,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_3
       rect:
         serializedVersion: 2
-        x: 418
-        y: 41
-        width: 109
-        height: 107
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -228,12 +230,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_4
       rect:
         serializedVersion: 2
-        x: 610
-        y: 40
-        width: 110
-        height: 107
+        x: 768
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -250,12 +252,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_5
       rect:
         serializedVersion: 2
-        x: 801
-        y: 39
-        width: 111
-        height: 106
+        x: 960
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -272,12 +274,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_6
       rect:
         serializedVersion: 2
-        x: 993
-        y: 39
-        width: 111
-        height: 107
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -294,12 +296,12 @@ TextureImporter:
       name: Seahorse Boat_Harpoon Shark_7
       rect:
         serializedVersion: 2
-        x: 1186
-        y: 41
-        width: 110
-        height: 105
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -312,33 +314,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Seahorse Boat_Harpoon Shark_8
-      rect:
-        serializedVersion: 2
-        x: 1378
-        y: 41
-        width: 110
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c193528881ed95730800000000000000
-      internalID: 3988463141958007068
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 549a36ef192ed0340b5b24c911f31997
     internalID: 0
     vertices: []
     indices: 
@@ -346,7 +326,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Seahorse Boat_Harpoon Shark_0: -2381779804790623528
       Seahorse Boat_Harpoon Shark_1: -6749815998778838614
@@ -356,9 +338,9 @@ TextureImporter:
       Seahorse Boat_Harpoon Shark_5: -4422456336925502029
       Seahorse Boat_Harpoon Shark_6: -693055969919370083
       Seahorse Boat_Harpoon Shark_7: -4006614947584549611
-      Seahorse Boat_Harpoon Shark_8: 3988463141958007068
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

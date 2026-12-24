@@ -58,7 +58,7 @@
         </ui:VisualElement>
         <!-- Bottom left: the equipped loadout. UnitsPanel and SpellsPanel find the slots by name.
              The trays take the pointer, so a click between slots does not reach the level behind them.
-             Price: meal for units, mana for spells. Cooldown and lock are laid out but stay hidden until the game has rules for them. -->
+             Price: meal for units, mana for spells. Cooldown is the dark sweep over a recharging slot. Lock is laid out but stays hidden until the game has rules for it. -->
         <ui:VisualElement name="HudBottom" picking-mode="Ignore" class="hud-bottom">
             <ui:VisualElement name="UnitButtons" picking-mode="Position" class="hud-tray">
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
@@ -66,7 +66,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-meal"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>
@@ -76,7 +76,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-meal"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>
@@ -86,7 +86,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-meal"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>
@@ -99,7 +99,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-mana"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>
@@ -109,7 +109,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-mana"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>
@@ -119,7 +119,7 @@
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="Icon" picking-mode="Ignore" class="hud-slot__icon"/>
                     <ui:VisualElement name="Lock" picking-mode="Ignore" class="hud-slot__lock"/>
-                    <ui:Label text="" name="Cooldown" picking-mode="Ignore" class="commonText hud-slot__cooldown"/>
+                    <Code.Meta.Features.Game.CooldownSweepElement name="Cooldown" picking-mode="Ignore" class="hud-slot__cooldown"/>
                     <ui:VisualElement name="Price" picking-mode="Ignore" class="hud-slot__price">
                         <ui:VisualElement picking-mode="Ignore" class="hud-slot__price-icon res-mana"/>
                         <ui:Label text="0" name="PriceValue" picking-mode="Ignore" class="commonText hud-slot__price-value"/>

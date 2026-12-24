@@ -259,7 +259,7 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-/* Laid out for later: the game has no cooldown or lock rules yet. */
+/* Cooldown shows only while the slot recharges. Lock is laid out for later: the game has no rules for it yet. */
 .hud-slot__lock,
 .hud-slot__cooldown {
     display: none;
@@ -276,11 +276,24 @@
 
 .hud-slot__cooldown {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 10px;
-    font-size: 54px;
+    color: rgba(8, 10, 20, 0.75);
+}
+
+/* The sweep covers the dark field inside the baked frame. */
+.hud-slot--unit .hud-slot__cooldown {
+    left: 13px;
+    top: 12px;
+    width: 90px;
+    height: 82px;
+    border-radius: 16px;
+}
+
+.hud-slot--magic .hud-slot__cooldown {
+    left: 18px;
+    top: 17px;
+    width: 80px;
+    height: 74px;
+    border-radius: 37px;
 }
 
 /* Price under the slot: meal for units, mana for spells. */
@@ -317,6 +330,11 @@
 .hud-slot--unaffordable .hud-slot__price-value { color: rgb(255, 143, 128); }
 .hud-slot--unaffordable:hover,
 .hud-slot--unaffordable:active { scale: 1 1; }
+
+/* Recharging: the dark sweep (CooldownSweepElement) opens clockwise over the icon, no hover. */
+.hud-slot--cooldown .hud-slot__cooldown { display: flex; }
+.hud-slot--cooldown:hover,
+.hud-slot--cooldown:active { scale: 1 1; }
 
 /* Corner tag on a button. */
 .hud-key {

@@ -77,7 +77,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -137,12 +139,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_0
       rect:
         serializedVersion: 2
-        x: 68
-        y: 56
-        width: 71
-        height: 73
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +161,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_1
       rect:
         serializedVersion: 2
-        x: 262
-        y: 56
-        width: 70
-        height: 74
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +183,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_2
       rect:
         serializedVersion: 2
-        x: 455
-        y: 56
-        width: 71
-        height: 76
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +205,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_3
       rect:
         serializedVersion: 2
-        x: 648
-        y: 56
-        width: 71
-        height: 76
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +227,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_4
       rect:
         serializedVersion: 2
-        x: 838
-        y: 56
-        width: 72
-        height: 75
+        x: 768
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +249,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_5
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 56
-        width: 73
-        height: 75
+        x: 960
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +271,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_6
       rect:
         serializedVersion: 2
-        x: 1219
-        y: 56
-        width: 73
-        height: 76
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +293,12 @@ TextureImporter:
       name: Pawn_Idle Hammer_7
       rect:
         serializedVersion: 2
-        x: 1410
-        y: 56
-        width: 72
-        height: 75
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +315,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 305e2da4b6614ea4d9536a4b09fa8fbd
     internalID: 0
     vertices: []
     indices: 
@@ -321,7 +323,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Pawn_Idle Hammer_0: -1438690674706414118
       Pawn_Idle Hammer_1: -6769589693572739235
@@ -336,3 +340,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

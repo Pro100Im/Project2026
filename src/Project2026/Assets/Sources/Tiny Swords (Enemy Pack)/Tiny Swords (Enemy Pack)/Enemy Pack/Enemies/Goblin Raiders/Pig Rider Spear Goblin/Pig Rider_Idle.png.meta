@@ -77,7 +77,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -137,12 +139,12 @@ TextureImporter:
       name: Pig Rider_Idle_0
       rect:
         serializedVersion: 2
-        x: 82
-        y: 89
-        width: 88
-        height: 147
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +161,12 @@ TextureImporter:
       name: Pig Rider_Idle_1
       rect:
         serializedVersion: 2
-        x: 338
-        y: 89
-        width: 88
-        height: 147
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +183,12 @@ TextureImporter:
       name: Pig Rider_Idle_2
       rect:
         serializedVersion: 2
-        x: 594
-        y: 89
-        width: 87
-        height: 145
+        x: 512
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +205,12 @@ TextureImporter:
       name: Pig Rider_Idle_3
       rect:
         serializedVersion: 2
-        x: 849
-        y: 89
-        width: 88
-        height: 142
+        x: 768
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +227,12 @@ TextureImporter:
       name: Pig Rider_Idle_4
       rect:
         serializedVersion: 2
-        x: 1106
-        y: 89
-        width: 88
-        height: 141
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +249,12 @@ TextureImporter:
       name: Pig Rider_Idle_5
       rect:
         serializedVersion: 2
-        x: 1362
-        y: 89
-        width: 87
-        height: 141
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +271,12 @@ TextureImporter:
       name: Pig Rider_Idle_6
       rect:
         serializedVersion: 2
-        x: 1618
-        y: 89
-        width: 87
-        height: 143
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +293,12 @@ TextureImporter:
       name: Pig Rider_Idle_7
       rect:
         serializedVersion: 2
-        x: 1875
-        y: 89
-        width: 86
-        height: 146
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,7 +315,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 50e236493fedafd4db13d9b917f4fc60
     internalID: 0
     vertices: []
     indices: 
@@ -321,7 +323,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Pig Rider_Idle_0: -5310797132461060845
       Pig Rider_Idle_1: -3542915001793401938
@@ -336,3 +340,4 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

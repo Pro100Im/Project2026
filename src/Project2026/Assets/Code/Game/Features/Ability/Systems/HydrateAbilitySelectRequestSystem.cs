@@ -1,9 +1,10 @@
+using Code.Game.Features.Cooldown;
 using Entitas;
 using System.Collections.Generic;
 
 namespace Code.Game.Features.Ability.Systems
 {
-    // A select request names a slot; this gives it the config equipped there, or drops it if the slot is empty.
+    // A select request names a slot; this gives it the config equipped there, or drops it if the slot is empty or recharging.
     public class HydrateAbilitySelectRequestSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _requests;
@@ -33,7 +34,8 @@ namespace Code.Game.Features.Ability.Systems
                 var request = requests[i];
                 var slot = FindSlot(request.abilitySelectSlot.Value);
 
-                if (slot == null || !slot.isAbilitySlotAvailable || !slot.hasAbilitySlotConfig || slot.abilitySlotConfig.Value == null)
+                if (slot == null || !slot.isAbilitySlotAvailable || !slot.hasAbilitySlotConfig || slot.abilitySlotConfig.Value == null
+                    || slot.IsOnCooldown())
                 {
                     request.isDestructed = true;
                     continue;

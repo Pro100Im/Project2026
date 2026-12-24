@@ -1,5 +1,7 @@
 using Assets.Code.Game.StaticData.Property;
+using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
+using Code.Game.StaticData.Configs;
 using Entitas;
 using System.Collections.Generic;
 
@@ -7,14 +9,17 @@ namespace Code.Game.Features.Spawn.Systems
 {
     public class HydrateUnitSpawnRequestSystem : IExecuteSystem
     {
+        private readonly UnitRoster _roster;
         private readonly IGroup<GameEntity> _requests;
         private readonly IGroup<GameEntity> _slots;
         private readonly IGroup<MetaEntity> _exchequer;
         private readonly List<GameEntity> _requestsBuffer = new(8);
         private readonly List<GameEntity> _slotsBuffer = new(4);
 
-        public HydrateUnitSpawnRequestSystem()
+        public HydrateUnitSpawnRequestSystem(UnitRoster roster)
         {
+            _roster = roster;
+
             var game = Contexts.sharedInstance.game;
             _requests = game.GetGroup(GameMatcher
                 .AllOf(
@@ -47,7 +52,7 @@ namespace Code.Game.Features.Spawn.Systems
                 if (slot == null)
                     continue;
 
-                if (!slot.isUnitSlotAvailable)
+                if (!slot.isUnitSlotAvailable || slot.IsOnCooldown())
                 {
                     request.isDestructed = true;
                     continue;
@@ -69,6 +74,7 @@ namespace Code.Game.Features.Spawn.Systems
                     continue;
                 }
 
+                slot.ReplaceCooldown(_roster.SlotCooldown);
                 request.AddEntityConfig(config);
 
                 var size = config.GetProperty<UnitSizeProperty>();

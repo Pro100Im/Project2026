@@ -1,5 +1,6 @@
 using Code.Game.Common.Entity;
 using Code.Game.Common.UI;
+using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
 using Code.Game.StaticData.Configs;
 using Entitas;
@@ -17,9 +18,11 @@ namespace Code.Meta.Features.Game
         private const int SlotCount = AbilityRoster.SlotCount;
         private const string EmptyClass = "hud-slot--empty";
         private const string UnaffordableClass = "hud-slot--unaffordable";
+        private const string CooldownClass = "hud-slot--cooldown";
         private const string SelectedClass = "hud-slot--selected";
 
         private GameScreen _gameScreen;
+        private AbilityRoster _roster;
         private VisualElement _root;
         private VisualElement _spellButtons;
 
@@ -31,6 +34,8 @@ namespace Code.Meta.Features.Game
         private readonly Label[] _prices = new Label[SlotCount];
         private readonly int[] _shownPrice = new int[SlotCount];
         private readonly bool[] _unaffordable = new bool[SlotCount];
+        private readonly CooldownSweepElement[] _cooldowns = new CooldownSweepElement[SlotCount];
+        private readonly bool[] _recharging = new bool[SlotCount];
         private readonly bool[] _enabled = new bool[SlotCount];
         private readonly bool[] _selected = new bool[SlotCount];
 
@@ -42,9 +47,10 @@ namespace Code.Meta.Features.Game
         private readonly List<GameEntity> _slotBuffer = new(4);
 
         [Inject]
-        public void Construct(GameScreen gameScreen)
+        public void Construct(GameScreen gameScreen, AbilityRoster roster)
         {
             _gameScreen = gameScreen;
+            _roster = roster;
         }
 
         private void Start()
@@ -60,6 +66,7 @@ namespace Code.Meta.Features.Game
                 _enabled[i] = true;
                 _prices[i] = button.Q<Label>("PriceValue");
                 _shownPrice[i] = -1;
+                _cooldowns[i] = button.Q<CooldownSweepElement>("Cooldown");
 
                 var slot = i;
                 _clicks[i] = () => Select(slot);
@@ -136,7 +143,8 @@ namespace Code.Meta.Features.Game
                 button.EnableInClassList(UnaffordableClass, unaffordable);
             }
 
-            var enabled = available && !unaffordable;
+            var recharging = ApplyCooldown(index, available && slot.IsOnCooldown() ? slot.cooldown.Value : 0f);
+            var enabled = available && !unaffordable && !recharging;
 
             if (_enabled[index] != enabled)
             {
@@ -152,6 +160,23 @@ namespace Code.Meta.Features.Game
             icon.style.backgroundImage = sprite != null
                 ? new StyleBackground(sprite)
                 : new StyleBackground(StyleKeyword.None);
+        }
+
+        // Turns the dark sweep over the slot. True while the slot recharges.
+        private bool ApplyCooldown(int index, float left)
+        {
+            var recharging = left > 0f;
+
+            if (_recharging[index] != recharging)
+            {
+                _recharging[index] = recharging;
+                _buttons[index].EnableInClassList(CooldownClass, recharging);
+            }
+
+            var full = _roster.SlotCooldown;
+            _cooldowns[index]?.SetLeft(recharging && full > 0f ? left / full : 0f);
+
+            return recharging;
         }
 
         private void Select(int index)

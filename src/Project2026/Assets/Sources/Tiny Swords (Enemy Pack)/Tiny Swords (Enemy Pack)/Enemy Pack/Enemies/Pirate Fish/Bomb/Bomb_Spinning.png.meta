@@ -68,7 +68,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -128,12 +130,12 @@ TextureImporter:
       name: Bomb_Spinning_0
       rect:
         serializedVersion: 2
-        x: 43
-        y: 37
-        width: 42
-        height: 49
+        x: 0
+        y: 0
+        width: 128
+        height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -150,12 +152,12 @@ TextureImporter:
       name: Bomb_Spinning_1
       rect:
         serializedVersion: 2
-        x: 170
-        y: 43
-        width: 41
-        height: 38
+        x: 128
+        y: 0
+        width: 128
+        height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,12 +174,12 @@ TextureImporter:
       name: Bomb_Spinning_2
       rect:
         serializedVersion: 2
-        x: 197
-        y: 76
-        width: 11
-        height: 10
+        x: 256
+        y: 0
+        width: 128
+        height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -194,42 +196,20 @@ TextureImporter:
       name: Bomb_Spinning_3
       rect:
         serializedVersion: 2
-        x: 300
-        y: 41
-        width: 40
-        height: 46
+        x: 384
+        y: 0
+        width: 128
+        height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c599abc836b171fb0800000000000000
+      spriteID: 2cdbd7fe8f8d54f42a51728175e6969a
       internalID: -4677239573624219300
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb_Spinning_4
-      rect:
-        serializedVersion: 2
-        x: 429
-        y: 42
-        width: 39
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1cd223510e28c0380800000000000000
-      internalID: -9003677656080568895
       vertices: []
       indices: 
       edges: []
@@ -238,7 +218,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: be3e58b4baf9a704fae7c5ec239ede3c
     internalID: 0
     vertices: []
     indices: 
@@ -246,15 +226,17 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Bomb_Spinning_0: -719110998142442817
       Bomb_Spinning_1: 6113377093904671291
       Bomb_Spinning_2: 6528299467250978475
       Bomb_Spinning_3: -4677239573624219300
-      Bomb_Spinning_4: -9003677656080568895
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

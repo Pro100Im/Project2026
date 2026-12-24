@@ -155,7 +155,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -215,10 +217,10 @@ TextureImporter:
       name: Torch Goblin_Attack_0
       rect:
         serializedVersion: 2
-        x: 605
-        y: 58
-        width: 133
-        height: 80
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,10 +239,10 @@ TextureImporter:
       name: Torch Goblin_Attack_1
       rect:
         serializedVersion: 2
-        x: 800
-        y: 58
-        width: 130
-        height: 84
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,10 +261,10 @@ TextureImporter:
       name: Torch Goblin_Attack_5
       rect:
         serializedVersion: 2
-        x: 37
-        y: 57
-        width: 89
-        height: 71
+        x: 960
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,10 +283,10 @@ TextureImporter:
       name: Torch Goblin_Attack_6
       rect:
         serializedVersion: 2
-        x: 220
-        y: 58
-        width: 101
-        height: 72
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,10 +305,10 @@ TextureImporter:
       name: Torch Goblin_Attack_7
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 58
-        width: 93
-        height: 86
+        x: 1344
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -322,67 +324,67 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Torch Goblin_Attack_9
+      name: Torch Goblin_Attack_2
       rect:
         serializedVersion: 2
-        x: 1215
-        y: 58
-        width: 96
-        height: 87
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7de6328c1fbac4b20800000000000000
-      internalID: 3120057696794144471
+      spriteID: 8bb184cb1b44fda459108639c74c379b
+      internalID: 2131341465340047022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Torch Goblin_Attack_12
+      name: Torch Goblin_Attack_3
       rect:
         serializedVersion: 2
-        x: 1399
-        y: 58
-        width: 85
-        height: 85
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 828d06d81e9c242e0800000000000000
-      internalID: -2142928502098175960
+      spriteID: 12f62adc90eeab44797a3bd01686307f
+      internalID: -1855414772966135717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Torch Goblin_Attack_14
+      name: Torch Goblin_Attack_4
       rect:
         serializedVersion: 2
-        x: 413
-        y: 58
-        width: 130
-        height: 67
+        x: 768
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6ac0fee52b57bfd0800000000000000
-      internalID: -2326290464032896404
+      spriteID: 99564ec4e82bc7448bae14fef45a78b5
+      internalID: -8281423226931022230
       vertices: []
       indices: 
       edges: []
@@ -399,44 +401,21 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Torch Goblin_Attack_0: -7588530421947464541
       Torch Goblin_Attack_1: -7842078151690305793
-      Torch Goblin_Attack_10: -1742580850561315653
-      Torch Goblin_Attack_11: 2664820046607900521
-      Torch Goblin_Attack_12: -2142928502098175960
-      Torch Goblin_Attack_13: -8146508883200617375
-      Torch Goblin_Attack_14: -2326290464032896404
-      Torch Goblin_Attack_15: -6483614013689586152
-      Torch Goblin_Attack_16: -8024742471129402392
-      Torch Goblin_Attack_17: -4381208081362892578
-      Torch Goblin_Attack_18: 2022100389286750132
-      Torch Goblin_Attack_19: 8815386952031283605
       Torch Goblin_Attack_2: 2131341465340047022
-      Torch Goblin_Attack_20: 6691684523109510941
-      Torch Goblin_Attack_21: 6233647596209318997
-      Torch Goblin_Attack_22: -8195290558330288959
-      Torch Goblin_Attack_23: -4109101923748892458
-      Torch Goblin_Attack_24: 6512237842521880438
-      Torch Goblin_Attack_25: 7639609506104987385
-      Torch Goblin_Attack_26: 5664980191748400111
-      Torch Goblin_Attack_27: -8480591424164064341
-      Torch Goblin_Attack_28: -8851091017149158361
-      Torch Goblin_Attack_29: 3823704957379750937
       Torch Goblin_Attack_3: -1855414772966135717
-      Torch Goblin_Attack_30: -5398629401097624669
-      Torch Goblin_Attack_31: -1455550756721578393
-      Torch Goblin_Attack_32: 1194335130178130961
-      Torch Goblin_Attack_33: -9137730708133999049
       Torch Goblin_Attack_4: -8281423226931022230
       Torch Goblin_Attack_5: 4532747277014350665
       Torch Goblin_Attack_6: 1040833900427024851
       Torch Goblin_Attack_7: 186658970710459656
-      Torch Goblin_Attack_8: 525237481605799227
-      Torch Goblin_Attack_9: 3120057696794144471
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

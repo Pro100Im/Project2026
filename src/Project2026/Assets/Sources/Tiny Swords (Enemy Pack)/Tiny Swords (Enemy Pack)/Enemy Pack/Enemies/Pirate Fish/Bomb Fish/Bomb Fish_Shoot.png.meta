@@ -113,7 +113,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -173,12 +175,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_0
       rect:
         serializedVersion: 2
-        x: 633
-        y: 55
-        width: 76
-        height: 79
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +197,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_1
       rect:
         serializedVersion: 2
-        x: 831
-        y: 56
-        width: 69
-        height: 88
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,12 +219,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_2
       rect:
         serializedVersion: 2
-        x: 1055
-        y: 128
-        width: 13
-        height: 15
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -239,12 +241,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_3
       rect:
         serializedVersion: 2
-        x: 1073
-        y: 127
-        width: 11
-        height: 9
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -261,12 +263,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_4
       rect:
         serializedVersion: 2
-        x: 1247
-        y: 132
-        width: 8
-        height: 9
+        x: 768
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -283,12 +285,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_5
       rect:
         serializedVersion: 2
-        x: 1269
-        y: 126
-        width: 6
-        height: 7
+        x: 960
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -305,12 +307,12 @@ TextureImporter:
       name: Bomb Fish_Shoot_6
       rect:
         serializedVersion: 2
-        x: 56
-        y: 56
-        width: 73
-        height: 67
+        x: 1152
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,297 +325,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_7
-      rect:
-        serializedVersion: 2
-        x: 243
-        y: 55
-        width: 87
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ae20908d9bd637f20800000000000000
-      internalID: 3419197187065185002
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_8
-      rect:
-        serializedVersion: 2
-        x: 433
-        y: 56
-        width: 92
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4a851a7d42be55c10800000000000000
-      internalID: 2041796549551413412
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_9
-      rect:
-        serializedVersion: 2
-        x: 825
-        y: 49
-        width: 33
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b05e473566cdc75b0800000000000000
-      internalID: -5369174323687529205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_10
-      rect:
-        serializedVersion: 2
-        x: 1013
-        y: 60
-        width: 10
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d24f1f4e351599710800000000000000
-      internalID: 1700479755074270253
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_11
-      rect:
-        serializedVersion: 2
-        x: 1023
-        y: 49
-        width: 67
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1ea71922114e26180800000000000000
-      internalID: -9123479132853667103
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_12
-      rect:
-        serializedVersion: 2
-        x: 1083
-        y: 65
-        width: 8
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: de58ca14c66a0ed10800000000000000
-      internalID: 2152903605771601389
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_13
-      rect:
-        serializedVersion: 2
-        x: 1205
-        y: 62
-        width: 6
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 68a52fa3ffc968460800000000000000
-      internalID: 7243649670691576454
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_14
-      rect:
-        serializedVersion: 2
-        x: 1210
-        y: 56
-        width: 73
-        height: 69
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd80a2e5949acf830800000000000000
-      internalID: 4106343092832569565
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_15
-      rect:
-        serializedVersion: 2
-        x: 869
-        y: 50
-        width: 21
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 90281f7d01ad81f20800000000000000
-      internalID: 3393702085100929545
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_16
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 51
-        width: 12
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f8fd99e58dd68e440800000000000000
-      internalID: 4965339365243477903
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_17
-      rect:
-        serializedVersion: 2
-        x: 1066
-        y: 50
-        width: 15
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a8532025c41550bb0800000000000000
-      internalID: -4970477225498233462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_18
-      rect:
-        serializedVersion: 2
-        x: 1217
-        y: 51
-        width: 9
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63fb05a29b3e5a610800000000000000
-      internalID: 1631960824410062646
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Bomb Fish_Shoot_19
-      rect:
-        serializedVersion: 2
-        x: 1262
-        y: 50
-        width: 11
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb5fc00c5b3aa88c0800000000000000
-      internalID: -3996201718331411010
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 36f8a4eabde9dea428b742269ade81a1
     internalID: 0
     vertices: []
     indices: 
@@ -621,30 +337,20 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":7.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Bomb Fish_Shoot_0: 2823366511502222935
       Bomb Fish_Shoot_1: 764235268529566720
-      Bomb Fish_Shoot_10: 1700479755074270253
-      Bomb Fish_Shoot_11: -9123479132853667103
-      Bomb Fish_Shoot_12: 2152903605771601389
-      Bomb Fish_Shoot_13: 7243649670691576454
-      Bomb Fish_Shoot_14: 4106343092832569565
-      Bomb Fish_Shoot_15: 3393702085100929545
-      Bomb Fish_Shoot_16: 4965339365243477903
-      Bomb Fish_Shoot_17: -4970477225498233462
-      Bomb Fish_Shoot_18: 1631960824410062646
-      Bomb Fish_Shoot_19: -3996201718331411010
       Bomb Fish_Shoot_2: -9179182428650044156
       Bomb Fish_Shoot_3: -6342174606454990966
       Bomb Fish_Shoot_4: -5275458626044080290
       Bomb Fish_Shoot_5: 2365856109582071884
       Bomb Fish_Shoot_6: -5394962590245626241
-      Bomb Fish_Shoot_7: 3419197187065185002
-      Bomb Fish_Shoot_8: 2041796549551413412
-      Bomb Fish_Shoot_9: -5369174323687529205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

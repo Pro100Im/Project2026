@@ -11,6 +11,9 @@ namespace Code.Game.StaticData.Configs
         [SerializeField] private Sprite _emptyIcon;
         [SerializeField] private AbilityRosterEntry[] _abilities = Array.Empty<AbilityRosterEntry>();
 
+        [Tooltip("Seconds an ability slot recharges after its ability is cast.")]
+        [field: SerializeField, Min(0f)] public float SlotCooldown { get; private set; } = 3f;
+
         public Sprite EmptyIcon => _emptyIcon;
         public int Count => _abilities?.Length ?? 0;
 

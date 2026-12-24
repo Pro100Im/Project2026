@@ -11,6 +11,9 @@ namespace Code.Game.StaticData.Configs
         [SerializeField] private Sprite _lockedIcon;
         [SerializeField] private UnitRosterEntry[] _units = Array.Empty<UnitRosterEntry>();
 
+        [Tooltip("Seconds a unit slot recharges after a unit is summoned from it.")]
+        [field: SerializeField, Min(0f)] public float SlotCooldown { get; private set; } = 3f;
+
         public Sprite LockedIcon => _lockedIcon;
         public int Count => _units?.Length ?? 0;
 

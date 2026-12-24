@@ -77,7 +77,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -137,12 +139,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_0
       rect:
         serializedVersion: 2
-        x: 59
-        y: 56
-        width: 60
-        height: 76
+        x: 0
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +161,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_1
       rect:
         serializedVersion: 2
-        x: 243
-        y: 56
-        width: 66
-        height: 77
+        x: 192
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +183,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_2
       rect:
         serializedVersion: 2
-        x: 445
-        y: 56
-        width: 93
-        height: 72
+        x: 384
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +205,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_3
       rect:
         serializedVersion: 2
-        x: 642
-        y: 97
-        width: 14
-        height: 11
+        x: 576
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +227,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_4
       rect:
         serializedVersion: 2
-        x: 654
-        y: 56
-        width: 62
-        height: 69
+        x: 768
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +249,12 @@ TextureImporter:
       name: Pawn_Interact Pickaxe_5
       rect:
         serializedVersion: 2
-        x: 700
-        y: 59
-        width: 29
-        height: 39
+        x: 960
+        y: 0
+        width: 192
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,55 +267,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Pawn_Interact Pickaxe_6
-      rect:
-        serializedVersion: 2
-        x: 843
-        y: 56
-        width: 69
-        height: 73
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1fbde439348db960800000000000000
-      internalID: 7619391525816745755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Interact Pickaxe_7
-      rect:
-        serializedVersion: 2
-        x: 1030
-        y: 56
-        width: 53
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bbc5d2ff4f021db00800000000000000
-      internalID: 851498041175006395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a74e45d85b941744c82fea63cdf124a9
     internalID: 0
     vertices: []
     indices: 
@@ -321,7 +279,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Pawn_Interact Pickaxe_0: 3610887024250832725
       Pawn_Interact Pickaxe_1: 3041927701802748533
@@ -329,10 +289,9 @@ TextureImporter:
       Pawn_Interact Pickaxe_3: -7587094757669406146
       Pawn_Interact Pickaxe_4: 8139064838421837713
       Pawn_Interact Pickaxe_5: 4547151455874041825
-      Pawn_Interact Pickaxe_6: 7619391525816745755
-      Pawn_Interact Pickaxe_7: 851498041175006395
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
