@@ -35,10 +35,12 @@ namespace Code.Game.Features.GameSession.Systems
                     GameMatcher.Enemy,
                     GameMatcher.SpawnRequsted));
 
+            // Range: enemies that cannot attack (the bonus pig) do not hold the victory back.
             _livingEnemyUnits = gameContext.GetGroup(GameMatcher
                 .AllOf(
                     GameMatcher.Enemy,
-                    GameMatcher.Unit)
+                    GameMatcher.Unit,
+                    GameMatcher.Range)
                 .NoneOf(GameMatcher.Dead));
 
             _castles = gameContext.GetGroup(GameMatcher

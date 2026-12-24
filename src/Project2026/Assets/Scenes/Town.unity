@@ -13348,13 +13348,17 @@ GameObject:
   m_Component:
   - component: {fileID: 1811214717}
   - component: {fileID: 1811214716}
+  - component: {fileID: 92000000131}
+  - component: {fileID: 92000000132}
+  - component: {fileID: 92000000133}
+  - component: {fileID: 92000000134}
   m_Layer: 0
-  m_Name: Tower_0 (2)
+  m_Name: ChaosTower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1811214716
 SpriteRenderer:
   serializedVersion: 3
@@ -15422,6 +15426,67 @@ MonoBehaviour:
   EntityView: {fileID: 92000000122}
   _config: {fileID: 11400000, guid: 0081a62b9b4f40da8ceb83950b3bb327, type: 2}
   _view: {fileID: 92000000121}
+--- !u!114 &92000000131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811214715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e20b6c72c8fc3d447b3423de72e303f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Town.Views.TownView
+  _views:
+  - {fileID: 1811214716}
+  _viewsData:
+  - <Sprites>k__BackingField:
+    - {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
+  - <Sprites>k__BackingField:
+    - {fileID: 21300000, guid: 4c6442903d3339805680ce4380706c61, type: 3}
+  - <Sprites>k__BackingField:
+    - {fileID: 21300000, guid: 58830c074952e7f31f6442d22d1f12cb, type: 3}
+--- !u!114 &92000000132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811214715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf52ff83532434a90247285ff775c23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Infrastructure.View.TownEntityBehaviour
+--- !u!114 &92000000133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811214715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29cd618498c449099b0d1795ac7c789f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Infrastructure.View.TownSelfInitializeEntityView
+  _entityBehaviour: {fileID: 92000000132}
+--- !u!114 &92000000134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811214715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a837f21a27644519be1ad2a19fcc30d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Town.Registrars.TownBuildingRegistrar
+  EntityView: {fileID: 92000000132}
+  _config: {fileID: 11400000, guid: dc9d7210f0c55ae39058f14b179e65cf, type: 2}
+  _view: {fileID: 92000000131}
 --- !u!4 &3043357179353453261
 Transform:
   m_ObjectHideFlags: 0

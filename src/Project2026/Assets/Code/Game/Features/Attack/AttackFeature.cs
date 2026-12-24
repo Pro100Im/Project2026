@@ -11,6 +11,8 @@ namespace Code.Game.Features.Attack
             Add(systemFactory.Create<AttackStartSystem>());
             Add(systemFactory.Create<MeleeAttackEndSystem>());
             Add(systemFactory.Create<RangeAttackEndSystem>());
+            Add(systemFactory.Create<BeamSystem>());
+            Add(systemFactory.Create<BeamRenderSystem>());
             Add(systemFactory.Create<AttackActionCompleteSystem>());
             Add(systemFactory.Create<RangeAttackHitSystem>());
             Add(systemFactory.Create<RangeAreaAttackHitSystem>());

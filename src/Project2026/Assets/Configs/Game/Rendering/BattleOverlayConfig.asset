@@ -36,3 +36,7 @@ MonoBehaviour:
   <CoinBounce>k__BackingField: 0.45
   <MaxCoinBursts>k__BackingField: 64
   <MaxCoinsPerBurst>k__BackingField: 6
+  <BeamMaterial>k__BackingField: {fileID: 2100000, guid: 728b95b7430acbb2d0069388f63256ec, type: 2}
+  <BeamSortingOrder>k__BackingField: 8
+  <BeamFlowSpeed>k__BackingField: 5
+  <MaxBeams>k__BackingField: 64

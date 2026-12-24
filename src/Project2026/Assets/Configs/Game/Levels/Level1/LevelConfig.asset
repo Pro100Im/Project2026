@@ -16,4 +16,7 @@ MonoBehaviour:
   <Title>k__BackingField: Level 1
   <Icon>k__BackingField: {fileID: 0}
   <LevelPrefab>k__BackingField: {fileID: 4777551737865057402, guid: 612ea75c74a576741b178f082c3bc8a7, type: 3}
-  <Waves>k__BackingField: {fileID: 11400000, guid: 076af5ff1e1e3ec4fa679b8e4ec6895c, type: 2}
+  <Waves>k__BackingField: {fileID: 11400000, guid: 874727f1d9a1ff141bf988d2bbf37fa9, type: 2}
+  <ThreeStarsHealth>k__BackingField: 0.9
+  <TwoStarsHealth>k__BackingField: 0.5
+  <MaxUnits>k__BackingField: 1024

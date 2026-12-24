@@ -49,5 +49,14 @@ namespace Code.Game.StaticData.Configs
         [Tooltip("At most this many bursts on screen; extra ones are not drawn.")]
         [field: SerializeField] public int MaxCoinBursts { get; private set; } = 64;
         [field: SerializeField] public int MaxCoinsPerBurst { get; private set; } = 6;
+
+        [Header("Tower beams")]
+        [Tooltip("OverlaySprite material with chaos_beam.png (Tools/TowerAnim/generate_chaos_tower_anim.py).")]
+        [field: SerializeField] public Material BeamMaterial { get; private set; }
+        [field: SerializeField] public int BeamSortingOrder { get; private set; } = 8;
+        [Tooltip("How fast the fire runs along the beam, world units per second.")]
+        [field: SerializeField] public float BeamFlowSpeed { get; private set; } = 5f;
+        [Tooltip("At most this many beams on screen; extra ones are not drawn.")]
+        [field: SerializeField] public int MaxBeams { get; private set; } = 64;
     }
 }

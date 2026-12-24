@@ -1,11 +1,12 @@
 // Textured quads tinted by the vertex color (reward coins). Used by BatchedQuadMesh: the whole layer is one draw call.
 // Lit like the sprites: at night the color is multiplied by the level light map (see LightMapRenderSystem),
-// so coins in the dark are as dark as the ground they lie on.
+// so coins in the dark are as dark as the ground they lie on. _Emissive = 1 ignores the night (tower beams).
 Shader "Project2026/OverlaySprite"
 {
     Properties
     {
         _MainTex("Texture", 2D) = "white" {}
+        _Emissive("Glows at night", Range(0, 1)) = 0
     }
 
     SubShader
@@ -31,6 +32,7 @@ Shader "Project2026/OverlaySprite"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
+                half _Emissive;
             CBUFFER_END
 
             struct Attributes
@@ -73,7 +75,7 @@ Shader "Project2026/OverlaySprite"
                 half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
 
                 half3 light = SAMPLE_TEXTURE2D(_NightLightTex, sampler_LinearClamp, input.lightUv).rgb;
-                color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), min(light, _NightLightMax), _NightLightOn);
+                color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), min(light, _NightLightMax), _NightLightOn * (1.0h - _Emissive));
                 return color;
             }
             ENDHLSL

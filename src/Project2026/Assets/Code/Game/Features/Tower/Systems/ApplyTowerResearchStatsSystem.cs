@@ -9,7 +9,7 @@ namespace Code.Game.Features.Tower.Systems
         private readonly IGroup<GameEntity> _towers;
         private readonly IGroup<GameEntity> _options;
         private readonly List<GameEntity> _buffer = new(8);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public ApplyTowerResearchStatsSystem()
         {

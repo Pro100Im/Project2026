@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: HexBoltConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 2286602853080629323
+  - rid: 2286602853080629325
+  - rid: 2286602853080629326
+  - rid: 2286602893353287759
+  - rid: 8000749747090751694
+  - rid: 8000749747090751695
+  - rid: 8000749747090751696
+  references:
+    version: 2
+    RefIds:
+    - rid: 2286602853080629323
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 2286602853080629325
+      type: {class: SpeedProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Speed>k__BackingField: 3.5
+    - rid: 2286602853080629326
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 3191986427106568959, guid: 44be11045984bce45a67bf2556a01639, type: 3}
+    - rid: 2286602893353287759
+      type: {class: TrajectoryProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <ArcHeight>k__BackingField: 1.5
+        <Trajectory>k__BackingField:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 4.857143
+            outSlope: 4.857143
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.04924821
+          - serializedVersion: 3
+            time: 0.5076327
+            value: 0.99989545
+            inSlope: -0.011342368
+            outSlope: -0.011342368
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.40421316
+          - serializedVersion: 3
+            time: 1.0041544
+            value: 0.004760161
+            inSlope: -5.3746696
+            outSlope: -5.3746696
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.0419339
+            outWeight: 0.33333334
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    - rid: 8000749747090751694
+      type: {class: SpriteLoopProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: -5850904933940207770, guid: 5368c3cc6d408fe45bb8a6698064aed5, type: 3}
+        - {fileID: 503419592942095731, guid: 5368c3cc6d408fe45bb8a6698064aed5, type: 3}
+        - {fileID: 658162214998499031, guid: 5368c3cc6d408fe45bb8a6698064aed5, type: 3}
+        <Fps>k__BackingField: 12
+    - rid: 8000749747090751695
+      type: {class: AreaAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Area>k__BackingField: 1.2
+    - rid: 8000749747090751696
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 1.1
+          Color: {r: 1, g: 0.8, b: 0.98, a: 1}
+          Intensity: 1.2
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0
+          FlickerSpeed: 0

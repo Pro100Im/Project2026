@@ -12,7 +12,7 @@ namespace Code.Game.Features.Tower.Systems
         private readonly IGroup<MetaEntity> _exchequer;
 
         private readonly List<GameEntity> _buffer = new(16);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public TowerBuildSystem()
         {

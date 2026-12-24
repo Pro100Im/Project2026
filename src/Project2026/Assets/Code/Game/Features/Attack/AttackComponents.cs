@@ -1,3 +1,4 @@
+using Code.Game.Features.NightLight;
 using Entitas;
 using UnityEngine;
 
@@ -20,6 +21,27 @@ namespace Code.Game.Features.Attack
     [Game] public class FirePointOffset : IComponent { public Vector3 Value; }
     [Game] public class RangeHit : IComponent { }
     [Game] public class AreaAttack : IComponent { public float Value; }
+
+    // On a tower: it burns its target with a beam instead of firing a projectile (see BeamAttackProperty).
+    [Game] public class BeamAttack : IComponent
+    {
+        public float Duration;
+        public float TickInterval;
+        public float MaxScale;
+        public float Width;
+        public Vector2 Offset;
+        public LightSourceShape Light;
+    }
+
+    // Beam entity: OwnerId, TargetId, Beam. Mutated in place by BeamSystem, drawn by BeamRenderSystem.
+    [Game] public class Beam : IComponent
+    {
+        public float Age;
+        public int Hits;
+        public int HitsInRow; // on the current target
+        public Vector2 From;
+        public Vector2 To;
+    }
 
     public enum AttackDirection
     {

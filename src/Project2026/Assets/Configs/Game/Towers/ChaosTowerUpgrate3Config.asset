@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: ChaosTowerUpgrate3Config
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 2286603194387136869
+  - rid: 2286603194387136870
+  - rid: 2286603194387136871
+  - rid: 2286603194387136873
+  - rid: 2286603194387136874
+  - rid: 2286603194387136878
+  - rid: 7430000000000000106
+  - rid: 7430000000000000201
+  references:
+    version: 2
+    RefIds:
+    - rid: 7430000000000000201
+      type: {class: TowerAnimationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Idle>k__BackingField:
+        - {fileID: 312845089307917371, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 252215543834859601, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 789357659471929200, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 437859571836003876, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 408003234089537561, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 685391196670098696, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        <Windup>k__BackingField:
+        - {fileID: 142469465065521731, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 27970814018213715, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 419347569408938971, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 380565410767886932, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        <Shot>k__BackingField:
+        - {fileID: 999151708011789123, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 584655697418025005, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 81135373243415367, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 794292401505323429, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 220488923013215257, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 1010990005948759995, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 880258464103201552, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 719621172178876699, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        <Recharge>k__BackingField:
+        - {fileID: 197305282365104683, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 137496130058854528, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 301839557566222688, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 1107432156823368647, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 525302557720484250, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 477465537272199981, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 114299792582587255, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        - {fileID: 1089366989726757429, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+        <IdleFps>k__BackingField: 8
+        <ShotFps>k__BackingField: 8
+    - rid: 7430000000000000106
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Shape>k__BackingField:
+          Radius: 4.8
+          Color: {r: 0.86, g: 1, b: 0.84, a: 1}
+          Intensity: 1.4
+          Offset: {x: 0, y: 0.5}
+          FlickerAmount: 0.15
+          FlickerSpeed: 1
+    - rid: 2286603194387136869
+      type: {class: SpawnEffectProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <SpawnEffect>k__BackingField: {fileID: 11400000, guid: fdc1f4e91ba6e8540b533480e06b4730, type: 2}
+        <SpawnEffectOffset>k__BackingField: {x: 0, y: 0, z: 0}
+    - rid: 2286603194387136870
+      type: {class: SpriteProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <_sprite>k__BackingField: {fileID: 21300000, guid: 58830c074952e7f31f6442d22d1f12cb, type: 3}
+    - rid: 2286603194387136871
+      type: {class: AttackProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Range>k__BackingField: 7
+        <DetectionRange>k__BackingField: 7
+        <Cooldown>k__BackingField: 2.6
+        <Duration>k__BackingField: 0.6
+        <IsMelee>k__BackingField: 0
+    - rid: 2286603194387136873
+      type: {class: ChaosAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Damage>k__BackingField: 8
+    - rid: 2286603194387136874
+      type: {class: BeamAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 1
+        <Duration>k__BackingField: 1
+        <TickInterval>k__BackingField: 0.16666667
+        <MaxScale>k__BackingField: 3
+        <Width>k__BackingField: 0.42
+        <Offset>k__BackingField: {x: 0.056, y: 0.345}
+        <Light>k__BackingField:
+          Radius: 1.6
+          Color: {r: 0.7, g: 1, b: 0.66, a: 1}
+          Intensity: 1.2
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0.2
+          FlickerSpeed: 6
+    - rid: 2286603194387136878
+      type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 2
+        <Prices>k__BackingField: 
+        <UpgradeIcons>k__BackingField: []
+        <Upgrades>k__BackingField: []

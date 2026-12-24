@@ -11,6 +11,7 @@
 .tower-icon-archer { background-image: url("project://database/Assets/Sources/My/Towers/ArcherTower/ArcherTowerLvl1.png?fileID=2800000&guid=27a9b08c06b9d0345965c2029f6c961c&type=3#ArcherTowerLvl1"); }
 .tower-icon-ice { background-image: url("project://database/Assets/Sources/My/Towers/IceTower/IceTowerLvl1.png?fileID=2800000&guid=5fdd65c9ff91f634d88404bbebc2a074&type=3#IceTowerLvl1"); }
 .tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }
+.tower-icon-chaos { background-image: url("project://database/Assets/Sources/My/Towers/ChaosTower/ChaosTowerLvl1.png?fileID=2800000&guid=3f267b3616112a7c3c90980e3769cd48&type=3#ChaosTowerLvl1"); }
 
 /* Tower popups. UIService.MoveToScreenToPos sets left/top, so the size is fixed. */
 .tower-pop {
@@ -19,7 +20,7 @@
     top: 0;
 }
 
-.tower-pop--build { width: 480px; height: 268px; }
+.tower-pop--build { width: 636px; height: 268px; }
 .tower-pop--upgrade { width: 338px; height: 268px; }
 
 .tower-pop__sheet {

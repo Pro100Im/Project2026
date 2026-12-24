@@ -79,6 +79,10 @@ namespace Code.Game.Features.Attack.Systems
                         spriteRenderer.flipX = shouldFlipX;
                 }
 
+                // A tower with a beam turns its head to the target before the windup.
+                if (attacker.hasBeamAttack)
+                    BeamHelper.FaceTarget(attacker, attacker.targetPoint.Value);
+
                 attacker.isAttacking = true;
                 attacker.isAttackAvailable = false;
 

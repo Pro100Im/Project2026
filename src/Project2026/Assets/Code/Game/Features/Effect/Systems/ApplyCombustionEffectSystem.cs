@@ -20,7 +20,7 @@ namespace Code.Game.Features.Effect.Systems
 
         private readonly List<GameEntity> _effectRequestsBuffer = new(124);
         private readonly List<GameEntity> _combustionsBuffer = new(124);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public ApplyCombustionEffectSystem()
         {

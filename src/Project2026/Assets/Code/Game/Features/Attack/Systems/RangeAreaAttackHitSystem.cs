@@ -16,7 +16,7 @@ namespace Code.Game.Features.Attack.Systems
         private readonly IGroup<GameEntity> _options;
 
         private readonly List<GameEntity> _attacksBuffer = new(Code.Game.Features.Level.LevelBuffers.DefaultCapacity);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public RangeAreaAttackHitSystem()
         {

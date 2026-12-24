@@ -85,7 +85,8 @@ namespace Code.Game.Features.Town
         Towers, // legacy: replaced by one building per tower, kept so saved values do not shift
         ArcherTower,
         IceTower,
-        FireTower
+        FireTower,
+        ChaosTower
     }
 
     public enum TownBuildSlotState

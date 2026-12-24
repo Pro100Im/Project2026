@@ -13,7 +13,7 @@ namespace Code.Game.Features.Damage.Systems
         private readonly IGroup<GameEntity> _damages;
         private readonly IGroup<GameEntity> _options;
         private readonly List<GameEntity> _buffer = new(32);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public TowerDamageBonusSystem()
         {

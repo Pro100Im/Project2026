@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1af465e3bec4ed98fe2dd077cb4d028, type: 3}
+  m_Name: ChaosTowerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownBuildingConfig
+  <Type>k__BackingField: 12
+  <Title>k__BackingField: Chaos Tower
+  <Resource>k__BackingField: 0
+  <GainColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
+  <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
+  <BuildEffectScale>k__BackingField: 1
+  <BuildEffectDuration>k__BackingField: 1.2
+  <Levels>k__BackingField:
+  - <Title>k__BackingField: Chaos Tower
+    <Icon>k__BackingField: {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 900638970546184293, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    - {fileID: 462812590463334812, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    - {fileID: 336742712843593223, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    - {fileID: 403798835835309386, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    - {fileID: 287191478492827604, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    - {fileID: 753746237002595900, guid: 2603fdb853c08a9afc9bf0d9892eeaa4, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 300
+      Stone: 200
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 1
+  - <Title>k__BackingField: Burning Skull
+    <Icon>k__BackingField: {fileID: 21300000, guid: 4c6442903d3339805680ce4380706c61, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 654609625438665773, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    - {fileID: 331162569116388256, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    - {fileID: 934937202907160322, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    - {fileID: 452426683235067850, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    - {fileID: 784788617668377885, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    - {fileID: 295355662110675279, guid: c0f59d798720ffe022d6c916dce386aa, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 600
+      Stone: 400
+      Crystal: 25
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
+  - <Title>k__BackingField: Horned Skull
+    <Icon>k__BackingField: {fileID: 21300000, guid: 58830c074952e7f31f6442d22d1f12cb, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 312845089307917371, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    - {fileID: 252215543834859601, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    - {fileID: 789357659471929200, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    - {fileID: 437859571836003876, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    - {fileID: 408003234089537561, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    - {fileID: 685391196670098696, guid: 3d9c2a837e097b6fa5058db3ea7e913d, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 900
+      Stone: 600
+      Crystal: 75
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0

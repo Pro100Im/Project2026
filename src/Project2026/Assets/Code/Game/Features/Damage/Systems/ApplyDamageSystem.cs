@@ -59,7 +59,7 @@ namespace Code.Game.Features.Damage.Systems
 
         private static void RequestHitReaction(GameEntity damage, GameEntity target)
         {
-            if (!target.hasHitReaction)
+            if (!target.hasHitReaction || damage.isNoHitReaction)
                 return;
 
             var direction = GetHitDirection(damage, target);

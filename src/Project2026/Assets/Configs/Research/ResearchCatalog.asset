@@ -77,6 +77,7 @@ MonoBehaviour:
     Entries:
     - rid: 9100000000000000527
     - rid: 9100000000000000542
+    - rid: 9100000000000000721
     - rid: 9100000000000000529
     - rid: 9100000000000000551
     - rid: 9100000000000000532
@@ -103,6 +104,7 @@ MonoBehaviour:
   _pawnIcon: {fileID: -8426932590203072280, guid: 7eb338f46095cbc4c8c1303c728fb030, type: 3}
   _iceTowerIcon: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
   _fireTowerIcon: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
+  _chaosTowerIcon: {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
   references:
     version: 2
     RefIds:
@@ -1599,3 +1601,181 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: -2
+    - rid: 9100000000000000701
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 62
+        <Title>k__BackingField: Chaos Tower
+        <Description>k__BackingField: Opens chaos tower research. Requires Chaos Tower.
+        <Icon>k__BackingField: {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 12
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000000702
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: be1e8bcc4f04a0c2adacf9df3991ec33, type: 2}
+    - rid: 9100000000000000703
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 63
+        <Title>k__BackingField: Burning Skull
+        <Description>k__BackingField: 'Chaos towers can be upgraded to level 2: a stronger beam that reaches farther. Requires the second level of the Chaos Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 4c6442903d3339805680ce4380706c61, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 45
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 12
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000000702
+    - rid: 9100000000000000704
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 6f2154a234c2e7763c64cddb00b2817f, type: 2}
+    - rid: 9100000000000000705
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 64
+        <Title>k__BackingField: Horned Skull
+        <Description>k__BackingField: 'Chaos towers can be upgraded to level 3: the beam grows up to three times stronger while it burns one enemy. Requires the third level of the Chaos Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 58830c074952e7f31f6442d22d1f12cb, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 65
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 12
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000000704
+    - rid: 9100000000000000710
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 4
+        Stat: 0
+        Value: 0.1
+    - rid: 9100000000000000711
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 65
+        <Title>k__BackingField: Chaos Damage
+        <Description>k__BackingField: These towers deal 10% more damage.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000710
+    - rid: 9100000000000000712
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 4
+        Stat: 1
+        Value: 0.1
+    - rid: 9100000000000000713
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 66
+        <Title>k__BackingField: Chaos Speed
+        <Description>k__BackingField: These towers attack 10% faster.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000712
+    - rid: 9100000000000000714
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 4
+        Stat: 2
+        Value: 0.1
+    - rid: 9100000000000000715
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 67
+        <Title>k__BackingField: Chaos Range
+        <Description>k__BackingField: These towers reach 10% farther.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000714
+    - rid: 9100000000000000716
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 4
+        Stat: 3
+        Value: 0.1
+    - rid: 9100000000000000717
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 68
+        <Title>k__BackingField: Chaos Cost
+        <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 7
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000716
+    - rid: 9100000000000000720
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Chaos Tower Bonuses
+        <Direction>k__BackingField: 7
+        Entries:
+        - rid: 9100000000000000711
+        - rid: 9100000000000000713
+        - rid: 9100000000000000715
+        - rid: 9100000000000000717
+    - rid: 9100000000000000721
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Chaos Tower
+        <Direction>k__BackingField: 6
+        Entries:
+        - rid: 9100000000000000701
+        - rid: 9100000000000000720
+        - rid: 9100000000000000703
+        - rid: 9100000000000000705

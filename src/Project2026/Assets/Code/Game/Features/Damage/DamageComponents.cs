@@ -8,6 +8,8 @@ namespace Code.Game.Features.Damage
     [Game] public class AreaDamage : IComponent { }
     [Game] public class AreaRadius : IComponent { public float Value; } // world units; drives splash hit-effect scale
     [Game] public class Blocked : IComponent { }
+    [Game] public class DamageScale : IComponent { public float Value; } // on a request: multiplies chaos damage (beam build-up)
+    [Game] public class NoHitReaction : IComponent { } // on a request: the target does not flash
     [Game] public class TotalDamage : IComponent { public int Value; }
 
     [Game] public class PhysicalDamage : IComponent { public int Value; }

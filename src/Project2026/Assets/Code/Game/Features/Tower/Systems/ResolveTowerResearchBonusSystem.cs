@@ -8,7 +8,7 @@ namespace Code.Game.Features.Tower.Systems
     {
         private readonly IGroup<GameEntity> _options;
         private readonly IGroup<GameEntity> _nodes;
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
         private readonly List<GameEntity> _nodesBuffer = new(16);
 
         public ResolveTowerResearchBonusSystem()

@@ -28,6 +28,7 @@ namespace Code.Game.StaticData.Configs
         [SerializeField] private Sprite _pawnIcon;
         [SerializeField] private Sprite _iceTowerIcon;
         [SerializeField] private Sprite _fireTowerIcon;
+        [SerializeField] private Sprite _chaosTowerIcon;
 
         private void OnEnable()
         {
@@ -220,6 +221,10 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.FireArea2:
                 case ResearchId.FireArea3:
                     return _fireTowerIcon;
+                case ResearchId.ChaosTower:
+                case ResearchId.ChaosTower2:
+                case ResearchId.ChaosTower3:
+                    return _chaosTowerIcon;
                 case ResearchId.FireBurnDamage1:
                 case ResearchId.FireBurnDamage2:
                 case ResearchId.FireBurnDuration1:
@@ -233,14 +238,18 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.IceRange:
                 case ResearchId.FireTowerSpeed:
                 case ResearchId.FireTowerRange:
+                case ResearchId.ChaosSpeed:
+                case ResearchId.ChaosRange:
                     return _archerIcon;
                 case ResearchId.ArcherDamage:
                 case ResearchId.IceDamage:
                 case ResearchId.FireTowerDamage:
+                case ResearchId.ChaosDamage:
                     return _fireIcon;
                 case ResearchId.ArcherDiscount:
                 case ResearchId.IceDiscount:
                 case ResearchId.FireTowerDiscount:
+                case ResearchId.ChaosDiscount:
                     return _goldIcon;
                 default:
                     return null;

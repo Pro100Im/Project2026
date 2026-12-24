@@ -78,7 +78,7 @@ ScriptedImporter:
     importHiddenLayers: 0
     layerImportMode: 1
     defaultPivotSpace: 0
-    defaultPivotAlignment: 7
+    defaultPivotAlignment: 0
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
@@ -93,7 +93,7 @@ ScriptedImporter:
     importHiddenLayers: 0
     layerImportMode: 1
     defaultPivotSpace: 0
-    defaultPivotAlignment: 7
+    defaultPivotAlignment: 0
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.35922334, y: -0.81690145}
+    pivot: {x: 0.35922334, y: 0.5352112}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -150,7 +150,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 162}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.35922334, y: -0.8285715}
+    pivot: {x: 0.35922334, y: 0.5428571}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -171,7 +171,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 397}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.35922334, y: -0.81428576}
+    pivot: {x: 0.35922334, y: 0.55714285}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -192,7 +192,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 475}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.36190474, y: -0.8}
+    pivot: {x: 0.36190474, y: 0.5714286}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -213,7 +213,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 4}
   - name: Frame_4
     originalName: 
-    pivot: {x: 0.36190474, y: -0.8115942}
+    pivot: {x: 0.36190474, y: 0.5797102}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -234,7 +234,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 241}
   - name: Frame_5
     originalName: 
-    pivot: {x: 0.3627451, y: -0.81428576}
+    pivot: {x: 0.3627451, y: 0.55714285}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -255,7 +255,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 553}
   - name: Frame_6
     originalName: 
-    pivot: {x: 0.36633664, y: -0.8285715}
+    pivot: {x: 0.36633664, y: 0.5428571}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -276,7 +276,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 709}
   - name: Frame_7
     originalName: 
-    pivot: {x: 0.3627451, y: -0.7916667}
+    pivot: {x: 0.3627451, y: 0.5416667}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -297,7 +297,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 82}
   - name: Frame_8
     originalName: 
-    pivot: {x: 0.35999998, y: -0.8235294}
+    pivot: {x: 0.35999998, y: 0.5882353}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -318,7 +318,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 944}
   - name: Frame_9
     originalName: 
-    pivot: {x: 0.3541667, y: -0.81690145}
+    pivot: {x: 0.3541667, y: 0.5352112}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -339,7 +339,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 865}
   - name: Frame_10
     originalName: 
-    pivot: {x: 0.36363637, y: -0.8285715}
+    pivot: {x: 0.36363637, y: 0.5428571}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -360,7 +360,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 787}
   - name: Frame_11
     originalName: 
-    pivot: {x: 0.34653464, y: -0.87878793}
+    pivot: {x: 0.34653464, y: 0.57575756}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -381,7 +381,7 @@ ScriptedImporter:
     uvTransform: {x: 351, y: 4}
   - name: Frame_12
     originalName: 
-    pivot: {x: 0.34313723, y: -0.81690145}
+    pivot: {x: 0.34313723, y: 0.5352112}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -402,7 +402,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 318}
   - name: Frame_13
     originalName: 
-    pivot: {x: 0.372549, y: -0.8285715}
+    pivot: {x: 0.372549, y: 0.5428571}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -423,7 +423,7 @@ ScriptedImporter:
     uvTransform: {x: 238, y: 631}
   - name: Frame_14
     originalName: 
-    pivot: {x: 0.4216867, y: -0.58}
+    pivot: {x: 0.4216867, y: 0.37999997}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -444,7 +444,7 @@ ScriptedImporter:
     uvTransform: {x: 147, y: 4}
   - name: Frame_15
     originalName: 
-    pivot: {x: 0.5673077, y: -0.5686275}
+    pivot: {x: 0.5673077, y: 0.372549}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -465,7 +465,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 243}
   - name: Frame_16
     originalName: 
-    pivot: {x: 0.58762884, y: -0.57425743}
+    pivot: {x: 0.58762884, y: 0.3762376}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -486,7 +486,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 831}
   - name: Frame_17
     originalName: 
-    pivot: {x: 0.29629633, y: -0.4915254}
+    pivot: {x: 0.29629633, y: 0.32203388}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -507,7 +507,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_18
     originalName: 
-    pivot: {x: 0.28125, y: -0.552381}
+    pivot: {x: 0.28125, y: 0.36190474}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -528,7 +528,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 130}
   - name: Frame_19
     originalName: 
-    pivot: {x: 0.35344827, y: -0.87878793}
+    pivot: {x: 0.35344827, y: 0.57575756}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -549,7 +549,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 940}
   - name: Frame_20
     originalName: 
-    pivot: {x: 0.47222227, y: -0.37234044}
+    pivot: {x: 0.47222227, y: 0.64893615}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -570,7 +570,7 @@ ScriptedImporter:
     uvTransform: {x: 147, y: 354}
   - name: Frame_21
     originalName: 
-    pivot: {x: 0.479452, y: -0.14414415}
+    pivot: {x: 0.479452, y: 0.7207207}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -591,7 +591,7 @@ ScriptedImporter:
     uvTransform: {x: 147, y: 235}
   - name: Frame_22
     originalName: 
-    pivot: {x: 0.5277778, y: -0.086956516}
+    pivot: {x: 0.5277778, y: 0.74782604}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -612,7 +612,7 @@ ScriptedImporter:
     uvTransform: {x: 147, y: 112}
   - name: Frame_23
     originalName: 
-    pivot: {x: 0.6395349, y: -0.09565218}
+    pivot: {x: 0.6395349, y: 0.73913044}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -633,7 +633,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 708}
   - name: Frame_24
     originalName: 
-    pivot: {x: 0.63440865, y: -0.15315315}
+    pivot: {x: 0.63440865, y: 0.71171176}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -654,7 +654,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 589}
   - name: Frame_25
     originalName: 
-    pivot: {x: 0.6276596, y: -0.16216217}
+    pivot: {x: 0.6276596, y: 0.7027027}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -675,7 +675,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 353}
   - name: Frame_26
     originalName: 
-    pivot: {x: 0.6210527, y: -0.18348624}
+    pivot: {x: 0.6210527, y: 0.69724774}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 

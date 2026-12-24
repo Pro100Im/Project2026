@@ -9,7 +9,7 @@ namespace Code.Game.Features.Tower.Systems
     {
         private readonly IUserProgressService _progress;
         private readonly IGroup<GameEntity> _options;
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public ResolveTowerAvailabilitySystem(IUserProgressService progress)
         {

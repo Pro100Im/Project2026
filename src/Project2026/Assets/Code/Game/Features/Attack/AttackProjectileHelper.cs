@@ -13,10 +13,21 @@ namespace Code.Game.Features.Attack
             baseArcHeight * Mathf.Clamp01(distance / 10f);
 
         public static bool CanFire(GameEntity owner) =>
-            TryGetShot(owner, out _, out _, out _);
+            owner.hasBeamAttack ? IsTargetInRange(owner) : TryGetShot(owner, out _, out _, out _);
 
         public static bool TryFire(GameEntity owner)
         {
+            if (owner.hasBeamAttack)
+            {
+                if (!IsTargetInRange(owner))
+                    return false;
+
+                BeamHelper.Fire(owner);
+                AudioRequests.Play(SoundId.MagicShot);
+
+                return true;
+            }
+
             if (!TryGetShot(owner, out var aimPoint, out var totalDistance, out var dynamicArcHeight))
                 return false;
 
@@ -56,7 +67,7 @@ namespace Code.Game.Features.Attack
             totalDistance = 0f;
             dynamicArcHeight = 0f;
 
-            if (!owner.hasProjectile || !owner.hasFirePointOffset || !owner.hasWoldPos || !owner.hasTargetPoint || !owner.hasRange)
+            if (!owner.hasProjectile || !owner.hasFirePointOffset || !owner.hasWoldPos)
                 return false;
 
             var projSpeed = 0f;
@@ -74,16 +85,11 @@ namespace Code.Game.Features.Attack
                 return false;
 
             var firePoint = GetFirePoint(owner);
-            var rangeOrigin = GetRangeOrigin(owner);
-            aimPoint = owner.targetPoint.Value;
 
-            var rangeDx = aimPoint.x - rangeOrigin.x;
-            var rangeDy = aimPoint.y - rangeOrigin.y;
-            var sqrRange = (rangeDx * rangeDx) + (rangeDy * rangeDy);
-            var physicalRange = TargetService.GetPhysicalRange(owner.range.Value);
-
-            if (sqrRange > physicalRange * physicalRange)
+            if (!IsTargetInRange(owner))
                 return false;
+
+            aimPoint = owner.targetPoint.Value;
 
             var dx = aimPoint.x - firePoint.x;
             var dy = aimPoint.y - firePoint.y;
@@ -92,6 +98,20 @@ namespace Code.Game.Features.Attack
             dynamicArcHeight = GetArcHeight(baseArcHeight, totalDistance);
 
             return true;
+        }
+
+        private static bool IsTargetInRange(GameEntity owner)
+        {
+            if (!owner.hasWoldPos || !owner.hasTargetPoint || !owner.hasRange)
+                return false;
+
+            var origin = GetRangeOrigin(owner);
+            var target = owner.targetPoint.Value;
+            var dx = target.x - origin.x;
+            var dy = target.y - origin.y;
+            var range = TargetService.GetPhysicalRange(owner.range.Value);
+
+            return (dx * dx) + (dy * dy) <= range * range;
         }
 
         private static Vector3 GetRangeOrigin(GameEntity owner)

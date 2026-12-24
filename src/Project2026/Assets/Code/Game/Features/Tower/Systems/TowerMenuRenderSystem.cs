@@ -15,7 +15,7 @@ namespace Code.Game.Features.Tower.Systems
         private readonly IGroup<MetaEntity> _exchequer;
         private readonly IGroup<GameEntity> _options;
         private readonly IGroup<GameEntity> _nodes;
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
         private readonly List<GameEntity> _nodesBuffer = new(8);
 
         public TowerMenuRenderSystem(IUserProgressService progress)

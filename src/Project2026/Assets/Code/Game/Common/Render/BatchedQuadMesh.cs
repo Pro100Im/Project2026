@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace Code.Game.Common.Render
 {
     /// <summary>
-    /// A layer of axis-aligned quads drawn as one mesh, so the whole layer is a single draw call
+    /// A layer of quads (axis-aligned, or lines at any angle: TryAddLine) drawn as one mesh, so the whole layer is a single draw call
     /// (HP bars, damage numbers). It is a MeshRenderer, not Graphics.RenderMesh, so it takes part in 2D sorting
     /// by sortingOrder like any sprite.
     /// Memory is allocated once for a fixed quad capacity (per level); filling and uploading allocate nothing.
@@ -127,6 +127,28 @@ namespace Code.Game.Common.Render
                 _shapes[v + 2] = new Vector4(hw, hh, hw, w);
                 _shapes[v + 3] = new Vector4(hw, -hh, hw, w);
             }
+
+            _count++;
+            return true;
+        }
+
+        /// <summary>
+        /// Adds a quad stretched from one point to another, uv.xz along the line and uv.yw across it. False when full.
+        /// Not for a layer with <c>withShape</c>.
+        /// </summary>
+        public bool TryAddLine(Vector2 from, Vector2 to, float halfWidth, Color32 color, Vector4 uv)
+        {
+            if (_count >= _capacity)
+                return false;
+
+            var direction = (to - from).normalized;
+            var side = new Vector2(-direction.y, direction.x) * halfWidth;
+            var v = _count * 4;
+
+            _vertices[v] = new QuadVertex { Position = from - side, Color = color, Uv = new Vector2(uv.x, uv.y) };
+            _vertices[v + 1] = new QuadVertex { Position = from + side, Color = color, Uv = new Vector2(uv.x, uv.w) };
+            _vertices[v + 2] = new QuadVertex { Position = to + side, Color = color, Uv = new Vector2(uv.z, uv.w) };
+            _vertices[v + 3] = new QuadVertex { Position = to - side, Color = color, Uv = new Vector2(uv.z, uv.y) };
 
             _count++;
             return true;

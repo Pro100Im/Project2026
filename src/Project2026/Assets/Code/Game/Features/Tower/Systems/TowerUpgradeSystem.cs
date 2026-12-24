@@ -17,7 +17,7 @@ namespace Code.Game.Features.Tower.Systems
 
         private readonly List<GameEntity> _buffer = new(16);
         private readonly List<GameEntity> _nodesBuffer = new(8);
-        private readonly List<GameEntity> _optionsBuffer = new(4);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
 
         public TowerUpgradeSystem(IUserProgressService progress)
         {

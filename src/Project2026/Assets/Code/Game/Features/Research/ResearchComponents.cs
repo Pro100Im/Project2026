@@ -139,7 +139,14 @@ public enum ResearchId
     FireBurnDuration2,
     FireArea1,
     FireArea2,
-    FireArea3
+    FireArea3,
+    ChaosTower,
+    ChaosTower2,
+    ChaosTower3,
+    ChaosDamage,
+    ChaosSpeed,
+    ChaosRange,
+    ChaosDiscount
 }
 
 public enum TowerStat

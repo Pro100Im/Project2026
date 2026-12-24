@@ -1,0 +1,594 @@
+"""
+Builds the chaos tower sprites: the fire tower body turned acid green, with the skull of the death effect
+(Assets/Sources/NotMy/Dead/Dead.png) on top and a jaw that opens for the beam.
+
+    python Tools/TowerAnim/generate_chaos_tower_anim.py [preview_dir]
+
+Writes to Assets/Sources/My/Towers/ChaosTower:
+    ChaosTowerLvl1..3.png        128x256, first idle frame (icons, build menu)
+    ChaosTowerLvl1..3_Anim.png   8x4 grid of 160x288 frames, pivot on the static sprite centre
+    chaos_beam.png               beam atlas (body tile, muzzle flash, impact flash), see make_beam
+with their .meta files, and Tools/TowerAnim/chaos_tower_anim_manifest.json (guids, sprite ids, mouth position).
+
+Frames, in sheet order: Idle x6, Windup x4, Shot x8 (the mouth stays open while the beam burns), Recharge x8.
+Ids and guids are derived from names, so a re-run keeps every reference valid.
+"""
+import json
+import math
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.dont_write_bytecode = True
+import generate_fire_tower_anim as fire  # noqa: E402
+from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW, Painter, blur, components,  # noqa: E402
+                                      dilate, over, premul, scale_about, smooth, stable_guid, stable_id, to_image,
+                                      write_meta)
+
+OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "ChaosTower")
+MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chaos_tower_anim_manifest.json")
+PHASES = (("Idle", 6), ("Windup", 4), ("Shot", 8), ("Recharge", 8))
+BODIES = ["FireTowerLvl1", "FireTowerLvl2", "FireTowerLvl2.1"]
+
+SS = 6
+CX = OX + 63                       # skull axis, frame px
+FOOT = OY + 110                    # chin line: puts the head in the middle of the platform
+
+GREEN = [(0.0, (8, 26, 20)), (0.3, (14, 84, 40)), (0.55, (44, 176, 48)), (0.8, (142, 244, 66)), (1.0, (232, 255, 176))]
+
+YY, XX = np.mgrid[0:FH, 0:FW].astype(np.float32) + 0.5
+
+
+def ramp(t):
+    xs = [k for k, _ in GREEN]
+    return np.dstack([np.interp(t, xs, [c[i] / 255 for _, c in GREEN]) for i in range(3)])
+
+
+def flat(color, cov):
+    return premul(np.broadcast_to(np.array(color, dtype=np.float32) / 255, (FH, FW, 3)), cov.astype(np.float32))
+
+
+def curve(points, closed=False, step=10):
+    """Catmull-Rom through the points."""
+    p = np.array(points, dtype=np.float32)
+    n = len(p)
+    out = []
+    for i in range(n if closed else n - 1):
+        idx = [(i - 1) % n, i, (i + 1) % n, (i + 2) % n] if closed else \
+              [max(i - 1, 0), i, i + 1, min(i + 2, n - 1)]
+        a, b, c, d = p[idx]
+        for k in range(step):
+            t = k / step
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t
+                              + (3 * b - a - 3 * c + d) * t ** 3))
+    if not closed:
+        out.append(p[-1])
+    return np.array(out)
+
+
+def poly(points):
+    """Hard-edged pixel mask of a polygon in frame px."""
+    img = Image.new("L", (FW * SS, FH * SS), 0)
+    ImageDraw.Draw(img).polygon([(float(x) * SS, float(y) * SS) for x, y in points], fill=255)
+    return np.asarray(img.resize((FW, FH), Image.BOX)) > 127
+
+
+# ---------------------------------------------------------------- tower body
+
+class Body:
+    """Fire tower without its crystal, lava turned acid green."""
+
+    def __init__(self, name):
+        t = fire.Tower(name, fire.TOWERS[name]["box"])
+        yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
+        rgb, alpha = t.rgb.copy(), t.alpha.copy()
+
+        gone = dilate(t.crystal, 5) | t.air
+        # everything floating above the battlements: sparks, crystal, glow leftovers
+        sky = (yy < 51) & (alpha > 0)
+        near = (xx > 39) & (xx < 89) & (yy < 60)
+        alpha[sky | near] = 0
+        alpha[(yy < 66) & ~dilate(alpha > 0.6, 5)] = 0   # faint leftovers in the air
+        patch = (gone | near) & (yy >= 51) & (xx > 36) & (xx < 92)
+
+        # back wall and the far edge of the platform, hidden by the crystal in the source
+        arc = 55 - 3.5 * np.sqrt(np.clip(1 - ((xx - 63) / 34) ** 2, 0, 1))
+        plat = 94 - 14 * np.sqrt(np.clip(1 - ((xx - 63) / 36) ** 2, 0, 1))
+        wall = patch & (yy >= arc)
+        stone = np.zeros_like(rgb)
+        course = (yy - arc).astype(int)
+        stone[:] = np.array([66, 52, 58]) / 255
+        stone[course < 3] = np.array([92, 78, 84]) / 255
+        stone[course < 1] = np.array([26, 22, 38]) / 255
+        floor = yy >= plat
+        grain = np.sin((xx + yy * 0.7) * 0.55 + np.sin(yy * 0.4) * 1.3)
+        stone[floor] = (np.array([98, 78, 66]) / 255 + 0.035 * np.sign(grain[floor] - 0.6)[:, None])
+        stone[floor & (yy < plat + 1.2)] = np.array([44, 34, 40]) / 255
+        rgb[wall] = stone[wall]
+        alpha[wall] = 1.0
+        alpha[patch & ~wall] = 0
+
+        # fire hue -> green, keeps the brightness steps
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        v = rgb.max(axis=2)
+        s = (v - rgb.min(axis=2)) / np.maximum(v, 1e-5)
+        warm = (r >= g) & (g >= b * 0.8)
+        hot = warm * smooth((s - 0.55) / 0.25) * smooth((v - 0.3) / 0.3)
+        excess = np.clip(r - g * 1.18, 0, 1)
+        cool = np.dstack([r - excess, g + excess * 0.42, b + excess * 0.05])
+        lava = ramp(np.clip(0.42 * v + 0.62 * g, 0, 1))
+        self.hot = np.zeros((FH, FW), dtype=np.float32)
+        self.hot[OY:OY + SH, OX:OX + SW] = hot * (alpha > 0.3)
+        self.rgb = np.zeros((FH, FW, 3), dtype=np.float32)
+        self.rgb[OY:OY + SH, OX:OX + SW] = cool + (lava - cool) * hot[..., None]
+        self.alpha = np.zeros((FH, FW), dtype=np.float32)
+        self.alpha[OY:OY + SH, OX:OX + SW] = alpha
+        self.glow = blur(self.hot, 4)
+
+    def frame(self, pulse, light):
+        """pulse -1..1 for the cracks, light: green light the skull throws on the stone."""
+        k = (self.hot * pulse * 0.2)[..., None]
+        rgb = self.rgb + np.where(k > 0, (1 - self.rgb) * k, self.rgb * k * 1.3)
+        rgb = rgb + self.glow[..., None] * np.array([0.02, 0.16, 0.03]) * (1 + 0.5 * pulse)
+        d = np.sqrt(((XX - CX) / 40) ** 2 + ((YY - FOOT - 4) / 20) ** 2)
+        rgb = rgb + (np.clip(1 - d, 0, 1) * light)[..., None] * np.array([0.10, 0.36, 0.08])
+        shade = np.clip(1.25 - np.sqrt(((XX - CX - 1) / 19) ** 2 + ((YY - FOOT) / 5) ** 2), 0, 1)
+        rgb = rgb * (1 - 0.6 * shade[..., None])
+        return premul(np.clip(rgb, 0, 1), self.alpha)
+
+
+# ---------------------------------------------------------------- skull
+
+def quantise(light, palette):
+    idx = np.clip((light * len(palette)).astype(int), 0, len(palette) - 1)
+    return (np.array(palette, dtype=np.float32) / 255)[idx]
+
+
+LIGHT = np.array([-0.50, -0.68, 0.54])
+
+
+def tube(points, r0, r1, ridges=0.0, power=1.0):
+    """Tapered horn along a curve: mask and light."""
+    c = curve(points, step=16)
+    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
+    t = seg / seg[-1]
+    rad = r0 + (r1 - r0) * t ** power
+    dx, dy = XX[..., None] - c[:, 0], YY[..., None] - c[:, 1]
+    q = np.hypot(dx, dy) / rad
+    k = q.argmin(axis=2)
+    pick = lambda a: np.take_along_axis(a, k[..., None], 2)[..., 0]
+    d = pick(q)
+    nx, ny = pick(dx) / rad[k], pick(dy) / rad[k]
+    nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
+    light = 0.40 + 0.52 * (nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2])
+    if ridges:
+        ph = (seg[k] / ridges) % 1.0
+        light = light + np.where(ph < 0.3, -0.20, np.where(ph < 0.55, 0.07, 0.0))
+    light = light + 0.12 * t[k]
+    return d <= 1.0, light
+
+
+NAVY = (22, 28, 46)
+CREAM = (239, 225, 171)
+TAN = (213, 181, 131)
+BROWN = (151, 123, 107)
+WHITE = (255, 255, 255)
+PALETTE = [NAVY, CREAM, TAN, BROWN, WHITE]
+HORN = [(52, 42, 54), (86, 70, 74), (126, 104, 96), (170, 146, 120)]
+
+SCALE = 1.25                       # source skull px -> tower px
+HINGE = np.array([14.0, 33.0])     # jaw joint, source px
+MID, CHIN = 24.0, 47.5             # source px that land on the tower axis and on the platform
+
+RAM_NEAR = ([(12, 10), (4, 3), (-6, 4), (-11, 13), (-8, 23), (0, 25), (3, 19), (-1, 15)], 6.8, 1.0, 4.5)
+RAM_FAR = ([(34, 8), (41, 3), (48, 5), (51, 12), (48, 19), (43, 18)], 5.0, 0.9, 4.0)
+
+
+class Pose:
+    """Placement of a rigid part: turn about the hinge, then shift, frame px."""
+
+    def __init__(self, turn=0.0, dx=0.0, dy=0.0):
+        self.c, self.s = math.cos(turn), math.sin(turn)
+        self.o = np.array([CX + (HINGE[0] - MID) * SCALE + dx, FOOT + (HINGE[1] - CHIN) * SCALE + dy])
+
+    def __call__(self, pts):
+        q = (np.array(pts, dtype=np.float32) - HINGE) * SCALE
+        return np.stack([q[:, 0] * self.c - q[:, 1] * self.s, q[:, 0] * self.s + q[:, 1] * self.c], 1) + self.o
+
+    def back(self, x, y):
+        x, y = (x - self.o[0]) / SCALE, (y - self.o[1]) / SCALE
+        return x * self.c + y * self.s + HINGE[0], -x * self.s + y * self.c + HINGE[1]
+
+
+class Head:
+    """Colour classes of the drawn skull, resampled per class so it stays flat and hard-edged at any angle."""
+
+    def __init__(self):
+        sheet = Image.open(os.path.join(ROOT, "Assets", "Sources", "NotMy", "Dead", "Dead.png")).convert("RGBA")
+        art = np.asarray(sheet.crop((6 * 128 + 42, 56, 6 * 128 + 90, 100))).astype(int)
+        solid = art[..., 3] > 200                     # drops the ground shadow
+        dist = np.stack([np.abs(art[..., :3] - np.array(c)).sum(axis=2) for c in PALETTE])
+        kind = dist.argmin(axis=0)
+        dark, sizes = components(solid & (kind == 0))
+        order = np.argsort(sizes[1:])[::-1] + 1       # outline, near eye, nose
+        yy, xx = np.mgrid[0:art.shape[0], 0:art.shape[1]]
+        # the far socket touches the outline, so it is cut out by shape
+        far = (((xx - 33.4) / 4.9) ** 2 + ((yy - 19.6) / 6.2) ** 2 < 1) & solid & (kind == 0)
+        eyes = (dark == order[1]) | far
+        layers = [~solid] + [solid & (kind == k) & ~eyes for k in range(len(PALETTE))] + [eyes]
+        self.maps = []
+        for m in layers:
+            m = np.pad(m.astype(np.float32), 6, constant_values=float(m is layers[0]))
+            p = np.pad(m, 1, mode="edge")             # light smoothing rounds the enlarged steps
+            self.maps.append(0.6 * m + 0.1 * (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]))
+
+    def draw(self, pose):
+        score = np.zeros((len(self.maps), FH, FW), dtype=np.float32)
+        h, w = self.maps[0].shape
+        for sy in (-0.33, 0, 0.33):
+            for sx in (-0.33, 0, 0.33):
+                x, y = pose.back(XX + sx, YY + sy)
+                x, y = np.clip(x + 5.5, 0, w - 1.001), np.clip(y + 5.5, 0, h - 1.001)
+                ix, iy = x.astype(int), y.astype(int)
+                fx, fy = x - ix, y - iy
+                for k, m in enumerate(self.maps):
+                    score[k] += ((m[iy, ix] * (1 - fx) + m[iy, ix + 1] * fx) * (1 - fy)
+                                 + (m[iy + 1, ix] * (1 - fx) + m[iy + 1, ix + 1] * fx) * fy)
+        kind = score.argmax(axis=0)
+        rgb = (np.array([NAVY] + PALETTE + [NAVY], dtype=np.float32) / 255)[kind]
+        return kind > 0, rgb, kind == len(self.maps) - 1
+
+
+class ChaosTower:
+    def __init__(self, body, head, level):
+        self.body, self.head, self.level = body, head, level
+        self.horns = level == 3
+        self.puffs = self.seed_puffs()
+        self.boost = 1.0
+
+    # ---- fire: puffs born along the outline of the head that rise, shrink and tear off ----
+
+    def seed_puffs(self):
+        """(layer, x, y, radius, rise, phase, sway) around the middle of the head."""
+        rng = np.random.default_rng(7)
+        big = self.level == 3
+        puffs = []
+        count = 36 if big else 28
+        for k in range(count):                         # behind: the whole outline, thicker on the crown
+            a = 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / count
+            up = 0.5 - 0.5 * math.sin(a)               # 1 at the crown, 0 at the chin
+            puffs.append(("back", math.cos(a) * 27, math.sin(a) * 23, (6.4 + 2.4 * up) * (1.0 if big else 0.78),
+                          (20 + 16 * up) * (1.0 if big else 0.72), (k * 0.618) % 1, rng.uniform(-2.5, 2.5)))
+        count = 26 if big else 22
+        for k in range(count):                         # on the platform: a ring the head sits in, it stays behind the jaw
+            a = math.pi * (k + 0.5) / count
+            side = abs(math.cos(a))
+            puffs.append(("ring", math.cos(a) * 32, 13 + math.sin(a) * 20, (5.4 + 1.8 * side) * (1.0 if big else 0.8),
+                          (7 + 21 * side ** 1.5) * (1.0 if big else 0.75), (k * 0.618 + 0.3) % 1, rng.uniform(-1.5, 1.5)))
+        count = 5 if big else 4
+        for side in (-1, 1):                           # over the head: licks along the edge of the cheeks only
+            for k in range(count):
+                puffs.append(("front", side * (29 - 1.2 * k), 20 - 4.5 * k, 4.6 if big else 3.8, 22 if big else 16,
+                              (k * 0.618 + 0.25 * side) % 1, side * 1.5))
+        return puffs
+
+    def fire(self, t, layer):
+        time = t / (2 * math.pi)
+        cx, cy = CX, (FOOT - 27.6 if layer == "ring" else self.top + 28)
+        # small ripple so the puffs never read as circles
+        xx = XX + 1.5 * np.sin(YY * 0.42 + t) + 0.4 * np.sin(YY * 0.9 + 2 * t + 1)
+        field = np.zeros((FH, FW), dtype=np.float32)
+        for kind, x, y, r, rise, ph, sway in self.puffs:
+            if kind != layer:
+                continue
+            p = (time + ph) % 1.0
+            r = r * self.boost ** 0.5 * min(p / 0.18, 1.0) * (1 - p) ** 0.6
+            if r < 0.7:
+                continue
+            px = cx + x * (1 - (0.22 if layer == "back" else 0.05) * p) + sway * math.sin(p * 5 + ph * 6)
+            py = cy + y - rise * self.boost * p
+            dx, dy = (xx - px) / r, (YY - py) / r
+            dy = np.where(dy < 0, dy / (1.5 + 0.9 * p), dy)      # drawn out upwards into a tip
+            q = np.clip(1 - (dx * dx * (1 + 0.55 * np.clip(-dy, 0, 2)) + dy * dy) / 1.7, 0, 1)
+            field += q * q * (1.25 - 0.55 * p)
+        out = np.zeros((FH, FW, 4), dtype=np.float32)
+        for limit, color in ((0.10, (16, 92, 44)), (0.24, (44, 176, 48)), (0.52, (132, 238, 62)), (0.95, (228, 255, 160))):
+            if limit > 0.1 or layer != "front":           # no dark edge over the ring
+                out = over(flat(color, field > limit), out)
+        return out
+
+    def embers(self, out, t):
+        for k in range(9 if self.level == 3 else 5):
+            p = (t / (2 * math.pi) + k * 0.618) % 1.0
+            x = int(CX + ((k * 23) % 54 - 27) * (1 - 0.2 * p) + 2 * math.sin(p * 6 + k))
+            y = int(self.top + 14 - 34 * self.boost * p - (k % 3) * 5)
+            m = np.zeros((FH, FW), dtype=np.float32)
+            m[y, x] = 1
+            if p < 0.55:
+                m[y - 1, x] = m[y, x + 1] = m[y - 1, x + 1] = 1
+            out = over(flat((150, 244, 80) if p < 0.6 else (44, 176, 48), m), out)
+        return out
+
+    def horn(self, out, spec, pose):
+        pts, r0, r1, ridge = spec
+        mask, light = tube([tuple(p) for p in pose(pts)], r0, r1, ridge)
+        out = over(flat(NAVY, dilate(mask, 5) & (blur(mask.astype(np.float32), 1.2) > 0.12)), out)
+        return over(premul(quantise(light, HORN), mask.astype(np.float32)), out)
+
+    def jaw(self, out, pose, glow):
+        top = [(17, 35), (22, 38.3), (28, 39), (34, 38), (39, 35.4)]
+        low = [(41.5, 37), (40.5, 42), (36, 46), (29, 47), (21, 45), (14, 40), (11, 33)]
+        shape = poly(np.vstack([pose(top), curve(pose(low))]))
+        teeth = np.zeros_like(shape)
+        for a, b in ((20.5, 24), (25, 29), (30, 34), (35, 38.4)):
+            ya, yb = np.interp([a, b], [p[0] for p in top], [p[1] for p in top])
+            teeth |= poly(pose([(a, ya + 1), (a + 0.4, ya - 3), (b - 0.4, yb - 3), (b, yb + 1)]))
+        solid = shape | teeth
+        edge = dilate(solid, 5) & (blur(solid.astype(np.float32), 1.2) > 0.12)
+        out = over(flat(NAVY, edge), out)
+        rgb = np.broadcast_to(np.array(CREAM, dtype=np.float32) / 255, (FH, FW, 3)).copy()
+        shade = shape & poly(pose([(9, 30), (17, 35), (23, 42), (33, 44.6), (40, 43), (42, 50), (8, 50)]))
+        deep = shape & poly(pose([(8, 34), (13, 37), (20, 43.4), (29, 46), (29, 50), (8, 50)]))
+        rgb[shade] = np.array(TAN) / 255
+        rgb[deep] = np.array(BROWN) / 255
+        rgb[shape & poly(pose([(30, 40.4), (35, 39.6), (35, 41.4), (30, 42.2)]))] = 1.0
+        # gum line under the teeth
+        gum = shape & poly(pose([(20, 38), (28, 39.4), (38.6, 36.4), (38.6, 37.3), (28, 40.3), (20, 39)]))
+        rgb[gum] = np.array(BROWN) / 255
+        rgb = rgb + (teeth * glow * 0.5)[..., None] * (np.array([0.5, 1.0, 0.35]) - rgb)
+        return over(premul(rgb, solid.astype(np.float32)), out)
+
+    def frame(self, t, open_=0.0, eyes=1.0, cracks=0.0, boost=1.0, spark=1.0, squash=(1.0, 1.0),
+              jaw_shake=0.0, paint_over=None):
+        """open_: 0 shut .. 1 wide open; eyes / boost: 0 dead .. 1 as idle; cracks: -3 cold .. 1.5 charged."""
+        self.boost = boost
+        head = Pose(turn=-0.20 * open_, dy=-7.0 * open_)
+        jaw = Pose(turn=0.36 * open_, dx=-1.0 * open_, dy=-3.0 * open_ + jaw_shake)
+        self.top = float(head([(22, 3)])[0][1])
+
+        light = np.clip(0.15 + 0.25 * eyes + 0.5 * open_ * min(eyes, 1.4), 0, 1.0)
+        out = self.body.frame(cracks, light)
+        mask, rgb, socket = self.head.draw(head)
+        halo = np.clip(blur(mask.astype(np.float32), 8) * 1.5, 0, 1) * np.clip(0.10 + 0.08 * self.level, 0, 1) * eyes
+        out = over(flat((86, 232, 70), np.clip(halo, 0, 0.6)), out)
+        if self.level >= 2 and boost > 0.05:
+            out = over(self.fire(t, "back"), out)
+            out = over(self.fire(t, "ring"), out)
+        if self.horns:
+            out = self.horn(out, RAM_FAR, head)
+
+        # mouth: from the upper teeth down to the jaw
+        gap = np.vstack([head([(12, 31), (20, 34), (28, 34), (40, 31)]), jaw([(39, 36), (28, 40), (17, 36)])])
+        if open_ > 0.12:
+            hole = poly(gap)
+            out = over(flat(NAVY, dilate(hole, 3)), out)
+            c = gap[[1, 2, 4, 5]].mean(axis=0)
+            d = np.sqrt(((XX - c[0] - 2) / 15) ** 2 + ((YY - c[1]) / (3 + 9 * open_)) ** 2)
+            heat = np.clip(1.15 - d, 0, 1) * np.clip(0.35 + 0.65 * open_, 0, 1) * min(eyes, 1.3)
+            heat = np.floor(heat * 5) / 5
+            out = over(premul(ramp(np.clip(heat, 0, 1)), (hole & (heat > 0.1)).astype(np.float32)), out)
+        self.mouth = (gap[[1, 2, 4, 5]].mean(axis=0) + [3, 0])
+        out = self.jaw(out, jaw, min(open_ * eyes, 1.0))
+
+        rgb = rgb.copy()
+        near = np.clip(blur(socket.astype(np.float32), 2.5) * 1.3, 0, 1) * 0.42 * min(eyes, 1.5) * ~socket
+        bone = rgb.max(axis=2) > 0.3
+        rgb = rgb + (near * bone)[..., None] * (np.array([0.42, 0.86, 0.30]) - rgb)
+        if self.level >= 2 and boost > 0.3:           # fire light on the crown
+            rim = bone & (np.roll(~bone & mask & ~socket, 1, axis=0) | np.roll(~bone & mask & ~socket, 2, axis=0))
+            rim &= YY < self.top + 16
+            rgb[rim] = rgb[rim] * 0.35 + np.array([0.48, 0.95, 0.32]) * 0.65
+        depth, m = np.zeros((FH, FW), dtype=np.float32), socket
+        for _ in range(9):
+            m = ~dilate(~m, 3)
+            depth += m
+        # hot core around each eye's own centre
+        core = depth / max(depth.max(), 1)
+        level = np.floor(np.clip(0.30 + 0.75 * core, 0, 1) * 6) / 6
+        lit = depth > 0
+        color = ramp(np.clip(level * (0.25 + 0.75 * eyes), 0, 1))
+        rgb[lit] = (np.array(NAVY) / 255 * (1 - min(eyes * 1.6, 1)) + color * min(eyes * 1.6, 1))[lit]
+        out = over(premul(np.clip(rgb, 0, 1), mask.astype(np.float32)), out)
+        bloom = np.clip(blur(socket.astype(np.float32), 3.5), 0, 1) * 0.36 * eyes * ~lit
+        out = over(flat((130, 255, 90), np.clip(bloom, 0, 0.7)), out)
+
+        if self.horns:
+            out = self.horn(out, RAM_NEAR, head)
+        if self.level >= 2 and boost > 0.05:
+            out = over(self.fire(t, "front"), out)
+            out = self.embers(out, t)
+        elif spark > 0:
+            out = self.sparks(out, self.level, t)
+        out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
+        if paint_over:
+            p = Painter()
+            x, y = self.mouth
+            paint_over(p, x, y - (squash[1] - 1) * (OY + BASE_Y - y))
+            out = over(p.out, out)
+        return to_image(np.clip(out, 0, 1))
+
+    def sparks(self, body, level, t):
+        phase = t / (2 * math.pi)
+        spots = [(-27, 22, .1), (26, 12, .55), (-20, 2, .75), (30, 34, .3), (17, -6, .9), (-31, 40, .5), (3, -14, .2)]
+        for x, y, ph in spots[:3 + 2 * (level - 1)]:
+            p = (phase + ph) % 1.0
+            px, py = int(CX + x + 1.5 * math.sin(p * 6.28)), int(self.top + y - 11 * p)
+            m = np.zeros((FH, FW), dtype=np.float32)
+            glow = math.sin(p * math.pi)
+            m[py, px] = 1
+            if glow > 0.55:
+                for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    m[py + oy, px + ox] = 0.75
+            body = over(flat((112, 236, 72), np.clip(m, 0, 1) * glow), body)
+            m[:] = 0
+            m[py, px] = glow
+            body = over(flat((230, 255, 180), m), body)
+        return body
+
+    # ---- clips, same phases as the fire tower ------------------------------
+
+    def idle(self, i, n):
+        t = 2 * math.pi * i / n
+        return self.frame(t, eyes=1 + 0.14 * math.sin(t - 0.9), cracks=math.sin(t),
+                          jaw_shake=0.9 * max(math.sin(t), 0))
+
+    def windup(self, i, n):
+        q = (i + 1) / n
+
+        def gather(p, x, y):
+            for k in range(6):
+                a = k * math.pi / 3 + q * 1.4
+                r = 10 + 24 * (1 - q)
+                p.circle(x + math.cos(a) * r, y + math.sin(a) * r * 0.8, 1.2 + 1.2 * q, (176, 250, 96), 0.9)
+            r = 1.5 + 3 * q
+            p.circle(x, y, r + 1.5, (44, 176, 48))
+            p.circle(x, y, r, (142, 244, 66))
+            p.circle(x, y, r * 0.55, (240, 255, 206))
+
+        return self.frame(i * math.pi / 3, open_=smooth(q), eyes=1 + 0.5 * q, cracks=0.4 + 1.0 * q,
+                          boost=1 + 0.12 * q, squash=(1 + 0.03 * q, 1 - 0.045 * q), paint_over=gather)
+
+    def shot(self, i, n):
+        """The beam burns for the whole clip: wide open mouth, blazing eyes, a small tremble."""
+        flick = (1.0, 0.72, 0.9, 0.66, 1.0, 0.76, 0.92, 0.7)[i % 8]
+        return self.frame((4 + i) * math.pi / 3, open_=1.0, eyes=1.35 + 0.25 * flick, cracks=0.8 + 0.8 * flick,
+                          boost=1.05 + 0.08 * flick, jaw_shake=(0.0, 1.0)[i % 2])
+
+    def recharge(self, i, n):
+        p01 = i / (n - 1)
+        warm = float(smooth((p01 - 0.3) / 0.7))
+        # the jaw claps shut and bounces once
+        open_ = (0.28, 0.0, 0.13, 0.0, 0, 0, 0, 0)[i]
+
+        def smoke(p, x, y):
+            fade = 1 - (i + 1) / 5
+            for dx, dy, r in ((4, 0, 4), (10, -6, 5), (6, -12, 4)):
+                p.circle(x + dx + i * 2, y + dy - i * 5, r + i * 0.6, (62, 78, 66), 0.6 * fade)
+                p.circle(x + dx + i * 2 - 1, y + dy - i * 5 - 1, (r + i * 0.6) * 0.55, (120, 150, 112), 0.5 * fade)
+        return self.frame(i * math.pi / 3, open_=open_, eyes=warm, cracks=-2.8 * (1 - p01), boost=warm,
+                          spark=warm > 0.5, paint_over=smoke if i < 4 else None)
+
+    def frames(self):
+        """(phase, index, image) of every frame; mouth: where the beam leaves the head, frame px."""
+        clips = {"Idle": self.idle, "Windup": self.windup, "Shot": self.shot, "Recharge": self.recharge}
+        out = []
+        for phase, n in PHASES:
+            for i in range(n):
+                out.append((phase, i, clips[phase](i, n)))
+                if phase == "Shot" and i == 0:
+                    self.shot_mouth = [float(v) for v in self.mouth]
+        return out
+
+
+# ---------------------------------------------------------------- beam
+
+BEAM_W, BEAM_H = 64, 64
+BEAM_COLORS = ((0.0, (16, 92, 44)), (0.22, (44, 176, 48)), (0.48, (132, 238, 62)), (0.72, (236, 255, 186)))
+
+
+def make_beam():
+    """
+    64x64 atlas, texture repeats along U:
+        rows 0..31    two 32x32 flash frames (muzzle and impact)
+        rows 32..63   the beam body, 64 px long, seamless along U
+    """
+    img = np.zeros((BEAM_H, BEAM_W, 4), dtype=np.uint8)
+    yy, xx = np.mgrid[0:32, 0:64].astype(np.float32)
+    k = 2 * np.pi / 64
+
+    def paint(field, region):
+        for limit, color in BEAM_COLORS:
+            region[field > limit] = (*color, 255)
+
+    middle = 15.5 + 1.0 * np.sin(k * xx * 2 + 0.6)
+    top = 9.0 + 2.0 * np.sin(k * xx * 3) + 1.4 * np.sin(k * xx * 7 + 1.0)
+    low = 9.0 + 2.0 * np.sin(k * xx * 4 + 2.0) + 1.4 * np.sin(k * xx * 6 + 0.4)
+    dy = yy - middle
+    paint(1 - np.abs(dy) / np.where(dy < 0, top, low), img[32:64])
+
+    for f in range(2):
+        x, y = xx[:, :32] - 15.5, yy[:, :32] - 15.5
+        a = np.arctan2(y, x)
+        reach = 10.5 + 2.6 * np.cos(a * 7 + f * np.pi) + 1.2 * np.cos(a * 4 + 1 + f * 2)
+        paint((1 - np.hypot(x, y) / reach) * 1.15, img[0:32, f * 32:f * 32 + 32])
+    return Image.fromarray(img, "RGBA")
+
+
+def write_texture_meta(path, repeat_u=False):
+    """Single sprite texture with the import settings of the fire tower sprites."""
+    with open(os.path.join(fire.SRC_DIR, "FireTowerLvl1.png.meta"), encoding="utf-8") as f:
+        text = f.read()
+    a = text.index("guid: ")
+    text = text[:a] + "guid: " + stable_guid(os.path.basename(path)) + text[text.index("\n", a):]
+    if repeat_u:
+        assert "    wrapU: 1\n" in text
+        text = text.replace("    wrapU: 1\n", "    wrapU: 0\n")
+    with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+# ---------------------------------------------------------------- main
+
+def render(level):
+    tower = ChaosTower(Body(BODIES[level - 1]), Head(), level)
+    return tower.frames(), tower.shot_mouth
+
+
+def main():
+    preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
+    os.makedirs(OUT_DIR, exist_ok=True)
+    manifest = {}
+
+    with ProcessPoolExecutor(min(3, max((os.cpu_count() or 2) - 1, 1))) as pool:
+        towers = list(pool.map(render, (1, 2, 3)))
+
+    for level, (frames, mouth) in enumerate(towers, 1):
+        name = f"ChaosTowerLvl{level}"
+        static = os.path.join(OUT_DIR, name + ".png")
+        frames[0][2].crop((OX, OY, OX + SW, OY + SH)).save(static)
+        write_texture_meta(static)
+
+        sheet = Image.new("RGBA", (COLS * FW, math.ceil(len(frames) / COLS) * FH))
+        sprites = []
+        # mouth: world units from the sprite pivot (100 px per unit)
+        entry = {"guid": stable_guid(name + "_Anim.png"), "static": stable_guid(name + ".png"),
+                 "mouth": [round((mouth[0] - OX - SW / 2) / 100, 3), round((OY + SH / 2 - mouth[1]) / 100, 3)]}
+        for index, (phase, i, image) in enumerate(frames):
+            col, row = index % COLS, index // COLS
+            sheet.paste(image, (col * FW, row * FH))
+            sprite = f"{name}_{phase}_{i}"
+            sprites.append((sprite, stable_id(sprite), (col, row)))
+            entry.setdefault(phase, []).append(stable_id(sprite))
+        path = os.path.join(OUT_DIR, name + "_Anim.png")
+        sheet.save(path)
+        write_meta(static + ".meta", path, sprites, sheet.height)
+        manifest[name] = entry
+        print(f"{name}: {len(frames)} frames, mouth {entry['mouth']}")
+
+        if preview_dir:
+            os.makedirs(preview_dir, exist_ok=True)
+            bg = Image.new("RGBA", sheet.size, (92, 122, 72, 255))
+            bg.alpha_composite(sheet)
+            bg.save(os.path.join(preview_dir, name + "_contact.png"))
+
+    beam = os.path.join(OUT_DIR, "chaos_beam.png")
+    image = make_beam()
+    image.save(beam)
+    write_texture_meta(beam, repeat_u=True)
+    manifest["beam"] = {"guid": stable_guid("chaos_beam.png")}
+    if preview_dir:
+        wide = Image.new("RGBA", (128, 64), (92, 122, 72, 255))
+        wide.alpha_composite(image)
+        wide.alpha_composite(image, (64, 0))
+        wide.resize((1024, 512), Image.NEAREST).save(os.path.join(preview_dir, "beam.png"))
+
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()
