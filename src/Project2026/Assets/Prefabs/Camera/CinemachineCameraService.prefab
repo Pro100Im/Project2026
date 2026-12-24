@@ -218,7 +218,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  CustomBlends: {fileID: 11400000, guid: 6966df66fadf3984981aaf4325eeb6dc, type: 2}
+  CustomBlends: {fileID: 0}
 --- !u!1 &6387864999781668285
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,7 +305,7 @@ GameObject:
   - component: {fileID: 6790802654508308804}
   - component: {fileID: 7675621658559999162}
   m_Layer: 0
-  m_Name: TowmCinemachineCamera
+  m_Name: TownCinemachineCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
