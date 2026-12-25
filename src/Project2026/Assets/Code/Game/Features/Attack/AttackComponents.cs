@@ -23,6 +23,7 @@ namespace Code.Game.Features.Attack
     [Game] public class AreaAttack : IComponent { public float Value; }
 
     // On a tower: it burns its target with a beam instead of firing a projectile (see BeamAttackProperty).
+    // AreaAttack and ChillEffect on the same tower go to its beam: it then hits and chills everyone around the target.
     [Game] public class BeamAttack : IComponent
     {
         public float Duration;
@@ -31,9 +32,11 @@ namespace Code.Game.Features.Attack
         public float Width;
         public Vector2 Offset;
         public LightSourceShape Light;
+        public int Style;        // row of the beam atlas
+        public bool FacesTarget; // the sprite is mirrored towards the target
     }
 
-    // Beam entity: OwnerId, TargetId, Beam. Mutated in place by BeamSystem, drawn by BeamRenderSystem.
+    // Beam entity: OwnerId, TargetId, Beam, optional AreaAttack and ChillEffect. Mutated in place by BeamSystem, drawn by BeamRenderSystem.
     [Game] public class Beam : IComponent
     {
         public float Age;

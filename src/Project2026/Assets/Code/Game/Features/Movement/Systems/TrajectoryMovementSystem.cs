@@ -46,8 +46,12 @@ namespace Code.Game.Features.Movement.Systems
                 var arcHeight = entity.trajectoryCurrentArcHeight.Value;
                 var totalDist = entity.totalDistance.Value;
 
+                // Fired point-blank: there is no path to fly, the projectile lands at once.
                 if (totalDist <= 0.001f)
+                {
+                    entity.ReplaceTrajectoryPathProgress(1f);
                     continue;
+                }
 
                 var currentProgress = entity.trajectoryPathProgress.Value;
                 var step = (entity.movementSpeed.Value * _timeService.DeltaTime) / totalDist;

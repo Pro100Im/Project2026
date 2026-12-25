@@ -33,7 +33,7 @@ namespace Code.Game.Features.Damage.Systems
                 var target = GetGameEntityById.Get(targetId);
                 var damageAmount = damage.totalDamage.Value;
 
-                if (target.hasCurrentHealth)
+                if (target != null && target.hasCurrentHealth)
                 {
                     var newCurrentHealth = target.currentHealth.Value - damageAmount;
 

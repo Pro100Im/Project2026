@@ -94,7 +94,8 @@ namespace Code.Game.Features.Target.Systems
                         unit.id.Value,
                         arena,
                         out var newSlot,
-                        preferMaxRange: true))
+                        preferMaxRange: true,
+                        shooter: unit))
                     continue;
 
                 if (newSlot == currentSlot)
@@ -108,7 +109,8 @@ namespace Code.Game.Features.Target.Systems
                 if (newSqrDist <= currentSqrDist)
                     continue;
 
-                if (!TargetService.CanFireFromCell(newSlot, target, unit.range.Value, size, arena))
+                if (!TargetService.CanFireFromCell(newSlot, target, unit.range.Value, size, arena)
+                    || !TargetService.CanShootFromCell(unit, newSlot, target, arena))
                     continue;
 
                 arena.ClearSurround(currentSlot);
@@ -139,7 +141,8 @@ namespace Code.Game.Features.Target.Systems
                     target,
                     unit.range.Value,
                     unit.unitSize.Value,
-                    arena))
+                    arena)
+                || !TargetService.CanShootFromCell(unit, currentCell, target, arena))
                 return false;
 
             if (!TargetService.CanFitSlot(currentCell, unit.unitSize.Value, unit.id.Value, arena))

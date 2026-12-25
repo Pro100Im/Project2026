@@ -11,7 +11,7 @@ public partial class GameEntity {
     public Code.Game.Features.Attack.BeamAttack beamAttack { get { return (Code.Game.Features.Attack.BeamAttack)GetComponent(GameComponentsLookup.BeamAttack); } }
     public bool hasBeamAttack { get { return HasComponent(GameComponentsLookup.BeamAttack); } }
 
-    public void AddBeamAttack(float newDuration, float newTickInterval, float newMaxScale, float newWidth, UnityEngine.Vector2 newOffset, Code.Game.Features.NightLight.LightSourceShape newLight) {
+    public void AddBeamAttack(float newDuration, float newTickInterval, float newMaxScale, float newWidth, UnityEngine.Vector2 newOffset, Code.Game.Features.NightLight.LightSourceShape newLight, int newStyle, bool newFacesTarget) {
         var index = GameComponentsLookup.BeamAttack;
         var component = (Code.Game.Features.Attack.BeamAttack)CreateComponent(index, typeof(Code.Game.Features.Attack.BeamAttack));
         component.Duration = newDuration;
@@ -20,10 +20,12 @@ public partial class GameEntity {
         component.Width = newWidth;
         component.Offset = newOffset;
         component.Light = newLight;
+        component.Style = newStyle;
+        component.FacesTarget = newFacesTarget;
         AddComponent(index, component);
     }
 
-    public void ReplaceBeamAttack(float newDuration, float newTickInterval, float newMaxScale, float newWidth, UnityEngine.Vector2 newOffset, Code.Game.Features.NightLight.LightSourceShape newLight) {
+    public void ReplaceBeamAttack(float newDuration, float newTickInterval, float newMaxScale, float newWidth, UnityEngine.Vector2 newOffset, Code.Game.Features.NightLight.LightSourceShape newLight, int newStyle, bool newFacesTarget) {
         var index = GameComponentsLookup.BeamAttack;
         var component = (Code.Game.Features.Attack.BeamAttack)CreateComponent(index, typeof(Code.Game.Features.Attack.BeamAttack));
         component.Duration = newDuration;
@@ -32,6 +34,8 @@ public partial class GameEntity {
         component.Width = newWidth;
         component.Offset = newOffset;
         component.Light = newLight;
+        component.Style = newStyle;
+        component.FacesTarget = newFacesTarget;
         ReplaceComponent(index, component);
     }
 

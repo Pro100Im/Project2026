@@ -79,7 +79,12 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.IceTower, "Ice Tower", "Opens ice tower research. Requires Ice Tower.", 10, null, true, BuildingType.IceTower, 1, kind: ResearchNodeKind.Special),
                 ResearchId.IceDamage,
                 Branch("Ice Tower II", ResearchLinkDirection.NorthEast,
-                    Node(ResearchId.IceTower2, "Ice Tower II", "Ice towers can be upgraded in battle.", 40, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special))),
+                    Node(ResearchId.IceTower2, "Ice Tower II", "Ice towers can be upgraded to level 2: more damage and a longer reach. Requires the second level of the Ice Tower.", 40, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.IceTower, 2, kind: ResearchNodeKind.Special),
+                    Branch("Ice Area", ResearchLinkDirection.East,
+                        Node(ResearchId.IceArea1, "Area Radius I", "Ice towers of every level freeze a 15% wider area.", 50, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.IceArea2, "Area Radius II", "Ice towers of every level freeze a 15% wider area.", 70, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.IceArea3, "Area Radius III", "Ice towers of every level freeze a 15% wider area.", 90, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack)),
+                    Node(ResearchId.IceTower3, "Ice Tower III", "Ice towers can be upgraded to level 3: a freezing beam that strongly slows the target and every enemy around it. Requires the third level of the Ice Tower.", 60, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.IceTower, 3, kind: ResearchNodeKind.Special))),
 
             // The fire tower grows in a line, each level needs the same level of the town building;
             // every level has its own bonus chain to the side.

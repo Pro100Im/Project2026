@@ -29,10 +29,14 @@ namespace Code.Game.Features.Damage.Systems
                 var damage = damages[i];
                 var attacker = GetGameEntityById.Get(damage.ownerId.Value);
 
-                if (!attacker.hasFrostDamage)
+                // The attacker or the target may be gone while the projectile was in flight.
+                if (attacker == null || !attacker.hasFrostDamage)
                     continue;
 
                 var target = GetGameEntityById.Get(damage.targetId.Value);
+
+                if (target == null)
+                    continue;
                 var resistance = target.hasFrostResistance ? target.frostResistance.Value : 0;
 
                 if (target.hasResistanceBonus)

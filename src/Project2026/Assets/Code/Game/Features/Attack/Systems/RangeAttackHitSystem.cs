@@ -33,7 +33,7 @@ namespace Code.Game.Features.Attack.Systems
 
                 var target = GetGameEntityById.Get(attack.targetId.Value);
 
-                if (!target.isDead)
+                if (target != null && !target.isDead)
                 {
                     var damage = CreateGameEntity.Empty();
 

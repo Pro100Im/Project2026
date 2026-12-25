@@ -3,11 +3,12 @@ Builds the chaos tower sprites: the fire tower body turned acid green, with the 
 (Assets/Sources/NotMy/Dead/Dead.png) on top and a jaw that opens for the beam.
 
     python Tools/TowerAnim/generate_chaos_tower_anim.py [preview_dir]
+    python Tools/TowerAnim/generate_chaos_tower_anim.py --beam    only chaos_beam.png
 
 Writes to Assets/Sources/My/Towers/ChaosTower:
     ChaosTowerLvl1..3.png        128x256, first idle frame (icons, build menu)
     ChaosTowerLvl1..3_Anim.png   8x4 grid of 160x288 frames, pivot on the static sprite centre
-    chaos_beam.png               beam atlas (body tile, muzzle flash, impact flash), see make_beam
+    chaos_beam.png               beam atlas (body tile, muzzle flash, impact flash), one row per beam style (chaos, ice), see make_beam_atlas
 with their .meta files, and Tools/TowerAnim/chaos_tower_anim_manifest.json (guids, sprite ids, mouth position).
 
 Frames, in sheet order: Idle x6, Windup x4, Shot x8 (the mouth stays open while the beam burns), Recharge x8.
@@ -31,6 +32,8 @@ from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "ChaosTower")
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chaos_tower_anim_manifest.json")
 PHASES = (("Idle", 6), ("Windup", 4), ("Shot", 8), ("Recharge", 8))
+PLAIN_TOWER = os.path.join(ROOT, "Assets", "Sources", "NotMy", "Tiny Swords (Free Pack)", "Tiny Swords (Free Pack)",
+                           "Buildings", "Black Buildings", "Tower.png")
 BODIES = ["FireTowerLvl1", "FireTowerLvl2", "FireTowerLvl2.1"]
 
 SS = 6
@@ -79,37 +82,16 @@ def poly(points):
 # ---------------------------------------------------------------- tower body
 
 class Body:
-    """Fire tower without its crystal, lava turned acid green."""
+    """
+    Fire tower without its crystal, lava turned acid green. What the crystal and its glow covered (the back
+    battlement, the wall under it, the platform) comes from the plain tower all these sprites were painted over.
+    """
 
     def __init__(self, name):
         t = fire.Tower(name, fire.TOWERS[name]["box"])
         yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
         rgb, alpha = t.rgb.copy(), t.alpha.copy()
-
-        gone = dilate(t.crystal, 5) | t.air
-        # everything floating above the battlements: sparks, crystal, glow leftovers
-        sky = (yy < 51) & (alpha > 0)
-        near = (xx > 39) & (xx < 89) & (yy < 60)
-        alpha[sky | near] = 0
-        alpha[(yy < 66) & ~dilate(alpha > 0.6, 5)] = 0   # faint leftovers in the air
-        patch = (gone | near) & (yy >= 51) & (xx > 36) & (xx < 92)
-
-        # back wall and the far edge of the platform, hidden by the crystal in the source
-        arc = 55 - 3.5 * np.sqrt(np.clip(1 - ((xx - 63) / 34) ** 2, 0, 1))
-        plat = 94 - 14 * np.sqrt(np.clip(1 - ((xx - 63) / 36) ** 2, 0, 1))
-        wall = patch & (yy >= arc)
-        stone = np.zeros_like(rgb)
-        course = (yy - arc).astype(int)
-        stone[:] = np.array([66, 52, 58]) / 255
-        stone[course < 3] = np.array([92, 78, 84]) / 255
-        stone[course < 1] = np.array([26, 22, 38]) / 255
-        floor = yy >= plat
-        grain = np.sin((xx + yy * 0.7) * 0.55 + np.sin(yy * 0.4) * 1.3)
-        stone[floor] = (np.array([98, 78, 66]) / 255 + 0.035 * np.sign(grain[floor] - 0.6)[:, None])
-        stone[floor & (yy < plat + 1.2)] = np.array([44, 34, 40]) / 255
-        rgb[wall] = stone[wall]
-        alpha[wall] = 1.0
-        alpha[patch & ~wall] = 0
+        alpha[t.air] = 0
 
         # fire hue -> green, keeps the brightness steps
         r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
@@ -120,6 +102,50 @@ class Body:
         excess = np.clip(r - g * 1.18, 0, 1)
         cool = np.dstack([r - excess, g + excess * 0.42, b + excess * 0.05])
         lava = ramp(np.clip(0.42 * v + 0.62 * g, 0, 1))
+
+        plain, kind, platform = self.plain_tower()
+        back = (xx >= 35) & (xx <= 92) & (yy < 92)
+        region = back | platform
+        mix = np.clip(blur(region.astype(np.float32), 1.0) * 1.6 - 0.3, 0, 1)
+
+        # every flat colour of the plain tower -> what it became on this one, measured where the stone is intact
+        body = np.zeros_like(rgb)
+        intact = ~dilate(region, 5) & (hot < 0.05) & (alpha > 0.95) & (yy > 50) & (yy < 135)
+        glow = blur(hot.astype(np.float32), 3)
+        for k in range(int(kind.max()) + 1):
+            here = kind == k
+            sample = here & intact & (glow < 0.12)
+            if platform[here].mean() > 0.5:           # wood: under the glow everywhere, take the calm outer edge
+                sample = here & (hot < 0.05) & (np.abs(xx - 63) > 24) & (alpha > 0.95)
+            color = plain[here].mean(axis=0)
+            if sample.sum() >= 12:
+                color = np.median(cool[sample], axis=0)
+            body[here] = color
+        # the soft unevenness of the painted stone
+        body *= (1 + 0.05 * np.sin(xx * 0.31 + yy * 0.17) + 0.04 * np.sin(yy * 0.43 - xx * 0.12 + 1))[..., None]
+        cool = cool + (body - cool) * mix[..., None]
+
+        # cracks: on the platform only the thin bright ones of the source, not the wide glow of the crystal
+        lum = 0.4 * v + 0.6 * g
+        thin = warm * smooth((s - 0.5) / 0.2) * smooth((lum - blur(lum, 4) - 0.03) / 0.07) * smooth((v - 0.48) / 0.12)
+        thin = thin * platform * (yy > 91)
+        hot = hot * (1 - mix) + thin * mix
+        # the bright edge of a plain battlement is where the fire tower has its cracks
+        teal = plain[..., 2] - plain[..., 0] > 0.17
+        teal &= plain[..., 1] > 0.65
+        ridge = teal & (xx > 48) & (xx < 80) & (yy < 60)
+        drip = ((np.abs(xx - 56) < 0.6) & (yy >= 57) & (yy < 62)) | ((np.abs(xx - 66) < 0.6) & (yy >= 57) & (yy < 60))
+        drip |= (np.abs(xx - 66 - (57 - yy) * 0.7) < 0.8) & (yy > 50) & (yy < 58)
+        edge = ridge | drip
+        hot = np.where(edge, 0.95, hot)
+        shine = 0.62 + 0.16 * np.sin(xx * 0.9) - 0.22 * drip
+        lava = np.where(edge[..., None], ramp(shine), lava)
+
+        solid = plain_alpha = (kind >= 0).astype(np.float32)
+        alpha = np.where(back, alpha * (1 - mix) + solid * mix, alpha)
+        alpha[back & (plain_alpha < 0.5) & (mix > 0.5)] = 0
+        alpha = self.clean(cool, alpha, kind >= 0)
+
         self.hot = np.zeros((FH, FW), dtype=np.float32)
         self.hot[OY:OY + SH, OX:OX + SW] = hot * (alpha > 0.3)
         self.rgb = np.zeros((FH, FW, 3), dtype=np.float32)
@@ -127,6 +153,37 @@ class Body:
         self.alpha = np.zeros((FH, FW), dtype=np.float32)
         self.alpha[OY:OY + SH, OX:OX + SW] = alpha
         self.glow = blur(self.hot, 4)
+
+    @staticmethod
+    def plain_tower():
+        """rgb, index of the flat colour (-1 outside the tower), mask of the wooden platform."""
+        src = np.asarray(Image.open(PLAIN_TOWER).convert("RGBA")).astype(int)
+        solid = src[..., 3] > 200
+        colors, kind = np.unique(src[solid][:, :3], axis=0, return_inverse=True)
+        index = np.full((SH, SW), -1)
+        index[solid] = kind.reshape(-1)
+        yy, xx = np.mgrid[0:SH, 0:SW]
+        oval = ((xx - 63) / 38) ** 2 + ((yy - 101) / 25) ** 2 < 1
+        r, g, b = src[..., 0], src[..., 1], src[..., 2]
+        wood = solid & oval & (g >= r) & (g >= b - 6) & (r > 40)
+        platform = fire.fill_holes(dilate(wood, 3)) & oval & (yy < 118)
+        return src[..., :3] / 255.0, index, platform
+
+    @staticmethod
+    def clean(rgb, alpha, plain):
+        """Drops what floats around the tower (sparks and glow of the fire tower), keeps its ground shadow."""
+        # crumbs stuck to the foot of the tower: outside the outline of the plain one
+        foot = (np.mgrid[0:SH, 0:SW][0] > 165) & (~dilate(plain, 3) | (~plain & (rgb.max(axis=2) > 0.35)))
+        labels, sizes = components((alpha > 0.6) & ~foot)
+        tower = labels == int(np.argmax(sizes[1:]) + 1)
+        near = dilate(tower, 3) & ~foot
+        dark = (rgb.max(axis=2) < 0.08) & (alpha > 0.1) & (alpha < 0.4)
+        ground = ~dilate(~dilate(dark | near, 5), 5) & ~near
+        stray = ~near & ~dark
+        rgb[stray] = 0
+        alpha = np.where(stray, np.where(ground, 0.2, 0.0), alpha)
+        alpha[~near & (np.mgrid[0:SH, 0:SW][0] < 150)] = 0
+        return alpha
 
     def frame(self, pulse, light):
         """pulse -1..1 for the cracks, light: green light the skull throws on the stone."""
@@ -487,11 +544,20 @@ class ChaosTower:
 
 BEAM_W, BEAM_H = 64, 64
 BEAM_COLORS = ((0.0, (16, 92, 44)), (0.22, (44, 176, 48)), (0.48, (132, 238, 62)), (0.72, (236, 255, 186)))
+ICE_BEAM_COLORS = ((0.0, (30, 88, 168)), (0.22, (58, 164, 236)), (0.48, (150, 226, 255)), (0.72, (246, 253, 255)))
+BEAM_STYLES = (BEAM_COLORS, ICE_BEAM_COLORS)     # BeamAttackProperty.Style, rows of the atlas from the bottom up
 
 
-def make_beam():
+def make_beam_atlas():
+    atlas = Image.new("RGBA", (BEAM_W, BEAM_H * len(BEAM_STYLES)))
+    for style, colors in enumerate(BEAM_STYLES):
+        atlas.paste(make_beam(colors), (0, BEAM_H * (len(BEAM_STYLES) - 1 - style)))
+    return atlas
+
+
+def make_beam(colors):
     """
-    64x64 atlas, texture repeats along U:
+    64x64 row of the atlas, texture repeats along U:
         rows 0..31    two 32x32 flash frames (muzzle and impact)
         rows 32..63   the beam body, 64 px long, seamless along U
     """
@@ -500,7 +566,7 @@ def make_beam():
     k = 2 * np.pi / 64
 
     def paint(field, region):
-        for limit, color in BEAM_COLORS:
+        for limit, color in colors:
             region[field > limit] = (*color, 255)
 
     middle = 15.5 + 1.0 * np.sin(k * xx * 2 + 0.6)
@@ -537,7 +603,22 @@ def render(level):
     return tower.frames(), tower.shot_mouth
 
 
+def write_beam(preview_dir=None):
+    beam = os.path.join(OUT_DIR, "chaos_beam.png")
+    image = make_beam_atlas()
+    image.save(beam)
+    write_texture_meta(beam, repeat_u=True)
+    if preview_dir:
+        wide = Image.new("RGBA", (image.width * 2, image.height), (92, 122, 72, 255))
+        wide.alpha_composite(image)
+        wide.alpha_composite(image, (image.width, 0))
+        wide.resize((wide.width * 8, wide.height * 8), Image.NEAREST).save(os.path.join(preview_dir, "beam.png"))
+
+
 def main():
+    if "--beam" in sys.argv:                  # only the beam atlas, the towers stay as they are
+        write_beam()
+        return
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(OUT_DIR, exist_ok=True)
     manifest = {}
@@ -574,16 +655,8 @@ def main():
             bg.alpha_composite(sheet)
             bg.save(os.path.join(preview_dir, name + "_contact.png"))
 
-    beam = os.path.join(OUT_DIR, "chaos_beam.png")
-    image = make_beam()
-    image.save(beam)
-    write_texture_meta(beam, repeat_u=True)
+    write_beam(preview_dir)
     manifest["beam"] = {"guid": stable_guid("chaos_beam.png")}
-    if preview_dir:
-        wide = Image.new("RGBA", (128, 64), (92, 122, 72, 255))
-        wide.alpha_composite(image)
-        wide.alpha_composite(image, (64, 0))
-        wide.resize((1024, 512), Image.NEAREST).save(os.path.join(preview_dir, "beam.png"))
 
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)

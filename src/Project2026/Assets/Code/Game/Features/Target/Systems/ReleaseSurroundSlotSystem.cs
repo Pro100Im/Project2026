@@ -133,6 +133,9 @@ namespace Code.Game.Features.Target.Systems
             if (ring < 1 || ring > maxRing)
                 return false;
 
+            if (unit.isRangeAttack && !TargetService.CanShootFromCell(unit, cell, target, arena))
+                return false;
+
             var bestSqr = float.MaxValue;
             var found = false;
 

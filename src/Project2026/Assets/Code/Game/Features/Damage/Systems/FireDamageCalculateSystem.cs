@@ -29,10 +29,14 @@ namespace Code.Game.Features.Damage.Systems
                 var damage = damages[i];
                 var attacker = GetGameEntityById.Get(damage.ownerId.Value);
 
-                if (!attacker.hasFireDamage)
+                // The attacker or the target may be gone while the projectile was in flight.
+                if (attacker == null || !attacker.hasFireDamage)
                     continue;
 
                 var target = GetGameEntityById.Get(damage.targetId.Value);
+
+                if (target == null)
+                    continue;
                 var fireDamage = attacker.fireDamage.Value;
 
                 if (attacker.hasFireDamageBonus)

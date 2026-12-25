@@ -146,7 +146,11 @@ public enum ResearchId
     ChaosDamage,
     ChaosSpeed,
     ChaosRange,
-    ChaosDiscount
+    ChaosDiscount,
+    IceTower3,
+    IceArea1,
+    IceArea2,
+    IceArea3
 }
 
 public enum TowerStat

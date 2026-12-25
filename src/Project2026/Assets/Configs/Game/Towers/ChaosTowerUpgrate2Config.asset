@@ -112,6 +112,8 @@ MonoBehaviour:
           Offset: {x: 0, y: 0}
           FlickerAmount: 0.2
           FlickerSpeed: 6
+        <Style>k__BackingField: 0
+        <FacesTarget>k__BackingField: 1
     - rid: 2286603194387136878
       type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:

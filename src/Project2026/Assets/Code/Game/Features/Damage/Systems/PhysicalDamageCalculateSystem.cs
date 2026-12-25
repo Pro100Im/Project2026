@@ -29,10 +29,14 @@ namespace Code.Game.Features.Damage.Systems
                 var damage = damages[i];
                 var attacker = GetGameEntityById.Get(damage.ownerId.Value);
 
-                if (!attacker.hasPhysicalDamage)
+                // The attacker or the target may be gone while the projectile was in flight.
+                if (attacker == null || !attacker.hasPhysicalDamage)
                     continue;
 
                 var target = GetGameEntityById.Get(damage.targetId.Value);
+
+                if (target == null)
+                    continue;
                 var resistance = target.hasPhysicalResistance ? target.physicalResistance.Value : 0;
 
                 if (target.hasResistanceBonus)

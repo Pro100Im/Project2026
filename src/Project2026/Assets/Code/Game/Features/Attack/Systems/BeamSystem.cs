@@ -2,6 +2,7 @@ using Code.Game.Common.Entity;
 using Code.Game.Common.Time;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
+using Code.Game.Features.Tower;
 using Entitas;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace Code.Game.Features.Attack.Systems
     /// Drives the beams of the towers: a beam follows its target and hits it every TickInterval, each hit in a row
     /// stronger than the last (x1 up to MaxScale). When the target dies or leaves the range the beam jumps to the
     /// closest enemy it can reach and builds up anew; with nobody to burn it goes out.
+    /// A beam with AreaAttack hits everyone in that radius around its target, one with ChillEffect also chills them.
     /// </summary>
     public class BeamSystem : IExecuteSystem
     {
@@ -24,7 +26,10 @@ namespace Code.Game.Features.Attack.Systems
         private readonly ITimeService _timeService;
         private readonly IGroup<GameEntity> _beams;
         private readonly IGroup<GameEntity> _maps;
+        private readonly IGroup<GameEntity> _options;
         private readonly List<GameEntity> _buffer = new(LevelBuffers.DefaultCapacity);
+        private readonly List<GameEntity> _optionsBuffer = new(8);
+        private readonly List<AreaHit> _hits = new(LevelBuffers.DefaultCapacity);
 
         public BeamSystem(ITimeService timeService)
         {
@@ -39,6 +44,7 @@ namespace Code.Game.Features.Attack.Systems
                     GameMatcher.TargetId));
 
             _maps = game.GetGroup(GameMatcher.Arena);
+            _options = TowerPrice.Options(game);
         }
 
         public void Execute()
@@ -53,6 +59,8 @@ namespace Code.Game.Features.Attack.Systems
 
             var arena = map.arena.Value;
             var beams = _beams.GetEntities(_buffer);
+
+            _options.GetEntities(_optionsBuffer);
 
             for (var i = 0; i < beams.Count; i++)
             {
@@ -91,7 +99,7 @@ namespace Code.Game.Features.Attack.Systems
             // The first hit lands at once; a long frame makes up for the hits it skipped.
             while (beam.Hits < maxTicks && beam.Hits * interval <= beam.Age)
             {
-                Hit(entity, tower, hitPoint, maxTicks);
+                Hit(entity, tower, arena, hitPoint, maxTicks);
                 beam.Hits++;
             }
 
@@ -127,21 +135,51 @@ namespace Code.Game.Features.Attack.Systems
             return true;
         }
 
-        private static void Hit(GameEntity entity, GameEntity tower, Vector2 hitPoint, int maxTicks)
+        private void Hit(GameEntity entity, GameEntity tower, LevelArena arena, Vector2 hitPoint, int maxTicks)
         {
             var beam = entity.beam;
             var growth = maxTicks > 1 ? Mathf.Clamp01(beam.HitsInRow / (maxTicks - 1f)) : 1f;
+            var scale = Mathf.Lerp(1f, tower.beamAttack.MaxScale, growth);
+            var silent = beam.HitsInRow % HitsPerReaction != 0;
+
+            if (entity.hasAreaAttack)
+                HitArea(entity, tower, arena, hitPoint, scale, silent);
+            else
+                HitUnit(entity, tower, entity.targetId.Value, hitPoint, scale, silent);
+
+            beam.HitsInRow++;
+        }
+
+        private void HitArea(GameEntity entity, GameEntity tower, LevelArena arena, Vector2 center, float scale, bool silent)
+        {
+            // AreaAttack is configured in cells, like that of a projectile.
+            var radius = entity.areaAttack.Value * AreaHitHelper.RadiusScale(tower, _optionsBuffer) * arena.CellSize;
+
+            // One burst per target: it shows the area the beam reaches.
+            if (entity.beam.HitsInRow == 0)
+                AreaHitHelper.CreateImpactEffect(tower.id.Value, center, radius);
+
+            AreaHitHelper.Collect(arena, tower.team.Value, tower.id.Value, center, radius, LevelBuffers.Fit(_hits, arena));
+
+            for (var i = 0; i < _hits.Count; i++)
+                HitUnit(entity, tower, _hits[i].UnitId, _hits[i].Point, scale, silent);
+        }
+
+        private static void HitUnit(GameEntity entity, GameEntity tower, int targetId, Vector2 point, float scale, bool silent)
+        {
             var damage = CreateGameEntity.Empty();
 
             damage.AddOwnerId(tower.id.Value);
-            damage.AddTargetId(entity.targetId.Value);
-            damage.AddTargetPoint(hitPoint);
+            damage.AddTargetId(targetId);
+            damage.AddTargetPoint(point);
             damage.AddTotalDamage(0);
-            damage.AddDamageScale(Mathf.Lerp(1f, tower.beamAttack.MaxScale, growth));
+            damage.AddDamageScale(scale);
             damage.isDamageRequest = true;
-            damage.isNoHitReaction = beam.HitsInRow % HitsPerReaction != 0;
+            damage.isNoHitReaction = silent;
+            damage.isAreaDamage = entity.hasAreaAttack;
 
-            beam.HitsInRow++;
+            if (entity.hasChillEffect)
+                AreaHitHelper.CreateEffectCheck(entity.id.Value, targetId, point);
         }
     }
 }

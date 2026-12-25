@@ -33,7 +33,9 @@ namespace Code.Game.Common.Destruct.Systems
                 {
                     var targetEntity = GetGameEntityById.Get(entity.targetId.Value);
 
-                    targetEntity.isDestructed = true;
+                    if (targetEntity != null)
+                        targetEntity.isDestructed = true;
+
                     entity.isDestructed = true;
                 }
             }

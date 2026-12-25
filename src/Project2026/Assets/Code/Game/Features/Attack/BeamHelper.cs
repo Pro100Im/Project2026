@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Infrastructure.Identifiers;
 using UnityEngine;
 
 namespace Code.Game.Features.Attack
@@ -14,14 +15,22 @@ namespace Code.Game.Features.Attack
             var from = GetOrigin(owner);
             var beam = CreateGameEntity.Empty();
 
+            beam.AddId(EntityIdentifier.Next()); // the source of effect requests is looked up by id
             beam.AddOwnerId(owner.id.Value);
             beam.AddTargetId(owner.targetId.Value);
             beam.AddBeam(0f, 0, 0, from, owner.targetPoint.Value);
             beam.AddSpawnPosition(owner.targetPoint.Value);
             beam.AddLightSource(owner.beamAttack.Light);
+
+            if (owner.hasAreaAttack)
+                beam.AddAreaAttack(owner.areaAttack.Value);
+
+            // The beam is the source of the debuff, like a projectile.
+            if (owner.hasChillEffect)
+                beam.AddChillEffect(owner.chillEffect.Value);
         }
 
-        /// <summary>The mouth of the skull; it is mirrored together with the sprite.</summary>
+        /// <summary>Where the beam leaves the tower (the mouth of the skull, the crystal); it is mirrored together with the sprite.</summary>
         public static Vector2 GetOrigin(GameEntity owner)
         {
             var offset = owner.beamAttack.Offset;
@@ -35,7 +44,7 @@ namespace Code.Game.Features.Attack
 
         public static void FaceTarget(GameEntity owner, Vector2 target)
         {
-            if (!owner.hasSpriteRenderer)
+            if (!owner.beamAttack.FacesTarget || !owner.hasSpriteRenderer)
                 return;
 
             var dx = target.x - owner.woldPos.Value.x;

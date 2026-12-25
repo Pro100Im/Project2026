@@ -211,6 +211,10 @@ namespace Code.Game.StaticData.Configs
                     return _pawnIcon;
                 case ResearchId.IceTower:
                 case ResearchId.IceTower2:
+                case ResearchId.IceTower3:
+                case ResearchId.IceArea1:
+                case ResearchId.IceArea2:
+                case ResearchId.IceArea3:
                     return _iceTowerIcon;
                 case ResearchId.MagicFire:
                     return _fireIcon;

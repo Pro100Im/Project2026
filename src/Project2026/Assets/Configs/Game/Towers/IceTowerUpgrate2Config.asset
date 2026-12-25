@@ -84,16 +84,16 @@ MonoBehaviour:
       type: {class: AttackProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 1
-        <Range>k__BackingField: 6
-        <DetectionRange>k__BackingField: 6
+        <Range>k__BackingField: 6.5
+        <DetectionRange>k__BackingField: 6.5
         <Cooldown>k__BackingField: 2.5
         <Duration>k__BackingField: 0.6
         <IsMelee>k__BackingField: 0
     - rid: 2286603194387136873
-      type: {class: FireAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      type: {class: FrostAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 1
-        <Damage>k__BackingField: 10
+        <Damage>k__BackingField: 15
         <HitEffect>k__BackingField: {fileID: 11400000, guid: ecb29bdf7923cd245ac387b206994f80, type: 2}
     - rid: 2286603194387136874
       type: {class: ProjectileProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
@@ -103,7 +103,9 @@ MonoBehaviour:
     - rid: 2286603194387136878
       type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
-        <Mode>k__BackingField: 2
-        <Prices>k__BackingField: 
-        <UpgradeIcons>k__BackingField: []
-        <Upgrades>k__BackingField: []
+        <Mode>k__BackingField: 1
+        <Prices>k__BackingField: 19000000
+        <UpgradeIcons>k__BackingField:
+        - {fileID: 21300000, guid: 450a9806d00e8a654c0f6763c16be682, type: 3}
+        <Upgrades>k__BackingField:
+        - {fileID: 11400000, guid: 740c6731c92a964a6abf49da1967fb98, type: 2}

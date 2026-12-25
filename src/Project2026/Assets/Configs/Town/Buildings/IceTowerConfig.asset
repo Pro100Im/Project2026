@@ -43,3 +43,47 @@ MonoBehaviour:
       Knowledge: 0
     <RequiredBuilding>k__BackingField: 0
     <RequiredBuildingLevel>k__BackingField: 1
+  - <Title>k__BackingField: Ice Tower II
+    <Icon>k__BackingField: {fileID: 21300000, guid: 7924b74e873967c4b8ec17158f304da6, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 1106684078122219955, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 262047091513177203, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 1006211225984642934, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 325659979599294136, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 506636122832994499, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 159887428430105583, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 869804241331587588, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    - {fileID: 311113025502900399, guid: 173cabf50a9a361c6f5c303698027313, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 350
+      Stone: 250
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
+  - <Title>k__BackingField: Ice Tower III
+    <Icon>k__BackingField: {fileID: 21300000, guid: 450a9806d00e8a654c0f6763c16be682, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 598129450178260364, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 213432427989893023, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 101201215800569742, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 651272725325958036, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 550816712494891489, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 390600892717652041, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 546170106069256965, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    - {fileID: 1022942157358330179, guid: 35364e891bdad14264be32578c7a3ff6, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 650
+      Stone: 450
+      Crystal: 50
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0

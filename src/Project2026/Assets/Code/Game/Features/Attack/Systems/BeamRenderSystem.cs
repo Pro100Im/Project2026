@@ -11,13 +11,16 @@ namespace Code.Game.Features.Attack.Systems
     /// <summary>
     /// Draws every beam as one batched mesh (one draw call, no GameObjects): the body, a flash in the mouth and
     /// a flash on the target. The look is computed from the beam's age and hits in a row, nothing is stored.
-    /// Atlas (see Tools/TowerAnim/generate_chaos_tower_anim.py): the lower half is the body, seamless along U
-    /// (the texture repeats), the upper half holds two flash frames.
+    /// Atlas (see Tools/TowerAnim/generate_chaos_tower_anim.py): one row per beam style, from the bottom up (chaos, ice).
+    /// The lower half of a row is the body, seamless along U (the texture repeats), the upper half holds two flash frames.
     /// </summary>
     public class BeamRenderSystem : IExecuteSystem, ITearDownSystem
     {
         private const int QuadsPerBeam = 3;
-        private const float HalfTexel = 0.5f / 64f;
+        private const int Styles = 2;
+        private const float RowHeight = 1f / Styles;
+        private const float HalfTexelU = 0.5f / 64f;
+        private const float HalfTexelV = HalfTexelU / Styles;
         private const float BodyAspect = 2f;        // the body tile is twice as long as it is high
         private const float GrowTime = 0.06f;
         private const float FadeTime = 0.12f;
@@ -91,7 +94,8 @@ namespace Code.Game.Features.Attack.Systems
             var shift = Mathf.Repeat(age * _config.BeamFlowSpeed / tile, 1f);
             var white = new Color32(255, 255, 255, 255);
 
-            var bodyUv = new Vector4(-shift, HalfTexel, (length / tile) - shift, 0.5f - HalfTexel);
+            var row = Mathf.Clamp(attack.Style, 0, Styles - 1) * RowHeight;
+            var bodyUv = new Vector4(-shift, row + HalfTexelV, (length / tile) - shift, row + (0.5f * RowHeight) - HalfTexelV);
 
             if (!_mesh.TryAddLine(beam.From, beam.To, half * wobble, white, bodyUv))
                 return false;
@@ -99,13 +103,17 @@ namespace Code.Game.Features.Attack.Systems
             var frame = (int)(age * FlashFps) & 1;
             var flash = half * 1.5f;
 
-            return AddFlash(beam.From, flash * 0.8f, frame, white)
-                && AddFlash(beam.To, flash * (2f - wobble), 1 - frame, white);
+            return AddFlash(beam.From, flash * 0.8f, frame, row, white)
+                && AddFlash(beam.To, flash * (2f - wobble), 1 - frame, row, white);
         }
 
-        private bool AddFlash(Vector2 center, float half, int frame, Color32 color)
+        private bool AddFlash(Vector2 center, float half, int frame, float row, Color32 color)
         {
-            var uv = new Vector4((frame * 0.5f) + HalfTexel, 0.5f + HalfTexel, ((frame + 1) * 0.5f) - HalfTexel, 1f - HalfTexel);
+            var uv = new Vector4(
+                (frame * 0.5f) + HalfTexelU,
+                row + (0.5f * RowHeight) + HalfTexelV,
+                ((frame + 1) * 0.5f) - HalfTexelU,
+                row + RowHeight - HalfTexelV);
 
             return _mesh.TryAdd(center.x - half, center.y - half, center.x + half, center.y + half, color, uv);
         }

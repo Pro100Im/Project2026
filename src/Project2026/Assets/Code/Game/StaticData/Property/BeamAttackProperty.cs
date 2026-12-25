@@ -6,7 +6,8 @@ namespace Code.Game.StaticData.Property
 {
     /// <summary>
     /// The tower attacks with a beam instead of a projectile (BeamSystem): it burns one target for Duration seconds,
-    /// hits every TickInterval, and every hit in a row on the same target is stronger, from x1 to x MaxScale.
+    /// hits every TickInterval, and every hit in a row on the same target is stronger, from x1 to x MaxScale (chaos damage only).
+    /// With AreaAttackProperty (cells) and ChillEffectProperty next to it the beam also hits and chills everyone around the target.
     /// Keep Duration equal to the length of the Shot clip of TowerAnimationProperty (frames / ShotFps).
     /// </summary>
     [Serializable]
@@ -21,9 +22,13 @@ namespace Code.Game.StaticData.Property
         [field: SerializeField] public Vector2 Offset { get; private set; }
         [Tooltip("Night light at the burning end of the beam.")]
         [field: SerializeField] public LightSourceShape Light { get; private set; }
+        [Tooltip("Row of the beam atlas: 0 chaos, 1 ice (see make_beam in generate_chaos_tower_anim.py).")]
+        [field: SerializeField] public int Style { get; private set; }
+        [Tooltip("The tower sprite turns left and right after the target.")]
+        [field: SerializeField] public bool FacesTarget { get; private set; } = true;
 
         protected override void Add(GameEntity entity) =>
-            entity.ReplaceBeamAttack(Duration, TickInterval, MaxScale, Width, Offset, Light);
+            entity.ReplaceBeamAttack(Duration, TickInterval, MaxScale, Width, Offset, Light, Style, FacesTarget);
 
         protected override void Replace(GameEntity entity) => Add(entity);
 

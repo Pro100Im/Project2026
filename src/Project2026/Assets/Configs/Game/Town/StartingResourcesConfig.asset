@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb70457d20f049e58dea0e43b677868f, type: 3}
   m_Name: StartingResourcesConfig
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.StartingResourcesConfig
-  _gold: 400
-  _stone: 400
-  _crystal: 400
-  _wood: 400
-  _knowledge: 400
+  _gold: 4000
+  _stone: 4000
+  _crystal: 4000
+  _wood: 4000
+  _knowledge: 4000

@@ -30,7 +30,6 @@ namespace Code.Game.Features.Debaffs.Systems
         public void Execute()
         {
             var effects = _effects.GetEntities(_effectsBuffer);
-            var entities = _entities.GetEntities(_entitiesBuffer);
 
             // To do stacking of slowing down effects.
             for (var i = 0; i < effects.Count; i++)
@@ -38,11 +37,11 @@ namespace Code.Game.Features.Debaffs.Systems
                 var effect = effects[i];
                 var targetEntity = GetGameEntityById.Get(effect.targetId.Value);
 
-                if (!targetEntity.isDead && targetEntity.hasMovementSpeedBonus)
+                if (targetEntity != null && !targetEntity.isDead && targetEntity.hasMovementSpeedBonus)
                 {
                     if(targetEntity.hasMoveSlowingDown)
                     {
-                        if (targetEntity.moveSlowingDown.Value < effect.moveSlowingDown.Value)
+                        if (targetEntity.moveSlowingDown.Value >= effect.moveSlowingDown.Value)
                             continue;
 
                         targetEntity.ReplaceMoveSlowingDown(effect.moveSlowingDown.Value);
@@ -53,6 +52,9 @@ namespace Code.Game.Features.Debaffs.Systems
                     }
                 }
             }
+
+            // Read after the loop above: a unit slowed in this very frame must be here, or the slowing works every other frame.
+            var entities = _entities.GetEntities(_entitiesBuffer);
 
             for (var i = 0; i < entities.Count; i++)
             {

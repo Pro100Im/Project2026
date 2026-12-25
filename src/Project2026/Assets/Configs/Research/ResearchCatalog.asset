@@ -947,7 +947,7 @@ MonoBehaviour:
       data:
         <Id>k__BackingField: 33
         <Title>k__BackingField: Ice Tower II
-        <Description>k__BackingField: Ice towers can be upgraded in battle.
+        <Description>k__BackingField: 'Ice towers can be upgraded to level 2: more damage and a longer reach. Requires the second level of the Ice Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 7924b74e873967c4b8ec17158f304da6, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
@@ -955,9 +955,9 @@ MonoBehaviour:
         <Kind>k__BackingField: 3
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 10
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000000515
     - rid: 9100000000000000517
@@ -967,6 +967,8 @@ MonoBehaviour:
         <Direction>k__BackingField: 1
         Entries:
         - rid: 9100000000000000516
+        - rid: 9100000000000000820
+        - rid: 9100000000000000802
     - rid: 9100000000000000518
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1779,3 +1781,106 @@ MonoBehaviour:
         - rid: 9100000000000000720
         - rid: 9100000000000000703
         - rid: 9100000000000000705
+    - rid: 9100000000000000801
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 740c6731c92a964a6abf49da1967fb98, type: 2}
+    - rid: 9100000000000000802
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 69
+        <Title>k__BackingField: Ice Tower III
+        <Description>k__BackingField: 'Ice towers can be upgraded to level 3: a freezing beam that strongly slows the target and every enemy around it. Requires the third level of the Ice Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 450a9806d00e8a654c0f6763c16be682, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 60
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 10
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000000801
+    - rid: 9100000000000000810
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000811
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 70
+        <Title>k__BackingField: Area Radius I
+        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 50
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000810
+    - rid: 9100000000000000812
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000813
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 71
+        <Title>k__BackingField: Area Radius II
+        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 70
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000812
+    - rid: 9100000000000000814
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
+        Stat: 6
+        Value: 0.15
+    - rid: 9100000000000000815
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 72
+        <Title>k__BackingField: Area Radius III
+        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 90
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000000814
+    - rid: 9100000000000000820
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Ice Area
+        <Direction>k__BackingField: 0
+        Entries:
+        - rid: 9100000000000000811
+        - rid: 9100000000000000813
+        - rid: 9100000000000000815

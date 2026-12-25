@@ -12,6 +12,10 @@ Frames, in sheet order: Idle x8, Windup x4, Shot x4, Recharge x8.
     Windup    the blizzard pulls in and speeds up, the crystal goes white
     Shot      frost flash, the snow is thrown outwards, the crystal goes dull
     Recharge  the crystal lights up from its centre to its edges, the snow gathers again
+
+IceTowerLvl3 has no drawn source: its sprite is composed from level 2 (compose_lvl3) and written too. It shoots
+a beam, so its Shot has 8 frames (at 8 fps they last as long as the beam: BeamAttackProperty.Duration) and the
+manifest also has "beam", the point the beam leaves from, in world units from the sprite pivot.
 """
 import json
 import math
@@ -19,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_fire_tower_anim as base  # noqa: E402
@@ -31,11 +35,13 @@ SRC_DIR = os.path.join(base.ROOT, "Assets", "Sources", "My", "Towers", "IceTower
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ice_tower_anim_manifest.json")
 
 PHASES = (("Idle", 8), ("Windup", 4), ("Shot", 4), ("Recharge", 8))
+BEAM_PHASES = (("Idle", 8), ("Windup", 4), ("Shot", 8), ("Recharge", 8))
 
 # crystal search box (x0, y0, x1, y1) in source px
 TOWERS = {
     "IceTowerLvl1": dict(box=(42, 44, 86, 100)),
     "IceTowerLvl2": dict(box=(38, 28, 90, 100)),
+    "IceTowerLvl3": dict(box=(20, 4, 108, 108), beam=True),
 }
 
 DULL = np.array([0.50, 0.56, 0.70])
@@ -81,9 +87,80 @@ def make_flakes():
 FLAKES = make_flakes()
 
 
+# ---------------------------------------------------------------- level 3 sprite
+
+# copies of the level 2 crystal: foot x, foot y, scale x, scale y, lean in degrees; from back to front
+CRYSTALS = (
+    (47, 92, 0.52, 0.74, 27),
+    (81, 92, 0.52, 0.74, -27),
+    (64, 98, 1.12, 1.28, 0),
+    (50, 104, 0.34, 0.42, 16),
+    (79, 104, 0.34, 0.42, -16),
+)
+# more icicles under the battlements: x, top y, length, half width
+ICICLES = ((23, 134, 20, 2), (37, 148, 17, 2), (55, 153, 13, 2), (63, 154, 20, 2), (71, 153, 11, 2),
+           (92, 148, 19, 2), (104, 134, 21, 2))
+ICE_DARK, ICE_MID, ICE_LIGHT = (28, 74, 128), (52, 160, 222), (150, 232, 255)
+
+
+def compose_lvl3():
+    """Level 2 with a cluster of crystals instead of one, frozen walls and more icicles."""
+    low = IceTower("IceTowerLvl2", TOWERS["IceTowerLvl2"]["box"])
+    rgb = low.rgb.copy()
+
+    # the warm wall between the battlements and the foot freezes over
+    r, b = rgb[..., 0], rgb[..., 2]
+    yy = np.mgrid[0:SH, 0:SW][0]
+    warm = smooth((r - b - 0.02) / 0.12) * (yy > 138) * (yy < 190)
+    frozen = low.lum[..., None] * np.array([0.72, 0.98, 1.2])
+    rgb = np.clip(rgb + (frozen - rgb) * warm[..., None] * 0.85, 0, 1)
+    out = premul(rgb, low.alpha)
+
+    ice = Image.new("RGBA", (SW, SH))
+    d = ImageDraw.Draw(ice)
+    for x, y, length, half in ICICLES:
+        d.polygon([(x - half - 1, y), (x + half + 1, y), (x, y + length + 2)], fill=ICE_DARK + (255,))
+        d.polygon([(x - half, y), (x + half, y), (x, y + length)], fill=ICE_MID + (255,))
+        d.line([(x - 1, y), (x - 1, y + length // 2)], fill=ICE_LIGHT + (255,))
+    ice = np.asarray(ice, dtype=np.float32) / 255
+    out = over(premul(ice[..., :3], ice[..., 3] * (low.alpha > 0.3)), out)
+
+    crystal = to_image(premul(low.rgb, low.alpha * low.crystal))
+    foot = (low.c_cx + 0.5, low.c_bottom + 0.5)
+    for x, y, sx, sy, lean in CRYSTALS:
+        a = math.radians(lean)
+        ca, sa = math.cos(a), math.sin(a)
+        # output pixel -> source pixel: move to the foot, undo the lean, undo the scale
+        m = (ca / sx, -sa / sx, foot[0] - (ca * x - sa * y) / sx,
+             sa / sy, ca / sy, foot[1] - (sa * x + ca * y) / sy)
+        big = crystal.transform((SW * 4, SH * 4), Image.AFFINE,
+                                (m[0] / 4, m[1] / 4, m[2], m[3] / 4, m[4] / 4, m[5]), Image.NEAREST)
+        layer = np.asarray(big, dtype=np.float32) / 255
+        layer = premul(layer[..., :3], layer[..., 3]).reshape(SH, 4, SW, 4, 4).mean(axis=(1, 3))
+        solid = layer[..., 3] > 0.45
+        # a dark rim keeps the crystals apart
+        rim = dilate(solid) & ~solid
+        out = over(premul(np.broadcast_to(np.array([0.07, 0.13, 0.29]), (SH, SW, 3)), rim * 0.9), out)
+        out = over(premul(layer[..., :3] / np.maximum(layer[..., 3:4], 1e-4), solid.astype(np.float32)), out)
+
+    to_image(np.clip(out, 0, 1)).save(os.path.join(SRC_DIR, "IceTowerLvl3.png"))
+    write_static_meta("IceTowerLvl3")
+
+
+def write_static_meta(name):
+    """Import settings of the level 2 sprite, own guid."""
+    with open(os.path.join(SRC_DIR, "IceTowerLvl2.png.meta"), encoding="utf-8") as f:
+        text = f.read()
+    a = text.index("guid: ")
+    text = text[:a] + "guid: " + base.stable_guid(name + ".png") + text[text.index("\n", a):]
+    with open(os.path.join(SRC_DIR, name + ".png.meta"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 class IceTower:
-    def __init__(self, name, box):
+    def __init__(self, name, box, beam=False):
         self.name = name
+        self.beam = beam
         src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
                          dtype=np.float32) / 255.0
         assert src.shape[:2] == (SH, SW), src.shape
@@ -180,7 +257,7 @@ class IceTower:
         phase: rotation, one SECTOR is a seamless loop. pull: orbit radius factor.
         gathered: 0..1, how much of the snow is there. burst: 0..1, thrown outwards from the orbit.
         """
-        rx = self.c_half_w + 15
+        rx = min(self.c_half_w, 24) + 15                  # the wide cluster of level 3 would throw it out of the frame
         ry = 9.0
         back = {"head": [], "tail": [], "far": []}
         front = {"head": [], "tail": [], "far": []}
@@ -245,6 +322,27 @@ class IceTower:
             halo=0.3 + 0.7 * q,
             paint_back=back, paint_front=front)
 
+    def beam_shot(self, i, n):
+        """The crystal stays white hot while the beam burns and fades at the very end."""
+        end = smooth((i - (n - 3)) / 2)                       # 0 .. 1 over the last frames
+        pulse = 1 if i % 2 == 0 else 0
+        _, snow = self.blizzard(2.4 + i * 0.35, pull=0.58 + 0.3 * i / n, alpha=1 - 0.6 * end, tail=2.2)
+
+        def flare(p, cx, cy):
+            k = 1 - end
+            if k > 0.05:
+                p.star(cx, cy, (24 + 5 * pulse) * k, 5, 6, FROST, 0.75 * k, rot=i * 0.26)
+                p.star(cx, cy, (17 + 3 * pulse) * k, 4, 6, (255, 255, 255), k, rot=i * 0.26)
+            if i < 3:
+                p.ring(cx, cy, 24 + i * 9, 3 - i * 0.8, FROST, 0.8 - i * 0.25)
+            snow(p, cx, cy)
+
+        return self.frame(
+            crystal=1.9 - 1.86 * end,
+            crystal_scale=(1 + 0.05 * (1 - end), 1 + (0.06 + 0.03 * pulse) * (1 - end)),
+            body_scale=(0.97, 1.04) if i == 0 else (1.0, 1.0),
+            halo=(0.85 + 0.15 * pulse) * (1 - end), paint_front=flare)
+
     def shot(self, i, n):
         burst = (0.22, 0.5, 0.78, 1.0)[i]
         fade = (1.0, 0.85, 0.55, 0.25)[i]
@@ -282,21 +380,28 @@ class IceTower:
                           paint_back=back, paint_front=front)
 
     def frames(self):
-        clips = {"Idle": self.idle, "Windup": self.windup, "Shot": self.shot, "Recharge": self.recharge}
-        return [(phase, i, clips[phase](i, n)) for phase, n in PHASES for i in range(n)]
+        clips = {"Idle": self.idle, "Windup": self.windup, "Shot": self.beam_shot if self.beam else self.shot,
+                 "Recharge": self.recharge}
+        phases = BEAM_PHASES if self.beam else PHASES
+        return [(phase, i, clips[phase](i, n)) for phase, n in phases for i in range(n)]
 
 
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     manifest = {}
+    compose_lvl3()
 
     for name, params in TOWERS.items():
-        tower = IceTower(name, params["box"])
+        tower = IceTower(name, **params)
         frames = tower.frames()
         rows = math.ceil(len(frames) / COLS)
         sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
         sprites = []
         entry = {"guid": base.stable_guid(name + "_Anim.png")}
+        if tower.beam:
+            # 100 px per unit, the pivot is the centre of the static sprite
+            entry["static"] = base.stable_guid(name + ".png")
+            entry["beam"] = [round((tower.c_cx - SW / 2) / 100, 3), round((SH / 2 - tower.c_cy) / 100, 3)]
 
         for index, (phase, i, image) in enumerate(frames):
             col, row = index % COLS, index // COLS
@@ -318,7 +423,7 @@ def main():
             bg.save(os.path.join(preview_dir, name + "_contact.png"))
 
             # idle x2, then the attack cycle at roughly game timing (0.6 s windup, 2.5 s cooldown)
-            timeline = [("Idle", 125)] * 16 + [("Windup", 150)] * 4 + [("Shot", 70)] * 4 + [("Recharge", 200)] * 8
+            timeline = [("Idle", 125)] * 16 + [("Windup", 150)] * 4 + [("Shot", 125 if tower.beam else 70)] * (8 if tower.beam else 4) + [("Recharge", 200)] * 8
             by_phase = {}
             for phase, i, image in frames:
                 by_phase.setdefault(phase, []).append(image)

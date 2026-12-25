@@ -78,7 +78,8 @@ namespace Code.Game.Features.Target.Systems
                         arena,
                         out var slot,
                         unit.isRangeAttack,
-                        holdFirePosition: unit.isRangeAttack))
+                        holdFirePosition: unit.isRangeAttack,
+                        shooter: unit.isRangeAttack ? unit : null))
                     continue;
 
                 arena.ClaimSurround(slot, unit.id.Value);

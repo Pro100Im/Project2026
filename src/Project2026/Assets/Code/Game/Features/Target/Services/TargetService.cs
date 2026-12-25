@@ -13,6 +13,9 @@ namespace Code.Game.Features.Target.Services
 
         private const float MinEffectiveRange = 1.5f;
 
+        // A unit counts as arrived a little before the centre of its slot; the shot must still reach from there.
+        private const float ShotRangeMargin = 0.05f;
+
         private readonly List<Vector3Int> _neighborsBuffer = new(8);
 
         public static void GetFootprint(GameEntity target, out int minX, out int minY, out int maxX, out int maxY)
@@ -352,8 +355,30 @@ namespace Code.Game.Features.Target.Services
             return sqrDist <= physicalRange * physicalRange;
         }
 
+        /// <summary>
+        /// Will a ranged unit standing in this cell pass the range check of its shot? The shot is measured from the
+        /// unit's view position to the impact point, which for a big target (the castle) is farther than the footprint.
+        /// </summary>
+        public static bool CanShootFromCell(GameEntity unit, Vector3Int cell, GameEntity target, LevelArena arena)
+        {
+            var size = unit.unitSize.Value;
+            var origin = arena.CellMin(cell.x, cell.y)
+                + new Vector2(size.x * arena.CellSize * 0.5f, size.y * arena.CellSize * 0.5f);
+
+            if (unit.hasMovementOffset)
+                origin += (Vector2)unit.movementOffset.Value;
+
+            if (unit.hasUnitAnchorPoint)
+                origin += (Vector2)unit.unitAnchorPoint.Value;
+
+            var range = GetPhysicalRange(unit.range.Value) - ShotRangeMargin;
+
+            return (GetImpactPoint(target, arena, origin) - origin).sqrMagnitude <= range * range;
+        }
+
         private readonly List<Vector3Int> _slotCandidatesBuffer = new(1024);
 
+        /// <param name="shooter">Ranged unit that needs the slot: only cells its shot reaches the target from are picked.</param>
         public bool TryPickSurroundSlot(
             Vector3Int unitCell,
             GameEntity target,
@@ -363,7 +388,8 @@ namespace Code.Game.Features.Target.Services
             LevelArena arena,
             out Vector3Int bestSlot,
             bool preferMaxRange = false,
-            bool holdFirePosition = false)
+            bool holdFirePosition = false,
+            GameEntity shooter = null)
         {
             GetFootprint(target, out var minX, out var minY, out var maxX, out var maxY);
 
@@ -380,7 +406,8 @@ namespace Code.Game.Features.Target.Services
                 arena,
                 out bestSlot,
                 preferMaxRange,
-                holdFirePosition);
+                holdFirePosition,
+                shooter);
         }
 
         public bool TryPickSurroundSlot(
@@ -396,7 +423,8 @@ namespace Code.Game.Features.Target.Services
             LevelArena arena,
             out Vector3Int bestSlot,
             bool preferMaxRange = false,
-            bool holdFirePosition = false)
+            bool holdFirePosition = false,
+            GameEntity shooter = null)
         {
             bestSlot = default;
             var maxRing = GetSurroundMaxRing(range);
@@ -409,7 +437,8 @@ namespace Code.Game.Features.Target.Services
 
             if (holdFirePosition
                 && CanFireFromCell(unitCell, target, range, size, arena)
-                && CanFitSlot(unitCell, size, unitId, arena))
+                && CanFitSlot(unitCell, size, unitId, arena)
+                && (shooter == null || CanShootFromCell(shooter, unitCell, target, arena)))
             {
                 bestSlot = unitCell;
                 return true;
@@ -427,6 +456,7 @@ namespace Code.Game.Features.Target.Services
                     unitId,
                     arena,
                     preferMaxRange,
+                    shooter,
                     out bestSlot))
                 return true;
 
@@ -452,6 +482,7 @@ namespace Code.Game.Features.Target.Services
                         sameSideOnly: true,
                         sideCenterX,
                         sideCenterY,
+                        shooter,
                         out bestSlot))
                     return true;
 
@@ -482,6 +513,7 @@ namespace Code.Game.Features.Target.Services
                     sameSideOnly: true,
                     sideCenterX,
                     sideCenterY,
+                    shooter,
                     out bestSlot);
             }
 
@@ -503,6 +535,7 @@ namespace Code.Game.Features.Target.Services
                 sameSideOnly: false,
                 sideCenterX: 0f,
                 sideCenterY: 0f,
+                shooter,
                 out bestSlot);
         }
 
@@ -518,6 +551,7 @@ namespace Code.Game.Features.Target.Services
             int unitId,
             LevelArena arena,
             bool preferMaxRange,
+            GameEntity shooter,
             out Vector3Int bestSlot)
         {
             bestSlot = default;
@@ -537,6 +571,9 @@ namespace Code.Game.Features.Target.Services
             var physicalRange = GetPhysicalRange(range);
 
             if (sqrDist > physicalRange * physicalRange)
+                return false;
+
+            if (shooter != null && !CanShootFromCell(shooter, unitCell, target, arena))
                 return false;
 
             if (preferMaxRange)
@@ -572,6 +609,7 @@ namespace Code.Game.Features.Target.Services
             bool sameSideOnly,
             float sideCenterX,
             float sideCenterY,
+            GameEntity shooter,
             out Vector3Int bestSlot)
         {
             bestSlot = default;
@@ -621,6 +659,9 @@ namespace Code.Game.Features.Target.Services
                             continue;
 
                         if (sameSideOnly && !IsSameSide(unitCell, candidate, sideCenterX, sideCenterY))
+                            continue;
+
+                        if (shooter != null && !CanShootFromCell(shooter, candidate, target, arena))
                             continue;
 
                         _slotCandidatesBuffer.Add(candidate);
