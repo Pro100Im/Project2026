@@ -1,19 +1,19 @@
-/* Build window: a sheet 1400 wide with building cards: a column per building, its levels top to bottom,
-   five columns and three levels in view. The columns scroll sideways. */
+/* Build window: a sheet 2424 wide with building cards: a column per building, its levels top to bottom,
+   nine columns and three levels in view. The columns scroll sideways. */
 
 .build-dialog {
-    width: 1400px;
+    width: 2424px;
     height: 988px;
     padding: 82px 44px 38px 44px;
     align-items: center;
 }
 
 .build-dialog > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogBuild.png"); }
-.build-dialog > .paper-dialog__tab { left: 490px; }
+.build-dialog > .paper-dialog__tab { left: 1002px; }
 
 /* 16px wider than the cards on every side, so the cards' shadows and the hover frame are not clipped. */
 .build-scroll {
-    width: 1312px;
+    width: 2336px;
     height: 868px;
 }
 

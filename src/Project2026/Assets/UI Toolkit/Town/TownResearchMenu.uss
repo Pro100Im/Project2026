@@ -1,17 +1,20 @@
-/* Research window: a sheet 1500 wide, a pannable tree inside, the card of the selected research on a note. */
+/* Research window: a sheet 2424 wide, a pannable tree inside, the card of the selected research on a note.
+   The panel matches the screen width, so on ultrawide screens the sheet gets lower and the tree takes what is left. */
 
 .research-dialog {
-    width: 1500px;
-    height: 786px;
+    width: 2424px;
+    height: 1264px;
+    max-height: 88%;
     padding: 100px 60px 66px 60px;
 }
 
 .research-dialog > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogResearch.png"); }
-.research-dialog > .paper-dialog__tab { left: 540px; }
+.research-dialog > .paper-dialog__tab { left: 1002px; }
 
 .research-tree {
-    width: 1380px;
-    height: 620px;
+    width: 2304px;
+    flex-grow: 1;
+    flex-basis: 0;
     overflow: hidden;
     border-radius: 12px;
 }
@@ -20,9 +23,9 @@
 .research-tree__edge {
     position: absolute;
     left: 60px;
+    right: 60px;
     top: 100px;
-    width: 1380px;
-    height: 620px;
+    bottom: 66px;
     border-width: 4px;
     border-color: rgb(28, 35, 56);
     border-radius: 12px;
