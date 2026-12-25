@@ -118,6 +118,9 @@ namespace Code.Game.Features.Research.Systems
                 case ResearchLinkDirection.SouthEast:
                 case ResearchLinkDirection.SouthWest:
                     return 1.5f;
+                // Ends under the south-east node, its road passes between the first nodes of the south and south-east branches.
+                case ResearchLinkDirection.SouthSouthEast:
+                    return 2.32f;
                 default:
                     return 1f;
             }
@@ -135,6 +138,7 @@ namespace Code.Game.Features.Research.Systems
                 ResearchLinkDirection.SouthWest => 225f,
                 ResearchLinkDirection.South => 270f,
                 ResearchLinkDirection.SouthEast => 315f,
+                ResearchLinkDirection.SouthSouthEast => 297f,
                 _ => 0f
             };
             var radians = angle * Mathf.Deg2Rad;

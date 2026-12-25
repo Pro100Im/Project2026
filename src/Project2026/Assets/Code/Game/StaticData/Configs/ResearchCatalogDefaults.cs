@@ -93,7 +93,6 @@ namespace Code.Game.StaticData.Configs
             {
                 Node(ResearchId.FireTower, "Fire Tower", "Opens fire tower research. Requires Fire Tower.", 10, null, true, BuildingType.FireTower, 1, kind: ResearchNodeKind.Special),
                 Bonuses("Fire Tower", ResearchLinkDirection.East, TowerKind.Fire, ResearchId.FireTowerDamage),
-                ChaosTowerBranch(),
                 Node(ResearchId.FireTower2, "Combustion Tower", "Fire towers can be upgraded to level 2 and set enemies on fire. Requires the Combustion Tower, the second level of the Fire Tower.", 40, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.FireTower, 2, kind: ResearchNodeKind.Special),
                 Branch("Burn", ResearchLinkDirection.East,
                     Node(ResearchId.FireBurnDamage1, "Burn Damage I", "Burns set by fire towers deal 25% more damage.", 30, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack),
@@ -105,18 +104,21 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.FireArea1, "Area Radius I", "Fire tower explosions are 15% wider.", 50, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
                     Node(ResearchId.FireArea2, "Area Radius II", "Fire tower explosions are 15% wider.", 70, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
                     Node(ResearchId.FireArea3, "Area Radius III", "Fire tower explosions are 15% wider.", 90, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack))
-            })
+            }),
+
+            ChaosTowerBranch()
         };
 
-        // Grows out of the fire tower root (every direction from the center is taken): a line of levels, each needs
-        // the same level of the town building.
+        // Its root sits between the defense and the fire tower branches (the eight main directions from the center are taken);
+        // then a line of levels, each needs the same level of the town building.
         private static ResearchBranchDefinition ChaosTowerBranch() =>
-            new("Chaos Tower", ResearchLinkDirection.South, new ResearchBranchEntry[]
+            new("Chaos Tower", ResearchLinkDirection.SouthSouthEast, new ResearchBranchEntry[]
             {
                 Node(ResearchId.ChaosTower, "Chaos Tower", "Opens chaos tower research. Requires Chaos Tower.", 15, null, true, BuildingType.ChaosTower, 1, kind: ResearchNodeKind.Special),
                 Bonuses("Chaos Tower", ResearchLinkDirection.SouthEast, TowerKind.Chaos, ResearchId.ChaosDamage),
-                Node(ResearchId.ChaosTower2, "Burning Skull", "Chaos towers can be upgraded to level 2: a stronger beam that reaches farther. Requires the second level of the Chaos Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 2, kind: ResearchNodeKind.Special),
-                Node(ResearchId.ChaosTower3, "Horned Skull", "Chaos towers can be upgraded to level 3: the beam grows up to three times stronger while it burns one enemy. Requires the third level of the Chaos Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 3, kind: ResearchNodeKind.Special)
+                Branch("Chaos Tower II", ResearchLinkDirection.South,
+                    Node(ResearchId.ChaosTower2, "Burning Skull", "Chaos towers can be upgraded to level 2: a stronger beam that reaches farther. Requires the second level of the Chaos Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 2, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.ChaosTower3, "Horned Skull", "Chaos towers can be upgraded to level 3: the beam grows up to three times stronger while it burns one enemy. Requires the third level of the Chaos Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 3, kind: ResearchNodeKind.Special))
             });
 
         // root, then the upgrade branches, then the bonus chain of the kind (Damage, Speed, Range, Discount ids in a row) along the branch direction.

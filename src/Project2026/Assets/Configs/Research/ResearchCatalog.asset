@@ -77,7 +77,6 @@ MonoBehaviour:
     Entries:
     - rid: 9100000000000000527
     - rid: 9100000000000000542
-    - rid: 9100000000000000721
     - rid: 9100000000000000529
     - rid: 9100000000000000551
     - rid: 9100000000000000532
@@ -92,6 +91,13 @@ MonoBehaviour:
     - rid: 9100000000000000606
     - rid: 9100000000000000610
     - rid: 9100000000000000612
+  - <Name>k__BackingField: Chaos Tower
+    <Direction>k__BackingField: 8
+    <Distance>k__BackingField: 1
+    Entries:
+    - rid: 9100000000000000701
+    - rid: 9100000000000000720
+    - rid: 9100000000000000721
   <Nodes>k__BackingField: []
   _veteranKnight: {fileID: 11400000, guid: a7c3e1b24d5f4a6890b1c2d3e4f50617, type: 2}
   _eliteKnight: {fileID: 11400000, guid: b8d4f2c35e604b7901c2d3e4f5061728, type: 2}
@@ -1775,11 +1781,9 @@ MonoBehaviour:
     - rid: 9100000000000000721
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
-        <Name>k__BackingField: Chaos Tower
+        <Name>k__BackingField: Chaos Tower II
         <Direction>k__BackingField: 6
         Entries:
-        - rid: 9100000000000000701
-        - rid: 9100000000000000720
         - rid: 9100000000000000703
         - rid: 9100000000000000705
     - rid: 9100000000000000801

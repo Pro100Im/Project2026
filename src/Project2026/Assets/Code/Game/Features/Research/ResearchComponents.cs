@@ -191,5 +191,6 @@ public enum ResearchLinkDirection
     West,
     SouthWest,
     South,
-    SouthEast
+    SouthEast,
+    SouthSouthEast // last: the catalog asset stores the numbers
 }
