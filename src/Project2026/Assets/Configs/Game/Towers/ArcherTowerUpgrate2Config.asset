@@ -21,9 +21,15 @@ MonoBehaviour:
   - rid: 2286603194387136878
   - rid: 7430000000000000103
   - rid: 7430000000000000201
+  - rid: 7430000000000000301
   references:
     version: 2
     RefIds:
+    - rid: 7430000000000000301
+      type: {class: MultiShotProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Count>k__BackingField: 2
     - rid: 7430000000000000201
       type: {class: TowerAnimationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
@@ -90,11 +96,11 @@ MonoBehaviour:
         <Duration>k__BackingField: 0.6
         <IsMelee>k__BackingField: 0
     - rid: 2286603194387136873
-      type: {class: FireAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      type: {class: PhysicalAttackProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 1
-        <Damage>k__BackingField: 25
-        <HitEffect>k__BackingField: {fileID: 11400000, guid: 0801227ced598bd4fa883a790a2e14b0, type: 2}
+        <PhysicalDamage>k__BackingField: 20
+        <PhysicalHitEffect>k__BackingField: {fileID: 11400000, guid: 0801227ced598bd4fa883a790a2e14b0, type: 2}
     - rid: 2286603194387136874
       type: {class: ProjectileProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
@@ -103,7 +109,9 @@ MonoBehaviour:
     - rid: 2286603194387136878
       type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
-        <Mode>k__BackingField: 2
-        <Prices>k__BackingField: 
-        <UpgradeIcons>k__BackingField: []
-        <Upgrades>k__BackingField: []
+        <Mode>k__BackingField: 1
+        <Prices>k__BackingField: 14000000
+        <UpgradeIcons>k__BackingField:
+        - {fileID: 21300000, guid: e4743329a94ec04a5f2bb79b28873d9f, type: 3}
+        <Upgrades>k__BackingField:
+        - {fileID: 11400000, guid: 2821ca15afef78d25401cc580d8a3b04, type: 2}

@@ -187,9 +187,9 @@ namespace Code.Game.Features.Target.Services
 
         /// <summary>
         /// Closest enemy whose impact point lies inside the attacker's fire range: the same check a ranged shot
-        /// makes before it leaves. Returns -1 when there is none.
+        /// makes before it leaves. Ids in <paramref name="excluded"/> are skipped. Returns -1 when there is none.
         /// </summary>
-        public static int FindClosestShootableTarget(GameEntity attacker, LevelArena arena)
+        public static int FindClosestShootableTarget(GameEntity attacker, LevelArena arena, List<int> excluded = null)
         {
             var origin = GetAttackOrigin(attacker);
             var myTeam = attacker.team.Value;
@@ -210,7 +210,7 @@ namespace Code.Game.Features.Target.Services
             {
                 var targetId = arena.QueryResults[i];
 
-                if (targetId == attacker.id.Value)
+                if (targetId == attacker.id.Value || (excluded != null && excluded.Contains(targetId)))
                     continue;
 
                 var target = GetGameEntityById.Get(targetId);

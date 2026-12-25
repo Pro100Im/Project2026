@@ -150,7 +150,8 @@ public enum ResearchId
     IceTower3,
     IceArea1,
     IceArea2,
-    IceArea3
+    IceArea3,
+    ArcherTower3
 }
 
 public enum TowerStat

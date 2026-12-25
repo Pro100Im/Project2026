@@ -73,7 +73,8 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.ArcherTower, "Archer Tower", "Opens archer tower research. Requires Archer Tower.", 5, null, true, BuildingType.ArcherTower, 1, kind: ResearchNodeKind.Special),
                 ResearchId.ArcherDamage,
                 Branch("Archer Tower II", ResearchLinkDirection.North,
-                    Node(ResearchId.ArcherTower2, "Archer Tower II", "Archer towers can be upgraded in battle.", 30, new TowerUpgradeUnlockResearchEffect(), kind: ResearchNodeKind.Special))),
+                    Node(ResearchId.ArcherTower2, "Archer Tower II", "Archer towers can be upgraded to level 2: they shoot two arrows at two different enemies. Requires the second level of the Archer Tower.", 30, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ArcherTower, 2, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.ArcherTower3, "Archer Tower III", "Archer towers can be upgraded to level 3: volleys of three stronger arrows at three different enemies. Requires the third level of the Archer Tower.", 55, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ArcherTower, 3, kind: ResearchNodeKind.Special))),
 
             TowerBranch("Ice Tower", ResearchLinkDirection.East, TowerKind.Ice,
                 Node(ResearchId.IceTower, "Ice Tower", "Opens ice tower research. Requires Ice Tower.", 10, null, true, BuildingType.IceTower, 1, kind: ResearchNodeKind.Special),

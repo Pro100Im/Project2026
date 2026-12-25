@@ -21,6 +21,7 @@ namespace Code.Game.Features.Attack
     [Game] public class FirePointOffset : IComponent { public Vector3 Value; }
     [Game] public class RangeHit : IComponent { }
     [Game] public class AreaAttack : IComponent { public float Value; }
+    [Game] public class MultiShot : IComponent { public int Value; } // on a tower: projectiles per attack, each at its own target while there are enough
 
     // On a tower: it burns its target with a beam instead of firing a projectile (see BeamAttackProperty).
     // AreaAttack and ChillEffect on the same tower go to its beam: it then hits and chills everyone around the target.

@@ -2,6 +2,7 @@ using Code.Game.Common.Entity;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Code.Game.Features.Attack.Systems
 {
@@ -9,7 +10,11 @@ namespace Code.Game.Features.Attack.Systems
     {
         private readonly IGroup<GameEntity> _rangeAttacks;
         private readonly IGroup<GameEntity> _maps;
+        // Distance between the start points of the arrows of one volley, world units.
+        private const float VolleySpacing = 0.16f;
+
         private readonly List<GameEntity> _attacksBuffer = new(86);
+        private readonly List<int> _volleyTargets = new(8);
 
         public RangeAttackEndSystem()
         {
@@ -51,6 +56,8 @@ namespace Code.Game.Features.Attack.Systems
                             CancelAttack(attack, entity);
                             continue;
                         }
+
+                        FireVolley(entity);
                     }
                     else if (entity == null || entity.isDead || !entity.hasTargetId)
                     {
@@ -111,6 +118,49 @@ namespace Code.Game.Features.Attack.Systems
             TargetService.UpdateAim(tower, GetGameEntityById.Get(newTargetId), arena);
 
             return AttackProjectileHelper.TryFire(tower);
+        }
+
+        /// <summary>
+        /// The rest of a MultiShot tower's arrows: each goes to the closest enemy in range no other arrow of the
+        /// volley took, and to the main target when there are no more.
+        /// </summary>
+        private void FireVolley(GameEntity tower)
+        {
+            if (!tower.hasMultiShot || tower.hasBeamAttack)
+                return;
+
+            var mapEntity = _maps.GetSingleEntity();
+
+            if (mapEntity == null)
+                return;
+
+            var arena = mapEntity.arena.Value;
+            var origin = TargetService.GetAttackOrigin(tower);
+            var mainTargetId = tower.targetId.Value;
+
+            _volleyTargets.Clear();
+            _volleyTargets.Add(mainTargetId);
+
+            for (var i = 1; i < tower.multiShot.Value; i++)
+            {
+                var targetId = TargetService.FindClosestShootableTarget(tower, arena, _volleyTargets);
+                Vector2 aimPoint = tower.targetPoint.Value;
+
+                if (targetId == -1)
+                {
+                    targetId = mainTargetId;
+                }
+                else
+                {
+                    _volleyTargets.Add(targetId);
+                    aimPoint = TargetService.GetImpactPoint(GetGameEntityById.Get(targetId), arena, origin);
+                }
+
+                // Right, left, farther right...: arrows at one target do not merge into one.
+                var side = (i + 1) / 2 * (i % 2 == 1 ? VolleySpacing : -VolleySpacing);
+
+                AttackProjectileHelper.FireExtra(tower, targetId, aimPoint, side);
+            }
         }
 
         private static void CancelAttack(GameEntity attack, GameEntity owner)

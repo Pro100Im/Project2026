@@ -794,7 +794,7 @@ MonoBehaviour:
       data:
         <Id>k__BackingField: 32
         <Title>k__BackingField: Archer Tower II
-        <Description>k__BackingField: Archer towers can be upgraded in battle.
+        <Description>k__BackingField: 'Archer towers can be upgraded to level 2: they shoot two arrows at two different enemies. Requires the second level of the Archer Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 8f238b596aa7400498ea7fdbb6b7d291, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
@@ -802,9 +802,9 @@ MonoBehaviour:
         <Kind>k__BackingField: 3
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 9
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000000502
     - rid: 9100000000000000504
@@ -814,6 +814,7 @@ MonoBehaviour:
         <Direction>k__BackingField: 2
         Entries:
         - rid: 9100000000000000503
+        - rid: 9100000000000000831
     - rid: 9100000000000000505
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1884,3 +1885,25 @@ MonoBehaviour:
         - rid: 9100000000000000811
         - rid: 9100000000000000813
         - rid: 9100000000000000815
+    - rid: 9100000000000000830
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 2821ca15afef78d25401cc580d8a3b04, type: 2}
+    - rid: 9100000000000000831
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 73
+        <Title>k__BackingField: Archer Tower III
+        <Description>k__BackingField: 'Archer towers can be upgraded to level 3: volleys of three stronger arrows at three different enemies. Requires the third level of the Archer Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: e4743329a94ec04a5f2bb79b28873d9f, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 55
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 9
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000000830

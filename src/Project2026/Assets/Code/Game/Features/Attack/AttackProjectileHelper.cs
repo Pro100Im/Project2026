@@ -13,7 +13,7 @@ namespace Code.Game.Features.Attack
             baseArcHeight * Mathf.Clamp01(distance / 10f);
 
         public static bool CanFire(GameEntity owner) =>
-            owner.hasBeamAttack ? IsTargetInRange(owner) : TryGetShot(owner, out _, out _, out _);
+            owner.hasBeamAttack ? IsTargetInRange(owner) : TryGetShot(owner, out _);
 
         public static bool TryFire(GameEntity owner)
         {
@@ -28,14 +28,34 @@ namespace Code.Game.Features.Attack
                 return true;
             }
 
-            if (!TryGetShot(owner, out var aimPoint, out var totalDistance, out var dynamicArcHeight))
+            if (!TryGetShot(owner, out var aimPoint))
                 return false;
 
+            var projectile = CreateProjectile(owner, owner.targetId.Value, aimPoint, 0f);
+
+            AudioRequests.Play(projectile.hasFireDamage || projectile.hasFrostDamage ? SoundId.MagicShot : SoundId.ArrowShot);
+
+            return true;
+        }
+
+        /// <summary>
+        /// One more projectile of the shot <see cref="TryFire"/> just made, at a target already known to be in range.
+        /// It leaves <paramref name="sideOffset"/> world units aside of the fire point and makes no sound.
+        /// </summary>
+        public static void FireExtra(GameEntity owner, int targetId, Vector2 aimPoint, float sideOffset) =>
+            CreateProjectile(owner, targetId, aimPoint, sideOffset);
+
+        private static GameEntity CreateProjectile(GameEntity owner, int targetId, Vector3 aimPoint, float sideOffset)
+        {
             var firePoint = GetFirePoint(owner);
+            firePoint.x += sideOffset;
+
+            GetPath(owner, firePoint, aimPoint, out var totalDistance, out var dynamicArcHeight);
+
             var projectile = CreateGameEntity.Empty();
 
             projectile.AddOwnerId(owner.id.Value);
-            projectile.AddTargetId(owner.targetId.Value);
+            projectile.AddTargetId(targetId);
             projectile.AddSpawnPosition(firePoint);
             projectile.AddAttackerPoint(firePoint);
             projectile.AddTeam(owner.team.Value);
@@ -52,52 +72,55 @@ namespace Code.Game.Features.Attack
             if (projectile.hasAreaAttack)
                 projectile.AddAimRangeLimit(GetRangeOrigin(owner), TargetService.GetPhysicalRange(owner.range.Value));
 
-            AudioRequests.Play(projectile.hasFireDamage || projectile.hasFrostDamage ? SoundId.MagicShot : SoundId.ArrowShot);
-
-            return true;
+            return projectile;
         }
 
-        private static bool TryGetShot(
-            GameEntity owner,
-            out Vector3 aimPoint,
-            out float totalDistance,
-            out float dynamicArcHeight)
+        private static bool TryGetShot(GameEntity owner, out Vector3 aimPoint)
         {
             aimPoint = default;
-            totalDistance = 0f;
-            dynamicArcHeight = 0f;
 
             if (!owner.hasProjectile || !owner.hasFirePointOffset || !owner.hasWoldPos)
                 return false;
 
             var projSpeed = 0f;
-            var baseArcHeight = 0f;
 
             foreach (var property in owner.projectile.Value.Properties)
             {
                 if (property is SpeedProperty speedProperty)
                     projSpeed = speedProperty.Speed;
-                else if (property is TrajectoryProperty trajectoryProperty)
-                    baseArcHeight = trajectoryProperty.ArcHeight;
             }
 
             if (projSpeed <= 0f)
                 return false;
-
-            var firePoint = GetFirePoint(owner);
 
             if (!IsTargetInRange(owner))
                 return false;
 
             aimPoint = owner.targetPoint.Value;
 
+            return true;
+        }
+
+        private static void GetPath(
+            GameEntity owner,
+            Vector3 firePoint,
+            Vector3 aimPoint,
+            out float totalDistance,
+            out float dynamicArcHeight)
+        {
+            var baseArcHeight = 0f;
+
+            foreach (var property in owner.projectile.Value.Properties)
+            {
+                if (property is TrajectoryProperty trajectoryProperty)
+                    baseArcHeight = trajectoryProperty.ArcHeight;
+            }
+
             var dx = aimPoint.x - firePoint.x;
             var dy = aimPoint.y - firePoint.y;
 
             totalDistance = Mathf.Sqrt((dx * dx) + (dy * dy));
             dynamicArcHeight = GetArcHeight(baseArcHeight, totalDistance);
-
-            return true;
         }
 
         private static bool IsTargetInRange(GameEntity owner)

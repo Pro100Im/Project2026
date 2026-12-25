@@ -236,6 +236,7 @@ namespace Code.Game.StaticData.Configs
                     return _fireIcon;
                 case ResearchId.ArcherTower:
                 case ResearchId.ArcherTower2:
+                case ResearchId.ArcherTower3:
                 case ResearchId.ArcherSpeed:
                 case ResearchId.ArcherRange:
                 case ResearchId.IceSpeed:

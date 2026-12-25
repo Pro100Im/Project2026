@@ -16,6 +16,9 @@ Frames, in sheet order: Idle x8, Windup x4, Shot x3, Recharge x9.
     Shot      the tower snaps up, the roof jumps (a dark gap under it), flash at the slit, the roof lands
     Recharge  commotion inside, the tower itself stands still: shadows run between the windows, the light
               flickers, the roof lifts by a pixel, a little dust and rattle marks; settles into Idle 0
+
+ArcherTowerLvl3 has no drawn source: its sprite is composed from level 2 (compose_lvl3) and written too.
+It shoots volleys, so the arrow tips and the flashes are in all three windows.
 """
 import json
 import math
@@ -23,7 +26,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_fire_tower_anim as base  # noqa: E402
@@ -45,7 +48,10 @@ WINDOWS = ((23, 94, 38, 111), (58, 103, 70, 120), (90, 94, 105, 111))
 TOWERS = {
     "ArcherTowerLvl1": dict(flag=None),
     "ArcherTowerLvl2": dict(flag=(69, 2, 110, 34)),     # flag box, the pole is on its left side
+    "ArcherTowerLvl3": dict(flag=(69, 2, 110, 34), volley=True),
 }
+AXIS = 128                                              # x -> AXIS - x mirrors the tower
+SLITS = ((64, 112), (30, 106), (98, 106))               # where arrows leave: middle, left, right
 
 WARM = np.array([1.0, 0.80, 0.38])
 GAP = np.array([0.07, 0.06, 0.11])
@@ -84,9 +90,79 @@ def move(pm, dx=0.0, dy=0.0, angle=0.0, cx=0.0, cy=0.0):
     return np.asarray(img, dtype=np.float32) / 255.0
 
 
+# ---------------------------------------------------------------- level 3 sprite
+
+GOLD = ((0.0, (30, 18, 34)), (0.25, (104, 62, 36)), (0.45, (190, 126, 44)), (0.62, (246, 200, 86)),
+        (1.0, (255, 246, 190)))
+CRIMSON = ((0.0, (24, 12, 32)), (0.2, (84, 24, 42)), (0.38, (150, 40, 48)), (0.6, (206, 72, 58)),
+           (1.0, (255, 214, 170)))
+# the middle shield and the left one (repeated on the right), source px
+SHIELDS = (((55, 139), (64, 137), (73, 139), (72, 149), (64, 156), (56, 149)),
+           ((16, 123), (28, 127), (27, 140), (23, 141), (17, 134)))
+# stakes on the left edge of the belt, repeated higher: x0, y0, x1, y1, how far up
+STAKES = (5, 124, 14, 133, 13)
+
+
+def ramp(lum, stops):
+    xs = [p for p, _ in stops]
+    return np.stack([np.interp(lum, xs, [c[k] / 255 for _, c in stops]) for k in range(3)], axis=-1)
+
+
+def compose_lvl3():
+    """Level 2 with gilded roof ribs and shields, a crimson flag, one more shield and more stakes."""
+    low = ArcherTower("ArcherTowerLvl2", None)
+    rgb, alpha, lum = low.rgb.copy(), low.alpha.copy(), low.lum
+    yy, xx = np.mgrid[0:SH, 0:SW]
+
+    flag = (xx >= 68) & (yy < 31) & (alpha > 0.02)
+    # grey metal on the roof against brown boards
+    metal = low.roof & ~flag & (rgb[..., 0] - rgb[..., 2] < -0.02) & (lum > 0.25)
+    boards = low.roof & ~flag & ~metal & (yy > 44)
+    rgb[metal] = ramp(np.clip(lum * 1.12, 0, 1), GOLD)[metal]
+    rgb[boards] = ramp(lum * 0.92, CRIMSON)[boards]
+    rgb[flag] = ramp(np.clip(lum * 0.95, 0, 1), CRIMSON)[flag]
+
+    for k, points in enumerate(SHIELDS):
+        img = Image.new("L", (SW, SH))
+        ImageDraw.Draw(img).polygon(points, fill=255)
+        shield = np.asarray(img) > 0
+        rgb[shield] = ramp(np.clip(lum * 1.15, 0, 1), GOLD)[shield]
+        if k == 1:
+            ys, xs = np.nonzero(shield)
+            rim = np.zeros_like(shield)
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                rim[ys + dy, AXIS - xs + dx] = True
+            rgb[rim] = GAP
+            rgb[ys, AXIS - xs] = rgb[ys, xs]
+
+    # stakes stick out into the empty space only
+    x0, y0, x1, y1, up = STAKES
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            for m in (x, AXIS - x):
+                if alpha[y, x] > 0.5 and alpha[y - up, m] < 0.5:
+                    rgb[y - up, m] = rgb[y, x]
+                    alpha[y - up, m] = 1
+
+    out = to_image(premul(rgb, alpha))
+    out.save(os.path.join(SRC_DIR, "ArcherTowerLvl3.png"))
+    write_static_meta("ArcherTowerLvl3")
+
+
+def write_static_meta(name):
+    """Import settings of the level 2 sprite, own guid."""
+    with open(os.path.join(SRC_DIR, "ArcherTowerLvl2.png.meta"), encoding="utf-8") as f:
+        text = f.read()
+    a = text.index("guid: ")
+    text = text[:a] + "guid: " + base.stable_guid(name + ".png") + text[text.index("\n", a):]
+    with open(os.path.join(SRC_DIR, name + ".png.meta"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 class ArcherTower:
-    def __init__(self, name, flag):
+    def __init__(self, name, flag, volley=False):
         self.name = name
+        self.slits = SLITS if volley else SLITS[:1]
         self.flag = flag
         src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
                          dtype=np.float32) / 255.0
@@ -190,11 +266,12 @@ class ArcherTower:
         q = (i + 1) / n
 
         def arrow(p):
-            # arrow tip coming out of the middle slit
-            x, y = OX + 64, OY + 112 + 5 * q
-            p.line(x, y - 7, x, y, 1.6, (120, 92, 60))
-            p.star(x, y + 1, 3.6, 1.4, 2, (226, 236, 244), rot=0)
-            p.circle(x - 0.6, y + 0.5, 0.9, (255, 255, 255), q)
+            # an arrow tip coming out of every slit that shoots
+            for slit_x, slit_y in self.slits:
+                x, y = OX + slit_x, OY + slit_y + 5 * q
+                p.line(x, y - 7, x, y, 1.6, (120, 92, 60))
+                p.star(x, y + 1, 3.6, 1.4, 2, (226, 236, 244), rot=0)
+                p.circle(x - 0.6, y + 0.5, 0.9, (255, 255, 255), q)
 
         return self.frame(light=tuple(0.5 + 0.5 * q for _ in range(3)),
                           flag_phase=q * 1.2, roof_dy=0,
@@ -209,6 +286,11 @@ class ArcherTower:
                 p.star(sx, y, 19, 6, 6, (255, 196, 72), 1.0, rot=0.3)
                 p.star(sx, y, 13, 5, 6, (255, 246, 190), 1.0, rot=0.3)
                 p.circle(sx, y, 5, (255, 255, 255))
+                for slit_x, slit_y in self.slits[1:]:
+                    x, y = OX + slit_x, OY + slit_y - 5
+                    p.star(x, y, 14, 4.5, 6, (255, 196, 72), 1.0, rot=0.1)
+                    p.star(x, y, 9.5, 3.6, 6, (255, 246, 190), 1.0, rot=0.1)
+                    p.circle(x, y, 3.6, (255, 255, 255))
                 for a in (-2.5, -1.9, -1.2, -0.65):
                     p.line(OX + 64 + math.cos(a) * 54, OY + 62 + math.sin(a) * 50,
                            OX + 64 + math.cos(a) * 64, OY + 62 + math.sin(a) * 60, 1.6, MARK, 0.9)
@@ -273,14 +355,17 @@ class ArcherTower:
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     manifest = {}
+    compose_lvl3()
 
     for name, params in TOWERS.items():
-        tower = ArcherTower(name, params["flag"])
+        tower = ArcherTower(name, **params)
         frames = tower.frames()
         rows = math.ceil(len(frames) / COLS)
         sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
         sprites = []
         entry = {"guid": base.stable_guid(name + "_Anim.png")}
+        if name == "ArcherTowerLvl3":
+            entry["static"] = base.stable_guid(name + ".png")
 
         for index, (phase, i, image) in enumerate(frames):
             col, row = index % COLS, index // COLS
