@@ -151,7 +151,9 @@
     height: 20px;
 }
 
+/* Hidden while empty: the border is drawn even at zero width. GameScreen shows it from the first wave. */
 .hud-progress__fill {
+    visibility: hidden;
     height: 20px;
     width: 0;
     background-color: rgb(226, 179, 68);

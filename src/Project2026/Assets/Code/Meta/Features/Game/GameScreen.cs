@@ -137,6 +137,7 @@ namespace Code.Meta.Features.Game
             {
                 _displayedCalled = called;
                 _waveProgressFill.style.width = Length.Percent(100f * Mathf.Clamp01((float)called / total));
+                _waveProgressFill.style.visibility = called > 0 ? Visibility.Visible : Visibility.Hidden;
             }
 
             if (remaining != _displayedRemaining)
