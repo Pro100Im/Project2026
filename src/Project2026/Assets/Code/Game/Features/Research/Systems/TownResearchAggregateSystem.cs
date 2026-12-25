@@ -72,9 +72,21 @@ namespace Code.Game.Features.Research.Systems
 
         private static void Set(TownEntity bonus, int fire, float gold, float block, EntityConfig knight)
         {
-            SetInt(bonus.hasFireDamageBonus, fire, bonus.hasFireDamageBonus ? bonus.fireDamageBonus.Value : 0, bonus.AddFireDamageBonus, bonus.ReplaceFireDamageBonus);
-            SetFloat(bonus.hasGoldIncomeBonus, gold, bonus.hasGoldIncomeBonus ? bonus.goldIncomeBonus.Value : 0f, bonus.AddGoldIncomeBonus, bonus.ReplaceGoldIncomeBonus);
-            SetFloat(bonus.hasKnightBlockBonus, block, bonus.hasKnightBlockBonus ? bonus.knightBlockBonus.Value : 0f, bonus.AddKnightBlockBonus, bonus.ReplaceKnightBlockBonus);
+            // Called directly, not through delegates: this runs every frame and must not allocate.
+            if (!bonus.hasFireDamageBonus)
+                bonus.AddFireDamageBonus(fire);
+            else if (bonus.fireDamageBonus.Value != fire)
+                bonus.ReplaceFireDamageBonus(fire);
+
+            if (!bonus.hasGoldIncomeBonus)
+                bonus.AddGoldIncomeBonus(gold);
+            else if (bonus.goldIncomeBonus.Value != gold)
+                bonus.ReplaceGoldIncomeBonus(gold);
+
+            if (!bonus.hasKnightBlockBonus)
+                bonus.AddKnightBlockBonus(block);
+            else if (bonus.knightBlockBonus.Value != block)
+                bonus.ReplaceKnightBlockBonus(block);
 
             if (knight == null)
             {
@@ -91,30 +103,6 @@ namespace Code.Game.Features.Research.Systems
                 else
                     bonus.AddUnlockedKnight(knight);
             }
-        }
-
-        private static void SetFloat(bool has, float value, float current, System.Action<float> add, System.Action<float> replace)
-        {
-            if (!has)
-            {
-                add(value);
-                return;
-            }
-
-            if (current != value)
-                replace(value);
-        }
-
-        private static void SetInt(bool has, int value, int current, System.Action<int> add, System.Action<int> replace)
-        {
-            if (!has)
-            {
-                add(value);
-                return;
-            }
-
-            if (current != value)
-                replace(value);
         }
     }
 }
