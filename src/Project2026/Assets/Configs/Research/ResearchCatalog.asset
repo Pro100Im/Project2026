@@ -1491,13 +1491,14 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000605
+        - rid: 9100000000000007401
     - rid: 9100000000000000605
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 51
         <Title>k__BackingField: Lightning Magic
         <Description>k__BackingField: Opens lightning magic research.
-        <Icon>k__BackingField: {fileID: 0}
+        <Icon>k__BackingField: {fileID: 21300000, guid: 89097118b921e23ddf3d39efc6d5203d, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
@@ -1509,6 +1510,28 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: -2
+    - rid: 9100000000000007401
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 74
+        <Title>k__BackingField: Lightning Strike I
+        <Description>k__BackingField: 'Unlocks the Lightning Strike spell: it hits one enemy. Equip it in a magic slot.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 89097118b921e23ddf3d39efc6d5203d, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 4
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000007402
+    - rid: 9100000000000007402
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 1
     - rid: 9100000000000000606
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

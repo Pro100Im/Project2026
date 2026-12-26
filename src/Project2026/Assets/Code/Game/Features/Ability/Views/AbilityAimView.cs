@@ -11,6 +11,7 @@ namespace Code.Game.Features.Ability.Views
     {
         // Radius of the rim of the ring sprite in world units at scale 1 (80 px at 100 px per unit).
         private const float RimRadius = 0.8f;
+        private const int OverUnitsOrder = 19998; // right under the wand and the book
 
         [SerializeField] private SpriteRenderer _ring;
         [SerializeField] private SpriteRenderer _star;
@@ -18,9 +19,14 @@ namespace Code.Game.Features.Ability.Views
         [SerializeField] private Sprite[] _castFrames;
         // Stars that drift off the ring; all of them exist in the prefab, nothing is created at run time.
         [SerializeField] private SpriteRenderer[] _sparks;
+        [Tooltip("Smallest spell radius the wand and the book keep their full size at, world units.")]
+        [SerializeField] private float _fullCastRadius = 0.8f;
         [SerializeField] private float _castScale = 1.25f;
         [SerializeField, Range(0f, 1f)] private float _circleOpacity = 0.6f;
         [SerializeField, Range(0f, 1f)] private float _castOpacity = 0.85f;
+
+        private int _ringOrder;
+        private int _starOrder;
 
         public int CastFrameCount => _castFrames.Length;
         public int SparkCount => _sparks.Length;
@@ -29,6 +35,9 @@ namespace Code.Game.Features.Ability.Views
         {
             var entity = CreateMetaEntity.Empty();
             entity.AddAbilityAimView(this);
+
+            _ringOrder = _ring.sortingOrder;
+            _starOrder = _star.sortingOrder;
 
             Hide();
         }
@@ -50,7 +59,7 @@ namespace Code.Game.Features.Ability.Views
             _star.transform.localScale = circleScale;
             _star.transform.localRotation = Quaternion.Euler(0f, 0f, starAngle);
 
-            var cast = _castScale * scale;
+            var cast = _castScale * scale * Mathf.Min(1f, radius / _fullCastRadius);
             _cast.transform.localScale = new Vector3(cast, cast, 1f);
             _cast.sprite = _castFrames[castFrame];
 
@@ -68,6 +77,13 @@ namespace Code.Game.Features.Ability.Views
             spark.transform.localPosition = offset;
             spark.transform.localScale = new Vector3(scale, scale, 1f);
             spark.color = new Color(1f, 1f, 1f, alpha);
+        }
+
+        /// <summary>Draws the circle over the units instead of under them.</summary>
+        public void SetOverUnits(bool over)
+        {
+            _ring.sortingOrder = over ? OverUnitsOrder + 1 : _ringOrder;
+            _star.sortingOrder = over ? OverUnitsOrder : _starOrder;
         }
 
         public void Hide() => SetVisible(false);

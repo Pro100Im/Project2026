@@ -32,6 +32,8 @@ namespace Code.Game.Features.HitReaction
         private float _flashIn;
         private float _flashOut;
         private bool _playing;
+        private bool _highlighted;
+        private float _flash;
 
         private Vector3 _visualRestLocalPosition;
         private Vector3 _punchedLocalPosition;
@@ -70,8 +72,20 @@ namespace Code.Game.Features.HitReaction
             _tween.ManualUpdate(deltaTime, deltaTime);
         }
 
+        /// <summary>Tints the unit while a spell is aimed at it; a hit flash shows over the tint.</summary>
+        public void SetHighlighted(bool highlighted)
+        {
+            if (_highlighted == highlighted)
+                return;
+
+            _highlighted = highlighted;
+            SetFlash(_flash);
+        }
+
         public void Stop()
         {
+            _highlighted = false;
+
             if (_tween != null && _tween.active)
                 _tween.Pause();
 
@@ -197,12 +211,17 @@ namespace Code.Game.Features.HitReaction
 
         private void SetFlash(float amount)
         {
+            _flash = amount;
+
             if (_spriteRenderer == null)
                 return;
 
             CacheBaseMaterial();
 
             var material = HitFlashMaterials.Get(_baseMaterial, amount);
+
+            if (_highlighted && ReferenceEquals(material, _baseMaterial))
+                material = HitFlashMaterials.GetHighlight(_baseMaterial);
 
             if (ReferenceEquals(material, _currentMaterial))
                 return;

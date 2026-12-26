@@ -15,6 +15,8 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilityCastRequest : IComponent { }
     [Game] public class AbilityRadius : IComponent { public float Value; }
     [Game] public class AbilityTargetFilter : IComponent { public AbilityTargetType Value; }
+    // Hits one unit, the closest to the point of the cast, instead of everyone in the radius.
+    [Game] public class AbilitySingleTarget : IComponent { }
     // Effect spawned at the point the spell is cast on.
     [Game] public class AbilityCastEffect : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
 
@@ -33,5 +35,6 @@ namespace Code.Game.Features.Ability
 
 public enum AbilityKind
 {
-    Freeze
+    Freeze,
+    Lightning // new kinds go last: saves and assets store the numbers
 }

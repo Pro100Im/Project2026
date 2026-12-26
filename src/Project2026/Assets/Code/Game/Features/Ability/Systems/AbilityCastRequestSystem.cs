@@ -33,7 +33,6 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.AbilityTargeting,
                     GameMatcher.AbilityRadius,
                     GameMatcher.AbilityTargetFilter,
-                    GameMatcher.FreezeEffect,
                     GameMatcher.Team,
                     GameMatcher.Id)
                 .NoneOf(GameMatcher.Destructed));

@@ -19,4 +19,9 @@ MonoBehaviour:
     <Icon>k__BackingField: {fileID: 21300000, guid: 85240d2d34f9853211ebb584bebdbc9b, type: 3}
     <Title>k__BackingField: Freeze
     <ManaPrice>k__BackingField: 25
+  - <Kind>k__BackingField: 1
+    <Config>k__BackingField: {fileID: 11400000, guid: 43815b58b6c0a45b5d325308255ad65a, type: 2}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 89097118b921e23ddf3d39efc6d5203d, type: 3}
+    <Title>k__BackingField: Lightning Strike
+    <ManaPrice>k__BackingField: 10
   <SlotCooldown>k__BackingField: 3

@@ -10,6 +10,7 @@ Shader "Project2026/SpriteUnlitFlash"
     {
         _MainTex("Sprite Texture", 2D) = "white" {}
         _FlashAmount("Flash Amount", Range(0, 1)) = 0
+        _Highlight("Highlight (alpha = strength)", Color) = (1,1,1,0)
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
 
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
@@ -58,6 +59,7 @@ Shader "Project2026/SpriteUnlitFlash"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
                 half _FlashAmount;
+                half4 _Highlight;
             CBUFFER_END
 
             // Night light map, global: one texture over the whole level, addressed by world position.
@@ -81,6 +83,9 @@ Shader "Project2026/SpriteUnlitFlash"
             half4 FlashFragment(Varyings input) : SV_Target
             {
                 half4 color = CommonUnlitFragment(input, input.color);
+
+                // The highlight comes before the light: it must not give away a unit in the dark.
+                color.rgb = saturate(color.rgb + _Highlight.rgb * _Highlight.a);
 
                 half3 light = SAMPLE_TEXTURE2D(_NightLightTex, sampler_LinearClamp, input.lightUv).rgb;
                 color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), min(light, _NightLightMax), _NightLightOn);

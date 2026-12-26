@@ -1,5 +1,6 @@
 using Code.Game.Features.Audio;
 using Code.Game.Common.Entity;
+using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
@@ -23,7 +24,6 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.AbilityCastRequest,
                     GameMatcher.AbilityRadius,
                     GameMatcher.AbilityTargetFilter,
-                    GameMatcher.FreezeEffect,
                     GameMatcher.TargetPoint,
                     GameMatcher.Team,
                     GameMatcher.Id)
@@ -57,6 +57,13 @@ namespace Code.Game.Features.Ability.Systems
             var arena = map.arena.Value;
             var center = cast.targetPoint.Value;
             var physicalRadius = cast.abilityRadius.Value * TargetService.CellSize;
+
+            if (cast.isAbilitySingleTarget)
+            {
+                StrikeClosest(cast, arena, center, physicalRadius);
+                return;
+            }
+
             var sqrRadius = physicalRadius * physicalRadius;
 
             SpawnCastEffect(cast, center, physicalRadius);
@@ -73,6 +80,34 @@ namespace Code.Game.Features.Ability.Systems
 
             for (var j = 0; j < candidates; j++)
                 TryApplyToTarget(cast, arena.QueryResults[j], sqrRadius);
+        }
+
+        // The strike lands on the closest unit; with nobody in the radius it hits the ground at the point of the cast.
+        private static void StrikeClosest(GameEntity cast, LevelArena arena, Vector2 center, float physicalRadius)
+        {
+            var target = AbilityTargetHelper.FindClosest(
+                arena, cast.team.Value, cast.abilityTargetFilter.Value, center, physicalRadius);
+
+            SpawnCastEffect(cast, target != null ? AbilityTargetHelper.GetFeet(target) : center, physicalRadius);
+
+            if (target == null)
+                return;
+
+            if (cast.hasLightningDamage)
+                RequestDamage(cast, target);
+
+            RequestEffectCheck(cast, target);
+        }
+
+        private static void RequestDamage(GameEntity cast, GameEntity target)
+        {
+            var damage = CreateGameEntity.Empty();
+
+            damage.AddOwnerId(cast.id.Value);
+            damage.AddTargetId(target.id.Value);
+            damage.AddTargetPoint(target.woldPos.Value);
+            damage.AddTotalDamage(0);
+            damage.isDamageRequest = true;
         }
 
         // The burst over the spell area; its view scales itself to AreaRadius.
@@ -94,35 +129,23 @@ namespace Code.Game.Features.Ability.Systems
         {
             var target = GetGameEntityById.Get(targetId);
 
-            if (target == null || target.isDead || !target.isUnit || !target.hasTeam || !target.hasWoldPos)
-                return;
-
-            if (!MatchesTargetFilter(cast.team.Value, target.team.Value, cast.abilityTargetFilter.Value))
+            if (!AbilityTargetHelper.IsValidTarget(target, cast.team.Value, cast.abilityTargetFilter.Value))
                 return;
 
             if ((target.woldPos.Value - (Vector3)cast.targetPoint.Value).sqrMagnitude > sqrRadius)
                 return;
 
+            RequestEffectCheck(cast, target);
+        }
+
+        private static void RequestEffectCheck(GameEntity cast, GameEntity target)
+        {
             var request = CreateGameEntity.Empty();
 
             request.AddOwnerId(cast.id.Value);
             request.AddTargetId(target.id.Value);
             request.AddTargetPoint(target.woldPos.Value);
             request.isEffectCheckRequest = true;
-        }
-
-        private bool MatchesTargetFilter(Team casterTeam, Team targetTeam, AbilityTargetType targetType)
-        {
-            if (casterTeam == Team.None || targetTeam == Team.None)
-                return false;
-
-            return targetType switch
-            {
-                AbilityTargetType.Enemies => casterTeam != targetTeam,
-                AbilityTargetType.Allies => casterTeam == targetTeam,
-                AbilityTargetType.All => true,
-                _ => false
-            };
         }
     }
 }

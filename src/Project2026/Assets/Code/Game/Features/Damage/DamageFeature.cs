@@ -12,6 +12,7 @@ namespace Code.Game.Features.Damage
             Add(systemFactory.Create<PhysicalDamageCalculateSystem>());
             Add(systemFactory.Create<FrostDamageCalculateSystem>());
             Add(systemFactory.Create<FireDamageCalculateSystem>());
+            Add(systemFactory.Create<LightningDamageCalculateSystem>());
             Add(systemFactory.Create<ChaosDamageCalculateSystem>());
             Add(systemFactory.Create<TowerDamageBonusSystem>());
 

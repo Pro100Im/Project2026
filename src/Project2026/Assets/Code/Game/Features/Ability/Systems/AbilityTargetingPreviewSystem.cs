@@ -1,3 +1,4 @@
+using Code.Game.Common.Entity;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
@@ -12,6 +13,7 @@ namespace Code.Game.Features.Ability.Systems
     /// </summary>
     public class AbilityTargetingPreviewSystem : IExecuteSystem, ITearDownSystem
     {
+        private const int NoTarget = -1;
         private const float ShowDuration = 0.25f;
         private const float HideDuration = 0.15f;
         private const float RingSpeed = 18f;       // degrees per second
@@ -35,6 +37,7 @@ namespace Code.Game.Features.Ability.Systems
         private readonly IGroup<MetaEntity> _rangeViews;
         private readonly IGroup<MetaEntity> _aimViews;
         private readonly IGroup<InputEntity> _pointers;
+        private readonly IGroup<GameEntity> _maps;
 
         private readonly List<GameEntity> _targetingBuffer = new(2);
         private readonly List<InputEntity> _pointersBuffer = new(1);
@@ -44,6 +47,7 @@ namespace Code.Game.Features.Ability.Systems
         private Vector3 _position;
         private float _radius;
         private bool _cursorHidden;
+        private int _highlightedId = NoTarget;
 
         public AbilityTargetingPreviewSystem()
         {
@@ -53,6 +57,7 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.AbilityRadius)
                 .NoneOf(GameMatcher.Destructed));
 
+            _maps = Contexts.sharedInstance.game.GetGroup(GameMatcher.Arena);
             _rangeViews = Contexts.sharedInstance.meta.GetGroup(MetaMatcher.UnitRangeView);
             _aimViews = Contexts.sharedInstance.meta.GetGroup(MetaMatcher.AbilityAimView);
 
@@ -86,16 +91,20 @@ namespace Code.Game.Features.Ability.Systems
                     ability.isAbilityRangeShowed = true;
                     HideUnitRange(rangeView);
                     _time = 0f;
+                    // The small circle of a single target spell would be lost under the units.
+                    view.SetOverUnits(ability.isAbilitySingleTarget);
                 }
 
                 _position = pointers[0].worldPointerInput.Value;
                 _radius = ability.abilityRadius.Value * TargetService.CellSize;
                 _appear = Mathf.Min(1f, _appear + deltaTime / ShowDuration);
                 SetCursorHidden(true);
+                HighlightTarget(ability);
             }
             else
             {
                 SetCursorHidden(false);
+                HighlightTarget(null);
 
                 if (rangeView != null && rangeView.isAbilityRangeShowed)
                     rangeView.isAbilityRangeShowed = false;
@@ -127,6 +136,33 @@ namespace Code.Game.Features.Ability.Systems
             ApplySparks(view, scale);
         }
 
+        // A single target spell lights up the unit it will hit.
+        private void HighlightTarget(GameEntity ability)
+        {
+            var map = _maps.GetSingleEntity();
+            var target = ability != null && map != null && ability.isAbilitySingleTarget && ability.hasTeam && ability.hasAbilityTargetFilter
+                ? AbilityTargetHelper.FindClosest(
+                    map.arena.Value, ability.team.Value, ability.abilityTargetFilter.Value, _position, _radius)
+                : null;
+            var targetId = target != null ? target.id.Value : NoTarget;
+
+            if (targetId == _highlightedId)
+                return;
+
+            SetHighlighted(_highlightedId, false);
+            SetHighlighted(targetId, true);
+            _highlightedId = targetId;
+        }
+
+        // The unit may be gone by the time its highlight is taken off; its view has cleared itself then.
+        private static void SetHighlighted(int unitId, bool highlighted)
+        {
+            var unit = unitId != NoTarget ? GetGameEntityById.Get(unitId) : null;
+
+            if (unit != null && unit.hasHitReaction && unit.hitReaction.Value != null)
+                unit.hitReaction.Value.SetHighlighted(highlighted);
+        }
+
         // Each star lives its own loop: born on the ring at an angle that changes every loop, drifts out and up,
         // swells and fades. Everything comes from the time and the index, nothing is stored.
         private void ApplySparks(Views.AbilityAimView view, float scale)
@@ -151,7 +187,11 @@ namespace Code.Game.Features.Ability.Systems
             }
         }
 
-        public void TearDown() => SetCursorHidden(false);
+        public void TearDown()
+        {
+            SetCursorHidden(false);
+            HighlightTarget(null);
+        }
 
         // The unit range circle gives way to the aiming marker and stays off until a unit is picked again.
         private static void HideUnitRange(MetaEntity rangeView)
