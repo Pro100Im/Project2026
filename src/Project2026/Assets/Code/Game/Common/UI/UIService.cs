@@ -12,6 +12,12 @@ namespace Code.Game.Common.UI
         // Space between a popup and the point it belongs to, in panel units.
         private const float PopupGap = 36f;
 
+        // From the point to the near side of a popup beside it: clears a tower place.
+        private const float PopupSideGap = 80f;
+
+        // Keeps the close button, which sticks out of the popup's corner, on screen.
+        private const float PopupEdgeMargin = 24f;
+
         private readonly List<VisualElement> _roots = new(4);
         private readonly List<VisualElement> _visualElements = new();
         private readonly Stack<VisualElement> _pickingStack = new();
@@ -126,6 +132,28 @@ namespace Code.Game.Common.UI
 
             movementElement.style.left = clampedX;
             movementElement.style.top = clampedY;
+        }
+
+        // Puts the element to the right of the screen point, or to the left when the right side has no room;
+        // centred on the point vertically and kept inside the root.
+        public void MoveBesideScreenPos(Vector2 screenPos, VisualElement root, VisualElement movementElement)
+        {
+            if (root.panel == null)
+                return;
+
+            var localPos = ScreenToPanel(root.panel, screenPos);
+            var width = movementElement.resolvedStyle.width;
+            var height = movementElement.resolvedStyle.height;
+            var maxX = root.resolvedStyle.width - width - PopupEdgeMargin;
+            var maxY = root.resolvedStyle.height - height - PopupEdgeMargin;
+
+            var x = localPos.x + PopupSideGap;
+
+            if (x > maxX)
+                x = localPos.x - PopupSideGap - width;
+
+            movementElement.style.left = Mathf.Clamp(x, PopupEdgeMargin, maxX);
+            movementElement.style.top = Mathf.Clamp(localPos.y - height * 0.5f, PopupEdgeMargin, maxY);
         }
 
         public bool IsPointerOverUI(Vector2 screenPos)

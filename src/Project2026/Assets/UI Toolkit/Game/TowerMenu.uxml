@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="GameWindows.uss"/>
-    <!-- Both popups are placed above the tower by UIService.MoveToScreenToPos, so their size is fixed. -->
+    <!-- UIService places the build popup beside the tower and the upgrade popup above it, so their size is fixed. -->
     <ui:VisualElement name="TowerBuildMenu" picking-mode="Ignore" focusable="false" class="hide menu-fade tower-pop tower-pop--build">
         <ui:VisualElement name="Back" picking-mode="Position" class="tower-pop__sheet">
             <ui:VisualElement picking-mode="Ignore" class="chrome"/>

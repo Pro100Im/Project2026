@@ -13,14 +13,14 @@
 .tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }
 .tower-icon-chaos { background-image: url("project://database/Assets/Sources/My/Towers/ChaosTower/ChaosTowerLvl1.png?fileID=2800000&guid=3f267b3616112a7c3c90980e3769cd48&type=3#ChaosTowerLvl1"); }
 
-/* Tower popups. UIService.MoveToScreenToPos sets left/top, so the size is fixed. */
+/* Tower popups. UIService sets left/top (MoveBesideScreenPos, MoveToScreenToPos), so the size is fixed. */
 .tower-pop {
     position: absolute;
     left: 0;
     top: 0;
 }
 
-.tower-pop--build { width: 636px; height: 268px; }
+.tower-pop--build { width: 352px; height: 480px; }
 .tower-pop--upgrade { width: 338px; height: 268px; }
 
 .tower-pop__sheet {
@@ -42,6 +42,10 @@
     margin: 0 7px;
     align-items: center;
 }
+
+/* Two towers per row; the last row's gap is taken back by the container. */
+.tower-pop--build .tower-pop__row { flex-wrap: wrap; margin-bottom: -14px; }
+.tower-pop--build .tower-choice { height: 198px; flex-shrink: 0; margin-bottom: 14px; }
 
 .tower-choice:disabled { opacity: 1; }
 

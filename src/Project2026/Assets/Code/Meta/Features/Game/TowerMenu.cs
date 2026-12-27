@@ -193,7 +193,7 @@ namespace Code.Meta.Features.Game
         {
             _currentTowerEntity = entity;
 
-            _uIService.MoveToScreenToPos(screenPos, _gameScreen.GetRoot(), _towerBuildMenu);
+            _uIService.MoveBesideScreenPos(screenPos, _gameScreen.GetRoot(), _towerBuildMenu);
             _uIService.Show(_towerBuildMenu).AsAsyncUnitUniTask();
         }
 
