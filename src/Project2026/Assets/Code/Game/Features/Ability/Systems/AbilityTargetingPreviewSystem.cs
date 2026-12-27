@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
@@ -13,7 +14,6 @@ namespace Code.Game.Features.Ability.Systems
     /// </summary>
     public class AbilityTargetingPreviewSystem : IExecuteSystem, ITearDownSystem
     {
-        private const int NoTarget = -1;
         private const float ShowDuration = 0.25f;
         private const float HideDuration = 0.15f;
         private const float RingSpeed = 18f;       // degrees per second
@@ -41,13 +41,17 @@ namespace Code.Game.Features.Ability.Systems
 
         private readonly List<GameEntity> _targetingBuffer = new(2);
         private readonly List<InputEntity> _pointersBuffer = new(1);
+        private readonly List<GameEntity> _targets = new(LevelBuffers.DefaultCapacity);
+
+        // Ids of the units lit up now and a frame ago; the two lists swap places every frame.
+        private List<int> _highlighted = new(LevelBuffers.DefaultCapacity);
+        private List<int> _lastHighlighted = new(LevelBuffers.DefaultCapacity);
 
         private float _appear;
         private float _time;
         private Vector3 _position;
         private float _radius;
         private bool _cursorHidden;
-        private int _highlightedId = NoTarget;
 
         public AbilityTargetingPreviewSystem()
         {
@@ -99,12 +103,12 @@ namespace Code.Game.Features.Ability.Systems
                 _radius = ability.abilityRadius.Value * TargetService.CellSize;
                 _appear = Mathf.Min(1f, _appear + deltaTime / ShowDuration);
                 SetCursorHidden(true);
-                HighlightTarget(ability);
+                HighlightTargets(ability);
             }
             else
             {
                 SetCursorHidden(false);
-                HighlightTarget(null);
+                HighlightTargets(null);
 
                 if (rangeView != null && rangeView.isAbilityRangeShowed)
                     rangeView.isAbilityRangeShowed = false;
@@ -136,29 +140,41 @@ namespace Code.Game.Features.Ability.Systems
             ApplySparks(view, scale);
         }
 
-        // A single target spell lights up the unit it will hit.
-        private void HighlightTarget(GameEntity ability)
+        // Lights up everyone the spell would hit if it was cast right now; null puts all of them out.
+        private void HighlightTargets(GameEntity ability)
         {
+            _targets.Clear();
+
             var map = _maps.GetSingleEntity();
-            var target = ability != null && map != null && ability.isAbilitySingleTarget && ability.hasTeam && ability.hasAbilityTargetFilter
-                ? AbilityTargetHelper.FindClosest(
-                    map.arena.Value, ability.team.Value, ability.abilityTargetFilter.Value, _position, _radius)
-                : null;
-            var targetId = target != null ? target.id.Value : NoTarget;
 
-            if (targetId == _highlightedId)
-                return;
+            if (ability != null && map != null)
+            {
+                var arena = map.arena.Value;
 
-            SetHighlighted(_highlightedId, false);
-            SetHighlighted(targetId, true);
-            _highlightedId = targetId;
+                LevelBuffers.Fit(_highlighted, arena);
+                LevelBuffers.Fit(_lastHighlighted, arena);
+                AbilityTargetHelper.CollectTargets(ability, arena, _position, _radius, LevelBuffers.Fit(_targets, arena));
+            }
+
+            (_highlighted, _lastHighlighted) = (_lastHighlighted, _highlighted);
+            _highlighted.Clear();
+
+            for (var i = 0; i < _targets.Count; i++)
+            {
+                _highlighted.Add(_targets[i].id.Value);
+                SetHighlighted(_targets[i], true);
+            }
+
+            // Ids, not entities: a unit may be gone by now, its view has cleared itself then.
+            for (var i = 0; i < _lastHighlighted.Count; i++)
+            {
+                if (!_highlighted.Contains(_lastHighlighted[i]))
+                    SetHighlighted(GetGameEntityById.Get(_lastHighlighted[i]), false);
+            }
         }
 
-        // The unit may be gone by the time its highlight is taken off; its view has cleared itself then.
-        private static void SetHighlighted(int unitId, bool highlighted)
+        private static void SetHighlighted(GameEntity unit, bool highlighted)
         {
-            var unit = unitId != NoTarget ? GetGameEntityById.Get(unitId) : null;
-
             if (unit != null && unit.hasHitReaction && unit.hitReaction.Value != null)
                 unit.hitReaction.Value.SetHighlighted(highlighted);
         }
@@ -190,7 +206,7 @@ namespace Code.Game.Features.Ability.Systems
         public void TearDown()
         {
             SetCursorHidden(false);
-            HighlightTarget(null);
+            HighlightTargets(null);
         }
 
         // The unit range circle gives way to the aiming marker and stays off until a unit is picked again.

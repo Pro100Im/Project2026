@@ -1,17 +1,18 @@
 using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Code.Game.Features.Ability
 {
-    /// <summary>Who a spell can hit; shared by the cast and the aiming marker, so the mark is always on the unit that gets hit.</summary>
+    /// <summary>Who a spell can hit; shared by the cast and the aiming marker, so the units lit up are always the units that get hit.</summary>
     public static class AbilityTargetHelper
     {
         private const float SameDistance = 0.0001f;
         private const float Far = 100f;
 
-        public static bool IsValidTarget(GameEntity target, Team casterTeam, AbilityTargetType filter) =>
+        private static bool IsValidTarget(GameEntity target, Team casterTeam, AbilityTargetType filter) =>
             target != null
             && !target.isDead
             && target.isUnit
@@ -20,20 +21,48 @@ namespace Code.Game.Features.Ability
             && MatchesFilter(casterTeam, target.team.Value, filter);
 
         /// <summary>
+        /// Everyone the spell hits when it is cast at the center (world units): the closest unit for a single target
+        /// spell, else every unit whose position is in the circle. Clears <paramref name="results"/> first.
+        /// </summary>
+        public static void CollectTargets(GameEntity ability, LevelArena arena, Vector2 center, float worldRadius, List<GameEntity> results)
+        {
+            results.Clear();
+
+            if (!ability.hasTeam || !ability.hasAbilityTargetFilter)
+                return;
+
+            var team = ability.team.Value;
+            var filter = ability.abilityTargetFilter.Value;
+
+            if (ability.isAbilitySingleTarget)
+            {
+                var closest = FindClosest(arena, team, filter, center, worldRadius);
+
+                if (closest != null)
+                    results.Add(closest);
+
+                return;
+            }
+
+            var candidates = QueryAround(arena, center, worldRadius);
+            var sqrRadius = worldRadius * worldRadius;
+
+            for (var i = 0; i < candidates; i++)
+            {
+                var target = GetGameEntityById.Get(arena.QueryResults[i]);
+
+                if (IsValidTarget(target, team, filter) && ((Vector2)target.woldPos.Value - center).sqrMagnitude <= sqrRadius)
+                    results.Add(target);
+            }
+        }
+
+        /// <summary>
         /// The unit whose body is closest to the center within the radius (world units), or null. When the center is on
         /// several bodies at once, the one with the closer position wins.
         /// </summary>
-        public static GameEntity FindClosest(LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius)
+        private static GameEntity FindClosest(LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius)
         {
-            // Units are registered by cell footprint while their sprite position is offset from it,
-            // so the search box is padded by a couple of cells.
-            var searchRange = worldRadius + arena.CellSize * 2f;
-
-            var candidates = arena.Query(
-                center.x - searchRange,
-                center.y - searchRange,
-                center.x + searchRange,
-                center.y + searchRange);
+            var candidates = QueryAround(arena, center, worldRadius);
 
             GameEntity best = null;
             var bestSqr = worldRadius * worldRadius;
@@ -70,6 +99,15 @@ namespace Code.Game.Features.Ability
             var position = (Vector2)target.woldPos.Value;
 
             return TargetService.GetClosestPoint(target, new Vector2(position.x, position.y - Far));
+        }
+
+        // Units are registered by cell footprint while their sprite position is offset from it,
+        // so the search box is padded by a couple of cells.
+        private static int QueryAround(LevelArena arena, Vector2 center, float worldRadius)
+        {
+            var range = worldRadius + arena.CellSize * 2f;
+
+            return arena.Query(center.x - range, center.y - range, center.x + range, center.y + range);
         }
 
         private static bool MatchesFilter(Team casterTeam, Team targetTeam, AbilityTargetType filter)

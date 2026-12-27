@@ -14,6 +14,7 @@ namespace Code.Game.Features.Ability.Systems
         private readonly IGroup<GameEntity> _maps;
 
         private readonly List<GameEntity> _castsBuffer = new(8);
+        private readonly List<GameEntity> _targetsBuffer = new(LevelBuffers.DefaultCapacity);
 
         public AbilityCastSystem()
         {
@@ -57,46 +58,24 @@ namespace Code.Game.Features.Ability.Systems
             var arena = map.arena.Value;
             var center = cast.targetPoint.Value;
             var physicalRadius = cast.abilityRadius.Value * TargetService.CellSize;
+            var targets = LevelBuffers.Fit(_targetsBuffer, arena);
 
-            if (cast.isAbilitySingleTarget)
+            AbilityTargetHelper.CollectTargets(cast, arena, center, physicalRadius, targets);
+
+            // A strike lands on its unit; with nobody in the radius it hits the ground at the point of the cast.
+            var effectPoint = cast.isAbilitySingleTarget && targets.Count > 0
+                ? AbilityTargetHelper.GetFeet(targets[0])
+                : center;
+
+            SpawnCastEffect(cast, effectPoint, physicalRadius);
+
+            for (var i = 0; i < targets.Count; i++)
             {
-                StrikeClosest(cast, arena, center, physicalRadius);
-                return;
+                if (cast.hasLightningDamage)
+                    RequestDamage(cast, targets[i]);
+
+                RequestEffectCheck(cast, targets[i]);
             }
-
-            var sqrRadius = physicalRadius * physicalRadius;
-
-            SpawnCastEffect(cast, center, physicalRadius);
-
-            // Units are registered by cell footprint while their sprite position is offset from it,
-            // so the search box is padded by a couple of cells.
-            var searchRange = physicalRadius + (arena.CellSize * 2f);
-
-            var candidates = arena.Query(
-                center.x - searchRange,
-                center.y - searchRange,
-                center.x + searchRange,
-                center.y + searchRange);
-
-            for (var j = 0; j < candidates; j++)
-                TryApplyToTarget(cast, arena.QueryResults[j], sqrRadius);
-        }
-
-        // The strike lands on the closest unit; with nobody in the radius it hits the ground at the point of the cast.
-        private static void StrikeClosest(GameEntity cast, LevelArena arena, Vector2 center, float physicalRadius)
-        {
-            var target = AbilityTargetHelper.FindClosest(
-                arena, cast.team.Value, cast.abilityTargetFilter.Value, center, physicalRadius);
-
-            SpawnCastEffect(cast, target != null ? AbilityTargetHelper.GetFeet(target) : center, physicalRadius);
-
-            if (target == null)
-                return;
-
-            if (cast.hasLightningDamage)
-                RequestDamage(cast, target);
-
-            RequestEffectCheck(cast, target);
         }
 
         private static void RequestDamage(GameEntity cast, GameEntity target)
@@ -123,19 +102,6 @@ namespace Code.Game.Features.Ability.Systems
 
             foreach (var property in cast.abilityCastEffect.Value.Properties)
                 property.Apply(effect);
-        }
-
-        private void TryApplyToTarget(GameEntity cast, int targetId, float sqrRadius)
-        {
-            var target = GetGameEntityById.Get(targetId);
-
-            if (!AbilityTargetHelper.IsValidTarget(target, cast.team.Value, cast.abilityTargetFilter.Value))
-                return;
-
-            if ((target.woldPos.Value - (Vector3)cast.targetPoint.Value).sqrMagnitude > sqrRadius)
-                return;
-
-            RequestEffectCheck(cast, target);
         }
 
         private static void RequestEffectCheck(GameEntity cast, GameEntity target)
