@@ -12,7 +12,6 @@ namespace Code.Game.Features.Ability
             Add(systemFactory.Create<HydrateAbilitySelectRequestSystem>());
             Add(systemFactory.Create<AbilitySelectSystem>());
             Add(systemFactory.Create<AbilityCastRequestSystem>());
-            Add(systemFactory.Create<AbilityTargetingPreviewSystem>());
             Add(systemFactory.Create<AbilityCastSystem>());
         }
     }

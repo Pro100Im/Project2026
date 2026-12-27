@@ -10,7 +10,7 @@ namespace Code.Game.Features.Ability.Systems
     /// <summary>
     /// Drives the aiming marker (AbilityAimView) while a spell is being aimed: it follows the pointer, the circle
     /// turns and breathes, the wand taps the book, the mouse cursor is hidden. Runs on unscaled time, so the
-    /// game speed does not change it.
+    /// game speed does not change it. While the game is paused the marker is put away and the cursor is given back.
     /// </summary>
     public class AbilityTargetingPreviewSystem : IExecuteSystem, ITearDownSystem
     {
@@ -38,6 +38,7 @@ namespace Code.Game.Features.Ability.Systems
         private readonly IGroup<MetaEntity> _aimViews;
         private readonly IGroup<InputEntity> _pointers;
         private readonly IGroup<GameEntity> _maps;
+        private readonly IGroup<GameEntity> _sessions;
 
         private readonly List<GameEntity> _targetingBuffer = new(2);
         private readonly List<InputEntity> _pointersBuffer = new(1);
@@ -62,6 +63,7 @@ namespace Code.Game.Features.Ability.Systems
                 .NoneOf(GameMatcher.Destructed));
 
             _maps = Contexts.sharedInstance.game.GetGroup(GameMatcher.Arena);
+            _sessions = Contexts.sharedInstance.game.GetGroup(GameMatcher.GameSession);
             _rangeViews = Contexts.sharedInstance.meta.GetGroup(MetaMatcher.UnitRangeView);
             _aimViews = Contexts.sharedInstance.meta.GetGroup(MetaMatcher.AbilityAimView);
 
@@ -83,7 +85,7 @@ namespace Code.Game.Features.Ability.Systems
             var rangeView = _rangeViews.GetSingleEntity();
             var targeting = _targeting.GetEntities(_targetingBuffer);
             var pointers = _pointers.GetEntities(_pointersBuffer);
-            var aiming = targeting.Count > 0 && pointers.Count > 0;
+            var aiming = targeting.Count > 0 && pointers.Count > 0 && !IsPaused();
             var deltaTime = Time.unscaledDeltaTime;
 
             if (aiming)
@@ -138,6 +140,13 @@ namespace Code.Game.Features.Ability.Systems
 
             view.Apply(_position, _radius, scale, _appear, _time * RingSpeed, _time * StarSpeed, frame);
             ApplySparks(view, scale);
+        }
+
+        private bool IsPaused()
+        {
+            var session = _sessions.GetSingleEntity();
+
+            return session != null && (session.isPause || session.isForcedPause);
         }
 
         // Lights up everyone the spell would hit if it was cast right now; null puts all of them out.
