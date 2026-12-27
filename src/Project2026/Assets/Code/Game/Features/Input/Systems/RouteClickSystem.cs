@@ -42,23 +42,11 @@ namespace Code.Game.Features.Input.Systems
                 if (click.isPointerOverUI)
                     continue;
 
-                if (click.isInteractTarget)
-                {
-                    click.isEntityInteractIntent = true;
-
-                    if (targetingActive)
-                        click.isCancelIntent = true;
-
-                    continue;
-                }
-
+                // While a spell is aimed the click is always the cast: towers and their places under it do not react.
                 if (targetingActive)
-                {
                     click.isAbilityCastIntent = true;
-                    continue;
-                }
-
-                click.isEntityInteractIntent = true;
+                else
+                    click.isEntityInteractIntent = true;
             }
         }
     }
