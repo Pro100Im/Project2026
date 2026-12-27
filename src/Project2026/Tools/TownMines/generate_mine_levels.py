@@ -115,22 +115,6 @@ def lantern(img, x, y):
     outlined(img, draw)
 
 
-def flag(img, x, foot, top, side, color):
-    light, body, shade = color
-
-    def draw(d):
-        d.line([(x, foot), (x, top)], fill=WOOD[0])
-        d.line([(x + 1, foot), (x + 1, top)], fill=WOOD[1])
-        a = x + (2 if side > 0 else -1)
-        d.polygon([(a, top + 1), (a + 13 * side, top + 3), (a + 9 * side, top + 6),
-                   (a + 13 * side, top + 10), (a, top + 10)], fill=body)
-        d.line([(a, top + 1), (a + 12 * side, top + 3)], fill=light)
-        d.line([(a, top + 10), (a + 12 * side, top + 10)], fill=shade)
-        d.point((x, top - 1), fill=BRASS[0])
-
-    outlined(img, draw)
-
-
 def monolith(img, x, y, w, h, rune):
     light, body, shade = ROCK
     left, right = x - w // 2, x + w // 2
@@ -315,7 +299,6 @@ def sawmill(level):
         for channel, gain in enumerate((1.75, 0.95, 0.62)):
             a[..., channel] = np.where(slate & (lum > 42), np.minimum(lum * gain, 255), a[..., channel])
         img = Image.fromarray(a.round().astype(np.uint8), "RGBA")
-        flag(img, 70, 22, 4, 1, ((255, 226, 150, 255), (226, 158, 62, 255), (160, 92, 40, 255)))
 
     logs = pile(src, (0, 126, 74, 180))
     planks = pile(src, (78, 130, 129, 174))

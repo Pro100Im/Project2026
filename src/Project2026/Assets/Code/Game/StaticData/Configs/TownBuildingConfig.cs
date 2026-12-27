@@ -30,6 +30,9 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float BuildEffectDuration { get; private set; } = 1.2f;
         [field: SerializeField] public TownBuildingLevelData[] Levels { get; private set; }
 
+        // Short animations played now and then, by the static sprite they belong to; a building may show several sprites.
+        [field: SerializeField] public TownRestIdle[] RestIdles { get; private set; } = Array.Empty<TownRestIdle>();
+
         public bool TryGetProduction(int level, out float interval, out int amount)
         {
             interval = 0f;
@@ -69,6 +72,16 @@ namespace Code.Game.StaticData.Configs
         // Another building the town needs first; level 0 means no requirement.
         [field: SerializeField] public BuildingType RequiredBuilding { get; private set; }
         [field: SerializeField] public int RequiredBuildingLevel { get; private set; }
+    }
+
+    [Serializable]
+    public class TownRestIdle
+    {
+        [field: SerializeField] public Sprite Rest { get; private set; } // shown between the plays
+        [field: SerializeField] public Sprite[] Frames { get; private set; } = Array.Empty<Sprite>();
+        [field: SerializeField] public float Fps { get; private set; } = 8f;
+        [field: SerializeField] public float PauseMin { get; private set; } = 6f;
+        [field: SerializeField] public float PauseMax { get; private set; } = 14f;
     }
 
     [Serializable]

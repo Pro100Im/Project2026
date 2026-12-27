@@ -34,6 +34,8 @@ namespace Code.Game.Features.Town
             Add(systemFactory.Create<TownBuildingShakeSystem>());
             Add(systemFactory.Create<TownBuildingIdleSystem>());
             Add(systemFactory.Create<TownSpriteLoopSystem>());
+            Add(systemFactory.Create<TownRestIdleAssignSystem>());
+            Add(systemFactory.Create<TownRestIdleSystem>());
             Add(systemFactory.Create<TownBuildEffectSystem>());
             Add(systemFactory.Create<TownBuildMenuRenderSystem>());
             Add(systemFactory.Create<TownProductionLevelSystem>());

@@ -29,3 +29,17 @@ MonoBehaviour:
       Knowledge: 0
     <RequiredBuilding>k__BackingField: 0
     <RequiredBuildingLevel>k__BackingField: 1
+  <RestIdles>k__BackingField:
+  - <Rest>k__BackingField: {fileID: 5002096206624228670, guid: 0e0a06d15a9718e4694b48a80abdea7a, type: 3}
+    <Frames>k__BackingField:
+    - {fileID: 784473776861564122, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 1063116932190117466, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 80241846413698743, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 955916340232847887, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 306765106543979658, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 1113076769928753882, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 954625276457588449, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    - {fileID: 889062204325914983, guid: a57b6b9d163700d9ae5cedd65e523223, type: 3}
+    <Fps>k__BackingField: 8
+    <PauseMin>k__BackingField: 6
+    <PauseMax>k__BackingField: 14

@@ -16,6 +16,9 @@ namespace Code.Game.Features.Town
     [Town] public class TownBuildingBuilt : IComponent { }
     [Town] public class TownBuildEffectTargets : IComponent { public List<Transform> Value; }
 
+    // One for each sprite renderer of the building's TownView, in the same order.
+    [Town] public class TownRestIdleViews : IComponent { public TownRestIdleView[] Value; }
+
     [Town] public class TownBuildingWorkers : IComponent { public int Value; }
     [Town] public class TownProductionMultiplier : IComponent { public float Value; }
     [Town] public class TownProductionRemainder : IComponent { public float Value; }
@@ -65,6 +68,13 @@ namespace Code.Game.Features.Town
         public AbilityKind Kind;
     }
     [Input] public class TownEquipmentAbilityClearRequested : IComponent { public int Slot; }
+
+    public struct TownRestIdleView
+    {
+        public int Idle; // in TownBuildingConfig.RestIdles, -1 when the sprite has none
+        public int Frame; // the one shown now, -1 while the building rests
+        public float Time; // below zero is what is left of the pause
+    }
 
     public enum EquipmentSection
     {

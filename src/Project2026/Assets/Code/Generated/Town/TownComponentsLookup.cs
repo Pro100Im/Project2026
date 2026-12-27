@@ -85,20 +85,21 @@ public static class TownComponentsLookup {
     public const int TownProductionRemainder = 74;
     public const int TownResourceGained = 75;
     public const int TownResources = 76;
-    public const int TownStone = 77;
-    public const int TownView = 78;
-    public const int TownWood = 79;
-    public const int TownBuildingShake = 80;
-    public const int TownResourceGainPosition = 81;
-    public const int TownWorker = 82;
-    public const int TownWorkerHome = 83;
-    public const int TownWorkerInside = 84;
-    public const int TownWorkerMapVersion = 85;
-    public const int TownWorkerState = 86;
-    public const int TownWorkerTargets = 87;
-    public const int TownWorkerTimer = 88;
+    public const int TownRestIdleViews = 77;
+    public const int TownStone = 78;
+    public const int TownView = 79;
+    public const int TownWood = 80;
+    public const int TownBuildingShake = 81;
+    public const int TownResourceGainPosition = 82;
+    public const int TownWorker = 83;
+    public const int TownWorkerHome = 84;
+    public const int TownWorkerInside = 85;
+    public const int TownWorkerMapVersion = 86;
+    public const int TownWorkerState = 87;
+    public const int TownWorkerTargets = 88;
+    public const int TownWorkerTimer = 89;
 
-    public const int TotalComponents = 89;
+    public const int TotalComponents = 90;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -178,6 +179,7 @@ public static class TownComponentsLookup {
         "TownProductionRemainder",
         "TownResourceGained",
         "TownResources",
+        "TownRestIdleViews",
         "TownStone",
         "TownView",
         "TownWood",
@@ -270,6 +272,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.TownProductionRemainder),
         typeof(Code.Game.Features.Town.TownResourceGained),
         typeof(Code.Game.Features.Town.TownResources),
+        typeof(Code.Game.Features.Town.TownRestIdleViews),
         typeof(Code.Game.Features.Town.TownStone),
         typeof(Code.Game.Features.Town.TownViewComponent),
         typeof(Code.Game.Features.Town.TownWood),

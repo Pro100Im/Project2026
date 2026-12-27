@@ -9,7 +9,28 @@ namespace Code.Game.Features.Town.Views
         [SerializeField] private SpriteRenderer[] _views;
         [SerializeField] private TownViewData[] _viewsData;
 
+        // The static sprites; a renderer may show a frame of an animation instead.
+        private Sprite[] _rest;
+
         public IReadOnlyList<SpriteRenderer> Renderers => _views;
+
+        private Sprite[] Rest
+        {
+            get
+            {
+                if (_rest != null)
+                    return _rest;
+
+                _rest = new Sprite[_views.Length];
+
+                for (var i = 0; i < _views.Length; i++)
+                    _rest[i] = _views[i].sprite;
+
+                return _rest;
+            }
+        }
+
+        public Sprite GetRest(int index) => Rest[index];
 
         public void SetViews(int level)
         {
@@ -20,7 +41,10 @@ namespace Code.Game.Features.Town.Views
             var count = Mathf.Min(_views.Length, sprites.Length);
 
             for (var i = 0; i < count; i++)
+            {
+                Rest[i] = sprites[i];
                 _views[i].sprite = sprites[i];
+            }
         }
 
         public void SetViews(int level, List<Transform> changed)
@@ -36,20 +60,27 @@ namespace Code.Game.Features.Town.Views
                 var view = _views[i];
                 var sprite = sprites[i];
 
-                if (view.sprite == sprite)
+                var isChanged = Rest[i] != sprite;
+
+                Rest[i] = sprite;
+                view.sprite = sprite;
+
+                if (!isChanged)
                     continue;
 
-                view.sprite = sprite;
                 changed.Add(view.transform);
             }
         }
 
         public void SetFrame(Sprite frame)
         {
-            if (_views.Length == 0)
-                return;
+            if (_views.Length > 0)
+                SetFrame(0, frame);
+        }
 
-            var view = _views[0];
+        public void SetFrame(int index, Sprite frame)
+        {
+            var view = _views[index];
 
             if (view.sprite != frame)
                 view.sprite = frame;

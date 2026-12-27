@@ -67,3 +67,43 @@ MonoBehaviour:
       Knowledge: 0
     <RequiredBuilding>k__BackingField: 0
     <RequiredBuildingLevel>k__BackingField: 3
+  <RestIdles>k__BackingField:
+  - <Rest>k__BackingField: {fileID: 21300000, guid: 983c11389b437f441b7510c75e109763, type: 3}
+    <Frames>k__BackingField:
+    - {fileID: 485028860120757175, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 906849601676287912, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 506923269499989547, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 923517430862434060, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 842156272482643746, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 865889868776059107, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 191923158713457460, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    - {fileID: 84646177043431050, guid: f23bcde4f5342b4f5432e5a3e8896871, type: 3}
+    <Fps>k__BackingField: 8
+    <PauseMin>k__BackingField: 6
+    <PauseMax>k__BackingField: 14
+  - <Rest>k__BackingField: {fileID: 21300000, guid: 39bdd05bbf567f68be261cb60561820d, type: 3}
+    <Frames>k__BackingField:
+    - {fileID: 485198255852280726, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 885822549734638463, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 401488000827250310, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 803720500303313807, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 318879136740117801, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 41902337349630541, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 92811630734646320, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    - {fileID: 55132843803095766, guid: a51ff824fdc8c8354bc2d17d32cc75d2, type: 3}
+    <Fps>k__BackingField: 8
+    <PauseMin>k__BackingField: 6
+    <PauseMax>k__BackingField: 14
+  - <Rest>k__BackingField: {fileID: 21300000, guid: 928920269467b4cd0327bfd3f0654eb9, type: 3}
+    <Frames>k__BackingField:
+    - {fileID: 304685112078905474, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 774668816085796071, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 800396657469349710, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 656944755849670299, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 182320046912002163, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 185898335046343476, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 332009354598333543, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    - {fileID: 259612677076475426, guid: 42c2a8dbf75e93653cd23944d3df09b6, type: 3}
+    <Fps>k__BackingField: 8
+    <PauseMin>k__BackingField: 6
+    <PauseMax>k__BackingField: 14

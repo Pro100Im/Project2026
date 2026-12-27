@@ -19,6 +19,9 @@ namespace Code.Game.Features.Town.Registrars
             Entity.AddTownBuildingConfig(_config);
             Entity.AddTownView(_view);
 
+            if (_config.RestIdles.Length > 0)
+                Entity.AddTownRestIdleViews(new TownRestIdleView[_view.Renderers.Count]);
+
             if (_config.Resource != TownResource.None)
             {
                 Entity.AddTownBuildingWorkers(1);
@@ -52,6 +55,8 @@ namespace Code.Game.Features.Town.Registrars
                 Entity.RemoveTownResourceGainPosition();
             if (Entity.hasTownBuildEffectTargets)
                 Entity.RemoveTownBuildEffectTargets();
+            if (Entity.hasTownRestIdleViews)
+                Entity.RemoveTownRestIdleViews();
             if (Entity.hasSpriteLoop)
                 Entity.RemoveSpriteLoop();
 
