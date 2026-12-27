@@ -152,7 +152,8 @@ public enum ResearchId
     IceArea2,
     IceArea3,
     ArcherTower3,
-    LightningStrike1
+    LightningStrike1,
+    ChainLightning1
 }
 
 public enum TowerStat

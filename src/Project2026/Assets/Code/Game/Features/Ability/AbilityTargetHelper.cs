@@ -2,6 +2,7 @@ using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 namespace Code.Game.Features.Ability
@@ -36,7 +37,7 @@ namespace Code.Game.Features.Ability
 
             if (ability.isAbilitySingleTarget)
             {
-                var closest = FindClosest(arena, team, filter, center, worldRadius);
+                var closest = FindClosest(arena, team, filter, center, worldRadius, default);
 
                 if (closest != null)
                     results.Add(closest);
@@ -56,11 +57,18 @@ namespace Code.Game.Features.Ability
             }
         }
 
+        /// <summary>The unit a chain jumps to from the point: the closest one within the radius (world units) it has not hit yet, or null.</summary>
+        public static GameEntity FindNextInChain(GameEntity ability, LevelArena arena, Vector2 from, float worldRadius, in FixedList64Bytes<int> hitIds) =>
+            ability.hasTeam && ability.hasAbilityTargetFilter
+                ? FindClosest(arena, ability.team.Value, ability.abilityTargetFilter.Value, from, worldRadius, hitIds)
+                : null;
+
         /// <summary>
         /// The unit whose body is closest to the center within the radius (world units), or null. When the center is on
-        /// several bodies at once, the one with the closer position wins.
+        /// several bodies at once, the one with the closer position wins. Units from <paramref name="excluded"/> are skipped.
         /// </summary>
-        private static GameEntity FindClosest(LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius)
+        private static GameEntity FindClosest(LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius,
+            in FixedList64Bytes<int> excluded)
         {
             var candidates = QueryAround(arena, center, worldRadius);
 
@@ -72,7 +80,7 @@ namespace Code.Game.Features.Ability
             {
                 var target = GetGameEntityById.Get(arena.QueryResults[i]);
 
-                if (!IsValidTarget(target, casterTeam, filter))
+                if (!IsValidTarget(target, casterTeam, filter) || Contains(excluded, target.id.Value))
                     continue;
 
                 var sqr = (TargetService.GetImpactPoint(target, arena, center) - center).sqrMagnitude;
@@ -99,6 +107,26 @@ namespace Code.Game.Features.Ability
             var position = (Vector2)target.woldPos.Value;
 
             return TargetService.GetClosestPoint(target, new Vector2(position.x, position.y - Far));
+        }
+
+        /// <summary>The middle of the unit's body, where the arcs of a chain meet.</summary>
+        public static Vector2 GetBodyCenter(GameEntity target)
+        {
+            var position = (Vector2)target.woldPos.Value;
+            var top = TargetService.GetClosestPoint(target, new Vector2(position.x, position.y + Far));
+
+            return (top + GetFeet(target)) * 0.5f;
+        }
+
+        private static bool Contains(in FixedList64Bytes<int> ids, int id)
+        {
+            for (var i = 0; i < ids.Length; i++)
+            {
+                if (ids[i] == id)
+                    return true;
+            }
+
+            return false;
         }
 
         // Units are registered by cell footprint while their sprite position is offset from it,

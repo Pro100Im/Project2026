@@ -1492,6 +1492,7 @@ MonoBehaviour:
         Entries:
         - rid: 9100000000000000605
         - rid: 9100000000000007401
+        - rid: 9100000000000007501
     - rid: 9100000000000000605
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -1532,6 +1533,28 @@ MonoBehaviour:
       type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Kind: 1
+    - rid: 9100000000000007501
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 75
+        <Title>k__BackingField: Chain Lightning I
+        <Description>k__BackingField: 'Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: a032f3ba9d2bf916a0190783d577b072, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 4
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000007502
+    - rid: 9100000000000007502
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 2
     - rid: 9100000000000000606
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

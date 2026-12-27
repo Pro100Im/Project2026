@@ -13,6 +13,8 @@ namespace Code.Game.Features.Ability
             Add(systemFactory.Create<AbilitySelectSystem>());
             Add(systemFactory.Create<AbilityCastRequestSystem>());
             Add(systemFactory.Create<AbilityCastSystem>());
+            Add(systemFactory.Create<AbilityChainSystem>());
+            Add(systemFactory.Create<ChainArcRenderSystem>());
         }
     }
 }

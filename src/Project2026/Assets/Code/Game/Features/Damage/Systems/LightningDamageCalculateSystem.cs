@@ -1,6 +1,7 @@
 using Code.Game.Common.Entity;
 using Entitas;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Code.Game.Features.Damage.Systems
 {
@@ -31,7 +32,10 @@ namespace Code.Game.Features.Damage.Systems
                 if (attacker == null || !attacker.hasLightningDamage)
                     continue;
 
-                damage.ReplaceTotalDamage(damage.totalDamage.Value + attacker.lightningDamage.Value);
+                var scale = damage.hasDamageScale ? damage.damageScale.Value : 1f;
+                var dealt = Mathf.RoundToInt(attacker.lightningDamage.Value * scale);
+
+                damage.ReplaceTotalDamage(damage.totalDamage.Value + dealt);
             }
         }
     }

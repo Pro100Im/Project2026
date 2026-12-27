@@ -40,3 +40,7 @@ MonoBehaviour:
   <BeamSortingOrder>k__BackingField: 8
   <BeamFlowSpeed>k__BackingField: 5
   <MaxBeams>k__BackingField: 64
+  <ChainArcMaterial>k__BackingField: {fileID: 2100000, guid: 50d14894186dda51ab947070a4eb3087, type: 2}
+  <ChainArcSortingOrder>k__BackingField: 18999
+  <ChainArcWidth>k__BackingField: 0.64
+  <MaxChainArcs>k__BackingField: 32

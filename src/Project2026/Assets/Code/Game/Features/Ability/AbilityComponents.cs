@@ -17,6 +17,34 @@ namespace Code.Game.Features.Ability
     [Game] public class AbilityTargetFilter : IComponent { public AbilityTargetType Value; }
     // Hits one unit, the closest to the point of the cast, instead of everyone in the radius.
     [Game] public class AbilitySingleTarget : IComponent { }
+    // The hit of a single target spell jumps on, each time to the closest unit it has not hit yet (see AbilityChainProperty).
+    [Game] public class AbilityChain : IComponent
+    {
+        public int MaxTargets;   // together with the first one
+        public float JumpRadius; // cells
+        public float JumpDelay;
+        public float Falloff;    // fraction of the damage lost on every jump
+        public Code.Game.StaticData.Configs.EntityConfig HitEffect;
+    }
+
+    // On a cast that has hit its first unit: where the chain is now. Mutated in place by AbilityChainSystem.
+    [Game] public class AbilityChainState : IComponent
+    {
+        public float Timer;
+        public int LastTargetId;
+        public UnityEngine.Vector2 LastPoint;
+        public Unity.Collections.FixedList64Bytes<int> HitIds;
+    }
+
+    // One jump of the chain, drawn by ChainArcRenderSystem.
+    [Game] public class ChainArc : IComponent
+    {
+        public UnityEngine.Vector2 From;
+        public UnityEngine.Vector2 To;
+        public float Age;
+        public int Seed;
+    }
+
     // Effect spawned at the point the spell is cast on.
     [Game] public class AbilityCastEffect : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
 
@@ -36,5 +64,6 @@ namespace Code.Game.Features.Ability
 public enum AbilityKind
 {
     Freeze,
-    Lightning // new kinds go last: saves and assets store the numbers
+    Lightning,
+    ChainLightning // new kinds go last: saves and assets store the numbers
 }

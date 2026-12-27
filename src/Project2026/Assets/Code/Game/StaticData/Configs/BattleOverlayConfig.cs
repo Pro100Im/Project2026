@@ -58,5 +58,14 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float BeamFlowSpeed { get; private set; } = 5f;
         [Tooltip("At most this many beams on screen; extra ones are not drawn.")]
         [field: SerializeField] public int MaxBeams { get; private set; } = 64;
+
+        [Header("Chain lightning")]
+        [Tooltip("OverlaySprite material with ChainLightningArc.png (Tools/Ability/generate_chain_lightning.py).")]
+        [field: SerializeField] public Material ChainArcMaterial { get; private set; }
+        [field: SerializeField] public int ChainArcSortingOrder { get; private set; } = 18999;
+        [Tooltip("Height of the arc texture row in world units; the bolt itself takes about half of it.")]
+        [field: SerializeField] public float ChainArcWidth { get; private set; } = 0.64f;
+        [Tooltip("At most this many jumps on screen; extra ones are not drawn.")]
+        [field: SerializeField] public int MaxChainArcs { get; private set; } = 32;
     }
 }

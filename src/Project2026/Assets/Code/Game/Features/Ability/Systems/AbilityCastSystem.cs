@@ -1,10 +1,9 @@
 using Code.Game.Features.Audio;
-using Code.Game.Common.Entity;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
-using UnityEngine;
+using Unity.Collections;
 
 namespace Code.Game.Features.Ability.Systems
 {
@@ -49,7 +48,12 @@ namespace Code.Game.Features.Ability.Systems
 
                 ApplyAbility(cast, map);
                 AudioRequests.Play(SoundId.AbilityCast);
-                cast.isDestructed = true;
+
+                // The cast of a chain lives on until the chain ends (AbilityChainSystem).
+                if (cast.hasAbilityChain && _targetsBuffer.Count > 0)
+                    StartChain(cast, _targetsBuffer[0]);
+                else
+                    cast.isDestructed = true;
             }
         }
 
@@ -67,51 +71,21 @@ namespace Code.Game.Features.Ability.Systems
                 ? AbilityTargetHelper.GetFeet(targets[0])
                 : center;
 
-            SpawnCastEffect(cast, effectPoint, physicalRadius);
+            // The burst over the spell area; its view scales itself to AreaRadius.
+            if (cast.hasAbilityCastEffect)
+                AbilityHitHelper.SpawnEffect(cast.abilityCastEffect.Value, effectPoint, physicalRadius);
 
             for (var i = 0; i < targets.Count; i++)
-            {
-                if (cast.hasLightningDamage)
-                    RequestDamage(cast, targets[i]);
-
-                RequestEffectCheck(cast, targets[i]);
-            }
+                AbilityHitHelper.Hit(cast, targets[i]);
         }
 
-        private static void RequestDamage(GameEntity cast, GameEntity target)
+        private static void StartChain(GameEntity cast, GameEntity target)
         {
-            var damage = CreateGameEntity.Empty();
+            var hitIds = new FixedList64Bytes<int>();
+            hitIds.Add(target.id.Value);
 
-            damage.AddOwnerId(cast.id.Value);
-            damage.AddTargetId(target.id.Value);
-            damage.AddTargetPoint(target.woldPos.Value);
-            damage.AddTotalDamage(0);
-            damage.isDamageRequest = true;
-        }
-
-        // The burst over the spell area; its view scales itself to AreaRadius.
-        private static void SpawnCastEffect(GameEntity cast, Vector3 center, float physicalRadius)
-        {
-            if (!cast.hasAbilityCastEffect || cast.abilityCastEffect.Value == null)
-                return;
-
-            var effect = CreateGameEntity.Empty();
-
-            effect.AddSpawnPosition(center);
-            effect.AddAreaRadius(physicalRadius);
-
-            foreach (var property in cast.abilityCastEffect.Value.Properties)
-                property.Apply(effect);
-        }
-
-        private static void RequestEffectCheck(GameEntity cast, GameEntity target)
-        {
-            var request = CreateGameEntity.Empty();
-
-            request.AddOwnerId(cast.id.Value);
-            request.AddTargetId(target.id.Value);
-            request.AddTargetPoint(target.woldPos.Value);
-            request.isEffectCheckRequest = true;
+            cast.isAbilityCastRequest = false;
+            cast.AddAbilityChainState(0f, target.id.Value, AbilityTargetHelper.GetBodyCenter(target), hitIds);
         }
     }
 }
