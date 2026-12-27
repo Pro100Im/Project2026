@@ -58,7 +58,7 @@ namespace Code.Game.StaticData.Configs
                 Branch("Lightning Magic", ResearchLinkDirection.West,
                     Node(ResearchId.MagicLightning, "Lightning Magic", "Opens lightning magic research.", 15, kind: ResearchNodeKind.Special),
                     Node(ResearchId.LightningStrike1, "Lightning Strike I", "Unlocks the Lightning Strike spell: it hits one enemy. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Lightning }, kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.ChainLightning1, "Chain Lightning I", "Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.ChainLightning }, kind: ResearchNodeKind.Attack)),
+                    Node(ResearchId.ChainLightning1, "Chain Lightning I", "Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.ChainLightning }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Attack)),
                 Branch("Ice Magic", ResearchLinkDirection.NorthWest,
                     Node(ResearchId.MagicIce, "Ice Magic", "Opens ice magic research.", 15, kind: ResearchNodeKind.Special),
                     Node(ResearchId.IceFreeze1, "Freeze I", "Unlocks the Freeze spell. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Freeze }, kind: ResearchNodeKind.Attack)),

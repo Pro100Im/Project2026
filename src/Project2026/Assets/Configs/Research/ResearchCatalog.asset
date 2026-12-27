@@ -1538,7 +1538,7 @@ MonoBehaviour:
       data:
         <Id>k__BackingField: 75
         <Title>k__BackingField: Chain Lightning I
-        <Description>k__BackingField: 'Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot.'
+        <Description>k__BackingField: 'Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.'
         <Icon>k__BackingField: {fileID: 21300000, guid: a032f3ba9d2bf916a0190783d577b072, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
@@ -1546,9 +1546,9 @@ MonoBehaviour:
         <Kind>k__BackingField: 1
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000007502
     - rid: 9100000000000007502
