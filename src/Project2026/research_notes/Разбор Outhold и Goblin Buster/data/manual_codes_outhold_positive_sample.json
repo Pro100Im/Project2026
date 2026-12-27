@@ -1,0 +1,852 @@
+{
+ "about": "Hand coding of a seeded random sample of 200 of the 1,893 POSITIVE Outhold reviews (sample drawn by scripts/sample_positive.py: random.Random(20261227).sample(indices of voted_up reviews, 200)). Key = index of the review in outhold_reviews.json. One reader, one pass, 2026-12-27. A code is given only when the text states the point; a review can carry several codes. Suffix '+' = praise, '-' = complaint inside a positive review. Sampling error: for a share near 10% the 95% interval is roughly +/-4 percentage points, near 30% roughly +/-6.",
+ "codebook": {
+  "LOOP+": "says the game is fun / addictive / engaging / satisfying (explicit word); plain 'good game' is GENERIC+",
+  "BLEND+": "the mix of tower defense and incremental progression is praised",
+  "TREE+": "upgrade (skill) tree praised",
+  "BUILD+": "build variety, synergies, experimentation praised",
+  "RESPEC+": "free refund / rebuilding the tree / build slots praised",
+  "STRAT+": "needs thinking: strategy, puzzle feel, depth praised",
+  "CHALL+": "post-campaign challenge modes praised (time trial, build specialization, token limit, prestige, endless) or named as welcome extra content",
+  "PACE+": "pacing praised: quick rounds, steady progress, well tuned difficulty curve",
+  "ART+": "visuals, minimalism, sound or music praised",
+  "PRICE+": "good value / cheap / worth the price",
+  "PRICE_SALE": "recommended only at a sale price (about 5 USD or less)",
+  "PRICE-": "says the base price is too high",
+  "POLISH+": "polished, well made, well optimised, runs well on Steam Deck",
+  "SHORTOK": "says the game is short or small and accepts it",
+  "CONTENT+": "says there is more content than expected",
+  "LOSSPROG+": "the lose-upgrade-retry loop is praised",
+  "QOL+": "quality-of-life feature praised (early wave call / fast-forward, shortcuts, node tracking)",
+  "EASY+": "relaxing / chill / not demanding, said as a plus",
+  "DEV+": "active developers / updates praised",
+  "BAL+": "says builds or towers are balanced / many builds are viable",
+  "GRIND+": "says it is not grindy",
+  "SHORT-": "too short / too little content / needs more levels",
+  "WISH_MORE": "asks for more levels, towers or updates without calling the game too short",
+  "GRIND-": "grind; replaying the same level",
+  "WALL-": "difficulty spike or wall",
+  "EASY-": "too easy / no challenge / wants a harder mode",
+  "CHALL-": "post-campaign challenge modes disliked: too hard, guess-and-check, need a guide, grindy, too specialised",
+  "PUZZLE-": "one specific build required / guess-and-check",
+  "CAP-": "ran out of upgrades to buy before the level could be beaten",
+  "BAL-": "balance questioned",
+  "QOL-": "missing quality of life: game speed, pause, token-limit budget counter",
+  "BUG-": "crash, lag in endless mode, lost save",
+  "SLOW-": "slow tempo",
+  "TREE-": "tree disorganised or hard to track",
+  "NOTINCR-": "less incremental than the tag suggests",
+  "NOSTRAT-": "little strategy / tower-defense layer is mediocre",
+  "REPET-": "repetitive or boring",
+  "MAP-": "level design criticised (too many entrances; maps too simple)",
+  "END-": "no endgame / endless mode missing / endgame tedious",
+  "FORCEDLOSS-": "dislikes having to lose to farm",
+  "ART-": "visuals too minimal or abstract",
+  "ONBOARD-": "unclear at the start; needs more tutorial; unlock goals confusing",
+  "DEMO-": "the demo showed most of the game",
+  "MEH-": "lukewarm or negative verdict although the review is a thumbs-up",
+  "GENERIC+": "positive with no codable content (includes 3 empty texts and jokes)"
+ },
+ "notes": {
+  "157": "long text that reads as machine-written and names no concrete in-game detail; coded GENERIC+ and not quoted",
+  "567": "empty text",
+  "748": "empty text",
+  "1582": "empty text",
+  "1826": "only says '~ 3 hours to complete the main game.'; no verdict on length, coded GENERIC+"
+ },
+ "codes": {
+  "10": [
+   "BLEND+",
+   "POLISH+"
+  ],
+  "21": [
+   "LOOP+"
+  ],
+  "41": [
+   "LOOP+"
+  ],
+  "42": [
+   "SHORTOK",
+   "PRICE_SALE"
+  ],
+  "74": [
+   "GENERIC+"
+  ],
+  "79": [
+   "GENERIC+"
+  ],
+  "104": [
+   "LOOP+"
+  ],
+  "117": [
+   "GENERIC+"
+  ],
+  "118": [
+   "GENERIC+"
+  ],
+  "128": [
+   "CHALL+"
+  ],
+  "133": [
+   "LOOP+",
+   "CHALL-",
+   "PRICE+"
+  ],
+  "151": [
+   "STRAT+",
+   "POLISH+"
+  ],
+  "157": [
+   "GENERIC+"
+  ],
+  "158": [
+   "GENERIC+"
+  ],
+  "172": [
+   "NOSTRAT-",
+   "LOOP+",
+   "PRICE+"
+  ],
+  "176": [
+   "NOTINCR-",
+   "LOOP+"
+  ],
+  "196": [
+   "CHALL+",
+   "CONTENT+"
+  ],
+  "219": [
+   "REPET-",
+   "GRIND-",
+   "MEH-"
+  ],
+  "223": [
+   "LOOP+",
+   "SHORT-",
+   "PRICE+"
+  ],
+  "229": [
+   "GENERIC+"
+  ],
+  "230": [
+   "LOOP+",
+   "PRICE+",
+   "PACE+",
+   "CHALL+",
+   "QOL-"
+  ],
+  "241": [
+   "LOOP+",
+   "CHALL+",
+   "ART+",
+   "CHALL-"
+  ],
+  "244": [
+   "ART+",
+   "PRICE+",
+   "LOOP+"
+  ],
+  "256": [
+   "GENERIC+"
+  ],
+  "268": [
+   "TREE+"
+  ],
+  "281": [
+   "PACE+",
+   "BUILD+",
+   "PRICE+"
+  ],
+  "283": [
+   "TREE+"
+  ],
+  "295": [
+   "BUILD+",
+   "CHALL+"
+  ],
+  "308": [
+   "ART+",
+   "EASY+"
+  ],
+  "311": [
+   "GRIND-"
+  ],
+  "321": [
+   "GENERIC+"
+  ],
+  "332": [
+   "PRICE+"
+  ],
+  "333": [
+   "GENERIC+"
+  ],
+  "335": [
+   "TREE+",
+   "STRAT+",
+   "CHALL+"
+  ],
+  "338": [
+   "LOOP+",
+   "EASY+"
+  ],
+  "362": [
+   "PRICE+",
+   "STRAT+",
+   "RESPEC+",
+   "LOOP+"
+  ],
+  "371": [
+   "PRICE+"
+  ],
+  "374": [
+   "ART+",
+   "PACE+",
+   "TREE+"
+  ],
+  "391": [
+   "BUILD+",
+   "RESPEC+",
+   "STRAT+"
+  ],
+  "395": [
+   "GENERIC+"
+  ],
+  "403": [
+   "PRICE+",
+   "PACE+"
+  ],
+  "404": [
+   "SHORTOK",
+   "PRICE+",
+   "LOOP+"
+  ],
+  "438": [
+   "GENERIC+"
+  ],
+  "439": [
+   "PRICE+",
+   "TREE+",
+   "LOOP+"
+  ],
+  "440": [
+   "CHALL-",
+   "PUZZLE-",
+   "SHORTOK",
+   "PRICE_SALE"
+  ],
+  "469": [
+   "QOL-",
+   "END-",
+   "SHORTOK",
+   "GRIND+",
+   "EASY-"
+  ],
+  "483": [
+   "GENERIC+"
+  ],
+  "484": [
+   "BUILD+",
+   "BAL-",
+   "CHALL+",
+   "STRAT+",
+   "SHORTOK"
+  ],
+  "497": [
+   "LOOP+"
+  ],
+  "519": [
+   "PRICE+",
+   "LOOP+"
+  ],
+  "526": [
+   "GENERIC+"
+  ],
+  "536": [
+   "LOOP+",
+   "GRIND-",
+   "PRICE+"
+  ],
+  "538": [
+   "BUILD+",
+   "PACE+"
+  ],
+  "542": [
+   "PACE+"
+  ],
+  "553": [
+   "TREE+",
+   "BUILD+"
+  ],
+  "567": [
+   "GENERIC+"
+  ],
+  "573": [
+   "BUILD+",
+   "CHALL+",
+   "STRAT+"
+  ],
+  "581": [
+   "GENERIC+"
+  ],
+  "585": [
+   "GENERIC+"
+  ],
+  "594": [
+   "GENERIC+"
+  ],
+  "608": [
+   "SLOW-",
+   "QOL-"
+  ],
+  "614": [
+   "LOOP+",
+   "WISH_MORE"
+  ],
+  "622": [
+   "PRICE+"
+  ],
+  "634": [
+   "SHORTOK",
+   "BLEND+",
+   "LOOP+"
+  ],
+  "637": [
+   "ART+",
+   "LOOP+",
+   "PRICE+",
+   "SHORTOK"
+  ],
+  "646": [
+   "LOOP+"
+  ],
+  "648": [
+   "GENERIC+"
+  ],
+  "656": [
+   "BLEND+",
+   "MAP-"
+  ],
+  "670": [
+   "LOOP+"
+  ],
+  "672": [
+   "LOOP+",
+   "CHALL-",
+   "PUZZLE-"
+  ],
+  "704": [
+   "LOOP+",
+   "BUILD+"
+  ],
+  "713": [
+   "ART+",
+   "LOOP+"
+  ],
+  "720": [
+   "EASY+"
+  ],
+  "721": [
+   "BLEND+",
+   "TREE+",
+   "WISH_MORE"
+  ],
+  "722": [
+   "SHORT-"
+  ],
+  "724": [
+   "PRICE+",
+   "SHORTOK"
+  ],
+  "743": [
+   "STRAT+",
+   "LOOP+",
+   "DEV+",
+   "PRICE+"
+  ],
+  "746": [
+   "GENERIC+"
+  ],
+  "748": [
+   "GENERIC+"
+  ],
+  "771": [
+   "LOOP+",
+   "SHORT-",
+   "END-"
+  ],
+  "783": [
+   "ART+",
+   "TREE+",
+   "CHALL-",
+   "WISH_MORE"
+  ],
+  "795": [
+   "SHORTOK",
+   "TREE+",
+   "BUILD+",
+   "LOOP+"
+  ],
+  "815": [
+   "LOOP+",
+   "TREE+"
+  ],
+  "818": [
+   "GENERIC+"
+  ],
+  "822": [
+   "PRICE+",
+   "TREE+",
+   "RESPEC+",
+   "ART-",
+   "LOOP+"
+  ],
+  "832": [
+   "LOOP+"
+  ],
+  "851": [
+   "GENERIC+"
+  ],
+  "859": [
+   "LOOP+"
+  ],
+  "878": [
+   "LOOP+",
+   "PRICE+"
+  ],
+  "890": [
+   "STRAT+",
+   "PRICE+",
+   "BUILD+",
+   "CHALL+",
+   "LOOP+"
+  ],
+  "894": [
+   "GENERIC+"
+  ],
+  "895": [
+   "GENERIC+"
+  ],
+  "898": [
+   "BUILD+",
+   "RESPEC+",
+   "WISH_MORE",
+   "PRICE+"
+  ],
+  "899": [
+   "GENERIC+"
+  ],
+  "904": [
+   "LOSSPROG+",
+   "RESPEC+",
+   "PACE+",
+   "PRICE+"
+  ],
+  "909": [
+   "PRICE+",
+   "LOOP+"
+  ],
+  "924": [
+   "GENERIC+"
+  ],
+  "938": [
+   "LOSSPROG+",
+   "CHALL+",
+   "SHORTOK"
+  ],
+  "939": [
+   "LOOP+",
+   "SHORT-",
+   "CHALL-"
+  ],
+  "964": [
+   "GENERIC+"
+  ],
+  "969": [
+   "GENERIC+"
+  ],
+  "975": [
+   "GENERIC+"
+  ],
+  "979": [
+   "ART+",
+   "BUILD+",
+   "SHORTOK"
+  ],
+  "1037": [
+   "ART+",
+   "PACE+",
+   "GRIND-",
+   "SHORT-",
+   "PRICE-",
+   "TREE-",
+   "QOL+",
+   "DEMO-"
+  ],
+  "1044": [
+   "GENERIC+"
+  ],
+  "1047": [
+   "LOOP+",
+   "BUG-"
+  ],
+  "1048": [
+   "GENERIC+"
+  ],
+  "1066": [
+   "LOOP+",
+   "RESPEC+",
+   "BUILD+",
+   "PRICE_SALE"
+  ],
+  "1067": [
+   "PRICE+",
+   "ART+",
+   "BUILD+",
+   "BAL+",
+   "LOOP+"
+  ],
+  "1081": [
+   "ART+"
+  ],
+  "1093": [
+   "STRAT+",
+   "SHORTOK",
+   "WALL-",
+   "LOOP+"
+  ],
+  "1121": [
+   "LOOP+"
+  ],
+  "1125": [
+   "SHORT-"
+  ],
+  "1131": [
+   "REPET-",
+   "MEH-"
+  ],
+  "1142": [
+   "GENERIC+"
+  ],
+  "1146": [
+   "LOOP+"
+  ],
+  "1179": [
+   "LOOP+"
+  ],
+  "1205": [
+   "GENERIC+"
+  ],
+  "1210": [
+   "EASY+",
+   "BUG-"
+  ],
+  "1226": [
+   "SHORTOK",
+   "PRICE+",
+   "TREE+",
+   "BUILD+",
+   "CHALL+",
+   "LOOP+"
+  ],
+  "1228": [
+   "CHALL+",
+   "STRAT+",
+   "QOL-"
+  ],
+  "1245": [
+   "GENERIC+"
+  ],
+  "1249": [
+   "BUG-"
+  ],
+  "1250": [
+   "LOOP+"
+  ],
+  "1285": [
+   "GENERIC+"
+  ],
+  "1292": [
+   "MEH-"
+  ],
+  "1300": [
+   "BUILD+",
+   "ART+"
+  ],
+  "1315": [
+   "TREE+"
+  ],
+  "1330": [
+   "GENERIC+"
+  ],
+  "1331": [
+   "SHORT-"
+  ],
+  "1348": [
+   "GENERIC+"
+  ],
+  "1365": [
+   "LOOP+",
+   "CHALL+",
+   "SHORTOK"
+  ],
+  "1379": [
+   "GENERIC+"
+  ],
+  "1404": [
+   "ART+",
+   "LOOP+"
+  ],
+  "1435": [
+   "MEH-"
+  ],
+  "1465": [
+   "TREE+",
+   "BUILD+",
+   "PRICE+"
+  ],
+  "1477": [
+   "GENERIC+"
+  ],
+  "1532": [
+   "POLISH+"
+  ],
+  "1536": [
+   "LOOP+"
+  ],
+  "1541": [
+   "LOOP+"
+  ],
+  "1561": [
+   "TREE+",
+   "BUILD+",
+   "BAL+",
+   "CHALL+",
+   "BLEND+",
+   "SHORT-",
+   "EASY-",
+   "LOOP+"
+  ],
+  "1570": [
+   "SHORTOK"
+  ],
+  "1575": [
+   "ART+",
+   "ONBOARD-"
+  ],
+  "1582": [
+   "GENERIC+"
+  ],
+  "1592": [
+   "LOOP+"
+  ],
+  "1602": [
+   "LOOP+",
+   "STRAT+"
+  ],
+  "1647": [
+   "ONBOARD-"
+  ],
+  "1648": [
+   "LOOP+"
+  ],
+  "1664": [
+   "BLEND+",
+   "SHORT-",
+   "PRICE+",
+   "LOOP+"
+  ],
+  "1680": [
+   "LOOP+",
+   "BUILD+",
+   "LOSSPROG+",
+   "ART+"
+  ],
+  "1689": [
+   "NOSTRAT-",
+   "MAP-"
+  ],
+  "1691": [
+   "LOOP+",
+   "CHALL-",
+   "PUZZLE-",
+   "PRICE_SALE"
+  ],
+  "1702": [
+   "STRAT+",
+   "ONBOARD-",
+   "PRICE+"
+  ],
+  "1741": [
+   "BLEND+",
+   "PRICE+",
+   "STRAT+"
+  ],
+  "1765": [
+   "CHALL+"
+  ],
+  "1775": [
+   "SHORT-"
+  ],
+  "1785": [
+   "GENERIC+"
+  ],
+  "1789": [
+   "BUG-"
+  ],
+  "1794": [
+   "MEH-",
+   "NOSTRAT-",
+   "END-",
+   "EASY-"
+  ],
+  "1795": [
+   "LOOP+",
+   "SHORT-",
+   "PRICE_SALE"
+  ],
+  "1825": [
+   "WALL-",
+   "CAP-",
+   "PRICE+"
+  ],
+  "1826": [
+   "GENERIC+"
+  ],
+  "1831": [
+   "QOL+",
+   "ART+"
+  ],
+  "1858": [
+   "PRICE_SALE",
+   "STRAT+",
+   "BLEND+"
+  ],
+  "1862": [
+   "LOOP+"
+  ],
+  "1864": [
+   "LOOP+",
+   "TREE+",
+   "BUILD+",
+   "QOL+",
+   "PACE+"
+  ],
+  "1865": [
+   "GENERIC+"
+  ],
+  "1870": [
+   "GENERIC+"
+  ],
+  "1876": [
+   "TREE+",
+   "SHORT-",
+   "QOL-"
+  ],
+  "1885": [
+   "LOOP+",
+   "PACE+"
+  ],
+  "1895": [
+   "LOOP+",
+   "BUILD+",
+   "STRAT+"
+  ],
+  "1901": [
+   "EASY+",
+   "LOOP+"
+  ],
+  "1914": [
+   "GENERIC+"
+  ],
+  "1918": [
+   "GENERIC+"
+  ],
+  "1928": [
+   "LOOP+",
+   "BUILD+"
+  ],
+  "1929": [
+   "REPET-",
+   "FORCEDLOSS-",
+   "GRIND-"
+  ],
+  "1933": [
+   "GENERIC+"
+  ],
+  "1940": [
+   "GENERIC+"
+  ],
+  "1946": [
+   "BUILD+"
+  ],
+  "1959": [
+   "GENERIC+"
+  ],
+  "1961": [
+   "LOOP+"
+  ],
+  "1984": [
+   "GENERIC+"
+  ],
+  "1985": [
+   "GENERIC+"
+  ],
+  "1995": [
+   "GENERIC+"
+  ],
+  "2012": [
+   "LOOP+",
+   "RESPEC+",
+   "CHALL-",
+   "GRIND-"
+  ],
+  "2013": [
+   "LOOP+"
+  ],
+  "2018": [
+   "EASY+",
+   "PACE+"
+  ],
+  "2048": [
+   "LOOP+"
+  ],
+  "2066": [
+   "SHORTOK"
+  ],
+  "2085": [
+   "MEH-"
+  ],
+  "2091": [
+   "GENERIC+"
+  ],
+  "2094": [
+   "GENERIC+"
+  ],
+  "2098": [
+   "GENERIC+"
+  ],
+  "2119": [
+   "CONTENT+"
+  ],
+  "2126": [
+   "GENERIC+"
+  ],
+  "2134": [
+   "EASY+"
+  ],
+  "2141": [
+   "LOOP+"
+  ],
+  "2148": [
+   "GENERIC+"
+  ],
+  "2153": [
+   "LOOP+"
+  ],
+  "2166": [
+   "POLISH+",
+   "ART-",
+   "LOOP+"
+  ]
+ }
+}

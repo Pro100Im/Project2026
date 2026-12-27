@@ -1,0 +1,287 @@
+{
+ "method": "Which level numbers and which towers do reviewers name?\n\nTwo regex tallies over ALL reviews of both games (a review is counted once per\nlevel number / per tower, however often it is named):\n\n1. Level mentions. \"level 7\", \"stage 9\", \"7th level\", \"уровень 5\", \"第9关\",\n   \"ステージ9\", \"9 스테이지\", \"nivel 7\", \"niveau 7\", \"Level 7\"... For Goblin\n   Buster also the region names with a map number (\"Everlasting Summer 4\",\n   \"Eternal Summer 4\", \"Mines of Tharon 1\", \"Middle Lands 5\").\n   * raw      = the review names the level at all;\n   * near_difficulty = a difficulty word (hard, stuck, wall, impossible, spike,\n     can't beat, ... and their translations) stands within WINDOW characters of\n     the level mention. This is only a pre-filter for hand reading:\n     `--kwic-levels <game>` prints these snippets so each one can be read and\n     classified by hand (the hand result is stored in level_wall_hand_coding.json).\n   Limits: \"10 levels\" (a count) is excluded on purpose, but some languages mark\n   a count and an ordinal the same way, so raw counts for level 10 (Outhold) are\n   an upper bound; a range such as \"levels 6-9\" counts its two end points only.\n\n2. Tower mentions. Name patterns per tower (English + the review's own\n   language). `--kwic-towers <game>` prints every review that names a tower AND\n   hits the keyword theme dominance_useless, for hand classification of which\n   tower is called dominant and which useless (stored in\n   tower_verdict_hand_coding.json).\n\nUsage\n-----\n  python -I -X utf8 mentions_levels_towers.py                      # tables + mentions_levels_towers.json\n  python -I -X utf8 mentions_levels_towers.py --kwic-levels outhold [width] [all]\n  python -I -X utf8 mentions_levels_towers.py --kwic-towers goblin_buster [width] [all]\n",
+ "window_chars": 90,
+ "outhold": {
+  "n_reviews": 2169,
+  "level_mentions_raw": {
+   "10": {
+    "reviews": 27,
+    "positive": 18,
+    "negative": 9
+   },
+   "1": {
+    "reviews": 14,
+    "positive": 10,
+    "negative": 4
+   },
+   "7": {
+    "reviews": 4,
+    "positive": 4,
+    "negative": 0
+   },
+   "9": {
+    "reviews": 12,
+    "positive": 10,
+    "negative": 2
+   },
+   "5": {
+    "reviews": 4,
+    "positive": 3,
+    "negative": 1
+   },
+   "2": {
+    "reviews": 4,
+    "positive": 4,
+    "negative": 0
+   },
+   "8": {
+    "reviews": 2,
+    "positive": 1,
+    "negative": 1
+   },
+   "20": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "6": {
+    "reviews": 3,
+    "positive": 1,
+    "negative": 2
+   }
+  },
+  "level_mentions_near_difficulty_word": {
+   "1": {
+    "reviews": 5,
+    "positive": 5,
+    "negative": 0
+   },
+   "9": {
+    "reviews": 6,
+    "positive": 5,
+    "negative": 1
+   },
+   "10": {
+    "reviews": 8,
+    "positive": 6,
+    "negative": 2
+   },
+   "2": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "20": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "5": {
+    "reviews": 3,
+    "positive": 2,
+    "negative": 1
+   },
+   "6": {
+    "reviews": 2,
+    "positive": 1,
+    "negative": 1
+   },
+   "8": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   }
+  },
+  "tower_mentions": {
+   "lightning": {
+    "reviews": 47,
+    "positive": 40,
+    "negative": 7,
+    "with_dominance_keyword": 10
+   },
+   "arrow": {
+    "reviews": 40,
+    "positive": 36,
+    "negative": 4,
+    "with_dominance_keyword": 8
+   },
+   "fire": {
+    "reviews": 39,
+    "positive": 35,
+    "negative": 4,
+    "with_dominance_keyword": 8
+   },
+   "bank": {
+    "reviews": 10,
+    "positive": 9,
+    "negative": 1,
+    "with_dominance_keyword": 3
+   },
+   "coin_cannon": {
+    "reviews": 13,
+    "positive": 12,
+    "negative": 1,
+    "with_dominance_keyword": 4
+   },
+   "pulse_slow": {
+    "reviews": 25,
+    "positive": 24,
+    "negative": 1,
+    "with_dominance_keyword": 5
+   }
+  }
+ },
+ "goblin_buster": {
+  "n_reviews": 164,
+  "level_mentions_raw": {
+   "1": {
+    "reviews": 5,
+    "positive": 1,
+    "negative": 4
+   },
+   "13": {
+    "reviews": 2,
+    "positive": 1,
+    "negative": 1
+   },
+   "2": {
+    "reviews": 2,
+    "positive": 0,
+    "negative": 2
+   },
+   "4": {
+    "reviews": 3,
+    "positive": 0,
+    "negative": 3
+   },
+   "everlasting_summer_4": {
+    "reviews": 2,
+    "positive": 0,
+    "negative": 2
+   },
+   "5": {
+    "reviews": 2,
+    "positive": 1,
+    "negative": 1
+   },
+   "mines_of_tharon_1": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "7": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "10": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   }
+  },
+  "level_mentions_near_difficulty_word": {
+   "1": {
+    "reviews": 2,
+    "positive": 0,
+    "negative": 2
+   },
+   "2": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1
+   },
+   "13": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1
+   },
+   "5": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1
+   },
+   "4": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1
+   },
+   "everlasting_summer_4": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1
+   },
+   "mines_of_tharon_1": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "7": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   },
+   "10": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0
+   }
+  },
+  "tower_mentions": {
+   "fire": {
+    "reviews": 9,
+    "positive": 7,
+    "negative": 2,
+    "with_dominance_keyword": 4
+   },
+   "shadowspire": {
+    "reviews": 8,
+    "positive": 6,
+    "negative": 2,
+    "with_dominance_keyword": 5
+   },
+   "arcane_prism": {
+    "reviews": 4,
+    "positive": 2,
+    "negative": 2,
+    "with_dominance_keyword": 3
+   },
+   "frost": {
+    "reviews": 4,
+    "positive": 2,
+    "negative": 2,
+    "with_dominance_keyword": 2
+   },
+   "archer": {
+    "reviews": 7,
+    "positive": 3,
+    "negative": 4,
+    "with_dominance_keyword": 3
+   },
+   "cannon": {
+    "reviews": 3,
+    "positive": 0,
+    "negative": 3,
+    "with_dominance_keyword": 1
+   },
+   "warglaive": {
+    "reviews": 1,
+    "positive": 0,
+    "negative": 1,
+    "with_dominance_keyword": 0
+   },
+   "poison": {
+    "reviews": 2,
+    "positive": 2,
+    "negative": 0,
+    "with_dominance_keyword": 1
+   },
+   "storm_monolith": {
+    "reviews": 1,
+    "positive": 1,
+    "negative": 0,
+    "with_dominance_keyword": 0
+   }
+  }
+ }
+}

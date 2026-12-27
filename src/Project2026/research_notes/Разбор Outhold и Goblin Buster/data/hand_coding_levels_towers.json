@@ -1,0 +1,178 @@
+{
+ "about": "Hand classification of (a) every review that names a specific level number and (b) every review that names a tower, as listed by scripts/mentions_levels_towers.py (--kwic-levels <game> 170 all ; --kwic-towers <game> 150 all). Keys are indices of reviews in outhold_reviews.json / goblin_buster_reviews.json (file order, sorted by timestamp_created). One reader, one pass, 2026-12-27. Only statements made in the review text are coded; a review can appear under several keys. Tallies: scripts/hand_tally_levels_towers.py -> hand_tally_levels_towers.json. Limits: reviews that complain about a wall or a dominant build WITHOUT naming a level number or a tower are not in this file (they are counted by the codes WALL-, CAP-, DOM-, BAL- in the manual_codes_*.json files); name patterns exist for English, Russian, Chinese, Japanese, Korean, German, French, Spanish, Portuguese and Polish only.",
+ "outhold": {
+  "n_reviews_listed_by_regex": {"level_snippets": 71, "reviews_naming_a_tower": 97},
+  "levels": {
+   "codebook": {
+    "forced_fail_first_level": "says the first level cannot be won on the first attempt(s) / must be lost to farm upgrades",
+    "wall": "names this campaign level as a wall, a spike, the hardest level, a level that forces one build, or the level where the reviewer got stuck or quit",
+    "tough_after": "says the game gets harder after this level",
+    "opens_up_after": "says the game becomes easy / a power fantasy after this level",
+    "easy_or_flat_from": "says difficulty stops growing or the game becomes trivial from this level on",
+    "post_campaign_wall": "says the levels unlocked after level 10 (prestige / token limit / challenges) are a wall",
+    "challenge_named_hard": "names a specific challenge-mode level as hard",
+    "not_a_verdict": "level number is only a neutral reference, a count ('only 10 levels') or a regex false positive"
+   },
+   "forced_fail_first_level": [810, 1016, 1069, 1108, 1170, 1897],
+   "wall": {
+    "5": [1016],
+    "6": [1016],
+    "7": [1607],
+    "8": [448],
+    "9": [347, 365, 369, 457, 809, 887, 1825],
+    "10": [261, 1127]
+   },
+   "tough_after": {"7": [1045]},
+   "opens_up_after": {"5-6": [1177]},
+   "easy_or_flat_from": {"6": [1482, 1558, 1132], "7": [689], "10": [1897, 347]},
+   "post_campaign_wall": [1078, 1766, 2111],
+   "challenge_named_hard": {"token limit, level 1": [139], "prestige, level 2": [365], "token limit, level 2": [1857]},
+   "notes": {
+    "237": "level 10 took many attempts, but under a self-imposed base-tower-only rule; not counted as wall",
+    "222": "at level 7 the reviewer had seen only 3 enemy types (enemy variety, not difficulty)",
+    "1240": "regex false positive ('das Level 10 mal farmen' = farm the level ten times)",
+    "712": "regex false positive (wishes the last round were 'level 20')",
+    "1482": "says that from stage 6 permanent speed-up is no problem; 'no attention paid to difficulty tuning'",
+    "1558": "difficulty increase steady in levels 1-5, 'almost none' in 6-9",
+    "1132": "one build (lightning + slow + banks, all waves called at once) passes levels 6-9 without thought",
+    "689": "arrow + slow build: level 7 through prestige 2 in at most 2 tries"
+   }
+  },
+  "towers": {
+   "codebook": {
+    "S": "the review says the tower (or a build based on it) is strong, the best, overpowered, a must-have, or enough to finish most of the game",
+    "W": "the review says the tower is weak, useless, filler, or that the reviewer finished without ever needing it",
+    "F": "the tower is named only as fun / a favourite, with no statement about strength",
+    "forced": "the review says a level forced the reviewer to use this tower"
+   },
+   "verdicts": {
+    "206": {"bank": "S"},
+    "237": {"arrow": "S"},
+    "260": {"arrow": "S", "lightning": "S"},
+    "289": {"coin_cannon": "W"},
+    "317": {"arrow": "S", "pulse_slow": "S"},
+    "356": {"lightning": "F"},
+    "370": {"lightning": "S"},
+    "388": {"arrow": "S"},
+    "417": {"lightning": "S", "pulse_slow": "S"},
+    "448": {"lightning": "S"},
+    "452": {"arrow": "S"},
+    "472": {"lightning": "S", "fire": "S"},
+    "598": {"lightning": "S", "pulse_slow": "S"},
+    "607": {"lightning": "S", "fire": "S"},
+    "629": {"arrow": "S"},
+    "640": {"pulse_slow": "S", "fire": "S"},
+    "661": {"pulse_slow": "S", "fire": "S"},
+    "689": {"arrow": "S", "pulse_slow": "S"},
+    "734": {"lightning": "S"},
+    "775": {"pulse_slow": "S", "fire": "S", "lightning": "S"},
+    "784": {"coin_cannon": "W"},
+    "800": {"lightning": "S"},
+    "809": {"arrow": "S", "lightning": "S", "fire": "forced"},
+    "830": {"lightning": "S", "fire": "S"},
+    "845": {"lightning": "F"},
+    "903": {"arrow": "S", "bank": "S"},
+    "906": {"arrow": "S", "pulse_slow": "S"},
+    "907": {"lightning": "S"},
+    "925": {"arrow": "S"},
+    "946": {"lightning": "F"},
+    "965": {"lightning": "S"},
+    "992": {"arrow": "S", "lightning": "F"},
+    "1057": {"lightning": "F"},
+    "1071": {"arrow": "S", "pulse_slow": "S"},
+    "1090": {"arrow": "S", "lightning": "S"},
+    "1132": {"lightning": "S", "pulse_slow": "S", "bank": "S"},
+    "1177": {"arrow": "S", "lightning": "S", "pulse_slow": "S", "bank": "S", "fire": "W"},
+    "1227": {"lightning": "S"},
+    "1410": {"arrow": "S", "pulse_slow": "S", "lightning": "S", "fire": "W", "coin_cannon": "W", "bank": "W"},
+    "1418": {"arrow": "S", "pulse_slow": "S"},
+    "1477": {"arrow": "F"},
+    "1478": {"pulse_slow": "S", "lightning": "S"},
+    "1496": {"arrow": "S", "lightning": "S"},
+    "1516": {"lightning": "F"},
+    "1561": {"fire": "W", "coin_cannon": "W"},
+    "1608": {"arrow": "S", "pulse_slow": "S", "bank": "S", "lightning": "W", "fire": "W"},
+    "1624": {"arrow": "S", "lightning": "S"},
+    "1724": {"lightning": "S"},
+    "1737": {"pulse_slow": "S"},
+    "1771": {"lightning": "F"},
+    "1804": {"lightning": "S", "pulse_slow": "S", "fire": "W"},
+    "1839": {"lightning": "S", "pulse_slow": "S"},
+    "1850": {"arrow": "S", "lightning": "S"},
+    "1857": {"pulse_slow": "S", "fire": "S", "coin_cannon": "W"},
+    "1861": {"lightning": "S", "bank": "S"},
+    "1995": {"lightning": "F"}
+   },
+   "upgrade_verdicts": {
+    "655": "the skill that slows fire rate of fire and arrows felt extremely weak (W)",
+    "1319": "the damage-up / attack-speed-down bolt (heavy arrows) is of little use; poison arrows are better against both mobs and bosses (W)",
+    "1635": "heavy arrows 'felt genuinely like a downgrade' (W)",
+    "1850": "strongest end build named: fire-enchanted arrow tower with multi-crit ignite"
+   },
+   "notes": {
+    "129": "thought a pure arrow-tower path would be strongest, but mixing towers was strongest (counter-view, not coded)",
+    "472": "build = full burn + lightning tower + Conduction; coded fire S for the burn component",
+    "809": "arrow + lightning carried the reviewer until level 9, which 'forces the fire tower'",
+    "1227": "lightning tower with wind enchant at the entrance stops every wave 'except shield soldiers'",
+    "1608": "the only review that calls the lightning tower weak ('pure trash')"
+   }
+  }
+ },
+ "goblin_buster": {
+  "n_reviews_listed_by_regex": {"level_snippets": 19, "reviews_naming_a_tower": 24},
+  "levels": {
+   "codebook": {
+    "forced_fail_or_repeat_first_level": "says the first map cannot be cleared at the start or must be repeated to farm",
+    "wall": "names this map as a wall / spike / impossible / the place where the reviewer is stuck",
+    "farm_spot": "names this map as the one replayed for hours to farm"
+   },
+   "forced_fail_or_repeat_first_level": [25, 35, 36, 114],
+   "wall": {
+    "everlasting_summer_4": [73, 97, 114, 149],
+    "everlasting_summer_5": [101],
+    "mines_of_tharon_1": [139],
+    "about half way, two paths (map not named)": [158]
+   },
+   "farm_spot": {"middle_lands_5 (last map of region 1)": [97, 141]},
+   "notes": {
+    "73": "created 2025-11-05, edited 2025-11-08 (patch v1.1.31 is dated 2025-11-07); 'second location, level 4'",
+    "149": "found by reading, not by the regex ('verão eterno 4')",
+    "158": "found by reading; the first map with several paths in region 2 fits, but the map is not named",
+    "45": "names level 2 (+75% enemy health) and the last level (+2000%) as examples of the health multiplier, not as walls",
+    "35": "launch version: after about 3 hours strong enough to trample the last stage (13)"
+   }
+  },
+  "towers": {
+   "codebook": {
+    "S": "the review says the tower (or a build based on it) is strong, overpowered, or enough to finish most of the game",
+    "W": "the review says the tower is weak / useless"
+   },
+   "verdicts": {
+    "3": {"fire": "S"},
+    "12": {"shadowspire": "S"},
+    "17": {"arcane_prism": "S"},
+    "20": {"fire": "S", "frost": "S"},
+    "27": {"archer": "S", "frost": "S", "shadowspire": "S", "cannon": "W", "fire": "W", "warglaive": "W"},
+    "49": {"archer": "S"},
+    "53": {"shadowspire": "S"},
+    "59": {"archer": "S", "shadowspire": "S"},
+    "64": {"arcane_prism": "S"},
+    "65": {"shadowspire": "S"},
+    "72": {"archer": "S"},
+    "73": {"archer": "S", "frost": "S"},
+    "74": {"shadowspire": "S"},
+    "78": {"shadowspire": "S"},
+    "93": {"shadowspire": "S", "frost": "S", "fire": "S"},
+    "98": {"fire": "S", "frost": "S"},
+    "141": {"storm_monolith": "W"}
+   },
+   "notes": {
+    "65": "German review names a 'Zinnentower'; 'Zinne' = spire, so it is ASSUMED to be the Shadowspire (not verified against the German game text)",
+    "74": "'shadow/fire become OP': read as the Shadowspire (shadow fire); could also mean the shadow and the fire tower",
+    "93": "'the whole game rests on 2 towers, dark and ice; after the rebalance you can add fire, because they gave 100% dark resistance'",
+    "59": "'first riddle them with arrows, when stuck burn them with the dark cold flame'",
+    "unspecified": "reviews 21, 82, 108, 137, 139 speak about one tower type being enough / some towers being useless without naming the tower; they are counted under DOM-/DOM+ in manual_codes_goblin_buster.json, not here"
+   }
+  }
+ }
+}

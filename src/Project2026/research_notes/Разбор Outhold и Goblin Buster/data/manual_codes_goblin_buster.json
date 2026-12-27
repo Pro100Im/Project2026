@@ -1,0 +1,823 @@
+{
+ "about": "Hand coding of every Goblin Buster review (164). Key = index of the review in goblin_buster_reviews.json (file order, sorted by timestamp_created). One reader, one pass, 2026-12-27. A code is given only when the review text states the point; a review can carry several codes. Suffix '-' = complaint, '+' = praise, no suffix = neutral mention. Counts are produced by scripts/count_manual_codes.py.",
+ "codebook": {
+  "SHORT-": "game is too short / too little content / feels like a demo / 'needs more content' stated as a shortcoming",
+  "SHORTOK": "mentions that the game is short but accepts it (short but sweet, fine for the price, a game for one evening)",
+  "WISH_MORE": "asks for more levels, towers, relics or updates without calling the game too short",
+  "PRICE-": "overpriced / only worth it on sale",
+  "PRICE+": "good value / cheap",
+  "EASY-": "too easy, no challenge, player becomes overpowered too fast",
+  "EASY+": "easy / relaxing, said as a plus",
+  "CHALLENGE+": "difficulty or need to think praised",
+  "NOSTRAT-": "no strategy or tactics needed; not a real tower defense; numbers decide, placement does not",
+  "SIMPLE-": "too basic, shallow, barebone",
+  "WALL-": "difficulty wall or spike; a level that cannot be passed; 'impossible' late maps",
+  "HPSCALE-": "difficulty comes from enemy HP inflation and/or enemy variety is too low",
+  "GRIND-": "grind; replaying the same level to farm resources",
+  "GRIND+": "grind judged acceptable or enjoyable; explicitly 'not grindy'",
+  "IDLE-": "idle / AFK town economy criticised (forced waiting, or leaving the game on breaks the balance, or 'not a true idler')",
+  "IDLE+": "idle town / passive income praised",
+  "DOM-": "one tower, build or relic trivialises the game, or most towers are useless (said as a flaw)",
+  "DOM+": "enjoys an overpowered tower/relic combo (said as fun)",
+  "ECON-": "economy / upgrade cost balance criticised: cost inflation, one bottleneck resource, odd node costs",
+  "BAL+": "balance praised / all towers useful",
+  "TREE-": "skill tree boring (% bonuses), confusing, messy, too small, or no respec",
+  "TREE+": "skill tree / permanent upgrades praised",
+  "BUILD+": "tower + relic combinations praised",
+  "QOL-": "missing quality of life: hotkeys, speed-up locked or limited, default targeting, auto-start, resolution, UI",
+  "BUG-": "bugs, crashes, broken launch",
+  "MAP-": "level / map design criticised (plain, repetitive, few maps, single lane)",
+  "MAP+": "map variety praised or levels that make the player think",
+  "END-": "no endgame, nothing to do after the last level, endless mode comes too late or is dull",
+  "END+": "endless mode praised",
+  "PATCH-": "a balance patch made the game worse (costs up, nerfs, harder levels)",
+  "PATCH+": "patch or update praised",
+  "ABANDON-": "says the developer abandoned or never finished the game",
+  "LOSSPROG+": "praises that a lost run still gives resources",
+  "PACE+": "pacing / difficulty curve / unlock timing praised",
+  "SPELL-": "active spells weak or badly balanced",
+  "REPET-": "boring or repetitive, without naming grind",
+  "ART+": "art or music praised",
+  "ART-": "art or visual polish criticised",
+  "LOOP+": "says the loop is fun / addictive / engaging",
+  "GENERIC+": "positive with no codable content",
+  "GENERIC-": "negative with no codable content",
+  "BAL-": "says balance is bad without naming a dominant build",
+  "SLOW-": "slow pace / waiting"
+ },
+ "notes": {
+  "163": "long text that reads as machine-written and names no concrete in-game detail; coded GENERIC+ and not quoted"
+ },
+ "codes": {
+  "0": [
+   "LOOP+",
+   "GRIND+",
+   "BUILD+"
+  ],
+  "1": [
+   "MAP+",
+   "TREE+",
+   "PRICE+"
+  ],
+  "2": [
+   "SIMPLE-"
+  ],
+  "3": [
+   "WISH_MORE",
+   "EASY-",
+   "DOM-"
+  ],
+  "4": [
+   "LOOP+"
+  ],
+  "5": [
+   "LOOP+",
+   "ART+"
+  ],
+  "6": [
+   "PRICE+",
+   "SHORTOK"
+  ],
+  "7": [
+   "LOOP+",
+   "ART+",
+   "SHORTOK"
+  ],
+  "8": [
+   "LOOP+",
+   "BAL+",
+   "IDLE+"
+  ],
+  "9": [
+   "LOOP+",
+   "PRICE+"
+  ],
+  "10": [
+   "LOOP+"
+  ],
+  "11": [
+   "WISH_MORE",
+   "END-"
+  ],
+  "12": [
+   "DOM-",
+   "TREE+"
+  ],
+  "13": [
+   "SHORT-",
+   "EASY-",
+   "SIMPLE-",
+   "PRICE-",
+   "DOM-"
+  ],
+  "14": [
+   "BUG-"
+  ],
+  "15": [
+   "SHORTOK"
+  ],
+  "16": [
+   "ART+",
+   "LOOP+"
+  ],
+  "17": [
+   "PRICE-",
+   "SHORT-",
+   "DOM-",
+   "TREE+"
+  ],
+  "18": [
+   "GENERIC+"
+  ],
+  "19": [
+   "WISH_MORE"
+  ],
+  "20": [
+   "END+",
+   "DOM-",
+   "PATCH+",
+   "QOL-",
+   "WISH_MORE"
+  ],
+  "21": [
+   "SHORT-",
+   "HPSCALE-",
+   "GRIND-",
+   "TREE-",
+   "DOM-",
+   "QOL-",
+   "PRICE-",
+   "PATCH-",
+   "MAP-",
+   "REPET-"
+  ],
+  "22": [
+   "QOL-",
+   "PATCH+"
+  ],
+  "23": [
+   "LOOP+",
+   "PRICE+"
+  ],
+  "24": [
+   "PRICE+",
+   "END-"
+  ],
+  "25": [
+   "QOL-",
+   "BUG-",
+   "TREE-",
+   "LOOP+"
+  ],
+  "26": [
+   "EASY+",
+   "LOOP+"
+  ],
+  "27": [
+   "SHORT-",
+   "DOM-",
+   "EASY-",
+   "MAP-",
+   "TREE-"
+  ],
+  "28": [
+   "END+",
+   "LOOP+",
+   "LOSSPROG+",
+   "BUILD+",
+   "QOL-"
+  ],
+  "29": [
+   "LOOP+"
+  ],
+  "30": [
+   "SHORTOK",
+   "PRICE+",
+   "DOM-"
+  ],
+  "31": [
+   "BUG-"
+  ],
+  "32": [
+   "SHORT-"
+  ],
+  "33": [
+   "SHORTOK",
+   "WISH_MORE"
+  ],
+  "34": [
+   "LOOP+",
+   "IDLE+"
+  ],
+  "35": [
+   "SHORT-",
+   "EASY-",
+   "QOL-",
+   "PRICE+",
+   "LOSSPROG+",
+   "BUILD+",
+   "DOM+"
+  ],
+  "36": [
+   "SHORT-",
+   "SIMPLE-",
+   "EASY-",
+   "IDLE-"
+  ],
+  "37": [
+   "PRICE+"
+  ],
+  "38": [
+   "WISH_MORE",
+   "BUG-"
+  ],
+  "39": [
+   "GENERIC+"
+  ],
+  "40": [
+   "BUILD+",
+   "DOM-",
+   "BUG-"
+  ],
+  "41": [
+   "MAP+",
+   "IDLE+",
+   "WISH_MORE",
+   "PRICE+",
+   "GRIND+"
+  ],
+  "42": [
+   "IDLE+"
+  ],
+  "43": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "44": [
+   "SHORT-"
+  ],
+  "45": [
+   "SHORT-",
+   "HPSCALE-",
+   "TREE-",
+   "ART-",
+   "PRICE-",
+   "BUILD+",
+   "QOL-"
+  ],
+  "46": [
+   "EASY+"
+  ],
+  "47": [
+   "SHORTOK"
+  ],
+  "48": [
+   "SHORTOK",
+   "LOOP+"
+  ],
+  "49": [
+   "SHORTOK",
+   "PRICE+",
+   "TREE+"
+  ],
+  "50": [
+   "PRICE+",
+   "END-",
+   "PACE+"
+  ],
+  "51": [
+   "PRICE+"
+  ],
+  "52": [
+   "NOSTRAT-",
+   "SHORTOK",
+   "PRICE+"
+  ],
+  "53": [
+   "PRICE+",
+   "BUILD+",
+   "SHORTOK",
+   "DOM+",
+   "EASY+"
+  ],
+  "54": [
+   "SHORTOK",
+   "DOM+"
+  ],
+  "55": [
+   "LOOP+"
+  ],
+  "56": [
+   "SHORT-",
+   "PRICE+"
+  ],
+  "57": [
+   "NOSTRAT-",
+   "SHORTOK",
+   "PRICE+",
+   "BUILD+",
+   "DOM-"
+  ],
+  "58": [
+   "GENERIC+"
+  ],
+  "59": [
+   "PRICE+",
+   "SHORT-"
+  ],
+  "60": [
+   "GENERIC+"
+  ],
+  "61": [
+   "REPET-"
+  ],
+  "62": [
+   "NOSTRAT-",
+   "EASY+"
+  ],
+  "63": [
+   "EASY+",
+   "WISH_MORE"
+  ],
+  "64": [
+   "SHORTOK",
+   "PRICE+",
+   "DOM+"
+  ],
+  "65": [
+   "SHORT-",
+   "DOM-"
+  ],
+  "66": [
+   "GENERIC+"
+  ],
+  "67": [
+   "LOOP+",
+   "WISH_MORE"
+  ],
+  "68": [
+   "SHORTOK",
+   "SIMPLE-",
+   "TREE-",
+   "GRIND-",
+   "PRICE+"
+  ],
+  "69": [
+   "BUILD+",
+   "DOM-",
+   "SHORTOK",
+   "QOL-"
+  ],
+  "70": [
+   "GENERIC+"
+  ],
+  "71": [
+   "SHORTOK",
+   "DOM+"
+  ],
+  "72": [
+   "SHORT-",
+   "DOM-",
+   "TREE-",
+   "HPSCALE-",
+   "PRICE-"
+  ],
+  "73": [
+   "WALL-",
+   "DOM-",
+   "HPSCALE-",
+   "SHORTOK"
+  ],
+  "74": [
+   "PRICE-",
+   "ECON-",
+   "TREE+",
+   "DOM-",
+   "END-"
+  ],
+  "75": [
+   "SHORT-",
+   "END-"
+  ],
+  "76": [
+   "LOOP+",
+   "SHORT-",
+   "WISH_MORE"
+  ],
+  "77": [
+   "LOSSPROG+",
+   "IDLE+",
+   "LOOP+"
+  ],
+  "78": [
+   "SHORT-",
+   "TREE+",
+   "DOM-"
+  ],
+  "79": [
+   "IDLE-",
+   "SHORT-",
+   "PRICE-",
+   "BAL-"
+  ],
+  "80": [
+   "NOSTRAT-",
+   "SHORTOK"
+  ],
+  "81": [
+   "PRICE+",
+   "WISH_MORE"
+  ],
+  "82": [
+   "GRIND-",
+   "DOM-"
+  ],
+  "83": [
+   "GENERIC+"
+  ],
+  "84": [
+   "ART+",
+   "BAL+",
+   "BUILD+",
+   "GRIND+",
+   "SHORT-"
+  ],
+  "85": [
+   "GENERIC-"
+  ],
+  "86": [
+   "QOL-",
+   "TREE-",
+   "ART-",
+   "PRICE+"
+  ],
+  "87": [
+   "GENERIC+"
+  ],
+  "88": [
+   "SHORT-",
+   "EASY-"
+  ],
+  "89": [
+   "SHORTOK"
+  ],
+  "90": [
+   "PRICE-",
+   "SHORTOK"
+  ],
+  "91": [
+   "GENERIC+"
+  ],
+  "92": [
+   "GENERIC+"
+  ],
+  "93": [
+   "DOM-",
+   "IDLE-",
+   "GRIND-",
+   "SHORT-",
+   "HPSCALE-",
+   "PATCH-",
+   "ART+",
+   "BAL-"
+  ],
+  "94": [
+   "GENERIC+"
+  ],
+  "95": [
+   "SHORTOK",
+   "LOOP+"
+  ],
+  "96": [
+   "PRICE+"
+  ],
+  "97": [
+   "WALL-",
+   "GRIND-"
+  ],
+  "98": [
+   "ECON-",
+   "ART+",
+   "DOM+"
+  ],
+  "99": [
+   "CHALLENGE+"
+  ],
+  "100": [
+   "IDLE-",
+   "SLOW-"
+  ],
+  "101": [
+   "WALL-",
+   "GRIND-",
+   "HPSCALE-",
+   "SLOW-",
+   "BAL-"
+  ],
+  "102": [
+   "GRIND-"
+  ],
+  "103": [
+   "IDLE-",
+   "SIMPLE-",
+   "GRIND-",
+   "PRICE+"
+  ],
+  "104": [
+   "WALL-"
+  ],
+  "105": [
+   "LOOP+",
+   "GRIND+",
+   "MAP-",
+   "PRICE+"
+  ],
+  "106": [
+   "GENERIC+"
+  ],
+  "107": [
+   "SHORT-",
+   "END-",
+   "IDLE-"
+  ],
+  "108": [
+   "MAP+",
+   "IDLE-",
+   "DOM-",
+   "HPSCALE-",
+   "BAL-"
+  ],
+  "109": [
+   "DOM-",
+   "END-",
+   "QOL-"
+  ],
+  "110": [
+   "TREE-",
+   "GRIND-",
+   "ART-",
+   "QOL-"
+  ],
+  "111": [
+   "REPET-"
+  ],
+  "112": [
+   "NOSTRAT-"
+  ],
+  "113": [
+   "GENERIC+"
+  ],
+  "114": [
+   "GRIND-",
+   "QOL-",
+   "HPSCALE-",
+   "TREE-",
+   "WALL-",
+   "PATCH-",
+   "IDLE-"
+  ],
+  "115": [
+   "EASY+"
+  ],
+  "116": [
+   "SHORTOK"
+  ],
+  "117": [
+   "GENERIC+"
+  ],
+  "118": [
+   "MAP+"
+  ],
+  "119": [
+   "GENERIC+"
+  ],
+  "120": [
+   "ECON-"
+  ],
+  "121": [
+   "GRIND-",
+   "EASY-",
+   "LOOP+"
+  ],
+  "122": [
+   "EASY-"
+  ],
+  "123": [
+   "LOOP+",
+   "WISH_MORE",
+   "QOL-"
+  ],
+  "124": [
+   "LOOP+"
+  ],
+  "125": [
+   "IDLE-",
+   "TREE-",
+   "REPET-"
+  ],
+  "126": [
+   "EASY-"
+  ],
+  "127": [
+   "GENERIC-"
+  ],
+  "128": [
+   "GENERIC+"
+  ],
+  "129": [
+   "WISH_MORE",
+   "PRICE+",
+   "END+"
+  ],
+  "130": [
+   "LOOP+",
+   "WISH_MORE",
+   "GRIND+"
+  ],
+  "131": [
+   "SHORTOK",
+   "WISH_MORE"
+  ],
+  "132": [
+   "NOSTRAT-",
+   "DOM-",
+   "REPET-"
+  ],
+  "133": [
+   "TREE+",
+   "NOSTRAT-"
+  ],
+  "134": [
+   "GENERIC+"
+  ],
+  "135": [
+   "SHORT-"
+  ],
+  "136": [
+   "EASY+"
+  ],
+  "137": [
+   "ECON-",
+   "GRIND-",
+   "TREE-",
+   "NOSTRAT-",
+   "BAL-"
+  ],
+  "138": [
+   "END-"
+  ],
+  "139": [
+   "SHORTOK",
+   "DOM-",
+   "PRICE+"
+  ],
+  "140": [
+   "BUG-"
+  ],
+  "141": [
+   "GRIND-",
+   "TREE+",
+   "BAL+",
+   "PRICE+"
+  ],
+  "142": [
+   "ECON-"
+  ],
+  "143": [
+   "TREE+",
+   "BUILD+",
+   "SHORT-",
+   "PRICE-",
+   "QOL-"
+  ],
+  "144": [
+   "GENERIC+"
+  ],
+  "145": [
+   "QOL-",
+   "ECON-"
+  ],
+  "146": [
+   "GENERIC+"
+  ],
+  "147": [
+   "ART+",
+   "LOOP+"
+  ],
+  "148": [
+   "SHORT-"
+  ],
+  "149": [
+   "WALL-"
+  ],
+  "150": [
+   "GRIND-"
+  ],
+  "151": [
+   "PATCH-",
+   "ABANDON-",
+   "WALL-"
+  ],
+  "152": [
+   "LOOP+",
+   "GRIND+"
+  ],
+  "153": [
+   "GRIND-",
+   "WALL-",
+   "BUG-",
+   "ABANDON-",
+   "ECON-"
+  ],
+  "154": [
+   "LOOP+"
+  ],
+  "155": [
+   "LOOP+"
+  ],
+  "156": [
+   "GRIND-",
+   "ECON-"
+  ],
+  "157": [
+   "GENERIC-"
+  ],
+  "158": [
+   "WALL-",
+   "GRIND-"
+  ],
+  "159": [
+   "MAP+",
+   "ECON-"
+  ],
+  "160": [
+   "NOSTRAT-",
+   "GRIND-",
+   "IDLE-"
+  ],
+  "161": [
+   "ART-",
+   "LOOP+"
+  ],
+  "162": [
+   "BUILD+",
+   "ART+",
+   "SPELL-",
+   "CHALLENGE+",
+   "GRIND+"
+  ],
+  "163": [
+   "GENERIC+"
+  ]
+ },
+ "consistency_pass": {
+  "method": "After the first reading pass, every hand-coded review that hit a keyword theme (scripts/keyword_themes.py --disagree) without carrying the matching hand code was re-read as a keyword-in-context snippet; a code was added when the text states the point.",
+  "themes_checked": "dominance_useless, wall_stuck_too_hard, grind_farm_replay, too_easy, enemy_hp_scaling, length_content, bugs_performance_saves, challenge_modes_endgame, slow_pace, qol_speed_hotkeys_ui",
+  "code_assignments_before": 377,
+  "code_assignments_added": 16,
+  "added": {
+   "35": [
+    "DOM+"
+   ],
+   "53": [
+    "DOM+",
+    "EASY+"
+   ],
+   "73": [
+    "SHORTOK"
+   ],
+   "116": [
+    "SHORTOK"
+   ],
+   "130": [
+    "GRIND+"
+   ],
+   "41": [
+    "GRIND+"
+   ],
+   "162": [
+    "GRIND+"
+   ],
+   "101": [
+    "HPSCALE-",
+    "SLOW-",
+    "BAL-"
+   ],
+   "100": [
+    "SLOW-"
+   ],
+   "79": [
+    "BAL-"
+   ],
+   "93": [
+    "BAL-"
+   ],
+   "108": [
+    "BAL-"
+   ],
+   "137": [
+    "BAL-"
+   ]
+  }
+ }
+}

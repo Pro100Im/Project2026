@@ -1,0 +1,773 @@
+{
+ "retrieved_utc": "2026-12-27T14:58:50+00:00",
+ "outhold": {
+  "success": 1,
+  "results": {
+   "start_date": 1765497600,
+   "end_date": 1798329600,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1765497600,
+     "recommendations_up": 237,
+     "recommendations_down": 40
+    },
+    {
+     "date": 1766102400,
+     "recommendations_up": 171,
+     "recommendations_down": 27
+    },
+    {
+     "date": 1766707200,
+     "recommendations_up": 98,
+     "recommendations_down": 14
+    },
+    {
+     "date": 1767312000,
+     "recommendations_up": 66,
+     "recommendations_down": 5
+    },
+    {
+     "date": 1767916800,
+     "recommendations_up": 60,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1768521600,
+     "recommendations_up": 55,
+     "recommendations_down": 10
+    },
+    {
+     "date": 1769126400,
+     "recommendations_up": 51,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1769731200,
+     "recommendations_up": 52,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1770336000,
+     "recommendations_up": 41,
+     "recommendations_down": 8
+    },
+    {
+     "date": 1770940800,
+     "recommendations_up": 28,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1771545600,
+     "recommendations_up": 25,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1772150400,
+     "recommendations_up": 17,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1772755200,
+     "recommendations_up": 50,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1773360000,
+     "recommendations_up": 88,
+     "recommendations_down": 16
+    },
+    {
+     "date": 1773964800,
+     "recommendations_up": 42,
+     "recommendations_down": 13
+    },
+    {
+     "date": 1774569600,
+     "recommendations_up": 28,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1775174400,
+     "recommendations_up": 29,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1775779200,
+     "recommendations_up": 14,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1776384000,
+     "recommendations_up": 15,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1776988800,
+     "recommendations_up": 11,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1777593600,
+     "recommendations_up": 10,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1778198400,
+     "recommendations_up": 49,
+     "recommendations_down": 11
+    },
+    {
+     "date": 1778803200,
+     "recommendations_up": 40,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1779408000,
+     "recommendations_up": 22,
+     "recommendations_down": 9
+    },
+    {
+     "date": 1780012800,
+     "recommendations_up": 23,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1780617600,
+     "recommendations_up": 6,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1781222400,
+     "recommendations_up": 17,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1781827200,
+     "recommendations_up": 11,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1782432000,
+     "recommendations_up": 19,
+     "recommendations_down": 8
+    },
+    {
+     "date": 1783036800,
+     "recommendations_up": 24,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1783641600,
+     "recommendations_up": 28,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1784246400,
+     "recommendations_up": 22,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1784851200,
+     "recommendations_up": 23,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1785456000,
+     "recommendations_up": 16,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1786060800,
+     "recommendations_up": 16,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1786665600,
+     "recommendations_up": 9,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1787270400,
+     "recommendations_up": 14,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1787875200,
+     "recommendations_up": 18,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1788480000,
+     "recommendations_up": 22,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1789084800,
+     "recommendations_up": 8,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1789689600,
+     "recommendations_up": 7,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1790294400,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790899200,
+     "recommendations_up": 15,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1791504000,
+     "recommendations_up": 8,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792108800,
+     "recommendations_up": 15,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1792713600,
+     "recommendations_up": 11,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1793318400,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1793923200,
+     "recommendations_up": 5,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1794528000,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795132800,
+     "recommendations_up": 164,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795737600,
+     "recommendations_up": 56,
+     "recommendations_down": 6
+    },
+    {
+     "date": 1796342400,
+     "recommendations_up": 9,
+     "recommendations_down": 3
+    },
+    {
+     "date": 1796947200,
+     "recommendations_up": 5,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797552000,
+     "recommendations_up": 9,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1798156800,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1795824000,
+     "recommendations_up": 15,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1795910400,
+     "recommendations_up": 9,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795996800,
+     "recommendations_up": 10,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1796083200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796169600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796256000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796342400,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1796428800,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796515200,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1796601600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1796688000,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796774400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796860800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796947200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797033600,
+     "recommendations_up": 4,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797120000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797206400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797292800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797379200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797465600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797552000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797638400,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797724800,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797811200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797897600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797984000,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1798070400,
+     "recommendations_up": 3,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798156800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798243200,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798329600,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ },
+ "goblin_buster": {
+  "success": 1,
+  "results": {
+   "start_date": 1761868800,
+   "end_date": 1798243200,
+   "weeks": [],
+   "rollups": [
+    {
+     "date": 1761868800,
+     "recommendations_up": 76,
+     "recommendations_down": 14
+    },
+    {
+     "date": 1762473600,
+     "recommendations_up": 10,
+     "recommendations_down": 7
+    },
+    {
+     "date": 1763078400,
+     "recommendations_up": 5,
+     "recommendations_down": 4
+    },
+    {
+     "date": 1763683200,
+     "recommendations_up": 5,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1764288000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1764892800,
+     "recommendations_up": 3,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1765497600,
+     "recommendations_up": 0,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1766102400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1766707200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1767312000,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1767916800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1768521600,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1769126400,
+     "recommendations_up": 1,
+     "recommendations_down": 2
+    },
+    {
+     "date": 1770336000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1770940800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1772150400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1772755200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1773360000,
+     "recommendations_up": 2,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1774569600,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1775174400,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1776384000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1776988800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1778198400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1778803200,
+     "recommendations_up": 1,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1779408000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1782432000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1783641600,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1784246400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1787270400,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1789084800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1790899200,
+     "recommendations_up": 0,
+     "recommendations_down": 1
+    },
+    {
+     "date": 1795737600,
+     "recommendations_up": 2,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798156800,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ],
+   "rollup_type": "week",
+   "recent": [
+    {
+     "date": 1795737600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795824000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795910400,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1795996800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796083200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796169600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796256000,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796342400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796428800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796515200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796601600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796688000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796774400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796860800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1796947200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797033600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797120000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797206400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797292800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797379200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797465600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797552000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797638400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797724800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797811200,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797897600,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1797984000,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798070400,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798156800,
+     "recommendations_up": 0,
+     "recommendations_down": 0
+    },
+    {
+     "date": 1798243200,
+     "recommendations_up": 1,
+     "recommendations_down": 0
+    }
+   ]
+  },
+  "count_all_reviews": false,
+  "expand_graph": false
+ }
+}

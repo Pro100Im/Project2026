@@ -1,0 +1,54 @@
+{
+ "started_utc": "2026-12-27T14:58:50+00:00",
+ "endpoint": "https://store.steampowered.com/ajaxappreviews/<appid>",
+ "base_params": {
+  "filter": "recent",
+  "date_range_type": "all",
+  "day_range": "30",
+  "start_date": "-1",
+  "end_date": "-1",
+  "filter_offtopic_activity": "0",
+  "playtime_filter_max": "0",
+  "playtime_filter_min": "0",
+  "playtime_type": "all",
+  "purchase_type": "all",
+  "review_type": "all",
+  "hardware_os": "all",
+  "hardware_cpu": "all",
+  "hardware_gpu": "all",
+  "hardware_device_type": "all",
+  "use_review_quality": "0",
+  "language": "all",
+  "num_per_page": "100",
+  "origin": "https://store.steampowered.com"
+ },
+ "games": {
+  "outhold": {
+   "appid": 3767740,
+   "pages": 22,
+   "reviews": 2169,
+   "first_page_query_summary": {
+    "num_reviews": 100,
+    "review_score": 8,
+    "review_score_desc": "Very Positive",
+    "total_positive": 1893,
+    "total_negative": 277,
+    "total_reviews": 2170
+   }
+  },
+  "goblin_buster": {
+   "appid": 2482250,
+   "pages": 2,
+   "reviews": 164,
+   "first_page_query_summary": {
+    "num_reviews": 100,
+    "review_score": 6,
+    "review_score_desc": "Mostly Positive",
+    "total_positive": 124,
+    "total_negative": 40,
+    "total_reviews": 164
+   }
+  }
+ },
+ "finished_utc": "2026-12-27T15:00:02+00:00"
+}

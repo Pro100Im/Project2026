@@ -1,0 +1,118 @@
+{
+ "retrieved_utc": "2026-12-27T15:09:40+00:00",
+ "outhold": {
+  "store_url": "https://store.steampowered.com/app/3767740/",
+  "appreviews_props": {
+   "appid": 3767740,
+   "app_release_date": "1765544426",
+   "appname": "Outhold",
+   "steamworks_appid": 3767740,
+   "app_type": 0,
+   "summary_num_positive_reviews": 946,
+   "summary_num_reviews": 1095,
+   "summary_options": {
+    "bHasAnyReviews": true,
+    "eUserReviewScorePreference": 0,
+    "bCanManageReviewBombs": false,
+    "bCanEditApp": false,
+    "summaryDisplayed": {
+     "nReviews": 1095,
+     "nReviewsPositive": 946,
+     "eReviewScore": 8,
+     "bFilteredReviews": true,
+     "nAgeInDays": 0
+    },
+    "summaryRecent": {
+     "nReviews": 92,
+     "nReviewsPositive": 82,
+     "eReviewScore": 8,
+     "bFilteredReviews": true,
+     "nAgeInDays": 30
+    },
+    "bHasLanguageOutliers": true,
+    "bIsReviewLanguageOutlier": true,
+    "summaryGlobalNoOutliers": {
+     "nReviews": 2149,
+     "nReviewsPositive": 1875,
+     "eReviewScore": 8,
+     "bFilteredReviews": true,
+     "nAgeInDays": 0
+    },
+    "summaryYourLanguage": {
+     "nReviews": 1095,
+     "nReviewsPositive": 946,
+     "eReviewScore": 8,
+     "bFilteredReviews": true,
+     "nAgeInDays": 0
+    },
+    "rgDisplayedScoreLanguages": [
+     "english"
+    ]
+   },
+   "filter_options": {
+    "nReviewsPositive": 1909,
+    "nReviewsNegative": 276,
+    "nReviewsSteamPurchase": 2149,
+    "nReviewsNonSteamPurchase": 36,
+    "nReviewsYourLanguages": 1100,
+    "rgLanguageOutliers": [
+     {
+      "nReviews": 1095,
+      "nReviewsPositive": 946,
+      "eReviewScore": 8,
+      "bFilteredReviews": true,
+      "nAgeInDays": 0,
+      "strLanguage": "english"
+     },
+     {
+      "nReviews": 306,
+      "nReviewsPositive": 268,
+      "eReviewScore": 8,
+      "bFilteredReviews": true,
+      "nAgeInDays": 0,
+      "strLanguage": "russian"
+     }
+    ]
+   }
+  },
+  "review_tooltips": [
+   "86% of the 1,095 user reviews in your language are positive",
+   "89% of the 92 user reviews in the last 30 days are positive."
+  ]
+ },
+ "goblin_buster": {
+  "store_url": "https://store.steampowered.com/app/2482250/",
+  "appreviews_props": {
+   "appid": 2482250,
+   "app_release_date": "1761930012",
+   "appname": "Goblin Buster: Incremental Tower Defense",
+   "steamworks_appid": 2482250,
+   "app_type": 0,
+   "summary_num_positive_reviews": 122,
+   "summary_num_reviews": 163,
+   "summary_options": {
+    "bHasAnyReviews": true,
+    "eUserReviewScorePreference": 0,
+    "bCanManageReviewBombs": false,
+    "bCanEditApp": false,
+    "summaryDisplayed": {
+     "nReviews": 163,
+     "nReviewsPositive": 122,
+     "eReviewScore": 6,
+     "bFilteredReviews": true,
+     "nAgeInDays": 0
+    }
+   },
+   "filter_options": {
+    "nReviewsPositive": 125,
+    "nReviewsNegative": 41,
+    "nReviewsSteamPurchase": 163,
+    "nReviewsNonSteamPurchase": 3,
+    "nReviewsYourLanguages": 89
+   }
+  },
+  "review_tooltips": [
+   "74% of the 163 user reviews for this game are positive."
+  ]
+ }
+}

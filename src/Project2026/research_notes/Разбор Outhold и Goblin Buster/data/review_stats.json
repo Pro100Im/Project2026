@@ -1,0 +1,2808 @@
+{
+ "fetch_started_utc": "2026-12-27T14:58:50+00:00",
+ "games": {
+  "outhold": {
+   "n_reviews_in_file": 2169,
+   "overall": {
+    "total": 2169,
+    "positive": 1893,
+    "negative": 276,
+    "positive_pct": 87.3
+   },
+   "steam_purchase_only": {
+    "total": 2133,
+    "positive": 1859,
+    "negative": 274,
+    "positive_pct": 87.2
+   },
+   "non_steam_purchase": {
+    "total": 36,
+    "positive": 34,
+    "negative": 2,
+    "positive_pct": 94.4
+   },
+   "received_for_free": {
+    "total": 10,
+    "positive": 9,
+    "negative": 1,
+    "positive_pct": 90.0
+   },
+   "refunded_flag": {
+    "total": 68,
+    "positive": 22,
+    "negative": 46,
+    "positive_pct": 32.4
+   },
+   "primarily_steam_deck": {
+    "total": 23,
+    "positive": 21,
+    "negative": 2,
+    "positive_pct": 91.3
+   },
+   "by_language": {
+    "english": {
+     "total": 1100,
+     "positive": 949,
+     "negative": 151,
+     "positive_pct": 86.3,
+     "share_of_all_pct": 50.7
+    },
+    "russian": {
+     "total": 318,
+     "positive": 280,
+     "negative": 38,
+     "positive_pct": 88.1,
+     "share_of_all_pct": 14.7
+    },
+    "schinese": {
+     "total": 124,
+     "positive": 92,
+     "negative": 32,
+     "positive_pct": 74.2,
+     "share_of_all_pct": 5.7
+    },
+    "brazilian": {
+     "total": 110,
+     "positive": 106,
+     "negative": 4,
+     "positive_pct": 96.4,
+     "share_of_all_pct": 5.1
+    },
+    "japanese": {
+     "total": 104,
+     "positive": 95,
+     "negative": 9,
+     "positive_pct": 91.3,
+     "share_of_all_pct": 4.8
+    },
+    "german": {
+     "total": 78,
+     "positive": 67,
+     "negative": 11,
+     "positive_pct": 85.9,
+     "share_of_all_pct": 3.6
+    },
+    "koreana": {
+     "total": 71,
+     "positive": 59,
+     "negative": 12,
+     "positive_pct": 83.1,
+     "share_of_all_pct": 3.3
+    },
+    "french": {
+     "total": 66,
+     "positive": 61,
+     "negative": 5,
+     "positive_pct": 92.4,
+     "share_of_all_pct": 3.0
+    },
+    "spanish": {
+     "total": 63,
+     "positive": 60,
+     "negative": 3,
+     "positive_pct": 95.2,
+     "share_of_all_pct": 2.9
+    },
+    "polish": {
+     "total": 38,
+     "positive": 38,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 1.8
+    },
+    "tchinese": {
+     "total": 24,
+     "positive": 17,
+     "negative": 7,
+     "positive_pct": 70.8,
+     "share_of_all_pct": 1.1
+    },
+    "latam": {
+     "total": 22,
+     "positive": 22,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 1.0
+    },
+    "turkish": {
+     "total": 15,
+     "positive": 12,
+     "negative": 3,
+     "positive_pct": 80.0,
+     "share_of_all_pct": 0.7
+    },
+    "ukrainian": {
+     "total": 13,
+     "positive": 13,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.6
+    },
+    "italian": {
+     "total": 6,
+     "positive": 6,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.3
+    },
+    "czech": {
+     "total": 4,
+     "positive": 4,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.2
+    },
+    "hungarian": {
+     "total": 4,
+     "positive": 3,
+     "negative": 1,
+     "positive_pct": 75.0,
+     "share_of_all_pct": 0.2
+    },
+    "dutch": {
+     "total": 3,
+     "positive": 3,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.1
+    },
+    "norwegian": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    },
+    "danish": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    },
+    "romanian": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    },
+    "swedish": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    },
+    "greek": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    },
+    "vietnamese": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.0
+    }
+   },
+   "first_review_utc": "2025-12-12T15:05:53+00:00",
+   "last_review_utc": "2026-12-27T13:08:30+00:00",
+   "last_30_days": {
+    "total": 83,
+    "positive": 75,
+    "negative": 8,
+    "positive_pct": 90.4
+   },
+   "last_90_days": {
+    "total": 335,
+    "positive": 314,
+    "negative": 21,
+    "positive_pct": 93.7
+   },
+   "first_30_days_after_first_review": {
+    "total": 683,
+    "positive": 596,
+    "negative": 87,
+    "positive_pct": 87.3
+   },
+   "after_first_30_days": {
+    "total": 1486,
+    "positive": 1297,
+    "negative": 189,
+    "positive_pct": 87.3
+   },
+   "by_month": {
+    "2025-12": {
+     "total": 568,
+     "positive": 492,
+     "negative": 76,
+     "positive_pct": 86.6
+    },
+    "2026-01": {
+     "total": 294,
+     "positive": 263,
+     "negative": 31,
+     "positive_pct": 89.5
+    },
+    "2026-02": {
+     "total": 156,
+     "positive": 133,
+     "negative": 23,
+     "positive_pct": 85.3
+    },
+    "2026-03": {
+     "total": 261,
+     "positive": 212,
+     "negative": 49,
+     "positive_pct": 81.2
+    },
+    "2026-04": {
+     "total": 87,
+     "positive": 75,
+     "negative": 12,
+     "positive_pct": 86.2
+    },
+    "2026-05": {
+     "total": 154,
+     "positive": 131,
+     "negative": 23,
+     "positive_pct": 85.1
+    },
+    "2026-06": {
+     "total": 76,
+     "positive": 61,
+     "negative": 15,
+     "positive_pct": 80.3
+    },
+    "2026-07": {
+     "total": 110,
+     "positive": 101,
+     "negative": 9,
+     "positive_pct": 91.8
+    },
+    "2026-08": {
+     "total": 80,
+     "positive": 70,
+     "negative": 10,
+     "positive_pct": 87.5
+    },
+    "2026-09": {
+     "total": 49,
+     "positive": 42,
+     "negative": 7,
+     "positive_pct": 85.7
+    },
+    "2026-10": {
+     "total": 59,
+     "positive": 52,
+     "negative": 7,
+     "positive_pct": 88.1
+    },
+    "2026-11": {
+     "total": 244,
+     "positive": 234,
+     "negative": 10,
+     "positive_pct": 95.9
+    },
+    "2026-12": {
+     "total": 31,
+     "positive": 27,
+     "negative": 4,
+     "positive_pct": 87.1
+    }
+   },
+   "playtime_at_review": {
+    "field": "playtime_at_review_min",
+    "n_missing": 0,
+    "all": {
+     "n": 2169,
+     "min": 0.08,
+     "p10": 1.71,
+     "p25": 3.13,
+     "median": 4.75,
+     "p75": 8.07,
+     "p90": 12.7,
+     "p95": 16.38,
+     "max": 125.92,
+     "mean": 6.47,
+     "buckets": {
+      "<2h": {
+       "count": 265,
+       "share_pct": 12.2
+      },
+      "2-5h": {
+       "count": 877,
+       "share_pct": 40.4
+      },
+      "5-10h": {
+       "count": 656,
+       "share_pct": 30.2
+      },
+      ">=10h": {
+       "count": 371,
+       "share_pct": 17.1
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 51,
+       "share_pct": 2.4
+      },
+      "0.5-1h": {
+       "count": 54,
+       "share_pct": 2.5
+      },
+      "1-2h": {
+       "count": 160,
+       "share_pct": 7.4
+      },
+      "2-3h": {
+       "count": 209,
+       "share_pct": 9.6
+      },
+      "3-4h": {
+       "count": 378,
+       "share_pct": 17.4
+      },
+      "4-5h": {
+       "count": 290,
+       "share_pct": 13.4
+      },
+      "5-6h": {
+       "count": 203,
+       "share_pct": 9.4
+      },
+      "6-8h": {
+       "count": 270,
+       "share_pct": 12.4
+      },
+      "8-10h": {
+       "count": 183,
+       "share_pct": 8.4
+      },
+      "10-15h": {
+       "count": 229,
+       "share_pct": 10.6
+      },
+      "15-20h": {
+       "count": 87,
+       "share_pct": 4.0
+      },
+      "20-30h": {
+       "count": 42,
+       "share_pct": 1.9
+      },
+      ">=30h": {
+       "count": 13,
+       "share_pct": 0.6
+      }
+     }
+    },
+    "positive": {
+     "n": 1893,
+     "min": 0.12,
+     "p10": 2.07,
+     "p25": 3.35,
+     "median": 5.05,
+     "p75": 8.5,
+     "p90": 12.97,
+     "p95": 16.82,
+     "max": 104.57,
+     "mean": 6.75,
+     "buckets": {
+      "<2h": {
+       "count": 176,
+       "share_pct": 9.3
+      },
+      "2-5h": {
+       "count": 757,
+       "share_pct": 40.0
+      },
+      "5-10h": {
+       "count": 606,
+       "share_pct": 32.0
+      },
+      ">=10h": {
+       "count": 354,
+       "share_pct": 18.7
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 17,
+       "share_pct": 0.9
+      },
+      "0.5-1h": {
+       "count": 37,
+       "share_pct": 2.0
+      },
+      "1-2h": {
+       "count": 122,
+       "share_pct": 6.4
+      },
+      "2-3h": {
+       "count": 174,
+       "share_pct": 9.2
+      },
+      "3-4h": {
+       "count": 325,
+       "share_pct": 17.2
+      },
+      "4-5h": {
+       "count": 258,
+       "share_pct": 13.6
+      },
+      "5-6h": {
+       "count": 183,
+       "share_pct": 9.7
+      },
+      "6-8h": {
+       "count": 252,
+       "share_pct": 13.3
+      },
+      "8-10h": {
+       "count": 171,
+       "share_pct": 9.0
+      },
+      "10-15h": {
+       "count": 221,
+       "share_pct": 11.7
+      },
+      "15-20h": {
+       "count": 82,
+       "share_pct": 4.3
+      },
+      "20-30h": {
+       "count": 41,
+       "share_pct": 2.2
+      },
+      ">=30h": {
+       "count": 10,
+       "share_pct": 0.5
+      }
+     }
+    },
+    "negative": {
+     "n": 276,
+     "min": 0.08,
+     "p10": 0.4,
+     "p25": 1.4,
+     "median": 3.29,
+     "p75": 4.9,
+     "p90": 8.18,
+     "p95": 10.9,
+     "max": 125.92,
+     "mean": 4.54,
+     "buckets": {
+      "<2h": {
+       "count": 89,
+       "share_pct": 32.2
+      },
+      "2-5h": {
+       "count": 120,
+       "share_pct": 43.5
+      },
+      "5-10h": {
+       "count": 50,
+       "share_pct": 18.1
+      },
+      ">=10h": {
+       "count": 17,
+       "share_pct": 6.2
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 34,
+       "share_pct": 12.3
+      },
+      "0.5-1h": {
+       "count": 17,
+       "share_pct": 6.2
+      },
+      "1-2h": {
+       "count": 38,
+       "share_pct": 13.8
+      },
+      "2-3h": {
+       "count": 35,
+       "share_pct": 12.7
+      },
+      "3-4h": {
+       "count": 53,
+       "share_pct": 19.2
+      },
+      "4-5h": {
+       "count": 32,
+       "share_pct": 11.6
+      },
+      "5-6h": {
+       "count": 20,
+       "share_pct": 7.2
+      },
+      "6-8h": {
+       "count": 18,
+       "share_pct": 6.5
+      },
+      "8-10h": {
+       "count": 12,
+       "share_pct": 4.3
+      },
+      "10-15h": {
+       "count": 8,
+       "share_pct": 2.9
+      },
+      "15-20h": {
+       "count": 5,
+       "share_pct": 1.8
+      },
+      "20-30h": {
+       "count": 1,
+       "share_pct": 0.4
+      },
+      ">=30h": {
+       "count": 3,
+       "share_pct": 1.1
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 265,
+      "positive": 176,
+      "negative": 89,
+      "positive_pct": 66.4
+     },
+     "2-5h": {
+      "total": 877,
+      "positive": 757,
+      "negative": 120,
+      "positive_pct": 86.3
+     },
+     "5-10h": {
+      "total": 656,
+      "positive": 606,
+      "negative": 50,
+      "positive_pct": 92.4
+     },
+     ">=10h": {
+      "total": 371,
+      "positive": 354,
+      "negative": 17,
+      "positive_pct": 95.4
+     }
+    }
+   },
+   "playtime_forever": {
+    "field": "playtime_forever_min",
+    "n_missing": 0,
+    "all": {
+     "n": 2169,
+     "min": 0.08,
+     "p10": 2.41,
+     "p25": 3.82,
+     "median": 5.98,
+     "p75": 9.92,
+     "p90": 15.35,
+     "p95": 20.6,
+     "max": 388.8,
+     "mean": 8.66,
+     "buckets": {
+      "<2h": {
+       "count": 156,
+       "share_pct": 7.2
+      },
+      "2-5h": {
+       "count": 717,
+       "share_pct": 33.1
+      },
+      "5-10h": {
+       "count": 763,
+       "share_pct": 35.2
+      },
+      ">=10h": {
+       "count": 533,
+       "share_pct": 24.6
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 33,
+       "share_pct": 1.5
+      },
+      "0.5-1h": {
+       "count": 35,
+       "share_pct": 1.6
+      },
+      "1-2h": {
+       "count": 88,
+       "share_pct": 4.1
+      },
+      "2-3h": {
+       "count": 171,
+       "share_pct": 7.9
+      },
+      "3-4h": {
+       "count": 267,
+       "share_pct": 12.3
+      },
+      "4-5h": {
+       "count": 279,
+       "share_pct": 12.9
+      },
+      "5-6h": {
+       "count": 212,
+       "share_pct": 9.8
+      },
+      "6-8h": {
+       "count": 336,
+       "share_pct": 15.5
+      },
+      "8-10h": {
+       "count": 215,
+       "share_pct": 9.9
+      },
+      "10-15h": {
+       "count": 301,
+       "share_pct": 13.9
+      },
+      "15-20h": {
+       "count": 111,
+       "share_pct": 5.1
+      },
+      "20-30h": {
+       "count": 76,
+       "share_pct": 3.5
+      },
+      ">=30h": {
+       "count": 45,
+       "share_pct": 2.1
+      }
+     }
+    },
+    "positive": {
+     "n": 1893,
+     "min": 0.12,
+     "p10": 2.87,
+     "p25": 4.13,
+     "median": 6.43,
+     "p75": 10.43,
+     "p90": 16.01,
+     "p95": 21.06,
+     "max": 388.8,
+     "mean": 9.18,
+     "buckets": {
+      "<2h": {
+       "count": 79,
+       "share_pct": 4.2
+      },
+      "2-5h": {
+       "count": 599,
+       "share_pct": 31.6
+      },
+      "5-10h": {
+       "count": 706,
+       "share_pct": 37.3
+      },
+      ">=10h": {
+       "count": 509,
+       "share_pct": 26.9
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 4,
+       "share_pct": 0.2
+      },
+      "0.5-1h": {
+       "count": 19,
+       "share_pct": 1.0
+      },
+      "1-2h": {
+       "count": 56,
+       "share_pct": 3.0
+      },
+      "2-3h": {
+       "count": 136,
+       "share_pct": 7.2
+      },
+      "3-4h": {
+       "count": 218,
+       "share_pct": 11.5
+      },
+      "4-5h": {
+       "count": 245,
+       "share_pct": 12.9
+      },
+      "5-6h": {
+       "count": 192,
+       "share_pct": 10.1
+      },
+      "6-8h": {
+       "count": 312,
+       "share_pct": 16.5
+      },
+      "8-10h": {
+       "count": 202,
+       "share_pct": 10.7
+      },
+      "10-15h": {
+       "count": 289,
+       "share_pct": 15.3
+      },
+      "15-20h": {
+       "count": 106,
+       "share_pct": 5.6
+      },
+      "20-30h": {
+       "count": 73,
+       "share_pct": 3.9
+      },
+      ">=30h": {
+       "count": 41,
+       "share_pct": 2.2
+      }
+     }
+    },
+    "negative": {
+     "n": 276,
+     "min": 0.08,
+     "p10": 0.47,
+     "p25": 1.74,
+     "median": 3.66,
+     "p75": 5.39,
+     "p90": 9.51,
+     "p95": 11.75,
+     "max": 125.92,
+     "mean": 5.12,
+     "buckets": {
+      "<2h": {
+       "count": 77,
+       "share_pct": 27.9
+      },
+      "2-5h": {
+       "count": 118,
+       "share_pct": 42.8
+      },
+      "5-10h": {
+       "count": 57,
+       "share_pct": 20.7
+      },
+      ">=10h": {
+       "count": 24,
+       "share_pct": 8.7
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 29,
+       "share_pct": 10.5
+      },
+      "0.5-1h": {
+       "count": 16,
+       "share_pct": 5.8
+      },
+      "1-2h": {
+       "count": 32,
+       "share_pct": 11.6
+      },
+      "2-3h": {
+       "count": 35,
+       "share_pct": 12.7
+      },
+      "3-4h": {
+       "count": 49,
+       "share_pct": 17.8
+      },
+      "4-5h": {
+       "count": 34,
+       "share_pct": 12.3
+      },
+      "5-6h": {
+       "count": 20,
+       "share_pct": 7.2
+      },
+      "6-8h": {
+       "count": 24,
+       "share_pct": 8.7
+      },
+      "8-10h": {
+       "count": 13,
+       "share_pct": 4.7
+      },
+      "10-15h": {
+       "count": 12,
+       "share_pct": 4.3
+      },
+      "15-20h": {
+       "count": 5,
+       "share_pct": 1.8
+      },
+      "20-30h": {
+       "count": 3,
+       "share_pct": 1.1
+      },
+      ">=30h": {
+       "count": 4,
+       "share_pct": 1.4
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 156,
+      "positive": 79,
+      "negative": 77,
+      "positive_pct": 50.6
+     },
+     "2-5h": {
+      "total": 717,
+      "positive": 599,
+      "negative": 118,
+      "positive_pct": 83.5
+     },
+     "5-10h": {
+      "total": 763,
+      "positive": 706,
+      "negative": 57,
+      "positive_pct": 92.5
+     },
+     ">=10h": {
+      "total": 533,
+      "positive": 509,
+      "negative": 24,
+      "positive_pct": 95.5
+     }
+    }
+   },
+   "playtime_forever_reviews_older_than_30_days": {
+    "field": "playtime_forever_min",
+    "n_missing": 0,
+    "all": {
+     "n": 2086,
+     "min": 0.08,
+     "p10": 2.42,
+     "p25": 3.83,
+     "median": 5.98,
+     "p75": 9.93,
+     "p90": 15.39,
+     "p95": 20.71,
+     "max": 388.8,
+     "mean": 8.71,
+     "buckets": {
+      "<2h": {
+       "count": 153,
+       "share_pct": 7.3
+      },
+      "2-5h": {
+       "count": 688,
+       "share_pct": 33.0
+      },
+      "5-10h": {
+       "count": 730,
+       "share_pct": 35.0
+      },
+      ">=10h": {
+       "count": 515,
+       "share_pct": 24.7
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 32,
+       "share_pct": 1.5
+      },
+      "0.5-1h": {
+       "count": 34,
+       "share_pct": 1.6
+      },
+      "1-2h": {
+       "count": 87,
+       "share_pct": 4.2
+      },
+      "2-3h": {
+       "count": 156,
+       "share_pct": 7.5
+      },
+      "3-4h": {
+       "count": 259,
+       "share_pct": 12.4
+      },
+      "4-5h": {
+       "count": 273,
+       "share_pct": 13.1
+      },
+      "5-6h": {
+       "count": 205,
+       "share_pct": 9.8
+      },
+      "6-8h": {
+       "count": 321,
+       "share_pct": 15.4
+      },
+      "8-10h": {
+       "count": 204,
+       "share_pct": 9.8
+      },
+      "10-15h": {
+       "count": 290,
+       "share_pct": 13.9
+      },
+      "15-20h": {
+       "count": 108,
+       "share_pct": 5.2
+      },
+      "20-30h": {
+       "count": 73,
+       "share_pct": 3.5
+      },
+      ">=30h": {
+       "count": 44,
+       "share_pct": 2.1
+      }
+     }
+    },
+    "positive": {
+     "n": 1818,
+     "min": 0.12,
+     "p10": 2.91,
+     "p25": 4.13,
+     "median": 6.43,
+     "p75": 10.45,
+     "p90": 16.07,
+     "p95": 21.49,
+     "max": 388.8,
+     "mean": 9.23,
+     "buckets": {
+      "<2h": {
+       "count": 77,
+       "share_pct": 4.2
+      },
+      "2-5h": {
+       "count": 574,
+       "share_pct": 31.6
+      },
+      "5-10h": {
+       "count": 675,
+       "share_pct": 37.1
+      },
+      ">=10h": {
+       "count": 492,
+       "share_pct": 27.1
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 4,
+       "share_pct": 0.2
+      },
+      "0.5-1h": {
+       "count": 18,
+       "share_pct": 1.0
+      },
+      "1-2h": {
+       "count": 55,
+       "share_pct": 3.0
+      },
+      "2-3h": {
+       "count": 123,
+       "share_pct": 6.8
+      },
+      "3-4h": {
+       "count": 211,
+       "share_pct": 11.6
+      },
+      "4-5h": {
+       "count": 240,
+       "share_pct": 13.2
+      },
+      "5-6h": {
+       "count": 186,
+       "share_pct": 10.2
+      },
+      "6-8h": {
+       "count": 298,
+       "share_pct": 16.4
+      },
+      "8-10h": {
+       "count": 191,
+       "share_pct": 10.5
+      },
+      "10-15h": {
+       "count": 279,
+       "share_pct": 15.3
+      },
+      "15-20h": {
+       "count": 103,
+       "share_pct": 5.7
+      },
+      "20-30h": {
+       "count": 70,
+       "share_pct": 3.9
+      },
+      ">=30h": {
+       "count": 40,
+       "share_pct": 2.2
+      }
+     }
+    },
+    "negative": {
+     "n": 268,
+     "min": 0.08,
+     "p10": 0.48,
+     "p25": 1.69,
+     "median": 3.66,
+     "p75": 5.34,
+     "p90": 9.51,
+     "p95": 12.11,
+     "max": 125.92,
+     "mean": 5.14,
+     "buckets": {
+      "<2h": {
+       "count": 76,
+       "share_pct": 28.4
+      },
+      "2-5h": {
+       "count": 114,
+       "share_pct": 42.5
+      },
+      "5-10h": {
+       "count": 55,
+       "share_pct": 20.5
+      },
+      ">=10h": {
+       "count": 23,
+       "share_pct": 8.6
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 28,
+       "share_pct": 10.4
+      },
+      "0.5-1h": {
+       "count": 16,
+       "share_pct": 6.0
+      },
+      "1-2h": {
+       "count": 32,
+       "share_pct": 11.9
+      },
+      "2-3h": {
+       "count": 33,
+       "share_pct": 12.3
+      },
+      "3-4h": {
+       "count": 48,
+       "share_pct": 17.9
+      },
+      "4-5h": {
+       "count": 33,
+       "share_pct": 12.3
+      },
+      "5-6h": {
+       "count": 19,
+       "share_pct": 7.1
+      },
+      "6-8h": {
+       "count": 23,
+       "share_pct": 8.6
+      },
+      "8-10h": {
+       "count": 13,
+       "share_pct": 4.9
+      },
+      "10-15h": {
+       "count": 11,
+       "share_pct": 4.1
+      },
+      "15-20h": {
+       "count": 5,
+       "share_pct": 1.9
+      },
+      "20-30h": {
+       "count": 3,
+       "share_pct": 1.1
+      },
+      ">=30h": {
+       "count": 4,
+       "share_pct": 1.5
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 153,
+      "positive": 77,
+      "negative": 76,
+      "positive_pct": 50.3
+     },
+     "2-5h": {
+      "total": 688,
+      "positive": 574,
+      "negative": 114,
+      "positive_pct": 83.4
+     },
+     "5-10h": {
+      "total": 730,
+      "positive": 675,
+      "negative": 55,
+      "positive_pct": 92.5
+     },
+     ">=10h": {
+      "total": 515,
+      "positive": 492,
+      "negative": 23,
+      "positive_pct": 95.5
+     }
+    }
+   },
+   "hours_played_after_review__reviews_older_than_30_days": {
+    "n": 2086,
+    "share_with_more_than_0.5h_after_review_pct": 34.8,
+    "median": 0.0,
+    "p75": 1.36,
+    "p90": 4.56
+   },
+   "playtime_at_review_by_language": {
+    "english": {
+     "n": 1100,
+     "min": 0.08,
+     "p10": 1.7,
+     "p25": 3.12,
+     "median": 4.72,
+     "p75": 7.98,
+     "p90": 12.98,
+     "p95": 16.92,
+     "max": 104.57,
+     "mean": 6.56,
+     "buckets": {
+      "<2h": {
+       "count": 138,
+       "share_pct": 12.5
+      },
+      "2-5h": {
+       "count": 446,
+       "share_pct": 40.5
+      },
+      "5-10h": {
+       "count": 327,
+       "share_pct": 29.7
+      },
+      ">=10h": {
+       "count": 189,
+       "share_pct": 17.2
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 27,
+       "share_pct": 2.5
+      },
+      "0.5-1h": {
+       "count": 29,
+       "share_pct": 2.6
+      },
+      "1-2h": {
+       "count": 82,
+       "share_pct": 7.5
+      },
+      "2-3h": {
+       "count": 110,
+       "share_pct": 10.0
+      },
+      "3-4h": {
+       "count": 182,
+       "share_pct": 16.5
+      },
+      "4-5h": {
+       "count": 154,
+       "share_pct": 14.0
+      },
+      "5-6h": {
+       "count": 104,
+       "share_pct": 9.5
+      },
+      "6-8h": {
+       "count": 137,
+       "share_pct": 12.5
+      },
+      "8-10h": {
+       "count": 86,
+       "share_pct": 7.8
+      },
+      "10-15h": {
+       "count": 110,
+       "share_pct": 10.0
+      },
+      "15-20h": {
+       "count": 49,
+       "share_pct": 4.5
+      },
+      "20-30h": {
+       "count": 22,
+       "share_pct": 2.0
+      },
+      ">=30h": {
+       "count": 8,
+       "share_pct": 0.7
+      }
+     }
+    },
+    "russian": {
+     "n": 318,
+     "min": 0.08,
+     "p10": 1.68,
+     "p25": 3.34,
+     "median": 4.88,
+     "p75": 7.9,
+     "p90": 10.91,
+     "p95": 13.85,
+     "max": 23.8,
+     "mean": 5.89,
+     "buckets": {
+      "<2h": {
+       "count": 40,
+       "share_pct": 12.6
+      },
+      "2-5h": {
+       "count": 123,
+       "share_pct": 38.7
+      },
+      "5-10h": {
+       "count": 109,
+       "share_pct": 34.3
+      },
+      ">=10h": {
+       "count": 46,
+       "share_pct": 14.5
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 6,
+       "share_pct": 1.9
+      },
+      "0.5-1h": {
+       "count": 12,
+       "share_pct": 3.8
+      },
+      "1-2h": {
+       "count": 22,
+       "share_pct": 6.9
+      },
+      "2-3h": {
+       "count": 28,
+       "share_pct": 8.8
+      },
+      "3-4h": {
+       "count": 55,
+       "share_pct": 17.3
+      },
+      "4-5h": {
+       "count": 40,
+       "share_pct": 12.6
+      },
+      "5-6h": {
+       "count": 37,
+       "share_pct": 11.6
+      },
+      "6-8h": {
+       "count": 41,
+       "share_pct": 12.9
+      },
+      "8-10h": {
+       "count": 31,
+       "share_pct": 9.7
+      },
+      "10-15h": {
+       "count": 33,
+       "share_pct": 10.4
+      },
+      "15-20h": {
+       "count": 8,
+       "share_pct": 2.5
+      },
+      "20-30h": {
+       "count": 5,
+       "share_pct": 1.6
+      },
+      ">=30h": {
+       "count": 0,
+       "share_pct": 0.0
+      }
+     }
+    },
+    "schinese": {
+     "n": 124,
+     "min": 0.08,
+     "p10": 1.56,
+     "p25": 2.36,
+     "median": 4.07,
+     "p75": 7.15,
+     "p90": 11.41,
+     "p95": 14.98,
+     "max": 23.22,
+     "mean": 5.46,
+     "buckets": {
+      "<2h": {
+       "count": 24,
+       "share_pct": 19.4
+      },
+      "2-5h": {
+       "count": 53,
+       "share_pct": 42.7
+      },
+      "5-10h": {
+       "count": 29,
+       "share_pct": 23.4
+      },
+      ">=10h": {
+       "count": 18,
+       "share_pct": 14.5
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 6,
+       "share_pct": 4.8
+      },
+      "0.5-1h": {
+       "count": 2,
+       "share_pct": 1.6
+      },
+      "1-2h": {
+       "count": 16,
+       "share_pct": 12.9
+      },
+      "2-3h": {
+       "count": 21,
+       "share_pct": 16.9
+      },
+      "3-4h": {
+       "count": 16,
+       "share_pct": 12.9
+      },
+      "4-5h": {
+       "count": 16,
+       "share_pct": 12.9
+      },
+      "5-6h": {
+       "count": 7,
+       "share_pct": 5.6
+      },
+      "6-8h": {
+       "count": 10,
+       "share_pct": 8.1
+      },
+      "8-10h": {
+       "count": 12,
+       "share_pct": 9.7
+      },
+      "10-15h": {
+       "count": 11,
+       "share_pct": 8.9
+      },
+      "15-20h": {
+       "count": 6,
+       "share_pct": 4.8
+      },
+      "20-30h": {
+       "count": 1,
+       "share_pct": 0.8
+      },
+      ">=30h": {
+       "count": 0,
+       "share_pct": 0.0
+      }
+     }
+    }
+   },
+   "review_length_chars": {
+    "median": 76.0,
+    "p75": 194.0,
+    "p90": 434.20000000000005,
+    "share_under_50_chars_pct": 39.0,
+    "share_200_chars_or_more_pct": 24.5,
+    "count_200_chars_or_more": 532
+   },
+   "developer_responses": {
+    "count": 1,
+    "on_negative": 1,
+    "on_positive": 0,
+    "negative_reviews_total": 276,
+    "share_of_negative_reviews_answered_pct": 0.4
+   }
+  },
+  "goblin_buster": {
+   "n_reviews_in_file": 164,
+   "overall": {
+    "total": 164,
+    "positive": 124,
+    "negative": 40,
+    "positive_pct": 75.6
+   },
+   "steam_purchase_only": {
+    "total": 161,
+    "positive": 121,
+    "negative": 40,
+    "positive_pct": 75.2
+   },
+   "non_steam_purchase": {
+    "total": 3,
+    "positive": 3,
+    "negative": 0,
+    "positive_pct": 100.0
+   },
+   "received_for_free": {
+    "total": 1,
+    "positive": 1,
+    "negative": 0,
+    "positive_pct": 100.0
+   },
+   "refunded_flag": {
+    "total": 6,
+    "positive": 2,
+    "negative": 4,
+    "positive_pct": 33.3
+   },
+   "primarily_steam_deck": {
+    "total": 0,
+    "positive": 0,
+    "negative": 0,
+    "positive_pct": null
+   },
+   "by_language": {
+    "english": {
+     "total": 89,
+     "positive": 66,
+     "negative": 23,
+     "positive_pct": 74.2,
+     "share_of_all_pct": 54.3
+    },
+    "russian": {
+     "total": 20,
+     "positive": 15,
+     "negative": 5,
+     "positive_pct": 75.0,
+     "share_of_all_pct": 12.2
+    },
+    "japanese": {
+     "total": 15,
+     "positive": 13,
+     "negative": 2,
+     "positive_pct": 86.7,
+     "share_of_all_pct": 9.1
+    },
+    "german": {
+     "total": 12,
+     "positive": 11,
+     "negative": 1,
+     "positive_pct": 91.7,
+     "share_of_all_pct": 7.3
+    },
+    "schinese": {
+     "total": 5,
+     "positive": 0,
+     "negative": 5,
+     "positive_pct": 0.0,
+     "share_of_all_pct": 3.0
+    },
+    "spanish": {
+     "total": 4,
+     "positive": 4,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 2.4
+    },
+    "french": {
+     "total": 4,
+     "positive": 4,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 2.4
+    },
+    "koreana": {
+     "total": 4,
+     "positive": 3,
+     "negative": 1,
+     "positive_pct": 75.0,
+     "share_of_all_pct": 2.4
+    },
+    "polish": {
+     "total": 4,
+     "positive": 4,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 2.4
+    },
+    "ukrainian": {
+     "total": 3,
+     "positive": 1,
+     "negative": 2,
+     "positive_pct": 33.3,
+     "share_of_all_pct": 1.8
+    },
+    "brazilian": {
+     "total": 2,
+     "positive": 2,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 1.2
+    },
+    "dutch": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0,
+     "share_of_all_pct": 0.6
+    },
+    "tchinese": {
+     "total": 1,
+     "positive": 0,
+     "negative": 1,
+     "positive_pct": 0.0,
+     "share_of_all_pct": 0.6
+    }
+   },
+   "first_review_utc": "2025-10-31T17:46:26+00:00",
+   "last_review_utc": "2026-12-26T22:32:10+00:00",
+   "last_30_days": {
+    "total": 3,
+    "positive": 3,
+    "negative": 0,
+    "positive_pct": 100.0
+   },
+   "last_90_days": {
+    "total": 4,
+    "positive": 3,
+    "negative": 1,
+    "positive_pct": 75.0
+   },
+   "first_30_days_after_first_review": {
+    "total": 122,
+    "positive": 97,
+    "negative": 25,
+    "positive_pct": 79.5
+   },
+   "after_first_30_days": {
+    "total": 42,
+    "positive": 27,
+    "negative": 15,
+    "positive_pct": 64.3
+   },
+   "by_month": {
+    "2025-10": {
+     "total": 7,
+     "positive": 6,
+     "negative": 1,
+     "positive_pct": 85.7
+    },
+    "2025-11": {
+     "total": 115,
+     "positive": 91,
+     "negative": 24,
+     "positive_pct": 79.1
+    },
+    "2025-12": {
+     "total": 8,
+     "positive": 5,
+     "negative": 3,
+     "positive_pct": 62.5
+    },
+    "2026-01": {
+     "total": 8,
+     "positive": 5,
+     "negative": 3,
+     "positive_pct": 62.5
+    },
+    "2026-02": {
+     "total": 2,
+     "positive": 2,
+     "negative": 0,
+     "positive_pct": 100.0
+    },
+    "2026-03": {
+     "total": 6,
+     "positive": 3,
+     "negative": 3,
+     "positive_pct": 50.0
+    },
+    "2026-04": {
+     "total": 5,
+     "positive": 5,
+     "negative": 0,
+     "positive_pct": 100.0
+    },
+    "2026-05": {
+     "total": 4,
+     "positive": 2,
+     "negative": 2,
+     "positive_pct": 50.0
+    },
+    "2026-07": {
+     "total": 3,
+     "positive": 1,
+     "negative": 2,
+     "positive_pct": 33.3
+    },
+    "2026-08": {
+     "total": 1,
+     "positive": 0,
+     "negative": 1,
+     "positive_pct": 0.0
+    },
+    "2026-09": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0
+    },
+    "2026-10": {
+     "total": 1,
+     "positive": 0,
+     "negative": 1,
+     "positive_pct": 0.0
+    },
+    "2026-11": {
+     "total": 1,
+     "positive": 1,
+     "negative": 0,
+     "positive_pct": 100.0
+    },
+    "2026-12": {
+     "total": 2,
+     "positive": 2,
+     "negative": 0,
+     "positive_pct": 100.0
+    }
+   },
+   "playtime_at_review": {
+    "field": "playtime_at_review_min",
+    "n_missing": 0,
+    "all": {
+     "n": 164,
+     "min": 0.1,
+     "p10": 2.13,
+     "p25": 3.36,
+     "median": 6.12,
+     "p75": 11.32,
+     "p90": 19.96,
+     "p95": 25.04,
+     "max": 46.57,
+     "mean": 8.7,
+     "buckets": {
+      "<2h": {
+       "count": 16,
+       "share_pct": 9.8
+      },
+      "2-5h": {
+       "count": 55,
+       "share_pct": 33.5
+      },
+      "5-10h": {
+       "count": 40,
+       "share_pct": 24.4
+      },
+      ">=10h": {
+       "count": 53,
+       "share_pct": 32.3
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 5,
+       "share_pct": 3.0
+      },
+      "0.5-1h": {
+       "count": 3,
+       "share_pct": 1.8
+      },
+      "1-2h": {
+       "count": 8,
+       "share_pct": 4.9
+      },
+      "2-3h": {
+       "count": 17,
+       "share_pct": 10.4
+      },
+      "3-4h": {
+       "count": 14,
+       "share_pct": 8.5
+      },
+      "4-5h": {
+       "count": 24,
+       "share_pct": 14.6
+      },
+      "5-6h": {
+       "count": 10,
+       "share_pct": 6.1
+      },
+      "6-8h": {
+       "count": 18,
+       "share_pct": 11.0
+      },
+      "8-10h": {
+       "count": 12,
+       "share_pct": 7.3
+      },
+      "10-15h": {
+       "count": 29,
+       "share_pct": 17.7
+      },
+      "15-20h": {
+       "count": 7,
+       "share_pct": 4.3
+      },
+      "20-30h": {
+       "count": 14,
+       "share_pct": 8.5
+      },
+      ">=30h": {
+       "count": 3,
+       "share_pct": 1.8
+      }
+     }
+    },
+    "positive": {
+     "n": 124,
+     "min": 0.18,
+     "p10": 2.4,
+     "p25": 3.92,
+     "median": 6.51,
+     "p75": 10.9,
+     "p90": 17.69,
+     "p95": 25.0,
+     "max": 40.87,
+     "mean": 8.5,
+     "buckets": {
+      "<2h": {
+       "count": 10,
+       "share_pct": 8.1
+      },
+      "2-5h": {
+       "count": 45,
+       "share_pct": 36.3
+      },
+      "5-10h": {
+       "count": 32,
+       "share_pct": 25.8
+      },
+      ">=10h": {
+       "count": 37,
+       "share_pct": 29.8
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 3,
+       "share_pct": 2.4
+      },
+      "0.5-1h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "1-2h": {
+       "count": 7,
+       "share_pct": 5.6
+      },
+      "2-3h": {
+       "count": 11,
+       "share_pct": 8.9
+      },
+      "3-4h": {
+       "count": 11,
+       "share_pct": 8.9
+      },
+      "4-5h": {
+       "count": 23,
+       "share_pct": 18.5
+      },
+      "5-6h": {
+       "count": 6,
+       "share_pct": 4.8
+      },
+      "6-8h": {
+       "count": 15,
+       "share_pct": 12.1
+      },
+      "8-10h": {
+       "count": 11,
+       "share_pct": 8.9
+      },
+      "10-15h": {
+       "count": 21,
+       "share_pct": 16.9
+      },
+      "15-20h": {
+       "count": 4,
+       "share_pct": 3.2
+      },
+      "20-30h": {
+       "count": 10,
+       "share_pct": 8.1
+      },
+      ">=30h": {
+       "count": 2,
+       "share_pct": 1.6
+      }
+     }
+    },
+    "negative": {
+     "n": 40,
+     "min": 0.1,
+     "p10": 0.71,
+     "p25": 2.84,
+     "median": 5.8,
+     "p75": 12.14,
+     "p90": 21.71,
+     "p95": 24.02,
+     "max": 46.57,
+     "mean": 9.33,
+     "buckets": {
+      "<2h": {
+       "count": 6,
+       "share_pct": 15.0
+      },
+      "2-5h": {
+       "count": 10,
+       "share_pct": 25.0
+      },
+      "5-10h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      ">=10h": {
+       "count": 16,
+       "share_pct": 40.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "0.5-1h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "1-2h": {
+       "count": 1,
+       "share_pct": 2.5
+      },
+      "2-3h": {
+       "count": 6,
+       "share_pct": 15.0
+      },
+      "3-4h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "4-5h": {
+       "count": 1,
+       "share_pct": 2.5
+      },
+      "5-6h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      "6-8h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "8-10h": {
+       "count": 1,
+       "share_pct": 2.5
+      },
+      "10-15h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      "15-20h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "20-30h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      ">=30h": {
+       "count": 1,
+       "share_pct": 2.5
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 16,
+      "positive": 10,
+      "negative": 6,
+      "positive_pct": 62.5
+     },
+     "2-5h": {
+      "total": 55,
+      "positive": 45,
+      "negative": 10,
+      "positive_pct": 81.8
+     },
+     "5-10h": {
+      "total": 40,
+      "positive": 32,
+      "negative": 8,
+      "positive_pct": 80.0
+     },
+     ">=10h": {
+      "total": 53,
+      "positive": 37,
+      "negative": 16,
+      "positive_pct": 69.8
+     }
+    }
+   },
+   "playtime_forever": {
+    "field": "playtime_forever_min",
+    "n_missing": 0,
+    "all": {
+     "n": 164,
+     "min": 0.1,
+     "p10": 2.81,
+     "p25": 4.44,
+     "median": 8.14,
+     "p75": 14.4,
+     "p90": 23.34,
+     "p95": 28.61,
+     "max": 118.35,
+     "mean": 11.8,
+     "buckets": {
+      "<2h": {
+       "count": 10,
+       "share_pct": 6.1
+      },
+      "2-5h": {
+       "count": 43,
+       "share_pct": 26.2
+      },
+      "5-10h": {
+       "count": 41,
+       "share_pct": 25.0
+      },
+      ">=10h": {
+       "count": 70,
+       "share_pct": 42.7
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 2,
+       "share_pct": 1.2
+      },
+      "0.5-1h": {
+       "count": 4,
+       "share_pct": 2.4
+      },
+      "1-2h": {
+       "count": 4,
+       "share_pct": 2.4
+      },
+      "2-3h": {
+       "count": 11,
+       "share_pct": 6.7
+      },
+      "3-4h": {
+       "count": 10,
+       "share_pct": 6.1
+      },
+      "4-5h": {
+       "count": 22,
+       "share_pct": 13.4
+      },
+      "5-6h": {
+       "count": 12,
+       "share_pct": 7.3
+      },
+      "6-8h": {
+       "count": 17,
+       "share_pct": 10.4
+      },
+      "8-10h": {
+       "count": 12,
+       "share_pct": 7.3
+      },
+      "10-15h": {
+       "count": 32,
+       "share_pct": 19.5
+      },
+      "15-20h": {
+       "count": 10,
+       "share_pct": 6.1
+      },
+      "20-30h": {
+       "count": 21,
+       "share_pct": 12.8
+      },
+      ">=30h": {
+       "count": 7,
+       "share_pct": 4.3
+      }
+     }
+    },
+    "positive": {
+     "n": 124,
+     "min": 0.6,
+     "p10": 3.64,
+     "p25": 4.72,
+     "median": 8.57,
+     "p75": 14.55,
+     "p90": 24.53,
+     "p95": 29.41,
+     "max": 118.35,
+     "mean": 12.47,
+     "buckets": {
+      "<2h": {
+       "count": 5,
+       "share_pct": 4.0
+      },
+      "2-5h": {
+       "count": 32,
+       "share_pct": 25.8
+      },
+      "5-10h": {
+       "count": 33,
+       "share_pct": 26.6
+      },
+      ">=10h": {
+       "count": 54,
+       "share_pct": 43.5
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "0.5-1h": {
+       "count": 1,
+       "share_pct": 0.8
+      },
+      "1-2h": {
+       "count": 4,
+       "share_pct": 3.2
+      },
+      "2-3h": {
+       "count": 5,
+       "share_pct": 4.0
+      },
+      "3-4h": {
+       "count": 7,
+       "share_pct": 5.6
+      },
+      "4-5h": {
+       "count": 20,
+       "share_pct": 16.1
+      },
+      "5-6h": {
+       "count": 8,
+       "share_pct": 6.5
+      },
+      "6-8h": {
+       "count": 15,
+       "share_pct": 12.1
+      },
+      "8-10h": {
+       "count": 10,
+       "share_pct": 8.1
+      },
+      "10-15h": {
+       "count": 24,
+       "share_pct": 19.4
+      },
+      "15-20h": {
+       "count": 7,
+       "share_pct": 5.6
+      },
+      "20-30h": {
+       "count": 17,
+       "share_pct": 13.7
+      },
+      ">=30h": {
+       "count": 6,
+       "share_pct": 4.8
+      }
+     }
+    },
+    "negative": {
+     "n": 40,
+     "min": 0.1,
+     "p10": 0.71,
+     "p25": 2.95,
+     "median": 5.92,
+     "p75": 12.38,
+     "p90": 22.05,
+     "p95": 24.02,
+     "max": 53.17,
+     "mean": 9.73,
+     "buckets": {
+      "<2h": {
+       "count": 5,
+       "share_pct": 12.5
+      },
+      "2-5h": {
+       "count": 11,
+       "share_pct": 27.5
+      },
+      "5-10h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      ">=10h": {
+       "count": 16,
+       "share_pct": 40.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "0.5-1h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "1-2h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "2-3h": {
+       "count": 6,
+       "share_pct": 15.0
+      },
+      "3-4h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "4-5h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "5-6h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      "6-8h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "8-10h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "10-15h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      "15-20h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "20-30h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      ">=30h": {
+       "count": 1,
+       "share_pct": 2.5
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 10,
+      "positive": 5,
+      "negative": 5,
+      "positive_pct": 50.0
+     },
+     "2-5h": {
+      "total": 43,
+      "positive": 32,
+      "negative": 11,
+      "positive_pct": 74.4
+     },
+     "5-10h": {
+      "total": 41,
+      "positive": 33,
+      "negative": 8,
+      "positive_pct": 80.5
+     },
+     ">=10h": {
+      "total": 70,
+      "positive": 54,
+      "negative": 16,
+      "positive_pct": 77.1
+     }
+    }
+   },
+   "playtime_forever_reviews_older_than_30_days": {
+    "field": "playtime_forever_min",
+    "n_missing": 0,
+    "all": {
+     "n": 161,
+     "min": 0.1,
+     "p10": 2.78,
+     "p25": 4.42,
+     "median": 7.85,
+     "p75": 14.4,
+     "p90": 23.32,
+     "p95": 26.75,
+     "max": 118.35,
+     "mean": 11.28,
+     "buckets": {
+      "<2h": {
+       "count": 10,
+       "share_pct": 6.2
+      },
+      "2-5h": {
+       "count": 43,
+       "share_pct": 26.7
+      },
+      "5-10h": {
+       "count": 40,
+       "share_pct": 24.8
+      },
+      ">=10h": {
+       "count": 68,
+       "share_pct": 42.2
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 2,
+       "share_pct": 1.2
+      },
+      "0.5-1h": {
+       "count": 4,
+       "share_pct": 2.5
+      },
+      "1-2h": {
+       "count": 4,
+       "share_pct": 2.5
+      },
+      "2-3h": {
+       "count": 11,
+       "share_pct": 6.8
+      },
+      "3-4h": {
+       "count": 10,
+       "share_pct": 6.2
+      },
+      "4-5h": {
+       "count": 22,
+       "share_pct": 13.7
+      },
+      "5-6h": {
+       "count": 12,
+       "share_pct": 7.5
+      },
+      "6-8h": {
+       "count": 17,
+       "share_pct": 10.6
+      },
+      "8-10h": {
+       "count": 11,
+       "share_pct": 6.8
+      },
+      "10-15h": {
+       "count": 31,
+       "share_pct": 19.3
+      },
+      "15-20h": {
+       "count": 10,
+       "share_pct": 6.2
+      },
+      "20-30h": {
+       "count": 21,
+       "share_pct": 13.0
+      },
+      ">=30h": {
+       "count": 6,
+       "share_pct": 3.7
+      }
+     }
+    },
+    "positive": {
+     "n": 121,
+     "min": 0.6,
+     "p10": 3.6,
+     "p25": 4.7,
+     "median": 8.37,
+     "p75": 14.42,
+     "p90": 23.35,
+     "p95": 26.75,
+     "max": 118.35,
+     "mean": 11.8,
+     "buckets": {
+      "<2h": {
+       "count": 5,
+       "share_pct": 4.1
+      },
+      "2-5h": {
+       "count": 32,
+       "share_pct": 26.4
+      },
+      "5-10h": {
+       "count": 32,
+       "share_pct": 26.4
+      },
+      ">=10h": {
+       "count": 52,
+       "share_pct": 43.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "0.5-1h": {
+       "count": 1,
+       "share_pct": 0.8
+      },
+      "1-2h": {
+       "count": 4,
+       "share_pct": 3.3
+      },
+      "2-3h": {
+       "count": 5,
+       "share_pct": 4.1
+      },
+      "3-4h": {
+       "count": 7,
+       "share_pct": 5.8
+      },
+      "4-5h": {
+       "count": 20,
+       "share_pct": 16.5
+      },
+      "5-6h": {
+       "count": 8,
+       "share_pct": 6.6
+      },
+      "6-8h": {
+       "count": 15,
+       "share_pct": 12.4
+      },
+      "8-10h": {
+       "count": 9,
+       "share_pct": 7.4
+      },
+      "10-15h": {
+       "count": 23,
+       "share_pct": 19.0
+      },
+      "15-20h": {
+       "count": 7,
+       "share_pct": 5.8
+      },
+      "20-30h": {
+       "count": 17,
+       "share_pct": 14.0
+      },
+      ">=30h": {
+       "count": 5,
+       "share_pct": 4.1
+      }
+     }
+    },
+    "negative": {
+     "n": 40,
+     "min": 0.1,
+     "p10": 0.71,
+     "p25": 2.95,
+     "median": 5.92,
+     "p75": 12.38,
+     "p90": 22.05,
+     "p95": 24.02,
+     "max": 53.17,
+     "mean": 9.73,
+     "buckets": {
+      "<2h": {
+       "count": 5,
+       "share_pct": 12.5
+      },
+      "2-5h": {
+       "count": 11,
+       "share_pct": 27.5
+      },
+      "5-10h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      ">=10h": {
+       "count": 16,
+       "share_pct": 40.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "0.5-1h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "1-2h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "2-3h": {
+       "count": 6,
+       "share_pct": 15.0
+      },
+      "3-4h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "4-5h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "5-6h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      "6-8h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "8-10h": {
+       "count": 2,
+       "share_pct": 5.0
+      },
+      "10-15h": {
+       "count": 8,
+       "share_pct": 20.0
+      },
+      "15-20h": {
+       "count": 3,
+       "share_pct": 7.5
+      },
+      "20-30h": {
+       "count": 4,
+       "share_pct": 10.0
+      },
+      ">=30h": {
+       "count": 1,
+       "share_pct": 2.5
+      }
+     }
+    },
+    "positive_pct_by_bucket": {
+     "<2h": {
+      "total": 10,
+      "positive": 5,
+      "negative": 5,
+      "positive_pct": 50.0
+     },
+     "2-5h": {
+      "total": 43,
+      "positive": 32,
+      "negative": 11,
+      "positive_pct": 74.4
+     },
+     "5-10h": {
+      "total": 40,
+      "positive": 32,
+      "negative": 8,
+      "positive_pct": 80.0
+     },
+     ">=10h": {
+      "total": 68,
+      "positive": 52,
+      "negative": 16,
+      "positive_pct": 76.5
+     }
+    }
+   },
+   "hours_played_after_review__reviews_older_than_30_days": {
+    "n": 161,
+    "share_with_more_than_0.5h_after_review_pct": 31.1,
+    "median": 0.0,
+    "p75": 1.18,
+    "p90": 7.38
+   },
+   "playtime_at_review_by_language": {
+    "english": {
+     "n": 89,
+     "min": 0.1,
+     "p10": 1.66,
+     "p25": 3.2,
+     "median": 7.55,
+     "p75": 11.33,
+     "p90": 18.4,
+     "p95": 22.14,
+     "max": 32.25,
+     "mean": 8.59,
+     "buckets": {
+      "<2h": {
+       "count": 11,
+       "share_pct": 12.4
+      },
+      "2-5h": {
+       "count": 26,
+       "share_pct": 29.2
+      },
+      "5-10h": {
+       "count": 20,
+       "share_pct": 22.5
+      },
+      ">=10h": {
+       "count": 32,
+       "share_pct": 36.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 3,
+       "share_pct": 3.4
+      },
+      "0.5-1h": {
+       "count": 2,
+       "share_pct": 2.2
+      },
+      "1-2h": {
+       "count": 6,
+       "share_pct": 6.7
+      },
+      "2-3h": {
+       "count": 9,
+       "share_pct": 10.1
+      },
+      "3-4h": {
+       "count": 4,
+       "share_pct": 4.5
+      },
+      "4-5h": {
+       "count": 13,
+       "share_pct": 14.6
+      },
+      "5-6h": {
+       "count": 5,
+       "share_pct": 5.6
+      },
+      "6-8h": {
+       "count": 8,
+       "share_pct": 9.0
+      },
+      "8-10h": {
+       "count": 7,
+       "share_pct": 7.9
+      },
+      "10-15h": {
+       "count": 20,
+       "share_pct": 22.5
+      },
+      "15-20h": {
+       "count": 3,
+       "share_pct": 3.4
+      },
+      "20-30h": {
+       "count": 8,
+       "share_pct": 9.0
+      },
+      ">=30h": {
+       "count": 1,
+       "share_pct": 1.1
+      }
+     }
+    },
+    "russian": {
+     "n": 20,
+     "min": 1.02,
+     "p10": 2.93,
+     "p25": 4.1,
+     "median": 5.92,
+     "p75": 10.86,
+     "p90": 15.97,
+     "p95": 23.5,
+     "max": 23.77,
+     "mean": 8.13,
+     "buckets": {
+      "<2h": {
+       "count": 1,
+       "share_pct": 5.0
+      },
+      "2-5h": {
+       "count": 7,
+       "share_pct": 35.0
+      },
+      "5-10h": {
+       "count": 6,
+       "share_pct": 30.0
+      },
+      ">=10h": {
+       "count": 6,
+       "share_pct": 30.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "0.5-1h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "1-2h": {
+       "count": 1,
+       "share_pct": 5.0
+      },
+      "2-3h": {
+       "count": 2,
+       "share_pct": 10.0
+      },
+      "3-4h": {
+       "count": 2,
+       "share_pct": 10.0
+      },
+      "4-5h": {
+       "count": 3,
+       "share_pct": 15.0
+      },
+      "5-6h": {
+       "count": 2,
+       "share_pct": 10.0
+      },
+      "6-8h": {
+       "count": 4,
+       "share_pct": 20.0
+      },
+      "8-10h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "10-15h": {
+       "count": 3,
+       "share_pct": 15.0
+      },
+      "15-20h": {
+       "count": 1,
+       "share_pct": 5.0
+      },
+      "20-30h": {
+       "count": 2,
+       "share_pct": 10.0
+      },
+      ">=30h": {
+       "count": 0,
+       "share_pct": 0.0
+      }
+     }
+    },
+    "schinese": {
+     "n": 5,
+     "min": 0.5,
+     "p10": 1.15,
+     "p25": 2.12,
+     "median": 2.98,
+     "p75": 5.58,
+     "p90": 30.17,
+     "p95": 38.37,
+     "max": 46.57,
+     "mean": 11.55,
+     "buckets": {
+      "<2h": {
+       "count": 1,
+       "share_pct": 20.0
+      },
+      "2-5h": {
+       "count": 2,
+       "share_pct": 40.0
+      },
+      "5-10h": {
+       "count": 1,
+       "share_pct": 20.0
+      },
+      ">=10h": {
+       "count": 1,
+       "share_pct": 20.0
+      }
+     },
+     "fine_buckets": {
+      "<0.5h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "0.5-1h": {
+       "count": 1,
+       "share_pct": 20.0
+      },
+      "1-2h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "2-3h": {
+       "count": 2,
+       "share_pct": 40.0
+      },
+      "3-4h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "4-5h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "5-6h": {
+       "count": 1,
+       "share_pct": 20.0
+      },
+      "6-8h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "8-10h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "10-15h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "15-20h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      "20-30h": {
+       "count": 0,
+       "share_pct": 0.0
+      },
+      ">=30h": {
+       "count": 1,
+       "share_pct": 20.0
+      }
+     }
+    }
+   },
+   "review_length_chars": {
+    "median": 142.5,
+    "p75": 406.75,
+    "p90": 803.4999999999998,
+    "share_under_50_chars_pct": 22.6,
+    "share_200_chars_or_more_pct": 43.3,
+    "count_200_chars_or_more": 71
+   },
+   "developer_responses": {
+    "count": 2,
+    "on_negative": 2,
+    "on_positive": 0,
+    "negative_reviews_total": 40,
+    "share_of_negative_reviews_answered_pct": 5.0
+   }
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "retrieved_utc": "2026-12-27T15:01:05+00:00",
+ "games": {
+  "outhold": {
+   "appid": 3767740,
+   "api_url": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=3767740",
+   "schema_url": "https://steamcommunity.com/stats/3767740/achievements?l=english",
+   "achievements": [
+    {
+     "api_name": "FIRST_LEVEL",
+     "display_name": "One down!",
+     "description": "Complete your first level.",
+     "hidden": false,
+     "global_percent": 97.5
+    },
+    {
+     "api_name": "FIRST_TIME",
+     "display_name": "Beating the Clock",
+     "description": "Complete your first Time Trial.",
+     "hidden": false,
+     "global_percent": 88.8
+    },
+    {
+     "api_name": "FIRST_ARTIFACT",
+     "display_name": "What's this?",
+     "description": "Unlock your first Artifact.",
+     "hidden": false,
+     "global_percent": 79.8
+    },
+    {
+     "api_name": "FIRST_CHALLENGE",
+     "display_name": "Challenge Accepted",
+     "description": "Complete your first Build Specialization Challenge.",
+     "hidden": false,
+     "global_percent": 76.5
+    },
+    {
+     "api_name": "RESPEC",
+     "display_name": "Pivot!",
+     "description": "Refund all your upgrades.",
+     "hidden": false,
+     "global_percent": 67.6
+    },
+    {
+     "api_name": "STATUS_EFFECT_COUNT",
+     "display_name": "Rough Day",
+     "description": "Have a single enemy afflicted with Vulnerable, Burn, Slow, Shock, and Poison simultaneously.",
+     "hidden": false,
+     "global_percent": 51.2
+    },
+    {
+     "api_name": "COMPLETE_GAME",
+     "display_name": "Beat the game!",
+     "description": "Complete all 10 levels.",
+     "hidden": false,
+     "global_percent": 38.5
+    },
+    {
+     "api_name": "COMPLETE_TIME_CHALLENGES",
+     "display_name": "Speedster",
+     "description": "Complete every Time Trial.",
+     "hidden": false,
+     "global_percent": 28.8
+    },
+    {
+     "api_name": "FIRST_HARD_MODE",
+     "display_name": "Battle-Tested",
+     "description": "Complete your first level on Prestige Mode.",
+     "hidden": false,
+     "global_percent": 20.6
+    },
+    {
+     "api_name": "FIRST_TOKEN_LIMIT",
+     "display_name": "Efficient!",
+     "description": "Complete your first Token Limit Challenge.",
+     "hidden": false,
+     "global_percent": 16.4
+    },
+    {
+     "api_name": "COMPLETE_LEVEL_CHALLENGES",
+     "display_name": "Tactician",
+     "description": "Complete every Build Specialization Challenge.",
+     "hidden": false,
+     "global_percent": 12.5
+    },
+    {
+     "api_name": "COMPLETE_HARD_MODE",
+     "display_name": "Commander",
+     "description": "Beat all levels on Prestige Mode.",
+     "hidden": false,
+     "global_percent": 8.3
+    },
+    {
+     "api_name": "COMPLETE_TOKEN_LIMIT_CHALLENGES",
+     "display_name": "Strategist",
+     "description": "Complete every Token Limit Challenge.",
+     "hidden": false,
+     "global_percent": 5.9
+    },
+    {
+     "api_name": "MAX_TREE",
+     "display_name": "MAXED!",
+     "description": "Max out the Upgrade Tree.",
+     "hidden": false,
+     "global_percent": 5.5
+    },
+    {
+     "api_name": "COMPLETE_ALL_CHALLENGES",
+     "display_name": "Master",
+     "description": "Complete all challenges in the game.",
+     "hidden": false,
+     "global_percent": 5.4
+    }
+   ]
+  },
+  "goblin_buster": {
+   "appid": 2482250,
+   "api_url": "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=2482250",
+   "schema_url": "https://steamcommunity.com/stats/2482250/achievements?l=english",
+   "achievements": [
+    {
+     "api_name": "GOBLIN_BUSTER_ACH1",
+     "display_name": "Goblin Slayer",
+     "description": "Slay your first goblin",
+     "hidden": false,
+     "global_percent": 99.1
+    },
+    {
+     "api_name": "GOBLIN_BUSTER_ACH2",
+     "display_name": "Batrider",
+     "description": "Quetzalcoatlus!",
+     "hidden": false,
+     "global_percent": 85.2
+    },
+    {
+     "api_name": "GOBLIN_BUSTER_ACH3",
+     "display_name": "Aeronaut",
+     "description": "Reach the Everlasting Summer",
+     "hidden": false,
+     "global_percent": 70.4
+    },
+    {
+     "api_name": "GOBLIN_BUSTER_ACH4",
+     "display_name": "Berserker",
+     "description": "Reach the Mines of Tharon",
+     "hidden": false,
+     "global_percent": 27.9
+    },
+    {
+     "api_name": "GOBLIN_BUSTER_ACH5",
+     "display_name": "Zeppelin",
+     "description": "Take their treasure!",
+     "hidden": false,
+     "global_percent": 20.2
+    }
+   ]
+  }
+ }
+}

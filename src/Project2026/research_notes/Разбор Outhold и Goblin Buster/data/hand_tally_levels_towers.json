@@ -1,0 +1,1121 @@
+{
+ "outhold": {
+  "n_reviews": 2169,
+  "levels": {
+   "forced_fail_first_level": {
+    "n": 6,
+    "positive": 2,
+    "negative": 4,
+    "median_hours_at_review": 1.33,
+    "first_date": "2026-01-26",
+    "last_date": "2026-11-08",
+    "review_indices": [
+     810,
+     1016,
+     1069,
+     1108,
+     1170,
+     1897
+    ],
+    "languages": [
+     "english",
+     "schinese"
+    ]
+   },
+   "wall": {
+    "5": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 3.3,
+     "first_date": "2026-02-28",
+     "last_date": "2026-02-28",
+     "review_indices": [
+      1016
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "6": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 3.3,
+     "first_date": "2026-02-28",
+     "last_date": "2026-02-28",
+     "review_indices": [
+      1016
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "7": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 5.67,
+     "first_date": "2026-07-05",
+     "last_date": "2026-07-05",
+     "review_indices": [
+      1607
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "8": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 2.27,
+     "first_date": "2025-12-24",
+     "last_date": "2025-12-24",
+     "review_indices": [
+      448
+     ],
+     "languages": [
+      "french"
+     ]
+    },
+    "9": {
+     "n": 7,
+     "positive": 5,
+     "negative": 2,
+     "median_hours_at_review": 4.67,
+     "first_date": "2025-12-21",
+     "last_date": "2026-09-21",
+     "review_indices": [
+      347,
+      365,
+      369,
+      457,
+      809,
+      887,
+      1825
+     ],
+     "languages": [
+      "english",
+      "japanese",
+      "koreana"
+     ]
+    },
+    "10": {
+     "n": 2,
+     "positive": 2,
+     "negative": 0,
+     "median_hours_at_review": 4.42,
+     "first_date": "2025-12-18",
+     "last_date": "2026-03-14",
+     "review_indices": [
+      261,
+      1127
+     ],
+     "languages": [
+      "english"
+     ]
+    }
+   },
+   "wall__any": {
+    "n": 12,
+    "positive": 8,
+    "negative": 4,
+    "median_hours_at_review": 4.4,
+    "first_date": "2025-12-18",
+    "last_date": "2026-09-21",
+    "review_indices": [
+     261,
+     347,
+     365,
+     369,
+     448,
+     457,
+     809,
+     887,
+     1016,
+     1127,
+     1607,
+     1825
+    ],
+    "languages": [
+     "english",
+     "french",
+     "japanese",
+     "koreana"
+    ]
+   },
+   "tough_after": {
+    "7": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 2.98,
+     "first_date": "2026-03-10",
+     "last_date": "2026-03-10",
+     "review_indices": [
+      1045
+     ],
+     "languages": [
+      "french"
+     ]
+    }
+   },
+   "tough_after__any": {
+    "n": 1,
+    "positive": 1,
+    "negative": 0,
+    "median_hours_at_review": 2.98,
+    "first_date": "2026-03-10",
+    "last_date": "2026-03-10",
+    "review_indices": [
+     1045
+    ],
+    "languages": [
+     "french"
+    ]
+   },
+   "opens_up_after": {
+    "5-6": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 12.97,
+     "first_date": "2026-03-18",
+     "last_date": "2026-03-18",
+     "review_indices": [
+      1177
+     ],
+     "languages": [
+      "english"
+     ]
+    }
+   },
+   "opens_up_after__any": {
+    "n": 1,
+    "positive": 1,
+    "negative": 0,
+    "median_hours_at_review": 12.97,
+    "first_date": "2026-03-18",
+    "last_date": "2026-03-18",
+    "review_indices": [
+     1177
+    ],
+    "languages": [
+     "english"
+    ]
+   },
+   "easy_or_flat_from": {
+    "6": {
+     "n": 3,
+     "positive": 2,
+     "negative": 1,
+     "median_hours_at_review": 2.02,
+     "first_date": "2026-03-15",
+     "last_date": "2026-06-17",
+     "review_indices": [
+      1132,
+      1482,
+      1558
+     ],
+     "languages": [
+      "english",
+      "koreana",
+      "schinese"
+     ]
+    },
+    "7": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 6.75,
+     "first_date": "2026-01-11",
+     "last_date": "2026-01-11",
+     "review_indices": [
+      689
+     ],
+     "languages": [
+      "brazilian"
+     ]
+    },
+    "10": {
+     "n": 2,
+     "positive": 2,
+     "negative": 0,
+     "median_hours_at_review": 5.62,
+     "first_date": "2025-12-21",
+     "last_date": "2026-11-08",
+     "review_indices": [
+      347,
+      1897
+     ],
+     "languages": [
+      "english"
+     ]
+    }
+   },
+   "easy_or_flat_from__any": {
+    "n": 6,
+    "positive": 5,
+    "negative": 1,
+    "median_hours_at_review": 4.71,
+    "first_date": "2025-12-21",
+    "last_date": "2026-11-08",
+    "review_indices": [
+     347,
+     689,
+     1132,
+     1482,
+     1558,
+     1897
+    ],
+    "languages": [
+     "brazilian",
+     "english",
+     "koreana",
+     "schinese"
+    ]
+   },
+   "post_campaign_wall": {
+    "n": 3,
+    "positive": 1,
+    "negative": 2,
+    "median_hours_at_review": 4.18,
+    "first_date": "2026-03-12",
+    "last_date": "2026-11-28",
+    "review_indices": [
+     1078,
+     1766,
+     2111
+    ],
+    "languages": [
+     "english",
+     "schinese",
+     "tchinese"
+    ]
+   },
+   "challenge_named_hard": {
+    "token limit, level 1": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 4.03,
+     "first_date": "2025-12-14",
+     "last_date": "2025-12-14",
+     "review_indices": [
+      139
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "prestige, level 2": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 4.67,
+     "first_date": "2025-12-21",
+     "last_date": "2025-12-21",
+     "review_indices": [
+      365
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "token limit, level 2": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 23.73,
+     "first_date": "2026-10-11",
+     "last_date": "2026-10-11",
+     "review_indices": [
+      1857
+     ],
+     "languages": [
+      "japanese"
+     ]
+    }
+   },
+   "challenge_named_hard__any": {
+    "n": 3,
+    "positive": 3,
+    "negative": 0,
+    "median_hours_at_review": 4.67,
+    "first_date": "2025-12-14",
+    "last_date": "2026-10-11",
+    "review_indices": [
+     139,
+     365,
+     1857
+    ],
+    "languages": [
+     "english",
+     "japanese"
+    ]
+   }
+  },
+  "towers": {
+   "arrow": {
+    "S": {
+     "n": 21,
+     "positive": 20,
+     "negative": 1,
+     "median_hours_at_review": 7.63,
+     "first_date": "2025-12-18",
+     "last_date": "2026-10-08",
+     "review_indices": [
+      237,
+      260,
+      317,
+      388,
+      452,
+      629,
+      689,
+      809,
+      903,
+      906,
+      925,
+      992,
+      1071,
+      1090,
+      1177,
+      1410,
+      1418,
+      1496,
+      1608,
+      1624,
+      1850
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "german",
+      "koreana",
+      "russian",
+      "schinese",
+      "spanish",
+      "tchinese"
+     ]
+    },
+    "F": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 8.15,
+     "first_date": "2026-05-21",
+     "last_date": "2026-05-21",
+     "review_indices": [
+      1477
+     ],
+     "languages": [
+      "russian"
+     ]
+    }
+   },
+   "bank": {
+    "S": {
+     "n": 6,
+     "positive": 6,
+     "negative": 0,
+     "median_hours_at_review": 8.71,
+     "first_date": "2025-12-16",
+     "last_date": "2026-10-16",
+     "review_indices": [
+      206,
+      903,
+      1132,
+      1177,
+      1608,
+      1861
+     ],
+     "languages": [
+      "english",
+      "russian",
+      "schinese",
+      "spanish"
+     ]
+    },
+    "W": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 7.88,
+     "first_date": "2026-05-12",
+     "last_date": "2026-05-12",
+     "review_indices": [
+      1410
+     ],
+     "languages": [
+      "russian"
+     ]
+    }
+   },
+   "coin_cannon": {
+    "W": {
+     "n": 5,
+     "positive": 5,
+     "negative": 0,
+     "median_hours_at_review": 8.15,
+     "first_date": "2025-12-19",
+     "last_date": "2026-10-11",
+     "review_indices": [
+      289,
+      784,
+      1410,
+      1561,
+      1857
+     ],
+     "languages": [
+      "english",
+      "japanese",
+      "russian"
+     ]
+    }
+   },
+   "fire": {
+    "S": {
+     "n": 7,
+     "positive": 7,
+     "negative": 0,
+     "median_hours_at_review": 7.67,
+     "first_date": "2025-12-26",
+     "last_date": "2026-10-11",
+     "review_indices": [
+      472,
+      607,
+      640,
+      661,
+      775,
+      830,
+      1857
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "japanese",
+      "russian"
+     ]
+    },
+    "W": {
+     "n": 5,
+     "positive": 5,
+     "negative": 0,
+     "median_hours_at_review": 8.15,
+     "first_date": "2026-03-18",
+     "last_date": "2026-09-07",
+     "review_indices": [
+      1177,
+      1410,
+      1561,
+      1608,
+      1804
+     ],
+     "languages": [
+      "english",
+      "russian",
+      "schinese"
+     ]
+    },
+    "forced": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 2.92,
+     "first_date": "2026-01-26",
+     "last_date": "2026-01-26",
+     "review_indices": [
+      809
+     ],
+     "languages": [
+      "koreana"
+     ]
+    }
+   },
+   "lightning": {
+    "S": {
+     "n": 27,
+     "positive": 22,
+     "negative": 5,
+     "median_hours_at_review": 5.75,
+     "first_date": "2025-12-18",
+     "last_date": "2026-10-16",
+     "review_indices": [
+      260,
+      370,
+      417,
+      448,
+      472,
+      598,
+      607,
+      734,
+      775,
+      800,
+      809,
+      830,
+      907,
+      965,
+      1090,
+      1132,
+      1177,
+      1227,
+      1410,
+      1478,
+      1496,
+      1624,
+      1724,
+      1804,
+      1839,
+      1850,
+      1861
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "french",
+      "german",
+      "japanese",
+      "koreana",
+      "russian",
+      "schinese",
+      "spanish",
+      "tchinese"
+     ]
+    },
+    "W": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 12.08,
+     "first_date": "2026-07-06",
+     "last_date": "2026-07-06",
+     "review_indices": [
+      1608
+     ],
+     "languages": [
+      "schinese"
+     ]
+    },
+    "F": {
+     "n": 8,
+     "positive": 8,
+     "negative": 0,
+     "median_hours_at_review": 4.34,
+     "first_date": "2025-12-21",
+     "last_date": "2026-11-24",
+     "review_indices": [
+      356,
+      845,
+      946,
+      992,
+      1057,
+      1516,
+      1771,
+      1995
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "japanese",
+      "koreana",
+      "russian",
+      "schinese",
+      "spanish"
+     ]
+    }
+   },
+   "pulse_slow": {
+    "S": {
+     "n": 19,
+     "positive": 18,
+     "negative": 1,
+     "median_hours_at_review": 6.93,
+     "first_date": "2025-12-20",
+     "last_date": "2026-10-11",
+     "review_indices": [
+      317,
+      417,
+      598,
+      640,
+      661,
+      689,
+      775,
+      906,
+      1071,
+      1132,
+      1177,
+      1410,
+      1418,
+      1478,
+      1608,
+      1737,
+      1804,
+      1839,
+      1857
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "japanese",
+      "koreana",
+      "russian",
+      "schinese",
+      "tchinese"
+     ]
+    }
+   },
+   "__reviews_with_S_or_W_verdict": {
+    "n": 48,
+    "positive": 43,
+    "negative": 5,
+    "median_hours_at_review": 7.31,
+    "first_date": "2025-12-16",
+    "last_date": "2026-10-16",
+    "review_indices": [
+     206,
+     237,
+     260,
+     289,
+     317,
+     370,
+     388,
+     417,
+     448,
+     452,
+     472,
+     598,
+     607,
+     629,
+     640,
+     661,
+     689,
+     734,
+     775,
+     784,
+     800,
+     809,
+     830,
+     903,
+     906,
+     907,
+     925,
+     965,
+     992,
+     1071,
+     1090,
+     1132,
+     1177,
+     1227,
+     1410,
+     1418,
+     1478,
+     1496,
+     1561,
+     1608,
+     1624,
+     1724,
+     1737,
+     1804,
+     1839,
+     1850,
+     1857,
+     1861
+    ],
+    "languages": [
+     "brazilian",
+     "english",
+     "french",
+     "german",
+     "japanese",
+     "koreana",
+     "russian",
+     "schinese",
+     "spanish",
+     "tchinese"
+    ]
+   },
+   "__reviews_by_number_of_towers_called_strong": {
+    "1": 16,
+    "2": 24,
+    "3": 4,
+    "4": 1
+   },
+   "__pairs_called_strong_in_the_same_review": {
+    "lightning + pulse_slow": 9,
+    "arrow + lightning": 8,
+    "arrow + pulse_slow": 8,
+    "fire + lightning": 4,
+    "fire + pulse_slow": 4,
+    "arrow + bank": 3,
+    "bank + lightning": 3,
+    "bank + pulse_slow": 3
+   }
+  }
+ },
+ "goblin_buster": {
+  "n_reviews": 164,
+  "levels": {
+   "forced_fail_or_repeat_first_level": {
+    "n": 4,
+    "positive": 1,
+    "negative": 3,
+    "median_hours_at_review": 7.64,
+    "first_date": "2025-11-01",
+    "last_date": "2025-11-20",
+    "review_indices": [
+     25,
+     35,
+     36,
+     114
+    ],
+    "languages": [
+     "english",
+     "japanese"
+    ]
+   },
+   "wall": {
+    "everlasting_summer_4": {
+     "n": 4,
+     "positive": 1,
+     "negative": 3,
+     "median_hours_at_review": 9.45,
+     "first_date": "2025-11-05",
+     "last_date": "2026-04-23",
+     "review_indices": [
+      73,
+      97,
+      114,
+      149
+     ],
+     "languages": [
+      "brazilian",
+      "english",
+      "koreana",
+      "russian"
+     ]
+    },
+    "everlasting_summer_5": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 10.78,
+     "first_date": "2025-11-11",
+     "last_date": "2025-11-11",
+     "review_indices": [
+      101
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "mines_of_tharon_1": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 15.8,
+     "first_date": "2026-02-19",
+     "last_date": "2026-02-19",
+     "review_indices": [
+      139
+     ],
+     "languages": [
+      "english"
+     ]
+    },
+    "about half way, two paths (map not named)": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 10.93,
+     "first_date": "2026-08-24",
+     "last_date": "2026-08-24",
+     "review_indices": [
+      158
+     ],
+     "languages": [
+      "english"
+     ]
+    }
+   },
+   "wall__any": {
+    "n": 7,
+    "positive": 2,
+    "negative": 5,
+    "median_hours_at_review": 10.93,
+    "first_date": "2025-11-05",
+    "last_date": "2026-08-24",
+    "review_indices": [
+     73,
+     97,
+     101,
+     114,
+     139,
+     149,
+     158
+    ],
+    "languages": [
+     "brazilian",
+     "english",
+     "koreana",
+     "russian"
+    ]
+   },
+   "farm_spot": {
+    "middle_lands_5 (last map of region 1)": {
+     "n": 2,
+     "positive": 1,
+     "negative": 1,
+     "median_hours_at_review": 11.46,
+     "first_date": "2025-11-09",
+     "last_date": "2026-03-11",
+     "review_indices": [
+      97,
+      141
+     ],
+     "languages": [
+      "german",
+      "koreana"
+     ]
+    }
+   },
+   "farm_spot__any": {
+    "n": 2,
+    "positive": 1,
+    "negative": 1,
+    "median_hours_at_review": 11.46,
+    "first_date": "2025-11-09",
+    "last_date": "2026-03-11",
+    "review_indices": [
+     97,
+     141
+    ],
+    "languages": [
+     "german",
+     "koreana"
+    ]
+   }
+  },
+  "towers": {
+   "arcane_prism": {
+    "S": {
+     "n": 2,
+     "positive": 2,
+     "negative": 0,
+     "median_hours_at_review": 7.42,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-03",
+     "review_indices": [
+      17,
+      64
+     ],
+     "languages": [
+      "english"
+     ]
+    }
+   },
+   "archer": {
+    "S": {
+     "n": 5,
+     "positive": 2,
+     "negative": 3,
+     "median_hours_at_review": 3.2,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-05",
+     "review_indices": [
+      27,
+      49,
+      59,
+      72,
+      73
+     ],
+     "languages": [
+      "english",
+      "japanese",
+      "russian",
+      "schinese"
+     ]
+    }
+   },
+   "cannon": {
+    "W": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 2.98,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-01",
+     "review_indices": [
+      27
+     ],
+     "languages": [
+      "schinese"
+     ]
+    }
+   },
+   "fire": {
+    "S": {
+     "n": 4,
+     "positive": 3,
+     "negative": 1,
+     "median_hours_at_review": 17.01,
+     "first_date": "2025-10-31",
+     "last_date": "2025-11-10",
+     "review_indices": [
+      3,
+      20,
+      93,
+      98
+     ],
+     "languages": [
+      "english",
+      "german",
+      "russian"
+     ]
+    },
+    "W": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 2.98,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-01",
+     "review_indices": [
+      27
+     ],
+     "languages": [
+      "schinese"
+     ]
+    }
+   },
+   "frost": {
+    "S": {
+     "n": 5,
+     "positive": 2,
+     "negative": 3,
+     "median_hours_at_review": 12.82,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-10",
+     "review_indices": [
+      20,
+      27,
+      73,
+      93,
+      98
+     ],
+     "languages": [
+      "english",
+      "german",
+      "russian",
+      "schinese"
+     ]
+    }
+   },
+   "shadowspire": {
+    "S": {
+     "n": 8,
+     "positive": 6,
+     "negative": 2,
+     "median_hours_at_review": 4.14,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-08",
+     "review_indices": [
+      12,
+      27,
+      53,
+      59,
+      65,
+      74,
+      78,
+      93
+     ],
+     "languages": [
+      "english",
+      "german",
+      "japanese",
+      "russian",
+      "schinese"
+     ]
+    }
+   },
+   "storm_monolith": {
+    "W": {
+     "n": 1,
+     "positive": 1,
+     "negative": 0,
+     "median_hours_at_review": 8.67,
+     "first_date": "2026-03-11",
+     "last_date": "2026-03-11",
+     "review_indices": [
+      141
+     ],
+     "languages": [
+      "german"
+     ]
+    }
+   },
+   "warglaive": {
+    "W": {
+     "n": 1,
+     "positive": 0,
+     "negative": 1,
+     "median_hours_at_review": 2.98,
+     "first_date": "2025-11-01",
+     "last_date": "2025-11-01",
+     "review_indices": [
+      27
+     ],
+     "languages": [
+      "schinese"
+     ]
+    }
+   },
+   "__reviews_with_S_or_W_verdict": {
+    "n": 17,
+    "positive": 13,
+    "negative": 4,
+    "median_hours_at_review": 4.23,
+    "first_date": "2025-10-31",
+    "last_date": "2026-03-11",
+    "review_indices": [
+     3,
+     12,
+     17,
+     20,
+     27,
+     49,
+     53,
+     59,
+     64,
+     65,
+     72,
+     73,
+     74,
+     78,
+     93,
+     98,
+     141
+    ],
+    "languages": [
+     "english",
+     "german",
+     "japanese",
+     "russian",
+     "schinese"
+    ]
+   },
+   "__reviews_by_number_of_towers_called_strong": {
+    "1": 10,
+    "2": 4,
+    "3": 2
+   },
+   "__pairs_called_strong_in_the_same_review": {
+    "fire + frost": 3,
+    "archer + frost": 2,
+    "archer + shadowspire": 2,
+    "frost + shadowspire": 2,
+    "fire + shadowspire": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,355 @@
+{
+ "retrieved_utc": "2026-12-27T15:54:01+00:00",
+ "method": "Steam curator verdicts for both games -> curators_summary.json\n\nSources (public store pages, no login):\n  * https://store.steampowered.com/app/<appid>/  (\"N Curators have reviewed this product\")\n  * https://store.steampowered.com/curators/curatorsreviewing/?appid=<appid>       (all)\n    .../curatorsrecommending/ , .../curatorsnotrecommending/ , .../curatorsinformative/\n    -> the \"total_count\" given to InitCuratorsInfinitScrolling on each page\n  * https://store.steampowered.com/curators/ajaxgetcurators/render/?filter=top_curators_reviewing&appid=<appid>&start=0&count=50\n    -> g_rgTopCurators: for every curator the blurb written for this app, its\n       recommendation_state (0 recommended, 1 not recommended, 2 informational),\n       the date and the curator's follower count.\n\nStored per curator: blurb text, state, date, follower count. Curator names,\ngroup ids and account ids are NOT stored.\n\nUsage:  python -I -X utf8 fetch_curators.py\n",
+ "outhold": {
+  "appid": 3767740,
+  "store_page_url": "https://store.steampowered.com/app/3767740/?l=english&cc=us",
+  "store_page_curators_have_reviewed": 34,
+  "list_pages_total_count": {
+   "curatorsreviewing": {
+    "url": "https://store.steampowered.com/curators/curatorsreviewing/?appid=3767740&l=english",
+    "total_count": 32
+   },
+   "curatorsrecommending": {
+    "url": "https://store.steampowered.com/curators/curatorsrecommending/?appid=3767740&l=english",
+    "total_count": 25
+   },
+   "curatorsnotrecommending": {
+    "url": "https://store.steampowered.com/curators/curatorsnotrecommending/?appid=3767740&l=english",
+    "total_count": 0
+   },
+   "curatorsinformative": {
+    "url": "https://store.steampowered.com/curators/curatorsinformative/?appid=3767740&l=english",
+    "total_count": 7
+   }
+  },
+  "ajax_url": "https://store.steampowered.com/curators/ajaxgetcurators/render/?query=&start=0&count=50&dynamic_data=&filter=top_curators_reviewing&appid=3767740&l=english",
+  "ajax_total_count": 32,
+  "curators_returned": 32,
+  "blurbs_for_this_app": [
+   {
+    "state": "recommended",
+    "date": "2026-08-24",
+    "curator_followers": 11044,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A tight, strategic tower-defense incremental across 10 levels and a 4-5hr campaign—players call it a pleasant couple of evenings, if a touch short on endgame."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-17",
+    "curator_followers": 7889,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A clever incremental and tower defense blend that rewards experimentation with tower builds and synergies."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-17",
+    "curator_followers": 6781,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A great choice if you like compact but deep strategy games that keep you coming back for more."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-17",
+    "curator_followers": 4910,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Fun for strategy fans who enjoy guiding progression and tweaking upgrades to survive each run."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-08-22",
+    "curator_followers": 2303,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": ""
+   },
+   {
+    "state": "recommended",
+    "date": "2025-09-04",
+    "curator_followers": 1014,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Made with Godot"
+   },
+   {
+    "state": "informational",
+    "date": "2026-07-12",
+    "curator_followers": 855,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "12 Dec, 2025"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-08-04",
+    "curator_followers": 723,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Great price!\nThank you! ❤\n\nEU: 5,99 € (26,11 zł),\nPL: 19,99 zł (-6,12 zł, -23,44%),\n\nEUR/PLN = 4,3588 (23/09/26 15:04)"
+   },
+   {
+    "state": "informational",
+    "date": "2026-03-02",
+    "curator_followers": 676,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Median time to complete the main story: 3-4 hours –\nMedian time to earn all the achievements: 6-7 hours"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-04-22",
+    "curator_followers": 627,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Great mix between tower defense & incremental. Nice minimalist aesthetic, huge skilltree allowing various builds around your favorite playstyle, elegant and smooth gameplay. I'm high on this tower D."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-02-07",
+    "curator_followers": 564,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A run-based loop built for “one more go.” Push as far as you can, bank your resources, then dive back in stronger."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-07-13",
+    "curator_followers": 363,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "(248MB Free Demo); Outhold is a short, strategic incremental game that blends tower defense with a deep meta-progression."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-12",
+    "curator_followers": 223,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "T.A.G. Curated"
+   },
+   {
+    "state": "informational",
+    "date": "2026-02-14",
+    "curator_followers": 125,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "I enjoyed Outhold but found the incremental/TD mash-up spread progression and tactics thinner than I'd like. The real strategy comes post credits and an 8hr pre-grind is not good design. A+ skill tree"
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-22",
+    "curator_followers": 115,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "An incremental tower defense."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-04-04",
+    "curator_followers": 115,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A very slimmed down make-your-own-build kind of tower defense, a bit like a puzzle game but with more than 1 answer as you build and rebuild your towers to face each level's challenge. A good time."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-08-09",
+    "curator_followers": 113,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Satisfying. Place arrow or lightning towers, or ones that inflict slow or burn, and wreck everything. Collect cash to grow stronger, and freely swap upgrades anytime."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-06-13",
+    "curator_followers": 101,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A very minimalistic but effective tower defense! You can get extra points when defeating levels a certain way, which motivates you to revisit level and find better strategies."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-08-22",
+    "curator_followers": 77,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "[★★★★] Still my favorite incremental defense game: varied mechanics and satisfying growth. A first clear takes 2–3 hours, but tougher repeat-run challenges offer plenty for difficulty lovers."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-11-18",
+    "curator_followers": 59,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A very concise yet enjoyable tower defense game, featuring an extensive skill tree."
+   },
+   {
+    "state": "informational",
+    "date": "2026-07-05",
+    "curator_followers": 43,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Total ProtonDB Community Reports: 9, you can help expanding this by submitting your own report on ProtonDB\nVerdicts: 9 Yes, 0 No\nProtonDB Rating: Platinum\nLast Updated: Jul 4, 2026"
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-14",
+    "curator_followers": 25,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "An excellent mix of incremental and tower defense."
+   },
+   {
+    "state": "informational",
+    "date": "2026-07-05",
+    "curator_followers": 22,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Incremental tower defense. Interesting concept, but it lacks content even for an incremental game. Could be good for fans of tower defense games. Verdict: 4/10"
+   },
+   {
+    "state": "informational",
+    "date": "2026-06-30",
+    "curator_followers": 13,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Very Simple Artstyle. Calm soundtrack. Tower Defense gameplay. Not very active but it is a Tower Defense not an Idler/Clicker so there is still waiting around for a level to finish. 5/10"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-05-03",
+    "curator_followers": 12,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Pretty innovative incremental, with more roguelite mechanics like changing build constantly, I would love to see more permanent upgrades and variety but worth it nonetheless."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-09-13",
+    "curator_followers": 8,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "The first couple of hours playing through the ten levels are great fun! I'd just stop after that and see it as a nice incremental tower defense with cool graphics."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-10-17",
+    "curator_followers": 7,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Decent incremental TD game, but begins to feel tedious as it continues."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-11-10",
+    "curator_followers": 6,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Spreadsheet Score : 10, Tagged as Adored |\n\n10/10 peak tower defense"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-12-09",
+    "curator_followers": 5,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "A great mix of tower defense and incremental gameplay. Experimenting with the upgrade tree and finding overpowered tower combinations is especially fun. Really addictive."
+   },
+   {
+    "state": "informational",
+    "date": "2026-11-22",
+    "curator_followers": 3,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Short, simple incremental tower defense. Too simple and not idle enough for me, but I can see why people like it, especially at this price."
+   },
+   {
+    "state": "recommended",
+    "date": "2026-03-11",
+    "curator_followers": 1,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Like all the good TDF roguelites had one small beautiful baby"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-07-10",
+    "curator_followers": 1,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Needs more base game content, but other than that this game was really awesome. Just sad it ended so quickly"
+   }
+  ],
+  "states_in_returned_blurbs": {
+   "informational": 7,
+   "recommended": 25
+  }
+ },
+ "goblin_buster": {
+  "appid": 2482250,
+  "store_page_url": "https://store.steampowered.com/app/2482250/?l=english&cc=us",
+  "store_page_curators_have_reviewed": 4,
+  "list_pages_total_count": {
+   "curatorsreviewing": {
+    "url": "https://store.steampowered.com/curators/curatorsreviewing/?appid=2482250&l=english",
+    "total_count": 4
+   },
+   "curatorsrecommending": {
+    "url": "https://store.steampowered.com/curators/curatorsrecommending/?appid=2482250&l=english",
+    "total_count": 4
+   },
+   "curatorsnotrecommending": {
+    "url": "https://store.steampowered.com/curators/curatorsnotrecommending/?appid=2482250&l=english",
+    "total_count": 0
+   },
+   "curatorsinformative": {
+    "url": "https://store.steampowered.com/curators/curatorsinformative/?appid=2482250&l=english",
+    "total_count": 0
+   }
+  },
+  "ajax_url": "https://store.steampowered.com/curators/ajaxgetcurators/render/?query=&start=0&count=50&dynamic_data=&filter=top_curators_reviewing&appid=2482250&l=english",
+  "ajax_total_count": 4,
+  "curators_returned": 4,
+  "blurbs_for_this_app": [
+   {
+    "state": "recommended",
+    "date": "2025-11-05",
+    "curator_followers": 23667,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "The massive skill tree and deep upgrade mechanics create a perfect cycle of goblin obliteration where every new run feels like a massive power-up."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-12-19",
+    "curator_followers": 1560,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "This game is free from any FOMO content."
+   },
+   {
+    "state": "recommended",
+    "date": "2025-11-17",
+    "curator_followers": 20,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "\"Kingdom Rush\" genre.  Lots of repetition needed.  Very good but does not make it to my \"The Best\" list. (7.5/10)"
+   },
+   {
+    "state": "recommended",
+    "date": "2026-11-07",
+    "curator_followers": 7,
+    "received_for_free": false,
+    "received_compensation": false,
+    "blurb": "Strong start to a hybrid-genre game in this niche, that falls off in the latter half. Expect a grind if your goal is to complete the extensive skill tree."
+   }
+  ],
+  "states_in_returned_blurbs": {
+   "recommended": 4
+  }
+ }
+}

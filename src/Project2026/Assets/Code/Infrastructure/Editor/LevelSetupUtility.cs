@@ -50,12 +50,29 @@ namespace Code.Infrastructure.Editor
                 return;
             }
 
-            catalog.SetNodes(LevelCatalogDefaults.CreateNodes(level));
+            catalog.SetNodes(KeepAssignedLevels(LevelCatalogDefaults.CreateNodes(level), catalog));
             catalog.SetMapSize(LevelCatalogDefaults.MapSize);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
 
             Debug.Log($"[LevelSetupUtility] Level map rebuilt: {catalog.Count} nodes.");
+        }
+
+        // Nodes that already got their own level keep it, only the rest go back to the stub.
+        private static LevelNodeDefinition[] KeepAssignedLevels(LevelNodeDefinition[] nodes, LevelCatalog catalog)
+        {
+            for (var i = 0; i < nodes.Length; i++)
+            {
+                var node = nodes[i];
+
+                if (catalog.TryGetNode(node.Id, out var old) && old.Level != null)
+                {
+                    nodes[i] = new LevelNodeDefinition(node.Id, node.Title, old.Level, node.Position, node.Shape,
+                        node.RequireAll, node.Requires);
+                }
+            }
+
+            return nodes;
         }
 
         public static void Setup()

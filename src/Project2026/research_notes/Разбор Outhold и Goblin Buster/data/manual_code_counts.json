@@ -1,0 +1,3662 @@
+{
+ "_method": "Tally the hand codes in manual_codes_*.json -> manual_code_counts.json (+ stdout).\n\nFor every code: number of reviews carrying it, share of the hand-coded set, split by the\nreviewer's thumb, median playtime at review of the reviews carrying it, and a split by\nperiod (patch dates taken from the Steam news feed, see news_*.json).\n\nA review is counted once per code. Shares are shares of the hand-coded set named in the\nheader (all 164 Goblin Buster reviews; all 276 negative Outhold reviews; a seeded random\nsample of 200 of the 1,893 positive Outhold reviews), NOT of all players.\n\n  python -I -X utf8 count_manual_codes.py",
+ "goblin_buster_all": {
+  "n_hand_coded": 164,
+  "n_positive": 124,
+  "n_negative": 40,
+  "n_by_period": {
+   "before_v1.1.31 (2025-10-31..11-06)": 90,
+   "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": 70,
+   "after_Hellfire (2026-09-29..)": 4
+  },
+  "code_assignments": 392,
+  "median_playtime_at_review_h_all_coded": 6.12,
+  "by_code": {
+   "LOOP+": {
+    "n": 30,
+    "share_of_coded_pct": 18.3,
+    "in_positive_reviews": 29,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 23.4,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 7.04,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 19,
+      "share_of_period_pct": 21.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 10,
+      "share_of_period_pct": 14.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "PRICE+": {
+    "n": 27,
+    "share_of_coded_pct": 16.5,
+    "in_positive_reviews": 26,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 21.0,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 7.62,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 21,
+      "share_of_period_pct": 23.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 6,
+      "share_of_period_pct": 8.6
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "SHORT-": {
+    "n": 25,
+    "share_of_coded_pct": 15.2,
+    "in_positive_reviews": 16,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": 12.9,
+    "share_of_negative_pct": 22.5,
+    "median_playtime_at_review_h": 4.97,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 20,
+      "share_of_period_pct": 22.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 5,
+      "share_of_period_pct": 7.1
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "SHORTOK": {
+    "n": 24,
+    "share_of_coded_pct": 14.6,
+    "in_positive_reviews": 23,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 18.5,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 6.0,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 19,
+      "share_of_period_pct": 21.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 5,
+      "share_of_period_pct": 7.1
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "DOM-": {
+    "n": 22,
+    "share_of_coded_pct": 13.4,
+    "in_positive_reviews": 15,
+    "in_negative_reviews": 7,
+    "share_of_positive_pct": 12.1,
+    "share_of_negative_pct": 17.5,
+    "median_playtime_at_review_h": 5.03,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 17,
+      "share_of_period_pct": 18.9
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 5,
+      "share_of_period_pct": 7.1
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "GENERIC+": {
+    "n": 20,
+    "share_of_coded_pct": 12.2,
+    "in_positive_reviews": 20,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 16.1,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 5.68,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 8,
+      "share_of_period_pct": 8.9
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 11,
+      "share_of_period_pct": 15.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "GRIND-": {
+    "n": 18,
+    "share_of_coded_pct": 11.0,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 12,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 30.0,
+    "median_playtime_at_review_h": 10.86,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 3,
+      "share_of_period_pct": 3.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 14,
+      "share_of_period_pct": 20.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "QOL-": {
+    "n": 15,
+    "share_of_coded_pct": 9.1,
+    "in_positive_reviews": 9,
+    "in_negative_reviews": 6,
+    "share_of_positive_pct": 7.3,
+    "share_of_negative_pct": 15.0,
+    "median_playtime_at_review_h": 6.0,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 9,
+      "share_of_period_pct": 10.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 6,
+      "share_of_period_pct": 8.6
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "WISH_MORE": {
+    "n": 15,
+    "share_of_coded_pct": 9.1,
+    "in_positive_reviews": 15,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 12.1,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 7.28,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 11,
+      "share_of_period_pct": 12.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 4,
+      "share_of_period_pct": 5.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "BUILD+": {
+    "n": 11,
+    "share_of_coded_pct": 6.7,
+    "in_positive_reviews": 10,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 8.1,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 5.2,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 9,
+      "share_of_period_pct": 10.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "TREE-": {
+    "n": 11,
+    "share_of_coded_pct": 6.7,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": 1.6,
+    "share_of_negative_pct": 22.5,
+    "median_playtime_at_review_h": 3.2,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 7,
+      "share_of_period_pct": 7.8
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 4,
+      "share_of_period_pct": 5.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "IDLE-": {
+    "n": 10,
+    "share_of_coded_pct": 6.1,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 7,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 17.5,
+    "median_playtime_at_review_h": 13.14,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 7,
+      "share_of_period_pct": 10.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "PRICE-": {
+    "n": 10,
+    "share_of_coded_pct": 6.1,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": 12.5,
+    "median_playtime_at_review_h": 5.4,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 8,
+      "share_of_period_pct": 8.9
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "EASY-": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 3,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 7.5,
+    "median_playtime_at_review_h": 7.67,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 6,
+      "share_of_period_pct": 6.7
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ECON-": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 6,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 15.0,
+    "median_playtime_at_review_h": 10.57,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 8,
+      "share_of_period_pct": 11.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "NOSTRAT-": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": 10.0,
+    "median_playtime_at_review_h": 4.68,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 4,
+      "share_of_period_pct": 5.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "TREE+": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 9,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 7.3,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 5.2,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 6,
+      "share_of_period_pct": 6.7
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "WALL-": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 8,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 20.0,
+    "median_playtime_at_review_h": 10.93,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 8,
+      "share_of_period_pct": 11.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ART+": {
+    "n": 8,
+    "share_of_coded_pct": 4.9,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 5.6,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 7.1,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "END-": {
+    "n": 8,
+    "share_of_coded_pct": 4.9,
+    "in_positive_reviews": 8,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 6.5,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 7.47,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "HPSCALE-": {
+    "n": 8,
+    "share_of_coded_pct": 4.9,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 7,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 17.5,
+    "median_playtime_at_review_h": 8.18,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 4,
+      "share_of_period_pct": 5.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "BUG-": {
+    "n": 7,
+    "share_of_coded_pct": 4.3,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 10.0,
+    "median_playtime_at_review_h": 4.02,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "EASY+": {
+    "n": 7,
+    "share_of_coded_pct": 4.3,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 5.6,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 3.48,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "GRIND+": {
+    "n": 7,
+    "share_of_coded_pct": 4.3,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 5.6,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 8.72,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 3,
+      "share_of_period_pct": 3.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "DOM+": {
+    "n": 6,
+    "share_of_coded_pct": 3.7,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 7.53,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "BAL-": {
+    "n": 5,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 10.0,
+    "median_playtime_at_review_h": 14.95,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 4,
+      "share_of_period_pct": 5.7
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "IDLE+": {
+    "n": 5,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 4.53,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "MAP+": {
+    "n": 5,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 8.72,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "REPET-": {
+    "n": 5,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": 0.0,
+    "share_of_negative_pct": 12.5,
+    "median_playtime_at_review_h": 2.87,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "SIMPLE-": {
+    "n": 5,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 2,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 5.0,
+    "median_playtime_at_review_h": 8.37,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ART-": {
+    "n": 4,
+    "share_of_coded_pct": 2.4,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 2,
+    "share_of_positive_pct": 1.6,
+    "share_of_negative_pct": 5.0,
+    "median_playtime_at_review_h": 7.44,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "PATCH-": {
+    "n": 4,
+    "share_of_coded_pct": 2.4,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": 0.0,
+    "share_of_negative_pct": 10.0,
+    "median_playtime_at_review_h": 14.59,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "BAL+": {
+    "n": 3,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 4.42,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "END+": {
+    "n": 3,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 7.63,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "GENERIC-": {
+    "n": 3,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 3,
+    "share_of_positive_pct": 0.0,
+    "share_of_negative_pct": 7.5,
+    "median_playtime_at_review_h": 3.28,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "LOSSPROG+": {
+    "n": 3,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 4.53,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 3,
+      "share_of_period_pct": 3.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "MAP-": {
+    "n": 3,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 2,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 5.0,
+    "median_playtime_at_review_h": 2.98,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ABANDON-": {
+    "n": 2,
+    "share_of_coded_pct": 1.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 2,
+    "share_of_positive_pct": 0.0,
+    "share_of_negative_pct": 5.0,
+    "median_playtime_at_review_h": 19.96,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "CHALLENGE+": {
+    "n": 2,
+    "share_of_coded_pct": 1.2,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.6,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 19.04,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 1,
+      "share_of_period_pct": 1.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "PATCH+": {
+    "n": 2,
+    "share_of_coded_pct": 1.2,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.6,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 6.6,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 2,
+      "share_of_period_pct": 2.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "SLOW-": {
+    "n": 2,
+    "share_of_coded_pct": 1.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 2,
+    "share_of_positive_pct": 0.0,
+    "share_of_negative_pct": 5.0,
+    "median_playtime_at_review_h": 8.05,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "PACE+": {
+    "n": 1,
+    "share_of_coded_pct": 0.6,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 9.72,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 1,
+      "share_of_period_pct": 1.1
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "SPELL-": {
+    "n": 1,
+    "share_of_coded_pct": 0.6,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.8,
+    "share_of_negative_pct": 0.0,
+    "median_playtime_at_review_h": 27.82,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   }
+  },
+  "groups": {
+   "ANY length complaint (SHORT-)": {
+    "n": 25,
+    "share_of_coded_pct": 15.2,
+    "in_positive_reviews": 16,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": 12.9,
+    "share_of_negative_pct": 22.5,
+    "median_playtime_at_review_h": 4.97,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 20,
+      "share_of_period_pct": 22.2
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 5,
+      "share_of_period_pct": 7.1
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY length mention (SHORT-, SHORTOK, WISH_MORE, CONTENT+)": {
+    "n": 61,
+    "share_of_coded_pct": 37.2,
+    "in_positive_reviews": 51,
+    "in_negative_reviews": 10,
+    "share_of_positive_pct": 41.1,
+    "share_of_negative_pct": 25.0,
+    "median_playtime_at_review_h": 5.58,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 48,
+      "share_of_period_pct": 53.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 13,
+      "share_of_period_pct": 18.6
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY too-hard / blocked (WALL-, HPSCALE-, CAP-)": {
+    "n": 14,
+    "share_of_coded_pct": 8.5,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 12,
+    "share_of_positive_pct": 1.6,
+    "share_of_negative_pct": 30.0,
+    "median_playtime_at_review_h": 10.86,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 10,
+      "share_of_period_pct": 14.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY too-easy (EASY-)": {
+    "n": 9,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 3,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 7.5,
+    "median_playtime_at_review_h": 7.67,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 6,
+      "share_of_period_pct": 6.7
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY grind / repetition / forced loss (GRIND-, REPET-, FORCEDLOSS-)": {
+    "n": 22,
+    "share_of_coded_pct": 13.4,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 16,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 40.0,
+    "median_playtime_at_review_h": 9.62,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 4,
+      "share_of_period_pct": 4.4
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 17,
+      "share_of_period_pct": 24.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "ANY dominance / balance complaint (DOM-, BAL-)": {
+    "n": 25,
+    "share_of_coded_pct": 15.2,
+    "in_positive_reviews": 15,
+    "in_negative_reviews": 10,
+    "share_of_positive_pct": 12.1,
+    "share_of_negative_pct": 25.0,
+    "median_playtime_at_review_h": 6.78,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 18,
+      "share_of_period_pct": 20.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 7,
+      "share_of_period_pct": 10.0
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY dominance mention (DOM-, DOM+, BAL-)": {
+    "n": 31,
+    "share_of_coded_pct": 18.9,
+    "in_positive_reviews": 21,
+    "in_negative_reviews": 10,
+    "share_of_positive_pct": 16.9,
+    "share_of_negative_pct": 25.0,
+    "median_playtime_at_review_h": 6.78,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 23,
+      "share_of_period_pct": 25.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 8,
+      "share_of_period_pct": 11.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY no-strategy / too simple (NOSTRAT-, SIMPLE-)": {
+    "n": 14,
+    "share_of_coded_pct": 8.5,
+    "in_positive_reviews": 8,
+    "in_negative_reviews": 6,
+    "share_of_positive_pct": 6.5,
+    "share_of_negative_pct": 15.0,
+    "median_playtime_at_review_h": 7.1,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 8,
+      "share_of_period_pct": 8.9
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 5,
+      "share_of_period_pct": 7.1
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "ANY economy / idle complaint (ECON-, IDLE-)": {
+    "n": 19,
+    "share_of_coded_pct": 11.6,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 13,
+    "share_of_positive_pct": 4.8,
+    "share_of_negative_pct": 32.5,
+    "median_playtime_at_review_h": 11.33,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 3,
+      "share_of_period_pct": 3.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 15,
+      "share_of_period_pct": 21.4
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "ANY technical (BUG-, SAVE-)": {
+    "n": 7,
+    "share_of_coded_pct": 4.3,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": 2.4,
+    "share_of_negative_pct": 10.0,
+    "median_playtime_at_review_h": 4.02,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 5,
+      "share_of_period_pct": 5.6
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY price complaint (PRICE-)": {
+    "n": 10,
+    "share_of_coded_pct": 6.1,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": 12.5,
+    "median_playtime_at_review_h": 5.4,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 8,
+      "share_of_period_pct": 8.9
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 2,
+      "share_of_period_pct": 2.9
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY price praise (PRICE+)": {
+    "n": 27,
+    "share_of_coded_pct": 16.5,
+    "in_positive_reviews": 26,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 21.0,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 7.62,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 21,
+      "share_of_period_pct": 23.3
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 6,
+      "share_of_period_pct": 8.6
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY build / tree / strategy praise (BUILD+, TREE+, STRAT+, RESPEC+)": {
+    "n": 19,
+    "share_of_coded_pct": 11.6,
+    "in_positive_reviews": 18,
+    "in_negative_reviews": 1,
+    "share_of_positive_pct": 14.5,
+    "share_of_negative_pct": 2.5,
+    "median_playtime_at_review_h": 5.2,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 15,
+      "share_of_period_pct": 16.7
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 3,
+      "share_of_period_pct": 4.3
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   },
+   "NO codable content (GENERIC+, GENERIC-)": {
+    "n": 23,
+    "share_of_coded_pct": 14.0,
+    "in_positive_reviews": 20,
+    "in_negative_reviews": 3,
+    "share_of_positive_pct": 16.1,
+    "share_of_negative_pct": 7.5,
+    "median_playtime_at_review_h": 4.87,
+    "by_period": {
+     "before_v1.1.31 (2025-10-31..11-06)": {
+      "n": 9,
+      "share_of_period_pct": 10.0
+     },
+     "v1.1.31_to_Hellfire (2025-11-07..2026-09-28)": {
+      "n": 13,
+      "share_of_period_pct": 18.6
+     },
+     "after_Hellfire (2026-09-29..)": {
+      "n": 1,
+      "share_of_period_pct": 25.0
+     }
+    }
+   }
+  }
+ },
+ "outhold_negative": {
+  "n_hand_coded": 276,
+  "n_positive": 0,
+  "n_negative": 276,
+  "n_by_period": {
+   "before_v1.0.4 (2025-12-12..12-18)": 36,
+   "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": 100,
+   "after_v1.1.3 (2026-03-09..)": 140
+  },
+  "code_assignments": 565,
+  "median_playtime_at_review_h_all_coded": 3.29,
+  "by_code": {
+   "SHORT-": {
+    "n": 94,
+    "share_of_coded_pct": 34.1,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 94,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 34.1,
+    "median_playtime_at_review_h": 3.75,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 9,
+      "share_of_period_pct": 25.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 43,
+      "share_of_period_pct": 43.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 42,
+      "share_of_period_pct": 30.0
+     }
+    }
+   },
+   "GRIND-": {
+    "n": 51,
+    "share_of_coded_pct": 18.5,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 51,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 18.5,
+    "median_playtime_at_review_h": 2.83,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 6,
+      "share_of_period_pct": 16.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 19,
+      "share_of_period_pct": 19.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 26,
+      "share_of_period_pct": 18.6
+     }
+    }
+   },
+   "CHALL-": {
+    "n": 44,
+    "share_of_coded_pct": 15.9,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 44,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 15.9,
+    "median_playtime_at_review_h": 4.8,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 11.1
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 15,
+      "share_of_period_pct": 15.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 25,
+      "share_of_period_pct": 17.9
+     }
+    }
+   },
+   "REPET-": {
+    "n": 41,
+    "share_of_coded_pct": 14.9,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 41,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 14.9,
+    "median_playtime_at_review_h": 2.43,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 11.1
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 11,
+      "share_of_period_pct": 11.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 26,
+      "share_of_period_pct": 18.6
+     }
+    }
+   },
+   "PRICE-": {
+    "n": 35,
+    "share_of_coded_pct": 12.7,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 35,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 12.7,
+    "median_playtime_at_review_h": 3.73,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 5,
+      "share_of_period_pct": 13.9
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 16,
+      "share_of_period_pct": 16.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 14,
+      "share_of_period_pct": 10.0
+     }
+    }
+   },
+   "GENERIC-": {
+    "n": 32,
+    "share_of_coded_pct": 11.6,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 32,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 11.6,
+    "median_playtime_at_review_h": 2.54,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 8.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 11,
+      "share_of_period_pct": 11.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 18,
+      "share_of_period_pct": 12.9
+     }
+    }
+   },
+   "PUZZLE-": {
+    "n": 29,
+    "share_of_coded_pct": 10.5,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 29,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 10.5,
+    "median_playtime_at_review_h": 3.68,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 9,
+      "share_of_period_pct": 25.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 6.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 14,
+      "share_of_period_pct": 10.0
+     }
+    }
+   },
+   "TREE-": {
+    "n": 23,
+    "share_of_coded_pct": 8.3,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 23,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 8.3,
+    "median_playtime_at_review_h": 3.37,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 8.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 10,
+      "share_of_period_pct": 10.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 10,
+      "share_of_period_pct": 7.1
+     }
+    }
+   },
+   "BUG-": {
+    "n": 21,
+    "share_of_coded_pct": 7.6,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 21,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 7.6,
+    "median_playtime_at_review_h": 4.95,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 8.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 5,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 13,
+      "share_of_period_pct": 9.3
+     }
+    }
+   },
+   "CAP-": {
+    "n": 20,
+    "share_of_coded_pct": 7.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 20,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 7.2,
+    "median_playtime_at_review_h": 3.4,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 7,
+      "share_of_period_pct": 19.4
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 8,
+      "share_of_period_pct": 8.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 3.6
+     }
+    }
+   },
+   "WALL-": {
+    "n": 20,
+    "share_of_coded_pct": 7.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 20,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 7.2,
+    "median_playtime_at_review_h": 3.58,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 6,
+      "share_of_period_pct": 16.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 6.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 5.7
+     }
+    }
+   },
+   "FORCEDLOSS-": {
+    "n": 17,
+    "share_of_coded_pct": 6.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 17,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 6.2,
+    "median_playtime_at_review_h": 0.47,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 5,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 10,
+      "share_of_period_pct": 7.1
+     }
+    }
+   },
+   "NOSTRAT-": {
+    "n": 17,
+    "share_of_coded_pct": 6.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 17,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 6.2,
+    "median_playtime_at_review_h": 1.57,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 11.1
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 6,
+      "share_of_period_pct": 4.3
+     }
+    }
+   },
+   "SLOW-": {
+    "n": 17,
+    "share_of_coded_pct": 6.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 17,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 6.2,
+    "median_playtime_at_review_h": 0.82,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 5,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 11,
+      "share_of_period_pct": 7.9
+     }
+    }
+   },
+   "DOM-": {
+    "n": 13,
+    "share_of_coded_pct": 4.7,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 13,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 4.7,
+    "median_playtime_at_review_h": 3.33,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 6,
+      "share_of_period_pct": 4.3
+     }
+    }
+   },
+   "NOTINCR-": {
+    "n": 13,
+    "share_of_coded_pct": 4.7,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 13,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 4.7,
+    "median_playtime_at_review_h": 1.92,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 8.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 6.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 2.9
+     }
+    }
+   },
+   "MAP-": {
+    "n": 12,
+    "share_of_coded_pct": 4.3,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 12,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 4.3,
+    "median_playtime_at_review_h": 3.47,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 6.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 6,
+      "share_of_period_pct": 4.3
+     }
+    }
+   },
+   "EASY-": {
+    "n": 9,
+    "share_of_coded_pct": 3.3,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 3.3,
+    "median_playtime_at_review_h": 2.52,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 3.6
+     }
+    }
+   },
+   "QOL-": {
+    "n": 9,
+    "share_of_coded_pct": 3.3,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 3.3,
+    "median_playtime_at_review_h": 4.63,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 4,
+      "share_of_period_pct": 4.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 2.9
+     }
+    }
+   },
+   "RESPEC-": {
+    "n": 8,
+    "share_of_coded_pct": 2.9,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 8,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 2.9,
+    "median_playtime_at_review_h": 3.02,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 7,
+      "share_of_period_pct": 5.0
+     }
+    }
+   },
+   "END-": {
+    "n": 5,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.8,
+    "median_playtime_at_review_h": 6.13,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 1.4
+     }
+    }
+   },
+   "HPSCALE-": {
+    "n": 5,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.8,
+    "median_playtime_at_review_h": 3.77,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 2.9
+     }
+    }
+   },
+   "RNG-": {
+    "n": 5,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.8,
+    "median_playtime_at_review_h": 4.63,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 1.4
+     }
+    }
+   },
+   "SAVE-": {
+    "n": 5,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.8,
+    "median_playtime_at_review_h": 2.92,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 0.7
+     }
+    }
+   },
+   "SIMPLE-": {
+    "n": 5,
+    "share_of_coded_pct": 1.8,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 5,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.8,
+    "median_playtime_at_review_h": 0.37,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 3.6
+     }
+    }
+   },
+   "ART-": {
+    "n": 4,
+    "share_of_coded_pct": 1.4,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.4,
+    "median_playtime_at_review_h": 3.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 0.7
+     }
+    }
+   },
+   "BAL-": {
+    "n": 4,
+    "share_of_coded_pct": 1.4,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.4,
+    "median_playtime_at_review_h": 3.74,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 1.4
+     }
+    }
+   },
+   "CLICK-": {
+    "n": 4,
+    "share_of_coded_pct": 1.4,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 4,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.4,
+    "median_playtime_at_review_h": 2.15,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 2.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 3,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "OTHER-": {
+    "n": 3,
+    "share_of_coded_pct": 1.1,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 3,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 1.1,
+    "median_playtime_at_review_h": 3.43,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 1.4
+     }
+    }
+   }
+  },
+  "groups": {
+   "ANY length complaint (SHORT-)": {
+    "n": 94,
+    "share_of_coded_pct": 34.1,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 94,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 34.1,
+    "median_playtime_at_review_h": 3.75,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 9,
+      "share_of_period_pct": 25.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 43,
+      "share_of_period_pct": 43.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 42,
+      "share_of_period_pct": 30.0
+     }
+    }
+   },
+   "ANY length mention (SHORT-, SHORTOK, WISH_MORE, CONTENT+)": {
+    "n": 94,
+    "share_of_coded_pct": 34.1,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 94,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 34.1,
+    "median_playtime_at_review_h": 3.75,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 9,
+      "share_of_period_pct": 25.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 43,
+      "share_of_period_pct": 43.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 42,
+      "share_of_period_pct": 30.0
+     }
+    }
+   },
+   "ANY too-hard / blocked (WALL-, HPSCALE-, CAP-)": {
+    "n": 32,
+    "share_of_coded_pct": 11.6,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 32,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 11.6,
+    "median_playtime_at_review_h": 3.7,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 8,
+      "share_of_period_pct": 22.2
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 12,
+      "share_of_period_pct": 12.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 12,
+      "share_of_period_pct": 8.6
+     }
+    }
+   },
+   "ANY too-easy (EASY-)": {
+    "n": 9,
+    "share_of_coded_pct": 3.3,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 9,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 3.3,
+    "median_playtime_at_review_h": 2.52,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 3.6
+     }
+    }
+   },
+   "ANY grind / repetition / forced loss (GRIND-, REPET-, FORCEDLOSS-)": {
+    "n": 88,
+    "share_of_coded_pct": 31.9,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 88,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 31.9,
+    "median_playtime_at_review_h": 2.51,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 10,
+      "share_of_period_pct": 27.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 29,
+      "share_of_period_pct": 29.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 49,
+      "share_of_period_pct": 35.0
+     }
+    }
+   },
+   "ANY one-right-answer (PUZZLE-, CHALL-, RESPEC-)": {
+    "n": 62,
+    "share_of_coded_pct": 22.5,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 62,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 22.5,
+    "median_playtime_at_review_h": 4.12,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 10,
+      "share_of_period_pct": 27.8
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 18,
+      "share_of_period_pct": 18.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 34,
+      "share_of_period_pct": 24.3
+     }
+    }
+   },
+   "ANY dominance / balance complaint (DOM-, BAL-)": {
+    "n": 17,
+    "share_of_coded_pct": 6.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 17,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 6.2,
+    "median_playtime_at_review_h": 3.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 5.7
+     }
+    }
+   },
+   "ANY dominance mention (DOM-, DOM+, BAL-)": {
+    "n": 17,
+    "share_of_coded_pct": 6.2,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 17,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 6.2,
+    "median_playtime_at_review_h": 3.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 5.6
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 5.7
+     }
+    }
+   },
+   "ANY no-strategy / too simple (NOSTRAT-, SIMPLE-)": {
+    "n": 22,
+    "share_of_coded_pct": 8.0,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 22,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 8.0,
+    "median_playtime_at_review_h": 1.33,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 11.1
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 11,
+      "share_of_period_pct": 7.9
+     }
+    }
+   },
+   "ANY technical (BUG-, SAVE-)": {
+    "n": 25,
+    "share_of_coded_pct": 9.1,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 25,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 9.1,
+    "median_playtime_at_review_h": 3.9,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 11.1
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 7.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 14,
+      "share_of_period_pct": 10.0
+     }
+    }
+   },
+   "ANY price complaint (PRICE-)": {
+    "n": 35,
+    "share_of_coded_pct": 12.7,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 35,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 12.7,
+    "median_playtime_at_review_h": 3.73,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 5,
+      "share_of_period_pct": 13.9
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 16,
+      "share_of_period_pct": 16.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 14,
+      "share_of_period_pct": 10.0
+     }
+    }
+   },
+   "NO codable content (GENERIC+, GENERIC-)": {
+    "n": 32,
+    "share_of_coded_pct": 11.6,
+    "in_positive_reviews": 0,
+    "in_negative_reviews": 32,
+    "share_of_positive_pct": null,
+    "share_of_negative_pct": 11.6,
+    "median_playtime_at_review_h": 2.54,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 8.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 11,
+      "share_of_period_pct": 11.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 18,
+      "share_of_period_pct": 12.9
+     }
+    }
+   }
+  }
+ },
+ "outhold_positive_sample": {
+  "n_hand_coded": 200,
+  "n_positive": 200,
+  "n_negative": 0,
+  "n_by_period": {
+   "before_v1.0.4 (2025-12-12..12-18)": 23,
+   "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": 80,
+   "after_v1.1.3 (2026-03-09..)": 97
+  },
+  "code_assignments": 393,
+  "median_playtime_at_review_h_all_coded": 4.89,
+  "by_code": {
+   "LOOP+": {
+    "n": 70,
+    "share_of_coded_pct": 35.0,
+    "in_positive_reviews": 70,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 35.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.41,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 10,
+      "share_of_period_pct": 43.5
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 26,
+      "share_of_period_pct": 32.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 34,
+      "share_of_period_pct": 35.1
+     }
+    }
+   },
+   "GENERIC+": {
+    "n": 58,
+    "share_of_coded_pct": 29.0,
+    "in_positive_reviews": 58,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 29.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.18,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 7,
+      "share_of_period_pct": 30.4
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 23,
+      "share_of_period_pct": 28.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 28,
+      "share_of_period_pct": 28.9
+     }
+    }
+   },
+   "PRICE+": {
+    "n": 31,
+    "share_of_coded_pct": 15.5,
+    "in_positive_reviews": 31,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 15.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.02,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 5,
+      "share_of_period_pct": 21.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 19,
+      "share_of_period_pct": 23.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 7,
+      "share_of_period_pct": 7.2
+     }
+    }
+   },
+   "BUILD+": {
+    "n": 23,
+    "share_of_coded_pct": 11.5,
+    "in_positive_reviews": 23,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 11.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.92,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 12,
+      "share_of_period_pct": 15.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 11,
+      "share_of_period_pct": 11.3
+     }
+    }
+   },
+   "TREE+": {
+    "n": 17,
+    "share_of_coded_pct": 8.5,
+    "in_positive_reviews": 17,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 8.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.78,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 11,
+      "share_of_period_pct": 13.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 6,
+      "share_of_period_pct": 6.2
+     }
+    }
+   },
+   "ART+": {
+    "n": 16,
+    "share_of_coded_pct": 8.0,
+    "in_positive_reviews": 16,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 8.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.71,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 8.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 7.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 8.2
+     }
+    }
+   },
+   "SHORTOK": {
+    "n": 16,
+    "share_of_coded_pct": 8.0,
+    "in_positive_reviews": 16,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 8.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.56,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 10,
+      "share_of_period_pct": 12.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 5.2
+     }
+    }
+   },
+   "CHALL+": {
+    "n": 15,
+    "share_of_coded_pct": 7.5,
+    "in_positive_reviews": 15,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 7.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 7.93,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 4,
+      "share_of_period_pct": 17.4
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 7.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 5.2
+     }
+    }
+   },
+   "STRAT+": {
+    "n": 15,
+    "share_of_coded_pct": 7.5,
+    "in_positive_reviews": 15,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 7.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.62,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 7,
+      "share_of_period_pct": 8.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 7,
+      "share_of_period_pct": 7.2
+     }
+    }
+   },
+   "SHORT-": {
+    "n": 12,
+    "share_of_coded_pct": 6.0,
+    "in_positive_reviews": 12,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 6.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.5,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 8.2
+     }
+    }
+   },
+   "PACE+": {
+    "n": 11,
+    "share_of_coded_pct": 5.5,
+    "in_positive_reviews": 11,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 5.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.9,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 6,
+      "share_of_period_pct": 7.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "BLEND+": {
+    "n": 8,
+    "share_of_coded_pct": 4.0,
+    "in_positive_reviews": 8,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.33,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "CHALL-": {
+    "n": 8,
+    "share_of_coded_pct": 4.0,
+    "in_positive_reviews": 8,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.73,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 8.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 4,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "EASY+": {
+    "n": 7,
+    "share_of_coded_pct": 3.5,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.55,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "RESPEC+": {
+    "n": 7,
+    "share_of_coded_pct": 3.5,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.48,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 5,
+      "share_of_period_pct": 6.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "GRIND-": {
+    "n": 6,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.76,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 3,
+      "share_of_period_pct": 3.1
+     }
+    }
+   },
+   "MEH-": {
+    "n": 6,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.62,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 5,
+      "share_of_period_pct": 5.2
+     }
+    }
+   },
+   "PRICE_SALE": {
+    "n": 6,
+    "share_of_coded_pct": 3.0,
+    "in_positive_reviews": 6,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.38,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "QOL-": {
+    "n": 5,
+    "share_of_coded_pct": 2.5,
+    "in_positive_reviews": 5,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 9.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "BUG-": {
+    "n": 4,
+    "share_of_coded_pct": 2.0,
+    "in_positive_reviews": 4,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.2,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "POLISH+": {
+    "n": 4,
+    "share_of_coded_pct": 2.0,
+    "in_positive_reviews": 4,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.73,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 8.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "WISH_MORE": {
+    "n": 4,
+    "share_of_coded_pct": 2.0,
+    "in_positive_reviews": 4,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.08,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 4,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "EASY-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.15,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "END-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "LOSSPROG+": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.18,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "NOSTRAT-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.07,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ONBOARD-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.78,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 3,
+      "share_of_period_pct": 3.1
+     }
+    }
+   },
+   "PUZZLE-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 12.9,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "QOL+": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.5,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 3,
+      "share_of_period_pct": 3.1
+     }
+    }
+   },
+   "REPET-": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.57,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ART-": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 14.68,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "BAL+": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 10.8,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "CONTENT+": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 9.1,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "MAP-": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.84,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "WALL-": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 26.57,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "BAL-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.62,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "CAP-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 44.28,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "DEMO-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.7,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "DEV+": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 1.98,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "FORCEDLOSS-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.95,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "GRIND+": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 9.72,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "NOTINCR-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.1,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "PRICE-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.7,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "SLOW-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.07,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "TREE-": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.7,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   }
+  },
+  "groups": {
+   "ANY length complaint (SHORT-)": {
+    "n": 12,
+    "share_of_coded_pct": 6.0,
+    "in_positive_reviews": 12,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 6.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.5,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 3,
+      "share_of_period_pct": 3.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 8,
+      "share_of_period_pct": 8.2
+     }
+    }
+   },
+   "ANY length mention (SHORT-, SHORTOK, WISH_MORE, CONTENT+)": {
+    "n": 34,
+    "share_of_coded_pct": 17.0,
+    "in_positive_reviews": 34,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 17.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.45,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 3,
+      "share_of_period_pct": 13.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 17,
+      "share_of_period_pct": 21.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 14,
+      "share_of_period_pct": 14.4
+     }
+    }
+   },
+   "ANY too-hard / blocked (WALL-, HPSCALE-, CAP-)": {
+    "n": 2,
+    "share_of_coded_pct": 1.0,
+    "in_positive_reviews": 2,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 26.57,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ANY too-easy (EASY-)": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.15,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ANY grind / repetition / forced loss (GRIND-, REPET-, FORCEDLOSS-)": {
+    "n": 7,
+    "share_of_coded_pct": 3.5,
+    "in_positive_reviews": 7,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 3.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 3.57,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 2,
+      "share_of_period_pct": 2.5
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "ANY one-right-answer (PUZZLE-, CHALL-, RESPEC-)": {
+    "n": 8,
+    "share_of_coded_pct": 4.0,
+    "in_positive_reviews": 8,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 4.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.73,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 2,
+      "share_of_period_pct": 8.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 4,
+      "share_of_period_pct": 5.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ANY dominance / balance complaint (DOM-, BAL-)": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.62,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY dominance mention (DOM-, DOM+, BAL-)": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.62,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 1,
+      "share_of_period_pct": 1.2
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     }
+    }
+   },
+   "ANY no-strategy / too simple (NOSTRAT-, SIMPLE-)": {
+    "n": 3,
+    "share_of_coded_pct": 1.5,
+    "in_positive_reviews": 3,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 1.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.07,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 2,
+      "share_of_period_pct": 2.1
+     }
+    }
+   },
+   "ANY technical (BUG-, SAVE-)": {
+    "n": 4,
+    "share_of_coded_pct": 2.0,
+    "in_positive_reviews": 4,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 2.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 8.2,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 4,
+      "share_of_period_pct": 4.1
+     }
+    }
+   },
+   "ANY price complaint (PRICE-)": {
+    "n": 1,
+    "share_of_coded_pct": 0.5,
+    "in_positive_reviews": 1,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 0.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 2.7,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 0,
+      "share_of_period_pct": 0.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 1,
+      "share_of_period_pct": 1.0
+     }
+    }
+   },
+   "ANY price praise (PRICE+)": {
+    "n": 31,
+    "share_of_coded_pct": 15.5,
+    "in_positive_reviews": 31,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 15.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 6.02,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 5,
+      "share_of_period_pct": 21.7
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 19,
+      "share_of_period_pct": 23.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 7,
+      "share_of_period_pct": 7.2
+     }
+    }
+   },
+   "ANY build / tree / strategy praise (BUILD+, TREE+, STRAT+, RESPEC+)": {
+    "n": 45,
+    "share_of_coded_pct": 22.5,
+    "in_positive_reviews": 45,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 22.5,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 5.78,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 1,
+      "share_of_period_pct": 4.3
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 24,
+      "share_of_period_pct": 30.0
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 20,
+      "share_of_period_pct": 20.6
+     }
+    }
+   },
+   "NO codable content (GENERIC+, GENERIC-)": {
+    "n": 58,
+    "share_of_coded_pct": 29.0,
+    "in_positive_reviews": 58,
+    "in_negative_reviews": 0,
+    "share_of_positive_pct": 29.0,
+    "share_of_negative_pct": null,
+    "median_playtime_at_review_h": 4.18,
+    "by_period": {
+     "before_v1.0.4 (2025-12-12..12-18)": {
+      "n": 7,
+      "share_of_period_pct": 30.4
+     },
+     "v1.0.4_to_v1.1.3 (2025-12-18..2026-03-09)": {
+      "n": 23,
+      "share_of_period_pct": 28.8
+     },
+     "after_v1.1.3 (2026-03-09..)": {
+      "n": 28,
+      "share_of_period_pct": 28.9
+     }
+    }
+   }
+  }
+ }
+}

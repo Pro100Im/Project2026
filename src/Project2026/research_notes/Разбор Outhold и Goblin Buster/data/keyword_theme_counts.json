@@ -1,0 +1,1525 @@
+{
+ "_method": "Keyword theme counts over ALL reviews of both games.\n\nMethod\n------\n* A review \"hits\" a theme when at least one regular expression of the theme\n  matches its lower-cased text. A review is counted once per theme however many\n  times the words occur. A review can hit several themes.\n* The English patterns (\"all\") are applied to every review, whatever its\n  language tag, because English game terms (bug, grind, OP, demo...) are used in\n  every language. The other pattern lists are applied only to reviews whose\n  Steam language tag belongs to that group (see LANG_GROUP).\n* Languages with no pattern list of their own (Turkish, Italian, Czech,\n  Hungarian, Dutch and a few single reviews) are matched with the English\n  patterns only, so their themes are under-counted.\n* A hit is a MENTION of the topic, not a complaint or a praise. The split by\n  the reviewer's thumb (voted_up) is given as a rough proxy for direction.\n* Limits: no negation handling (\"not grindy\" hits grind), homonyms (the Slow\n  status effect hits \"slow\", \"challenge\" as difficulty hits challenge modes),\n  and short reviews carry no themes at all. The script therefore also reports\n  how the keyword themes agree with the hand codes (see count_manual_codes.py\n  and the manual_codes_*.json files) on the hand-coded reviews.",
+ "outhold": {
+  "n_reviews": 2169,
+  "n_positive": 1893,
+  "n_negative": 276,
+  "n_reviews_50_chars_or_more": 1323,
+  "n_reviews_in_languages_without_own_keyword_list": 38,
+  "themes": {
+   "length_content": {
+    "hits": 395,
+    "share_of_all_reviews_pct": 18.2,
+    "hits_positive": 321,
+    "share_of_positive_reviews_pct": 17.0,
+    "hits_negative": 74,
+    "share_of_negative_reviews_pct": 26.8,
+    "negative_share_among_hits_pct": 18.7,
+    "hits_english": 237,
+    "share_of_english_reviews_pct": 21.5,
+    "hits_russian": 47,
+    "share_of_russian_reviews_pct": 14.8,
+    "playtime_at_review_hours_of_hits": {
+     "n": 395,
+     "p25": 3.58,
+     "median": 5.37,
+     "p75": 8.28,
+     "p90": 13.11
+    }
+   },
+   "demo": {
+    "hits": 51,
+    "share_of_all_reviews_pct": 2.4,
+    "hits_positive": 36,
+    "share_of_positive_reviews_pct": 1.9,
+    "hits_negative": 15,
+    "share_of_negative_reviews_pct": 5.4,
+    "negative_share_among_hits_pct": 29.4,
+    "hits_english": 40,
+    "share_of_english_reviews_pct": 3.6,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 0.6,
+    "playtime_at_review_hours_of_hits": {
+     "n": 51,
+     "p25": 2.47,
+     "median": 4.03,
+     "p75": 6.31,
+     "p90": 10.45
+    }
+   },
+   "price_value": {
+    "hits": 372,
+    "share_of_all_reviews_pct": 17.2,
+    "hits_positive": 321,
+    "share_of_positive_reviews_pct": 17.0,
+    "hits_negative": 51,
+    "share_of_negative_reviews_pct": 18.5,
+    "negative_share_among_hits_pct": 13.7,
+    "hits_english": 226,
+    "share_of_english_reviews_pct": 20.5,
+    "hits_russian": 28,
+    "share_of_russian_reviews_pct": 8.8,
+    "playtime_at_review_hours_of_hits": {
+     "n": 372,
+     "p25": 3.38,
+     "median": 5.22,
+     "p75": 8.75,
+     "p90": 13.63
+    }
+   },
+   "too_easy": {
+    "hits": 55,
+    "share_of_all_reviews_pct": 2.5,
+    "hits_positive": 44,
+    "share_of_positive_reviews_pct": 2.3,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 4.0,
+    "negative_share_among_hits_pct": 20.0,
+    "hits_english": 30,
+    "share_of_english_reviews_pct": 2.7,
+    "hits_russian": 9,
+    "share_of_russian_reviews_pct": 2.8,
+    "playtime_at_review_hours_of_hits": {
+     "n": 55,
+     "p25": 3.76,
+     "median": 5.8,
+     "p75": 8.83,
+     "p90": 12.32
+    }
+   },
+   "wall_stuck_too_hard": {
+    "hits": 91,
+    "share_of_all_reviews_pct": 4.2,
+    "hits_positive": 61,
+    "share_of_positive_reviews_pct": 3.2,
+    "hits_negative": 30,
+    "share_of_negative_reviews_pct": 10.9,
+    "negative_share_among_hits_pct": 33.0,
+    "hits_english": 54,
+    "share_of_english_reviews_pct": 4.9,
+    "hits_russian": 4,
+    "share_of_russian_reviews_pct": 1.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 91,
+     "p25": 2.26,
+     "median": 4.7,
+     "p75": 7.79,
+     "p90": 13.05
+    }
+   },
+   "difficulty_any_mention": {
+    "hits": 333,
+    "share_of_all_reviews_pct": 15.4,
+    "hits_positive": 288,
+    "share_of_positive_reviews_pct": 15.2,
+    "hits_negative": 45,
+    "share_of_negative_reviews_pct": 16.3,
+    "negative_share_among_hits_pct": 13.5,
+    "hits_english": 166,
+    "share_of_english_reviews_pct": 15.1,
+    "hits_russian": 31,
+    "share_of_russian_reviews_pct": 9.7,
+    "playtime_at_review_hours_of_hits": {
+     "n": 333,
+     "p25": 3.83,
+     "median": 6.63,
+     "p75": 10.15,
+     "p90": 15.01
+    }
+   },
+   "grind_farm_replay": {
+    "hits": 141,
+    "share_of_all_reviews_pct": 6.5,
+    "hits_positive": 82,
+    "share_of_positive_reviews_pct": 4.3,
+    "hits_negative": 59,
+    "share_of_negative_reviews_pct": 21.4,
+    "negative_share_among_hits_pct": 41.8,
+    "hits_english": 86,
+    "share_of_english_reviews_pct": 7.8,
+    "hits_russian": 14,
+    "share_of_russian_reviews_pct": 4.4,
+    "playtime_at_review_hours_of_hits": {
+     "n": 141,
+     "p25": 2.15,
+     "median": 3.9,
+     "p75": 7.12,
+     "p90": 10.12
+    }
+   },
+   "repetitive_boring": {
+    "hits": 98,
+    "share_of_all_reviews_pct": 4.5,
+    "hits_positive": 55,
+    "share_of_positive_reviews_pct": 2.9,
+    "hits_negative": 43,
+    "share_of_negative_reviews_pct": 15.6,
+    "negative_share_among_hits_pct": 43.9,
+    "hits_english": 51,
+    "share_of_english_reviews_pct": 4.6,
+    "hits_russian": 11,
+    "share_of_russian_reviews_pct": 3.5,
+    "playtime_at_review_hours_of_hits": {
+     "n": 98,
+     "p25": 1.91,
+     "median": 4.09,
+     "p75": 7.43,
+     "p90": 10.12
+    }
+   },
+   "dominance_useless": {
+    "hits": 95,
+    "share_of_all_reviews_pct": 4.4,
+    "hits_positive": 79,
+    "share_of_positive_reviews_pct": 4.2,
+    "hits_negative": 16,
+    "share_of_negative_reviews_pct": 5.8,
+    "negative_share_among_hits_pct": 16.8,
+    "hits_english": 50,
+    "share_of_english_reviews_pct": 4.5,
+    "hits_russian": 16,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 95,
+     "p25": 3.22,
+     "median": 5.28,
+     "p75": 9.26,
+     "p90": 12.19
+    }
+   },
+   "balance_word": {
+    "hits": 56,
+    "share_of_all_reviews_pct": 2.6,
+    "hits_positive": 46,
+    "share_of_positive_reviews_pct": 2.4,
+    "hits_negative": 10,
+    "share_of_negative_reviews_pct": 3.6,
+    "negative_share_among_hits_pct": 17.9,
+    "hits_english": 32,
+    "share_of_english_reviews_pct": 2.9,
+    "hits_russian": 4,
+    "share_of_russian_reviews_pct": 1.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 56,
+     "p25": 3.39,
+     "median": 5.28,
+     "p75": 9.59,
+     "p90": 12.76
+    }
+   },
+   "upgrade_tree": {
+    "hits": 294,
+    "share_of_all_reviews_pct": 13.6,
+    "hits_positive": 238,
+    "share_of_positive_reviews_pct": 12.6,
+    "hits_negative": 56,
+    "share_of_negative_reviews_pct": 20.3,
+    "negative_share_among_hits_pct": 19.0,
+    "hits_english": 170,
+    "share_of_english_reviews_pct": 15.5,
+    "hits_russian": 36,
+    "share_of_russian_reviews_pct": 11.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 294,
+     "p25": 3.23,
+     "median": 5.02,
+     "p75": 8.0,
+     "p90": 12.89
+    }
+   },
+   "respec_refund_upgrades": {
+    "hits": 43,
+    "share_of_all_reviews_pct": 2.0,
+    "hits_positive": 33,
+    "share_of_positive_reviews_pct": 1.7,
+    "hits_negative": 10,
+    "share_of_negative_reviews_pct": 3.6,
+    "negative_share_among_hits_pct": 23.3,
+    "hits_english": 30,
+    "share_of_english_reviews_pct": 2.7,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 0.9,
+    "playtime_at_review_hours_of_hits": {
+     "n": 43,
+     "p25": 2.17,
+     "median": 4.1,
+     "p75": 7.84,
+     "p90": 12.42
+    }
+   },
+   "map_level_design": {
+    "hits": 92,
+    "share_of_all_reviews_pct": 4.2,
+    "hits_positive": 69,
+    "share_of_positive_reviews_pct": 3.6,
+    "hits_negative": 23,
+    "share_of_negative_reviews_pct": 8.3,
+    "negative_share_among_hits_pct": 25.0,
+    "hits_english": 52,
+    "share_of_english_reviews_pct": 4.7,
+    "hits_russian": 6,
+    "share_of_russian_reviews_pct": 1.9,
+    "playtime_at_review_hours_of_hits": {
+     "n": 92,
+     "p25": 3.28,
+     "median": 5.69,
+     "p75": 9.53,
+     "p90": 13.37
+    }
+   },
+   "challenge_modes_endgame": {
+    "hits": 350,
+    "share_of_all_reviews_pct": 16.1,
+    "hits_positive": 309,
+    "share_of_positive_reviews_pct": 16.3,
+    "hits_negative": 41,
+    "share_of_negative_reviews_pct": 14.9,
+    "negative_share_among_hits_pct": 11.7,
+    "hits_english": 211,
+    "share_of_english_reviews_pct": 19.2,
+    "hits_russian": 31,
+    "share_of_russian_reviews_pct": 9.7,
+    "playtime_at_review_hours_of_hits": {
+     "n": 350,
+     "p25": 4.25,
+     "median": 6.73,
+     "p75": 10.11,
+     "p90": 14.57
+    }
+   },
+   "qol_speed_hotkeys_ui": {
+    "hits": 73,
+    "share_of_all_reviews_pct": 3.4,
+    "hits_positive": 63,
+    "share_of_positive_reviews_pct": 3.3,
+    "hits_negative": 10,
+    "share_of_negative_reviews_pct": 3.6,
+    "negative_share_among_hits_pct": 13.7,
+    "hits_english": 52,
+    "share_of_english_reviews_pct": 4.7,
+    "hits_russian": 5,
+    "share_of_russian_reviews_pct": 1.6,
+    "playtime_at_review_hours_of_hits": {
+     "n": 73,
+     "p25": 2.5,
+     "median": 5.3,
+     "p75": 10.43,
+     "p90": 16.87
+    }
+   },
+   "bugs_performance_saves": {
+    "hits": 53,
+    "share_of_all_reviews_pct": 2.4,
+    "hits_positive": 36,
+    "share_of_positive_reviews_pct": 1.9,
+    "hits_negative": 17,
+    "share_of_negative_reviews_pct": 6.2,
+    "negative_share_among_hits_pct": 32.1,
+    "hits_english": 25,
+    "share_of_english_reviews_pct": 2.3,
+    "hits_russian": 12,
+    "share_of_russian_reviews_pct": 3.8,
+    "playtime_at_review_hours_of_hits": {
+     "n": 53,
+     "p25": 2.92,
+     "median": 6.28,
+     "p75": 10.57,
+     "p90": 17.24
+    }
+   },
+   "idle_incremental_identity": {
+    "hits": 240,
+    "share_of_all_reviews_pct": 11.1,
+    "hits_positive": 197,
+    "share_of_positive_reviews_pct": 10.4,
+    "hits_negative": 43,
+    "share_of_negative_reviews_pct": 15.6,
+    "negative_share_among_hits_pct": 17.9,
+    "hits_english": 142,
+    "share_of_english_reviews_pct": 12.9,
+    "hits_russian": 13,
+    "share_of_russian_reviews_pct": 4.1,
+    "playtime_at_review_hours_of_hits": {
+     "n": 240,
+     "p25": 2.67,
+     "median": 4.91,
+     "p75": 7.78,
+     "p90": 12.12
+    }
+   },
+   "strategy_depth_builds": {
+    "hits": 376,
+    "share_of_all_reviews_pct": 17.3,
+    "hits_positive": 320,
+    "share_of_positive_reviews_pct": 16.9,
+    "hits_negative": 56,
+    "share_of_negative_reviews_pct": 20.3,
+    "negative_share_among_hits_pct": 14.9,
+    "hits_english": 213,
+    "share_of_english_reviews_pct": 19.4,
+    "hits_russian": 32,
+    "share_of_russian_reviews_pct": 10.1,
+    "playtime_at_review_hours_of_hits": {
+     "n": 376,
+     "p25": 3.16,
+     "median": 5.32,
+     "p75": 8.29,
+     "p90": 12.86
+    }
+   },
+   "fail_loop_attempts": {
+    "hits": 67,
+    "share_of_all_reviews_pct": 3.1,
+    "hits_positive": 53,
+    "share_of_positive_reviews_pct": 2.8,
+    "hits_negative": 14,
+    "share_of_negative_reviews_pct": 5.1,
+    "negative_share_among_hits_pct": 20.9,
+    "hits_english": 31,
+    "share_of_english_reviews_pct": 2.8,
+    "hits_russian": 5,
+    "share_of_russian_reviews_pct": 1.6,
+    "playtime_at_review_hours_of_hits": {
+     "n": 67,
+     "p25": 2.62,
+     "median": 4.7,
+     "p75": 7.66,
+     "p90": 11.14
+    }
+   },
+   "slow_pace": {
+    "hits": 49,
+    "share_of_all_reviews_pct": 2.3,
+    "hits_positive": 41,
+    "share_of_positive_reviews_pct": 2.2,
+    "hits_negative": 8,
+    "share_of_negative_reviews_pct": 2.9,
+    "negative_share_among_hits_pct": 16.3,
+    "hits_english": 24,
+    "share_of_english_reviews_pct": 2.2,
+    "hits_russian": 10,
+    "share_of_russian_reviews_pct": 3.1,
+    "playtime_at_review_hours_of_hits": {
+     "n": 49,
+     "p25": 2.05,
+     "median": 4.47,
+     "p75": 8.67,
+     "p90": 11.77
+    }
+   },
+   "enemy_hp_scaling": {
+    "hits": 40,
+    "share_of_all_reviews_pct": 1.8,
+    "hits_positive": 26,
+    "share_of_positive_reviews_pct": 1.4,
+    "hits_negative": 14,
+    "share_of_negative_reviews_pct": 5.1,
+    "negative_share_among_hits_pct": 35.0,
+    "hits_english": 18,
+    "share_of_english_reviews_pct": 1.6,
+    "hits_russian": 4,
+    "share_of_russian_reviews_pct": 1.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 40,
+     "p25": 2.67,
+     "median": 4.12,
+     "p75": 7.44,
+     "p90": 10.53
+    }
+   },
+   "resist_elements_enemy_variety": {
+    "hits": 30,
+    "share_of_all_reviews_pct": 1.4,
+    "hits_positive": 22,
+    "share_of_positive_reviews_pct": 1.2,
+    "hits_negative": 8,
+    "share_of_negative_reviews_pct": 2.9,
+    "negative_share_among_hits_pct": 26.7,
+    "hits_english": 16,
+    "share_of_english_reviews_pct": 1.5,
+    "hits_russian": 4,
+    "share_of_russian_reviews_pct": 1.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 30,
+     "p25": 3.24,
+     "median": 5.08,
+     "p75": 8.11,
+     "p90": 11.24
+    }
+   },
+   "art_sound": {
+    "hits": 194,
+    "share_of_all_reviews_pct": 8.9,
+    "hits_positive": 176,
+    "share_of_positive_reviews_pct": 9.3,
+    "hits_negative": 18,
+    "share_of_negative_reviews_pct": 6.5,
+    "negative_share_among_hits_pct": 9.3,
+    "hits_english": 108,
+    "share_of_english_reviews_pct": 9.8,
+    "hits_russian": 31,
+    "share_of_russian_reviews_pct": 9.7,
+    "playtime_at_review_hours_of_hits": {
+     "n": 194,
+     "p25": 3.1,
+     "median": 5.09,
+     "p75": 8.78,
+     "p90": 14.87
+    }
+   },
+   "fun_addictive_generic_praise": {
+    "hits": 1362,
+    "share_of_all_reviews_pct": 62.8,
+    "hits_positive": 1236,
+    "share_of_positive_reviews_pct": 65.3,
+    "hits_negative": 126,
+    "share_of_negative_reviews_pct": 45.7,
+    "negative_share_among_hits_pct": 9.3,
+    "hits_english": 771,
+    "share_of_english_reviews_pct": 70.1,
+    "hits_russian": 179,
+    "share_of_russian_reviews_pct": 56.3,
+    "playtime_at_review_hours_of_hits": {
+     "n": 1362,
+     "p25": 3.34,
+     "median": 5.05,
+     "p75": 8.8,
+     "p90": 13.43
+    }
+   },
+   "claims_finished_campaign": {
+    "hits": 142,
+    "share_of_all_reviews_pct": 6.5,
+    "hits_positive": 110,
+    "share_of_positive_reviews_pct": 5.8,
+    "hits_negative": 32,
+    "share_of_negative_reviews_pct": 11.6,
+    "negative_share_among_hits_pct": 22.5,
+    "hits_english": 46,
+    "share_of_english_reviews_pct": 4.2,
+    "hits_russian": 22,
+    "share_of_russian_reviews_pct": 6.9,
+    "playtime_at_review_hours_of_hits": {
+     "n": 142,
+     "p25": 3.55,
+     "median": 5.13,
+     "p75": 8.35,
+     "p90": 12.84
+    }
+   },
+   "claims_100_percent": {
+    "hits": 140,
+    "share_of_all_reviews_pct": 6.5,
+    "hits_positive": 126,
+    "share_of_positive_reviews_pct": 6.7,
+    "hits_negative": 14,
+    "share_of_negative_reviews_pct": 5.1,
+    "negative_share_among_hits_pct": 10.0,
+    "hits_english": 75,
+    "share_of_english_reviews_pct": 6.8,
+    "hits_russian": 16,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 140,
+     "p25": 5.55,
+     "median": 8.27,
+     "p75": 12.18,
+     "p90": 15.6
+    }
+   }
+  },
+  "claimers_playtime_hours": {
+   "finished_campaign_not_100": {
+    "n": 119,
+    "p25": 3.39,
+    "median": 4.47,
+    "p75": 7.4,
+    "p90": 11.5
+   },
+   "100_percent": {
+    "n": 140,
+    "p25": 5.55,
+    "median": 8.27,
+    "p75": 12.18,
+    "p90": 15.6
+   },
+   "100_percent_positive_only": {
+    "n": 126,
+    "p25": 5.68,
+    "median": 8.3,
+    "p75": 12.5,
+    "p90": 16.74
+   }
+  },
+  "agreement_with_hand_codes": {
+   "negative": {
+    "n_hand_coded_reviews": 276,
+    "themes": {
+     "length_content": {
+      "hand_coded": 94,
+      "keyword_hits": 74,
+      "both": 64,
+      "keyword_recall_pct": 68.1,
+      "keyword_precision_pct": 86.5
+     },
+     "price_value": {
+      "hand_coded": 35,
+      "keyword_hits": 51,
+      "both": 33,
+      "keyword_recall_pct": 94.3,
+      "keyword_precision_pct": 64.7
+     },
+     "too_easy": {
+      "hand_coded": 9,
+      "keyword_hits": 11,
+      "both": 6,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 54.5
+     },
+     "wall_stuck_too_hard": {
+      "hand_coded": 20,
+      "keyword_hits": 30,
+      "both": 9,
+      "keyword_recall_pct": 45.0,
+      "keyword_precision_pct": 30.0
+     },
+     "grind_farm_replay": {
+      "hand_coded": 51,
+      "keyword_hits": 59,
+      "both": 44,
+      "keyword_recall_pct": 86.3,
+      "keyword_precision_pct": 74.6
+     },
+     "repetitive_boring": {
+      "hand_coded": 41,
+      "keyword_hits": 43,
+      "both": 34,
+      "keyword_recall_pct": 82.9,
+      "keyword_precision_pct": 79.1
+     },
+     "dominance_useless": {
+      "hand_coded": 13,
+      "keyword_hits": 16,
+      "both": 5,
+      "keyword_recall_pct": 38.5,
+      "keyword_precision_pct": 31.2
+     },
+     "upgrade_tree": {
+      "hand_coded": 23,
+      "keyword_hits": 56,
+      "both": 19,
+      "keyword_recall_pct": 82.6,
+      "keyword_precision_pct": 33.9
+     },
+     "respec_refund_upgrades": {
+      "hand_coded": 8,
+      "keyword_hits": 10,
+      "both": 4,
+      "keyword_recall_pct": 50.0,
+      "keyword_precision_pct": 40.0
+     },
+     "map_level_design": {
+      "hand_coded": 12,
+      "keyword_hits": 23,
+      "both": 8,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 34.8
+     },
+     "challenge_modes_endgame": {
+      "hand_coded": 48,
+      "keyword_hits": 41,
+      "both": 33,
+      "keyword_recall_pct": 68.8,
+      "keyword_precision_pct": 80.5
+     },
+     "qol_speed_hotkeys_ui": {
+      "hand_coded": 9,
+      "keyword_hits": 10,
+      "both": 4,
+      "keyword_recall_pct": 44.4,
+      "keyword_precision_pct": 40.0
+     },
+     "bugs_performance_saves": {
+      "hand_coded": 25,
+      "keyword_hits": 17,
+      "both": 15,
+      "keyword_recall_pct": 60.0,
+      "keyword_precision_pct": 88.2
+     },
+     "idle_incremental_identity": {
+      "hand_coded": 13,
+      "keyword_hits": 43,
+      "both": 12,
+      "keyword_recall_pct": 92.3,
+      "keyword_precision_pct": 27.9
+     },
+     "strategy_depth_builds": {
+      "hand_coded": 45,
+      "keyword_hits": 56,
+      "both": 24,
+      "keyword_recall_pct": 53.3,
+      "keyword_precision_pct": 42.9
+     },
+     "fail_loop_attempts": {
+      "hand_coded": 17,
+      "keyword_hits": 14,
+      "both": 6,
+      "keyword_recall_pct": 35.3,
+      "keyword_precision_pct": 42.9
+     },
+     "slow_pace": {
+      "hand_coded": 17,
+      "keyword_hits": 8,
+      "both": 7,
+      "keyword_recall_pct": 41.2,
+      "keyword_precision_pct": 87.5
+     },
+     "enemy_hp_scaling": {
+      "hand_coded": 5,
+      "keyword_hits": 14,
+      "both": 5,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 35.7
+     },
+     "art_sound": {
+      "hand_coded": 4,
+      "keyword_hits": 18,
+      "both": 2,
+      "keyword_recall_pct": 50.0,
+      "keyword_precision_pct": 11.1
+     }
+    }
+   },
+   "positive_sample": {
+    "n_hand_coded_reviews": 200,
+    "themes": {
+     "length_content": {
+      "hand_coded": 32,
+      "keyword_hits": 29,
+      "both": 19,
+      "keyword_recall_pct": 59.4,
+      "keyword_precision_pct": 65.5
+     },
+     "price_value": {
+      "hand_coded": 32,
+      "keyword_hits": 40,
+      "both": 29,
+      "keyword_recall_pct": 90.6,
+      "keyword_precision_pct": 72.5
+     },
+     "too_easy": {
+      "hand_coded": 10,
+      "keyword_hits": 6,
+      "both": 3,
+      "keyword_recall_pct": 30.0,
+      "keyword_precision_pct": 50.0
+     },
+     "wall_stuck_too_hard": {
+      "hand_coded": 2,
+      "keyword_hits": 4,
+      "both": 1,
+      "keyword_recall_pct": 50.0,
+      "keyword_precision_pct": 25.0
+     },
+     "grind_farm_replay": {
+      "hand_coded": 7,
+      "keyword_hits": 9,
+      "both": 6,
+      "keyword_recall_pct": 85.7,
+      "keyword_precision_pct": 66.7
+     },
+     "repetitive_boring": {
+      "hand_coded": 3,
+      "keyword_hits": 5,
+      "both": 2,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 40.0
+     },
+     "dominance_useless": {
+      "hand_coded": 0,
+      "keyword_hits": 9,
+      "both": 0,
+      "keyword_recall_pct": null,
+      "keyword_precision_pct": 0.0
+     },
+     "upgrade_tree": {
+      "hand_coded": 18,
+      "keyword_hits": 27,
+      "both": 18,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 66.7
+     },
+     "respec_refund_upgrades": {
+      "hand_coded": 7,
+      "keyword_hits": 6,
+      "both": 3,
+      "keyword_recall_pct": 42.9,
+      "keyword_precision_pct": 50.0
+     },
+     "map_level_design": {
+      "hand_coded": 2,
+      "keyword_hits": 8,
+      "both": 2,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 25.0
+     },
+     "challenge_modes_endgame": {
+      "hand_coded": 25,
+      "keyword_hits": 27,
+      "both": 20,
+      "keyword_recall_pct": 80.0,
+      "keyword_precision_pct": 74.1
+     },
+     "qol_speed_hotkeys_ui": {
+      "hand_coded": 8,
+      "keyword_hits": 11,
+      "both": 7,
+      "keyword_recall_pct": 87.5,
+      "keyword_precision_pct": 63.6
+     },
+     "bugs_performance_saves": {
+      "hand_coded": 4,
+      "keyword_hits": 4,
+      "both": 2,
+      "keyword_recall_pct": 50.0,
+      "keyword_precision_pct": 50.0
+     },
+     "idle_incremental_identity": {
+      "hand_coded": 1,
+      "keyword_hits": 18,
+      "both": 1,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 5.6
+     },
+     "strategy_depth_builds": {
+      "hand_coded": 39,
+      "keyword_hits": 35,
+      "both": 24,
+      "keyword_recall_pct": 61.5,
+      "keyword_precision_pct": 68.6
+     },
+     "fail_loop_attempts": {
+      "hand_coded": 4,
+      "keyword_hits": 7,
+      "both": 3,
+      "keyword_recall_pct": 75.0,
+      "keyword_precision_pct": 42.9
+     },
+     "slow_pace": {
+      "hand_coded": 12,
+      "keyword_hits": 2,
+      "both": 1,
+      "keyword_recall_pct": 8.3,
+      "keyword_precision_pct": 50.0
+     },
+     "enemy_hp_scaling": {
+      "hand_coded": 0,
+      "keyword_hits": 4,
+      "both": 0,
+      "keyword_recall_pct": null,
+      "keyword_precision_pct": 0.0
+     },
+     "art_sound": {
+      "hand_coded": 18,
+      "keyword_hits": 16,
+      "both": 7,
+      "keyword_recall_pct": 38.9,
+      "keyword_precision_pct": 43.8
+     }
+    }
+   }
+  }
+ },
+ "goblin_buster": {
+  "n_reviews": 164,
+  "n_positive": 124,
+  "n_negative": 40,
+  "n_reviews_50_chars_or_more": 127,
+  "n_reviews_in_languages_without_own_keyword_list": 1,
+  "themes": {
+   "length_content": {
+    "hits": 53,
+    "share_of_all_reviews_pct": 32.3,
+    "hits_positive": 42,
+    "share_of_positive_reviews_pct": 33.9,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 20.8,
+    "hits_english": 29,
+    "share_of_english_reviews_pct": 32.6,
+    "hits_russian": 8,
+    "share_of_russian_reviews_pct": 40.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 53,
+     "p25": 3.38,
+     "median": 5.58,
+     "p75": 9.82,
+     "p90": 15.93
+    }
+   },
+   "demo": {
+    "hits": 7,
+    "share_of_all_reviews_pct": 4.3,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 2,
+    "share_of_negative_reviews_pct": 5.0,
+    "negative_share_among_hits_pct": 28.6,
+    "hits_english": 5,
+    "share_of_english_reviews_pct": 5.6,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 7,
+     "p25": 1.18,
+     "median": 2.68,
+     "p75": 8.08,
+     "p90": 17.06
+    }
+   },
+   "price_value": {
+    "hits": 48,
+    "share_of_all_reviews_pct": 29.3,
+    "hits_positive": 37,
+    "share_of_positive_reviews_pct": 29.8,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 22.9,
+    "hits_english": 28,
+    "share_of_english_reviews_pct": 31.5,
+    "hits_russian": 5,
+    "share_of_russian_reviews_pct": 25.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 48,
+     "p25": 3.14,
+     "median": 6.39,
+     "p75": 10.95,
+     "p90": 17.24
+    }
+   },
+   "too_easy": {
+    "hits": 9,
+    "share_of_all_reviews_pct": 5.5,
+    "hits_positive": 8,
+    "share_of_positive_reviews_pct": 6.5,
+    "hits_negative": 1,
+    "share_of_negative_reviews_pct": 2.5,
+    "negative_share_among_hits_pct": 11.1,
+    "hits_english": 5,
+    "share_of_english_reviews_pct": 5.6,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 9,
+     "p25": 4.23,
+     "median": 5.47,
+     "p75": 8.37,
+     "p90": 14.54
+    }
+   },
+   "wall_stuck_too_hard": {
+    "hits": 12,
+    "share_of_all_reviews_pct": 7.3,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 7,
+    "share_of_negative_reviews_pct": 17.5,
+    "negative_share_among_hits_pct": 58.3,
+    "hits_english": 8,
+    "share_of_english_reviews_pct": 9.0,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 12,
+     "p25": 8.3,
+     "median": 11.13,
+     "p75": 22.1,
+     "p90": 23.61
+    }
+   },
+   "difficulty_any_mention": {
+    "hits": 40,
+    "share_of_all_reviews_pct": 24.4,
+    "hits_positive": 28,
+    "share_of_positive_reviews_pct": 22.6,
+    "hits_negative": 12,
+    "share_of_negative_reviews_pct": 30.0,
+    "negative_share_among_hits_pct": 30.0,
+    "hits_english": 27,
+    "share_of_english_reviews_pct": 30.3,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 40,
+     "p25": 3.55,
+     "median": 7.17,
+     "p75": 11.25,
+     "p90": 16.39
+    }
+   },
+   "grind_farm_replay": {
+    "hits": 28,
+    "share_of_all_reviews_pct": 17.1,
+    "hits_positive": 18,
+    "share_of_positive_reviews_pct": 14.5,
+    "hits_negative": 10,
+    "share_of_negative_reviews_pct": 25.0,
+    "negative_share_among_hits_pct": 35.7,
+    "hits_english": 16,
+    "share_of_english_reviews_pct": 18.0,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 28,
+     "p25": 5.29,
+     "median": 11.13,
+     "p75": 17.64,
+     "p90": 24.98
+    }
+   },
+   "repetitive_boring": {
+    "hits": 16,
+    "share_of_all_reviews_pct": 9.8,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 68.8,
+    "hits_english": 12,
+    "share_of_english_reviews_pct": 13.5,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 16,
+     "p25": 3.0,
+     "median": 6.51,
+     "p75": 10.89,
+     "p90": 11.98
+    }
+   },
+   "dominance_useless": {
+    "hits": 32,
+    "share_of_all_reviews_pct": 19.5,
+    "hits_positive": 21,
+    "share_of_positive_reviews_pct": 16.9,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 34.4,
+    "hits_english": 20,
+    "share_of_english_reviews_pct": 22.5,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 32,
+     "p25": 3.92,
+     "median": 6.71,
+     "p75": 11.7,
+     "p90": 17.66
+    }
+   },
+   "balance_word": {
+    "hits": 17,
+    "share_of_all_reviews_pct": 10.4,
+    "hits_positive": 8,
+    "share_of_positive_reviews_pct": 6.5,
+    "hits_negative": 9,
+    "share_of_negative_reviews_pct": 22.5,
+    "negative_share_among_hits_pct": 52.9,
+    "hits_english": 13,
+    "share_of_english_reviews_pct": 14.6,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 17,
+     "p25": 4.23,
+     "median": 9.82,
+     "p75": 14.25,
+     "p90": 19.09
+    }
+   },
+   "upgrade_tree": {
+    "hits": 32,
+    "share_of_all_reviews_pct": 19.5,
+    "hits_positive": 21,
+    "share_of_positive_reviews_pct": 16.9,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 34.4,
+    "hits_english": 19,
+    "share_of_english_reviews_pct": 21.3,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 32,
+     "p25": 3.16,
+     "median": 5.4,
+     "p75": 10.77,
+     "p90": 15.92
+    }
+   },
+   "respec_refund_upgrades": {
+    "hits": 3,
+    "share_of_all_reviews_pct": 1.8,
+    "hits_positive": 3,
+    "share_of_positive_reviews_pct": 2.4,
+    "hits_negative": 0,
+    "share_of_negative_reviews_pct": 0.0,
+    "negative_share_among_hits_pct": 0.0,
+    "hits_english": 1,
+    "share_of_english_reviews_pct": 1.1,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 3,
+     "p25": 2.74,
+     "median": 2.75,
+     "p75": 5.02,
+     "p90": 6.38
+    }
+   },
+   "map_level_design": {
+    "hits": 28,
+    "share_of_all_reviews_pct": 17.1,
+    "hits_positive": 16,
+    "share_of_positive_reviews_pct": 12.9,
+    "hits_negative": 12,
+    "share_of_negative_reviews_pct": 30.0,
+    "negative_share_among_hits_pct": 42.9,
+    "hits_english": 20,
+    "share_of_english_reviews_pct": 22.5,
+    "hits_russian": 4,
+    "share_of_russian_reviews_pct": 20.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 28,
+     "p25": 3.03,
+     "median": 5.79,
+     "p75": 15.15,
+     "p90": 22.49
+    }
+   },
+   "challenge_modes_endgame": {
+    "hits": 17,
+    "share_of_all_reviews_pct": 10.4,
+    "hits_positive": 15,
+    "share_of_positive_reviews_pct": 12.1,
+    "hits_negative": 2,
+    "share_of_negative_reviews_pct": 5.0,
+    "negative_share_among_hits_pct": 11.8,
+    "hits_english": 8,
+    "share_of_english_reviews_pct": 9.0,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 17,
+     "p25": 4.53,
+     "median": 7.63,
+     "p75": 12.62,
+     "p90": 20.49
+    }
+   },
+   "qol_speed_hotkeys_ui": {
+    "hits": 9,
+    "share_of_all_reviews_pct": 5.5,
+    "hits_positive": 4,
+    "share_of_positive_reviews_pct": 3.2,
+    "hits_negative": 5,
+    "share_of_negative_reviews_pct": 12.5,
+    "negative_share_among_hits_pct": 55.6,
+    "hits_english": 6,
+    "share_of_english_reviews_pct": 6.7,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 9,
+     "p25": 2.68,
+     "median": 5.2,
+     "p75": 11.33,
+     "p90": 11.75
+    }
+   },
+   "bugs_performance_saves": {
+    "hits": 11,
+    "share_of_all_reviews_pct": 6.7,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 6,
+    "share_of_negative_reviews_pct": 15.0,
+    "negative_share_among_hits_pct": 54.5,
+    "hits_english": 6,
+    "share_of_english_reviews_pct": 6.7,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 11,
+     "p25": 4.04,
+     "median": 5.58,
+     "p75": 17.34,
+     "p90": 23.77
+    }
+   },
+   "idle_incremental_identity": {
+    "hits": 35,
+    "share_of_all_reviews_pct": 21.3,
+    "hits_positive": 26,
+    "share_of_positive_reviews_pct": 21.0,
+    "hits_negative": 9,
+    "share_of_negative_reviews_pct": 22.5,
+    "negative_share_among_hits_pct": 25.7,
+    "hits_english": 25,
+    "share_of_english_reviews_pct": 28.1,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 35,
+     "p25": 4.12,
+     "median": 6.78,
+     "p75": 12.62,
+     "p90": 25.56
+    }
+   },
+   "strategy_depth_builds": {
+    "hits": 40,
+    "share_of_all_reviews_pct": 24.4,
+    "hits_positive": 29,
+    "share_of_positive_reviews_pct": 23.4,
+    "hits_negative": 11,
+    "share_of_negative_reviews_pct": 27.5,
+    "negative_share_among_hits_pct": 27.5,
+    "hits_english": 30,
+    "share_of_english_reviews_pct": 33.7,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 40,
+     "p25": 3.85,
+     "median": 7.11,
+     "p75": 11.69,
+     "p90": 16.43
+    }
+   },
+   "fail_loop_attempts": {
+    "hits": 6,
+    "share_of_all_reviews_pct": 3.7,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 1,
+    "share_of_negative_reviews_pct": 2.5,
+    "negative_share_among_hits_pct": 16.7,
+    "hits_english": 2,
+    "share_of_english_reviews_pct": 2.2,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 6,
+     "p25": 7.04,
+     "median": 10.18,
+     "p75": 20.98,
+     "p90": 25.79
+    }
+   },
+   "slow_pace": {
+    "hits": 12,
+    "share_of_all_reviews_pct": 7.3,
+    "hits_positive": 5,
+    "share_of_positive_reviews_pct": 4.0,
+    "hits_negative": 7,
+    "share_of_negative_reviews_pct": 17.5,
+    "negative_share_among_hits_pct": 58.3,
+    "hits_english": 7,
+    "share_of_english_reviews_pct": 7.9,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 12,
+     "p25": 2.73,
+     "median": 5.46,
+     "p75": 10.92,
+     "p90": 12.49
+    }
+   },
+   "enemy_hp_scaling": {
+    "hits": 10,
+    "share_of_all_reviews_pct": 6.1,
+    "hits_positive": 3,
+    "share_of_positive_reviews_pct": 2.4,
+    "hits_negative": 7,
+    "share_of_negative_reviews_pct": 17.5,
+    "negative_share_among_hits_pct": 70.0,
+    "hits_english": 7,
+    "share_of_english_reviews_pct": 7.9,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 10,
+     "p25": 2.81,
+     "median": 4.8,
+     "p75": 11.2,
+     "p90": 13.41
+    }
+   },
+   "resist_elements_enemy_variety": {
+    "hits": 14,
+    "share_of_all_reviews_pct": 8.5,
+    "hits_positive": 8,
+    "share_of_positive_reviews_pct": 6.5,
+    "hits_negative": 6,
+    "share_of_negative_reviews_pct": 15.0,
+    "negative_share_among_hits_pct": 42.9,
+    "hits_english": 12,
+    "share_of_english_reviews_pct": 13.5,
+    "hits_russian": 2,
+    "share_of_russian_reviews_pct": 10.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 14,
+     "p25": 2.77,
+     "median": 10.46,
+     "p75": 15.71,
+     "p90": 25.86
+    }
+   },
+   "art_sound": {
+    "hits": 20,
+    "share_of_all_reviews_pct": 12.2,
+    "hits_positive": 15,
+    "share_of_positive_reviews_pct": 12.1,
+    "hits_negative": 5,
+    "share_of_negative_reviews_pct": 12.5,
+    "negative_share_among_hits_pct": 25.0,
+    "hits_english": 13,
+    "share_of_english_reviews_pct": 14.6,
+    "hits_russian": 3,
+    "share_of_russian_reviews_pct": 15.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 20,
+     "p25": 3.08,
+     "median": 9.54,
+     "p75": 13.07,
+     "p90": 21.46
+    }
+   },
+   "fun_addictive_generic_praise": {
+    "hits": 119,
+    "share_of_all_reviews_pct": 72.6,
+    "hits_positive": 99,
+    "share_of_positive_reviews_pct": 79.8,
+    "hits_negative": 20,
+    "share_of_negative_reviews_pct": 50.0,
+    "negative_share_among_hits_pct": 16.8,
+    "hits_english": 67,
+    "share_of_english_reviews_pct": 75.3,
+    "hits_russian": 16,
+    "share_of_russian_reviews_pct": 80.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 119,
+     "p25": 3.43,
+     "median": 5.47,
+     "p75": 10.88,
+     "p90": 16.24
+    }
+   },
+   "claims_finished_campaign": {
+    "hits": 11,
+    "share_of_all_reviews_pct": 6.7,
+    "hits_positive": 8,
+    "share_of_positive_reviews_pct": 6.5,
+    "hits_negative": 3,
+    "share_of_negative_reviews_pct": 7.5,
+    "negative_share_among_hits_pct": 27.3,
+    "hits_english": 4,
+    "share_of_english_reviews_pct": 4.5,
+    "hits_russian": 0,
+    "share_of_russian_reviews_pct": 0.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 11,
+     "p25": 3.67,
+     "median": 4.42,
+     "p75": 5.13,
+     "p90": 9.53
+    }
+   },
+   "claims_100_percent": {
+    "hits": 12,
+    "share_of_all_reviews_pct": 7.3,
+    "hits_positive": 6,
+    "share_of_positive_reviews_pct": 4.8,
+    "hits_negative": 6,
+    "share_of_negative_reviews_pct": 15.0,
+    "negative_share_among_hits_pct": 50.0,
+    "hits_english": 8,
+    "share_of_english_reviews_pct": 9.0,
+    "hits_russian": 1,
+    "share_of_russian_reviews_pct": 5.0,
+    "playtime_at_review_hours_of_hits": {
+     "n": 12,
+     "p25": 3.3,
+     "median": 8.52,
+     "p75": 17.49,
+     "p90": 22.17
+    }
+   }
+  },
+  "claimers_playtime_hours": {
+   "finished_campaign_not_100": {
+    "n": 8,
+    "p25": 4.42,
+    "median": 4.67,
+    "p75": 6.57,
+    "p90": 15.01
+   },
+   "100_percent": {
+    "n": 12,
+    "p25": 3.3,
+    "median": 8.52,
+    "p75": 17.49,
+    "p90": 22.17
+   },
+   "100_percent_positive_only": {
+    "n": 6,
+    "p25": 6.0,
+    "median": 8.52,
+    "p75": 14.02,
+    "p90": 18.99
+   }
+  },
+  "agreement_with_hand_codes": {
+   "all": {
+    "n_hand_coded_reviews": 164,
+    "themes": {
+     "length_content": {
+      "hand_coded": 61,
+      "keyword_hits": 53,
+      "both": 47,
+      "keyword_recall_pct": 77.0,
+      "keyword_precision_pct": 88.7
+     },
+     "price_value": {
+      "hand_coded": 37,
+      "keyword_hits": 48,
+      "both": 37,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 77.1
+     },
+     "too_easy": {
+      "hand_coded": 16,
+      "keyword_hits": 9,
+      "both": 6,
+      "keyword_recall_pct": 37.5,
+      "keyword_precision_pct": 66.7
+     },
+     "wall_stuck_too_hard": {
+      "hand_coded": 9,
+      "keyword_hits": 12,
+      "both": 6,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 50.0
+     },
+     "grind_farm_replay": {
+      "hand_coded": 25,
+      "keyword_hits": 28,
+      "both": 20,
+      "keyword_recall_pct": 80.0,
+      "keyword_precision_pct": 71.4
+     },
+     "repetitive_boring": {
+      "hand_coded": 5,
+      "keyword_hits": 16,
+      "both": 5,
+      "keyword_recall_pct": 100.0,
+      "keyword_precision_pct": 31.2
+     },
+     "dominance_useless": {
+      "hand_coded": 28,
+      "keyword_hits": 32,
+      "both": 18,
+      "keyword_recall_pct": 64.3,
+      "keyword_precision_pct": 56.2
+     },
+     "upgrade_tree": {
+      "hand_coded": 20,
+      "keyword_hits": 32,
+      "both": 16,
+      "keyword_recall_pct": 80.0,
+      "keyword_precision_pct": 50.0
+     },
+     "respec_refund_upgrades": {
+      "hand_coded": 0,
+      "keyword_hits": 3,
+      "both": 0,
+      "keyword_recall_pct": null,
+      "keyword_precision_pct": 0.0
+     },
+     "map_level_design": {
+      "hand_coded": 8,
+      "keyword_hits": 28,
+      "both": 4,
+      "keyword_recall_pct": 50.0,
+      "keyword_precision_pct": 14.3
+     },
+     "challenge_modes_endgame": {
+      "hand_coded": 11,
+      "keyword_hits": 17,
+      "both": 9,
+      "keyword_recall_pct": 81.8,
+      "keyword_precision_pct": 52.9
+     },
+     "qol_speed_hotkeys_ui": {
+      "hand_coded": 15,
+      "keyword_hits": 9,
+      "both": 8,
+      "keyword_recall_pct": 53.3,
+      "keyword_precision_pct": 88.9
+     },
+     "bugs_performance_saves": {
+      "hand_coded": 7,
+      "keyword_hits": 11,
+      "both": 6,
+      "keyword_recall_pct": 85.7,
+      "keyword_precision_pct": 54.5
+     },
+     "idle_incremental_identity": {
+      "hand_coded": 15,
+      "keyword_hits": 35,
+      "both": 10,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 28.6
+     },
+     "strategy_depth_builds": {
+      "hand_coded": 20,
+      "keyword_hits": 40,
+      "both": 16,
+      "keyword_recall_pct": 80.0,
+      "keyword_precision_pct": 40.0
+     },
+     "fail_loop_attempts": {
+      "hand_coded": 3,
+      "keyword_hits": 6,
+      "both": 2,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 33.3
+     },
+     "slow_pace": {
+      "hand_coded": 3,
+      "keyword_hits": 12,
+      "both": 2,
+      "keyword_recall_pct": 66.7,
+      "keyword_precision_pct": 16.7
+     },
+     "enemy_hp_scaling": {
+      "hand_coded": 8,
+      "keyword_hits": 10,
+      "both": 5,
+      "keyword_recall_pct": 62.5,
+      "keyword_precision_pct": 50.0
+     },
+     "art_sound": {
+      "hand_coded": 12,
+      "keyword_hits": 20,
+      "both": 11,
+      "keyword_recall_pct": 91.7,
+      "keyword_precision_pct": 55.0
+     }
+    }
+   }
+  }
+ }
+}

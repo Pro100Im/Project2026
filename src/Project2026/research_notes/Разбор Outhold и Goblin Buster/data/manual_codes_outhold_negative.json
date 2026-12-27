@@ -1,0 +1,1259 @@
+{
+ "about": "Hand coding of every NEGATIVE Outhold review (276 of 2,169 fetched). Key = index of the review in outhold_reviews.json (file order, sorted by timestamp_created). One reader, one pass, 2026-12-27. A code is given only when the review text states the point; a review can carry several codes. All codes here are complaints (suffix '-'). Counts are produced by scripts/count_manual_codes.py.",
+ "codebook": {
+  "SHORT-": "game is too short / too little content / the demo is a large part of the game",
+  "PRICE-": "not worth the price / wait for a sale",
+  "EASY-": "too easy, no challenge",
+  "NOSTRAT-": "no strategy needed: upgrades decide, tower placement and choice do not matter; 'not a real tower defense'",
+  "SIMPLE-": "too basic or shallow",
+  "WALL-": "difficulty wall or spike; stuck on a level; cannot progress",
+  "HPSCALE-": "difficulty comes from enemy HP inflation",
+  "GRIND-": "grind; replaying earlier levels to farm tokens",
+  "DOM-": "one tower or build beats everything, or named towers/upgrades are useless",
+  "BAL-": "says balance is bad without naming a dominant build",
+  "TREE-": "upgrade tree is boring (% stats), confusing, hard to read or too small",
+  "QOL-": "missing quality of life: game speed, search in the tree, hotkeys, token-limit counter, UI",
+  "BUG-": "bugs, crashes, freezes, lag",
+  "MAP-": "level / map design criticised: few build slots, short paths, levels feel the same, no mazing",
+  "END-": "no endgame / nothing to do after the campaign",
+  "REPET-": "boring, repetitive, monotonous",
+  "ART-": "visuals or sound criticised",
+  "PUZZLE-": "forced builds / illusion of choice / one solution per level or challenge / 'min-max puzzle'",
+  "CHALL-": "post-campaign challenge modes disliked (time trial, build specialization, token limit, prestige, endless): tedious, padding, need a guide",
+  "CAP-": "limited (non-farmable) currencies cap progress; 'maxed everything and still cannot pass'",
+  "NOTINCR-": "not an incremental or idle game; store tag is misleading",
+  "RNG-": "result depends on randomness",
+  "SAVE-": "lost save or progress",
+  "SLOW-": "slow pace, slow start, waiting, wants fast-forward",
+  "FORCEDLOSS-": "dislikes that a level cannot be won on the first attempts and must be lost to earn upgrades",
+  "RESPEC-": "having to refund and rebuild the tree for each level or challenge is tedious",
+  "CLICK-": "too much clicking (manual coin pickup, calling waves, buying nodes)",
+  "OTHER-": "complaint that is not about the game's design (see notes)",
+  "GENERIC-": "negative with no codable content"
+ },
+ "notes": {},
+ "codes": {
+  "20": [
+   "BUG-"
+  ],
+  "27": [
+   "SHORT-"
+  ],
+  "31": [
+   "WALL-",
+   "PUZZLE-",
+   "CAP-"
+  ],
+  "45": [
+   "SLOW-",
+   "REPET-"
+  ],
+  "57": [
+   "WALL-",
+   "CAP-",
+   "TREE-"
+  ],
+  "59": [
+   "SAVE-"
+  ],
+  "62": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "94": [
+   "SHORT-",
+   "EASY-"
+  ],
+  "97": [
+   "SHORT-",
+   "GRIND-"
+  ],
+  "98": [
+   "PUZZLE-",
+   "CHALL-"
+  ],
+  "109": [
+   "GRIND-",
+   "CAP-",
+   "WALL-"
+  ],
+  "119": [
+   "GENERIC-"
+  ],
+  "124": [
+   "GRIND-",
+   "NOSTRAT-"
+  ],
+  "125": [
+   "SHORT-",
+   "END-",
+   "CHALL-"
+  ],
+  "135": [
+   "FORCEDLOSS-",
+   "REPET-"
+  ],
+  "137": [
+   "PUZZLE-",
+   "NOTINCR-",
+   "CAP-"
+  ],
+  "150": [
+   "CHALL-",
+   "PUZZLE-"
+  ],
+  "159": [
+   "GENERIC-"
+  ],
+  "162": [
+   "SHORT-",
+   "CAP-",
+   "PUZZLE-",
+   "TREE-",
+   "PRICE-"
+  ],
+  "166": [
+   "NOSTRAT-",
+   "NOTINCR-",
+   "GRIND-"
+  ],
+  "168": [
+   "WALL-",
+   "PUZZLE-"
+  ],
+  "171": [
+   "PUZZLE-",
+   "CLICK-",
+   "PRICE-"
+  ],
+  "174": [
+   "BUG-"
+  ],
+  "175": [
+   "GENERIC-"
+  ],
+  "177": [
+   "SHORT-",
+   "EASY-",
+   "PRICE-"
+  ],
+  "182": [
+   "NOSTRAT-"
+  ],
+  "197": [
+   "CAP-",
+   "BAL-",
+   "WALL-"
+  ],
+  "200": [
+   "BAL-",
+   "CAP-",
+   "PUZZLE-",
+   "WALL-"
+  ],
+  "211": [
+   "PUZZLE-",
+   "GRIND-",
+   "TREE-",
+   "CHALL-",
+   "QOL-"
+  ],
+  "216": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "221": [
+   "BUG-"
+  ],
+  "224": [
+   "SHORT-",
+   "GRIND-"
+  ],
+  "233": [
+   "NOTINCR-"
+  ],
+  "234": [
+   "REPET-"
+  ],
+  "240": [
+   "NOSTRAT-"
+  ],
+  "249": [
+   "FORCEDLOSS-",
+   "RNG-",
+   "REPET-"
+  ],
+  "253": [
+   "CHALL-",
+   "SHORT-"
+  ],
+  "263": [
+   "SHORT-"
+  ],
+  "277": [
+   "REPET-"
+  ],
+  "287": [
+   "ART-"
+  ],
+  "290": [
+   "NOSTRAT-",
+   "FORCEDLOSS-"
+  ],
+  "306": [
+   "REPET-"
+  ],
+  "309": [
+   "BUG-"
+  ],
+  "315": [
+   "SAVE-"
+  ],
+  "318": [
+   "REPET-",
+   "PRICE-"
+  ],
+  "320": [
+   "GRIND-",
+   "REPET-"
+  ],
+  "326": [
+   "CHALL-",
+   "PUZZLE-",
+   "GRIND-",
+   "CAP-",
+   "SLOW-"
+  ],
+  "330": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "340": [
+   "PUZZLE-",
+   "TREE-",
+   "CHALL-"
+  ],
+  "343": [
+   "SAVE-",
+   "BUG-"
+  ],
+  "344": [
+   "SLOW-"
+  ],
+  "350": [
+   "CHALL-",
+   "SHORT-"
+  ],
+  "351": [
+   "GENERIC-"
+  ],
+  "357": [
+   "SHORT-"
+  ],
+  "364": [
+   "SHORT-",
+   "CAP-"
+  ],
+  "382": [
+   "CHALL-",
+   "RNG-"
+  ],
+  "385": [
+   "NOTINCR-",
+   "GRIND-"
+  ],
+  "394": [
+   "BUG-"
+  ],
+  "409": [
+   "SHORT-"
+  ],
+  "425": [
+   "GRIND-",
+   "REPET-",
+   "ART-",
+   "MAP-"
+  ],
+  "432": [
+   "PUZZLE-",
+   "GRIND-"
+  ],
+  "448": [
+   "WALL-",
+   "CAP-",
+   "DOM-",
+   "PRICE-",
+   "SHORT-"
+  ],
+  "455": [
+   "GENERIC-"
+  ],
+  "457": [
+   "WALL-"
+  ],
+  "462": [
+   "SHORT-"
+  ],
+  "486": [
+   "SHORT-"
+  ],
+  "492": [
+   "RNG-",
+   "ART-",
+   "QOL-"
+  ],
+  "498": [
+   "SHORT-"
+  ],
+  "512": [
+   "GENERIC-"
+  ],
+  "527": [
+   "GENERIC-"
+  ],
+  "533": [
+   "SLOW-",
+   "QOL-"
+  ],
+  "556": [
+   "GRIND-",
+   "CAP-",
+   "NOTINCR-"
+  ],
+  "558": [
+   "CAP-",
+   "WALL-"
+  ],
+  "559": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "560": [
+   "GRIND-"
+  ],
+  "563": [
+   "NOTINCR-"
+  ],
+  "570": [
+   "SHORT-",
+   "MAP-"
+  ],
+  "571": [
+   "SHORT-",
+   "NOSTRAT-",
+   "GRIND-",
+   "TREE-",
+   "DOM-",
+   "PRICE-",
+   "MAP-",
+   "END-"
+  ],
+  "576": [
+   "SHORT-"
+  ],
+  "598": [
+   "DOM-"
+  ],
+  "603": [
+   "SHORT-"
+  ],
+  "615": [
+   "NOTINCR-",
+   "PUZZLE-",
+   "CHALL-"
+  ],
+  "632": [
+   "NOTINCR-"
+  ],
+  "645": [
+   "PUZZLE-",
+   "CAP-"
+  ],
+  "662": [
+   "GENERIC-"
+  ],
+  "675": [
+   "SHORT-"
+  ],
+  "676": [
+   "FORCEDLOSS-",
+   "NOSTRAT-",
+   "SLOW-",
+   "REPET-"
+  ],
+  "698": [
+   "SLOW-",
+   "GRIND-"
+  ],
+  "703": [
+   "GENERIC-"
+  ],
+  "711": [
+   "SHORT-"
+  ],
+  "716": [
+   "SHORT-"
+  ],
+  "729": [
+   "NOSTRAT-",
+   "TREE-",
+   "WALL-"
+  ],
+  "730": [
+   "SHORT-",
+   "GRIND-"
+  ],
+  "733": [
+   "SHORT-",
+   "CHALL-",
+   "QOL-",
+   "CAP-"
+  ],
+  "757": [
+   "PRICE-",
+   "SHORT-",
+   "GRIND-",
+   "CHALL-"
+  ],
+  "760": [
+   "SHORT-",
+   "END-",
+   "PRICE-"
+  ],
+  "762": [
+   "SHORT-",
+   "PRICE-",
+   "CHALL-",
+   "GRIND-"
+  ],
+  "773": [
+   "SHORT-"
+  ],
+  "776": [
+   "GENERIC-"
+  ],
+  "777": [
+   "WALL-"
+  ],
+  "782": [
+   "REPET-",
+   "NOSTRAT-",
+   "MAP-"
+  ],
+  "787": [
+   "GRIND-"
+  ],
+  "800": [
+   "NOSTRAT-",
+   "DOM-",
+   "CHALL-",
+   "TREE-"
+  ],
+  "810": [
+   "FORCEDLOSS-",
+   "SHORT-",
+   "QOL-"
+  ],
+  "814": [
+   "GRIND-",
+   "REPET-"
+  ],
+  "823": [
+   "RESPEC-",
+   "CHALL-"
+  ],
+  "829": [
+   "PRICE-",
+   "SHORT-"
+  ],
+  "870": [
+   "SHORT-",
+   "WALL-",
+   "HPSCALE-",
+   "GRIND-"
+  ],
+  "879": [
+   "NOTINCR-",
+   "NOSTRAT-"
+  ],
+  "884": [
+   "SHORT-"
+  ],
+  "887": [
+   "GRIND-",
+   "TREE-",
+   "PRICE-",
+   "SHORT-"
+  ],
+  "888": [
+   "GENERIC-"
+  ],
+  "889": [
+   "SHORT-",
+   "CHALL-",
+   "GRIND-"
+  ],
+  "907": [
+   "REPET-",
+   "TREE-",
+   "DOM-",
+   "BUG-"
+  ],
+  "908": [
+   "SHORT-"
+  ],
+  "913": [
+   "SHORT-",
+   "EASY-",
+   "TREE-",
+   "CAP-"
+  ],
+  "914": [
+   "CHALL-"
+  ],
+  "917": [
+   "REPET-"
+  ],
+  "927": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "942": [
+   "GENERIC-"
+  ],
+  "944": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "955": [
+   "SHORT-",
+   "CHALL-",
+   "DOM-"
+  ],
+  "963": [
+   "OTHER-"
+  ],
+  "968": [
+   "SHORT-",
+   "MAP-",
+   "CHALL-",
+   "PRICE-"
+  ],
+  "974": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "980": [
+   "SHORT-",
+   "PRICE-"
+  ],
+  "983": [
+   "SHORT-"
+  ],
+  "991": [
+   "GRIND-",
+   "BUG-",
+   "REPET-"
+  ],
+  "995": [
+   "SAVE-"
+  ],
+  "1016": [
+   "SHORT-",
+   "DOM-",
+   "FORCEDLOSS-",
+   "MAP-",
+   "TREE-",
+   "PRICE-"
+  ],
+  "1026": [
+   "FORCEDLOSS-",
+   "TREE-",
+   "GRIND-",
+   "SHORT-"
+  ],
+  "1029": [
+   "SHORT-"
+  ],
+  "1030": [
+   "EASY-"
+  ],
+  "1032": [
+   "GENERIC-"
+  ],
+  "1033": [
+   "GENERIC-"
+  ],
+  "1034": [
+   "PUZZLE-",
+   "TREE-"
+  ],
+  "1036": [
+   "GRIND-"
+  ],
+  "1052": [
+   "GENERIC-"
+  ],
+  "1053": [
+   "NOTINCR-",
+   "FORCEDLOSS-",
+   "GRIND-",
+   "PUZZLE-"
+  ],
+  "1056": [
+   "REPET-"
+  ],
+  "1069": [
+   "FORCEDLOSS-",
+   "SLOW-",
+   "QOL-"
+  ],
+  "1079": [
+   "GRIND-"
+  ],
+  "1087": [
+   "GENERIC-"
+  ],
+  "1090": [
+   "SHORT-",
+   "REPET-",
+   "TREE-",
+   "GRIND-",
+   "DOM-"
+  ],
+  "1094": [
+   "PUZZLE-",
+   "CAP-",
+   "CHALL-"
+  ],
+  "1097": [
+   "GENERIC-"
+  ],
+  "1108": [
+   "SLOW-",
+   "FORCEDLOSS-"
+  ],
+  "1119": [
+   "CLICK-",
+   "SLOW-"
+  ],
+  "1126": [
+   "SHORT-",
+   "MAP-",
+   "TREE-",
+   "NOSTRAT-",
+   "GRIND-",
+   "REPET-"
+  ],
+  "1130": [
+   "FORCEDLOSS-"
+  ],
+  "1138": [
+   "BUG-"
+  ],
+  "1140": [
+   "FORCEDLOSS-"
+  ],
+  "1157": [
+   "SHORT-",
+   "DOM-",
+   "PRICE-"
+  ],
+  "1162": [
+   "SHORT-",
+   "BUG-"
+  ],
+  "1169": [
+   "SAVE-"
+  ],
+  "1171": [
+   "GENERIC-"
+  ],
+  "1172": [
+   "WALL-",
+   "GRIND-",
+   "HPSCALE-"
+  ],
+  "1180": [
+   "GENERIC-"
+  ],
+  "1183": [
+   "SHORT-",
+   "CHALL-",
+   "RESPEC-"
+  ],
+  "1188": [
+   "REPET-",
+   "BUG-",
+   "CHALL-"
+  ],
+  "1196": [
+   "PUZZLE-"
+  ],
+  "1197": [
+   "SHORT-"
+  ],
+  "1202": [
+   "GRIND-",
+   "REPET-",
+   "BUG-"
+  ],
+  "1206": [
+   "BUG-"
+  ],
+  "1213": [
+   "TREE-",
+   "CLICK-"
+  ],
+  "1214": [
+   "REPET-"
+  ],
+  "1215": [
+   "REPET-"
+  ],
+  "1222": [
+   "SHORT-",
+   "CHALL-",
+   "RESPEC-"
+  ],
+  "1231": [
+   "SHORT-",
+   "TREE-",
+   "GRIND-",
+   "PRICE-",
+   "CHALL-"
+  ],
+  "1237": [
+   "SHORT-"
+  ],
+  "1239": [
+   "GENERIC-"
+  ],
+  "1240": [
+   "GRIND-",
+   "RNG-",
+   "SHORT-",
+   "DOM-",
+   "TREE-",
+   "BUG-",
+   "CHALL-",
+   "REPET-"
+  ],
+  "1246": [
+   "OTHER-"
+  ],
+  "1258": [
+   "SHORT-",
+   "GRIND-"
+  ],
+  "1260": [
+   "SHORT-"
+  ],
+  "1261": [
+   "FORCEDLOSS-",
+   "TREE-"
+  ],
+  "1263": [
+   "NOTINCR-",
+   "RESPEC-",
+   "CHALL-",
+   "PUZZLE-"
+  ],
+  "1271": [
+   "BUG-"
+  ],
+  "1276": [
+   "PRICE-",
+   "SHORT-"
+  ],
+  "1281": [
+   "SIMPLE-",
+   "REPET-",
+   "GRIND-"
+  ],
+  "1290": [
+   "GENERIC-"
+  ],
+  "1302": [
+   "REPET-"
+  ],
+  "1305": [
+   "GRIND-"
+  ],
+  "1306": [
+   "SHORT-"
+  ],
+  "1322": [
+   "SHORT-",
+   "FORCEDLOSS-",
+   "RESPEC-",
+   "GRIND-"
+  ],
+  "1325": [
+   "FORCEDLOSS-"
+  ],
+  "1334": [
+   "REPET-"
+  ],
+  "1341": [
+   "SHORT-",
+   "CHALL-"
+  ],
+  "1357": [
+   "PRICE-",
+   "MAP-",
+   "SLOW-",
+   "SIMPLE-"
+  ],
+  "1359": [
+   "WALL-",
+   "PRICE-"
+  ],
+  "1364": [
+   "PRICE-",
+   "SHORT-",
+   "CHALL-"
+  ],
+  "1368": [
+   "BUG-",
+   "NOSTRAT-"
+  ],
+  "1384": [
+   "REPET-",
+   "SLOW-"
+  ],
+  "1385": [
+   "SIMPLE-"
+  ],
+  "1393": [
+   "SHORT-",
+   "MAP-",
+   "FORCEDLOSS-",
+   "GRIND-",
+   "REPET-",
+   "PRICE-"
+  ],
+  "1395": [
+   "CHALL-",
+   "PUZZLE-"
+  ],
+  "1412": [
+   "NOSTRAT-"
+  ],
+  "1414": [
+   "SHORT-",
+   "CHALL-",
+   "GRIND-"
+  ],
+  "1421": [
+   "SLOW-",
+   "GRIND-",
+   "REPET-"
+  ],
+  "1428": [
+   "SHORT-",
+   "BUG-"
+  ],
+  "1429": [
+   "SHORT-"
+  ],
+  "1432": [
+   "SHORT-",
+   "GRIND-",
+   "CLICK-",
+   "REPET-",
+   "PRICE-"
+  ],
+  "1436": [
+   "GENERIC-"
+  ],
+  "1448": [
+   "NOSTRAT-",
+   "PUZZLE-",
+   "RESPEC-",
+   "SLOW-",
+   "GRIND-"
+  ],
+  "1449": [
+   "SHORT-"
+  ],
+  "1468": [
+   "CHALL-"
+  ],
+  "1473": [
+   "PUZZLE-",
+   "CHALL-"
+  ],
+  "1481": [
+   "CAP-"
+  ],
+  "1482": [
+   "EASY-"
+  ],
+  "1490": [
+   "REPET-"
+  ],
+  "1491": [
+   "REPET-"
+  ],
+  "1500": [
+   "EASY-",
+   "DOM-",
+   "SHORT-",
+   "MAP-"
+  ],
+  "1502": [
+   "GENERIC-"
+  ],
+  "1506": [
+   "SHORT-"
+  ],
+  "1537": [
+   "BUG-"
+  ],
+  "1538": [
+   "OTHER-"
+  ],
+  "1540": [
+   "GENERIC-"
+  ],
+  "1542": [
+   "TREE-"
+  ],
+  "1543": [
+   "SLOW-"
+  ],
+  "1544": [
+   "SLOW-",
+   "GRIND-",
+   "RESPEC-",
+   "PUZZLE-"
+  ],
+  "1555": [
+   "GENERIC-"
+  ],
+  "1566": [
+   "NOTINCR-"
+  ],
+  "1580": [
+   "PRICE-"
+  ],
+  "1584": [
+   "WALL-"
+  ],
+  "1586": [
+   "PUZZLE-",
+   "RESPEC-"
+  ],
+  "1587": [
+   "GENERIC-"
+  ],
+  "1588": [
+   "GENERIC-"
+  ],
+  "1589": [
+   "GRIND-",
+   "SHORT-"
+  ],
+  "1593": [
+   "SHORT-",
+   "EASY-"
+  ],
+  "1596": [
+   "BUG-"
+  ],
+  "1606": [
+   "SHORT-",
+   "EASY-",
+   "REPET-",
+   "CHALL-",
+   "GRIND-"
+  ],
+  "1609": [
+   "SHORT-",
+   "TREE-",
+   "PRICE-"
+  ],
+  "1627": [
+   "CHALL-",
+   "CAP-",
+   "SHORT-"
+  ],
+  "1635": [
+   "CHALL-",
+   "QOL-",
+   "TREE-",
+   "REPET-"
+  ],
+  "1666": [
+   "REPET-"
+  ],
+  "1676": [
+   "SHORT-",
+   "CHALL-",
+   "QOL-",
+   "PRICE-"
+  ],
+  "1683": [
+   "SHORT-"
+  ],
+  "1701": [
+   "EASY-",
+   "DOM-"
+  ],
+  "1709": [
+   "GENERIC-"
+  ],
+  "1720": [
+   "PUZZLE-"
+  ],
+  "1739": [
+   "NOTINCR-",
+   "SIMPLE-"
+  ],
+  "1744": [
+   "SHORT-",
+   "GRIND-",
+   "CHALL-",
+   "PRICE-"
+  ],
+  "1746": [
+   "SHORT-"
+  ],
+  "1747": [
+   "SHORT-",
+   "END-"
+  ],
+  "1759": [
+   "SIMPLE-",
+   "ART-",
+   "PRICE-"
+  ],
+  "1766": [
+   "CHALL-",
+   "WALL-",
+   "PUZZLE-",
+   "HPSCALE-"
+  ],
+  "1768": [
+   "END-",
+   "BUG-",
+   "QOL-"
+  ],
+  "1777": [
+   "SHORT-",
+   "BAL-"
+  ],
+  "1786": [
+   "SHORT-"
+  ],
+  "1788": [
+   "PUZZLE-",
+   "WALL-"
+  ],
+  "1790": [
+   "PRICE-",
+   "SHORT-",
+   "CHALL-"
+  ],
+  "1799": [
+   "PUZZLE-",
+   "REPET-"
+  ],
+  "1811": [
+   "CHALL-"
+  ],
+  "1822": [
+   "GENERIC-"
+  ],
+  "1824": [
+   "MAP-",
+   "SHORT-",
+   "REPET-",
+   "TREE-"
+  ],
+  "1837": [
+   "REPET-",
+   "SLOW-"
+  ],
+  "1846": [
+   "REPET-"
+  ],
+  "1853": [
+   "GRIND-"
+  ],
+  "1872": [
+   "SHORT-"
+  ],
+  "1882": [
+   "BUG-",
+   "SLOW-",
+   "GRIND-"
+  ],
+  "1883": [
+   "GENERIC-"
+  ],
+  "1886": [
+   "NOSTRAT-"
+  ],
+  "1902": [
+   "DOM-",
+   "CHALL-",
+   "RNG-"
+  ],
+  "1903": [
+   "WALL-",
+   "BAL-",
+   "HPSCALE-"
+  ],
+  "1941": [
+   "GENERIC-"
+  ],
+  "2061": [
+   "GENERIC-"
+  ],
+  "2078": [
+   "MAP-",
+   "CAP-",
+   "HPSCALE-",
+   "CHALL-"
+  ],
+  "2083": [
+   "NOSTRAT-"
+  ],
+  "2110": [
+   "REPET-"
+  ],
+  "2111": [
+   "WALL-",
+   "CHALL-"
+  ],
+  "2117": [
+   "SHORT-"
+  ],
+  "2130": [
+   "REPET-"
+  ],
+  "2142": [
+   "WALL-",
+   "CHALL-",
+   "PUZZLE-",
+   "CAP-"
+  ],
+  "2145": [
+   "GRIND-"
+  ],
+  "2147": [
+   "FORCEDLOSS-",
+   "GRIND-"
+  ],
+  "2162": [
+   "SHORT-"
+  ]
+ },
+ "consistency_pass": {
+  "method": "After the first reading pass, every hand-coded review that hit a keyword theme (scripts/keyword_themes.py --disagree) without carrying the matching hand code was re-read as a keyword-in-context snippet; a code was added when the text states the point.",
+  "themes_checked": "wall_stuck_too_hard, dominance_useless, too_easy, map_level_design, grind_farm_replay, fail_loop_attempts, enemy_hp_scaling, respec_refund_upgrades, qol_speed_hotkeys_ui, slow_pace, length_content, challenge_modes_endgame, repetitive_boring, bugs_performance_saves, price_value",
+  "code_assignments_before": 530,
+  "code_assignments_added": 35,
+  "added": {
+   "109": [
+    "WALL-"
+   ],
+   "166": [
+    "GRIND-"
+   ],
+   "432": [
+    "GRIND-"
+   ],
+   "757": [
+    "GRIND-",
+    "CHALL-"
+   ],
+   "762": [
+    "GRIND-"
+   ],
+   "1322": [
+    "GRIND-"
+   ],
+   "1414": [
+    "GRIND-"
+   ],
+   "1448": [
+    "GRIND-"
+   ],
+   "1606": [
+    "GRIND-"
+   ],
+   "1172": [
+    "HPSCALE-"
+   ],
+   "1222": [
+    "RESPEC-"
+   ],
+   "1768": [
+    "QOL-"
+   ],
+   "326": [
+    "SLOW-"
+   ],
+   "676": [
+    "SLOW-",
+    "REPET-"
+   ],
+   "1026": [
+    "SHORT-"
+   ],
+   "1627": [
+    "SHORT-"
+   ],
+   "340": [
+    "CHALL-"
+   ],
+   "571": [
+    "END-"
+   ],
+   "2078": [
+    "CHALL-"
+   ],
+   "1231": [
+    "CHALL-"
+   ],
+   "1126": [
+    "REPET-"
+   ],
+   "1240": [
+    "REPET-"
+   ],
+   "1393": [
+    "REPET-",
+    "PRICE-"
+   ],
+   "1421": [
+    "REPET-"
+   ],
+   "1432": [
+    "REPET-",
+    "PRICE-"
+   ],
+   "1635": [
+    "REPET-"
+   ],
+   "62": [
+    "PRICE-"
+   ],
+   "162": [
+    "PRICE-"
+   ],
+   "318": [
+    "PRICE-"
+   ],
+   "968": [
+    "PRICE-"
+   ],
+   "1759": [
+    "PRICE-"
+   ]
+  }
+ }
+}
