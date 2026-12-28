@@ -24,6 +24,7 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchResistanceBonus : IComponent { public int Value; }
     [Game, Town] public class ResearchGoldBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchManaBonus : IComponent { public int Value; }
+    [Game, Town] public class ResearchPigBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchBlockBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchKnightUnlock : IComponent
     {
@@ -64,6 +65,9 @@ namespace Code.Game.Features.Research
     // Mana that every income interval of a running wave brings; the timer counts towards the next one.
     [Game] public class ManaIncomeBonus : IComponent { public int Value; }
     [Game] public class ManaIncomeTimer : IComponent { public float Value; }
+    // Chance (0..1) of one extra pig in every wave; the wave entity keeps the number of the last wave that rolled it.
+    [Game] public class BonusPigChance : IComponent { public float Value; }
+    [Game] public class BonusPigRolledWave : IComponent { public int Value; }
     [Game, Town] public class UnlockedKnight : IComponent { public EntityConfig Value; }
 
     [Town] public class ResearchTitle : IComponent { public string Value; }
@@ -160,7 +164,12 @@ public enum ResearchId
     ChainLightning1,
     ManaFlow1,
     ManaFlow2,
-    ManaFlow3
+    ManaFlow3,
+    BonusPig1,
+    BonusPig2,
+    BonusPig3,
+    BonusPig4,
+    BonusPig5
 }
 
 public enum TowerStat

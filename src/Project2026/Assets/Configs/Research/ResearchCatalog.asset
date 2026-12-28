@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.ResearchCatalog
   <NodeSpacing>k__BackingField: 170
   <ManaIncomeInterval>k__BackingField: 3
+  <BonusPig>k__BackingField: {fileID: 11400000, guid: 97b94dad3beba9645bfd0bd8240de03f, type: 2}
   <Veil>k__BackingField:
     RevealRadius: 145
     PreviewRadius: 145
@@ -41,6 +42,7 @@ MonoBehaviour:
     <Direction>k__BackingField: 5
     Entries:
     - rid: 947547583889014864
+    - rid: 9100000000000000616
     - rid: 947547583889014865
     - rid: 947547583889014866
     - rid: 947547583889014867
@@ -1742,6 +1744,128 @@ MonoBehaviour:
       type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 1
+    - rid: 9100000000000000616
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Bonus Pig
+        <Direction>k__BackingField: 6
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000007901
+        - rid: 9100000000000008001
+        - rid: 9100000000000008101
+        - rid: 9100000000000008201
+        - rid: 9100000000000008301
+    - rid: 9100000000000007901
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 79
+        <Title>k__BackingField: Bonus Pig I
+        <Description>k__BackingField: Each wave has a 10% chance to bring an extra pig.
+        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 10
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000007902
+    - rid: 9100000000000007902
+      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.1
+    - rid: 9100000000000008001
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 80
+        <Title>k__BackingField: Bonus Pig II
+        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
+        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000008002
+    - rid: 9100000000000008002
+      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.1
+    - rid: 9100000000000008101
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 81
+        <Title>k__BackingField: Bonus Pig III
+        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
+        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000008102
+    - rid: 9100000000000008102
+      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.1
+    - rid: 9100000000000008201
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 82
+        <Title>k__BackingField: Bonus Pig IV
+        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
+        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 80
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000008202
+    - rid: 9100000000000008202
+      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.1
+    - rid: 9100000000000008301
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 83
+        <Title>k__BackingField: Bonus Pig V
+        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
+        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 160
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 6
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000008302
+    - rid: 9100000000000008302
+      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.1
     - rid: 9100000000000000701
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

@@ -29,6 +29,12 @@ namespace Code.Game.StaticData.Configs
 
             Branch("Gold", ResearchLinkDirection.SouthWest,
                 Node(ResearchId.Gold1, "Gold I", "Gold income +20%.", 10, new GoldIncomeResearchEffect { Value = 0.2f }),
+                Branch("Bonus Pig", ResearchLinkDirection.South,
+                    Node(ResearchId.BonusPig1, "Bonus Pig I", "Each wave has a 10% chance to bring an extra pig.", 10, new BonusPigResearchEffect { Value = 0.1f }),
+                    Node(ResearchId.BonusPig2, "Bonus Pig II", "The chance of an extra pig in each wave grows by 10%.", 20, new BonusPigResearchEffect { Value = 0.1f }),
+                    Node(ResearchId.BonusPig3, "Bonus Pig III", "The chance of an extra pig in each wave grows by 10%.", 40, new BonusPigResearchEffect { Value = 0.1f }),
+                    Node(ResearchId.BonusPig4, "Bonus Pig IV", "The chance of an extra pig in each wave grows by 10%.", 80, new BonusPigResearchEffect { Value = 0.1f }),
+                    Node(ResearchId.BonusPig5, "Bonus Pig V", "The chance of an extra pig in each wave grows by 10%.", 160, new BonusPigResearchEffect { Value = 0.1f })),
                 Node(ResearchId.Gold2, "Gold II", "Gold income +20%.", 20, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold3, "Gold III", "Gold income +20%.", 40, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold4, "Gold IV", "Gold income +20%.", 80, new GoldIncomeResearchEffect { Value = 0.2f }),

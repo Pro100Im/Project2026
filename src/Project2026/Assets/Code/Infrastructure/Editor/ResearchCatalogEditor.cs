@@ -39,6 +39,10 @@ namespace Code.Infrastructure.Editor
                 _catalogObject.FindProperty("<NodeSpacing>k__BackingField"),
                 new GUIContent("Node Spacing"));
 
+            EditorGUILayout.PropertyField(
+                _catalogObject.FindProperty("<BonusPig>k__BackingField"),
+                new GUIContent("Bonus Pig"));
+
             var branches = _catalogObject.FindProperty("<Branches>k__BackingField");
             DrawBranchList(branches);
 

@@ -14,6 +14,9 @@ namespace Code.Game.StaticData.Configs
         [Tooltip("Seconds of a running wave between two payouts of the researched mana income.")]
         [field: SerializeField, Min(0.1f)] public float ManaIncomeInterval { get; private set; } = 3f;
 
+        [Tooltip("Enemy that the bonus pig research adds to a wave.")]
+        [field: SerializeField] public EntityConfig BonusPig { get; private set; }
+
         [Tooltip("Clouds over the not yet reachable part of the tree.")]
         [field: SerializeField] public CloudVeilSettings Veil { get; private set; } = CloudVeilSettings.ForResearch();
         [field: SerializeField] public ResearchBranchDefinition[] Branches { get; private set; }
