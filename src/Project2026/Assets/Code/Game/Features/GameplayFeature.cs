@@ -68,6 +68,7 @@ namespace Code.Game.Features
 
             Add(systemFactory.Create<RewardFeature>());
             Add(systemFactory.Create<GrantKillGoldSystem>());
+            Add(systemFactory.Create<GrantManaIncomeSystem>());
             Add(systemFactory.Create<GameExchequerFeature>());
 
             Add(systemFactory.Create<EffectFeature>());

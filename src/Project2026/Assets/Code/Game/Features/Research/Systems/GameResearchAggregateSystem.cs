@@ -30,6 +30,7 @@ namespace Code.Game.Features.Research.Systems
             var resistance = 0;
             var gold = 0f;
             var block = 0f;
+            var mana = 0;
             EntityConfig knight = null;
             var knightPriority = int.MinValue;
 
@@ -51,6 +52,9 @@ namespace Code.Game.Features.Research.Systems
 
                 if (node.hasResearchBlockBonus)
                     block += node.researchBlockBonus.Value;
+
+                if (node.hasResearchManaBonus)
+                    mana += node.researchManaBonus.Value;
 
                 if (!node.hasResearchKnightUnlock || node.researchKnightUnlock.Priority <= knightPriority)
                     continue;
@@ -79,6 +83,11 @@ namespace Code.Game.Features.Research.Systems
                 bonus.AddKnightBlockBonus(block);
             else if (bonus.knightBlockBonus.Value != block)
                 bonus.ReplaceKnightBlockBonus(block);
+
+            if (!bonus.hasManaIncomeBonus)
+                bonus.AddManaIncomeBonus(mana);
+            else if (bonus.manaIncomeBonus.Value != mana)
+                bonus.ReplaceManaIncomeBonus(mana);
 
             if (knight == null)
             {

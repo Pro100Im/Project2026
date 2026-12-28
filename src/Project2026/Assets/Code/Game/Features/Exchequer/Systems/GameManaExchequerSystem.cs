@@ -36,7 +36,7 @@ namespace Code.Game.Features.Exchequer.Systems
             {
                 var change = entities[i].exchequerManaChangeRequest.Value;
                 newValue += change;
-                gained |= change > 0;
+                gained |= change > 0 && !entities[i].isExchequerChangeSilent;
             }
 
             if (gained)

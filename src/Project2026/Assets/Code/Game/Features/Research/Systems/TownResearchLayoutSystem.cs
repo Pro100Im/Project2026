@@ -120,6 +120,8 @@ namespace Code.Game.Features.Research.Systems
                     return 1.5f;
                 // Ends under the south-east node, its road passes between the first nodes of the south and south-east branches.
                 case ResearchLinkDirection.SouthSouthEast:
+                // The same between the west and north-west branches of the mage tower.
+                case ResearchLinkDirection.WestNorthWest:
                     return 2.32f;
                 default:
                     return 1f;
@@ -139,6 +141,7 @@ namespace Code.Game.Features.Research.Systems
                 ResearchLinkDirection.South => 270f,
                 ResearchLinkDirection.SouthEast => 315f,
                 ResearchLinkDirection.SouthSouthEast => 297f,
+                ResearchLinkDirection.WestNorthWest => 153f,
                 _ => 0f
             };
             var radians = angle * Mathf.Deg2Rad;

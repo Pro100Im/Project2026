@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ResearchCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.ResearchCatalog
   <NodeSpacing>k__BackingField: 170
+  <ManaIncomeInterval>k__BackingField: 3
   <Veil>k__BackingField:
     RevealRadius: 145
     PreviewRadius: 145
@@ -91,6 +92,7 @@ MonoBehaviour:
     - rid: 9100000000000000606
     - rid: 9100000000000000610
     - rid: 9100000000000000612
+    - rid: 9100000000000000614
   - <Name>k__BackingField: Chaos Tower
     <Direction>k__BackingField: 8
     <Distance>k__BackingField: 1
@@ -1656,6 +1658,90 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: -2
+    - rid: 9100000000000000614
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Mana
+        <Direction>k__BackingField: 9
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000007601
+        - rid: 9100000000000000615
+    - rid: 9100000000000007601
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 76
+        <Title>k__BackingField: Mana Flow I
+        <Description>k__BackingField: Brings 1 mana every 3 seconds while a wave is on.
+        <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 9
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000007602
+    - rid: 9100000000000007602
+      type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 1
+    - rid: 9100000000000000615
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Mana Flow
+        <Direction>k__BackingField: 4
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000007701
+        - rid: 9100000000000007801
+    - rid: 9100000000000007701
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 77
+        <Title>k__BackingField: Mana Flow II
+        <Description>k__BackingField: Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.
+        <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 4
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000007702
+    - rid: 9100000000000007702
+      type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 1
+    - rid: 9100000000000007801
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 78
+        <Title>k__BackingField: Mana Flow III
+        <Description>k__BackingField: Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.
+        <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 60
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 4
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000007802
+    - rid: 9100000000000007802
+      type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 1
     - rid: 9100000000000000701
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

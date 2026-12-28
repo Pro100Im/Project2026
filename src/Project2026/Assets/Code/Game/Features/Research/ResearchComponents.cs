@@ -23,6 +23,7 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchFireBonus : IComponent { public int Value; }
     [Game, Town] public class ResearchResistanceBonus : IComponent { public int Value; }
     [Game, Town] public class ResearchGoldBonus : IComponent { public float Value; }
+    [Game, Town] public class ResearchManaBonus : IComponent { public int Value; }
     [Game, Town] public class ResearchBlockBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchKnightUnlock : IComponent
     {
@@ -60,6 +61,9 @@ namespace Code.Game.Features.Research
     [Game, Town] public class FireDamageBonus : IComponent { public int Value; }
     [Game, Town] public class GoldIncomeBonus : IComponent { public float Value; }
     [Game, Town] public class KnightBlockBonus : IComponent { public float Value; }
+    // Mana that every income interval of a running wave brings; the timer counts towards the next one.
+    [Game] public class ManaIncomeBonus : IComponent { public int Value; }
+    [Game] public class ManaIncomeTimer : IComponent { public float Value; }
     [Game, Town] public class UnlockedKnight : IComponent { public EntityConfig Value; }
 
     [Town] public class ResearchTitle : IComponent { public string Value; }
@@ -153,7 +157,10 @@ public enum ResearchId
     IceArea3,
     ArcherTower3,
     LightningStrike1,
-    ChainLightning1
+    ChainLightning1,
+    ManaFlow1,
+    ManaFlow2,
+    ManaFlow3
 }
 
 public enum TowerStat
@@ -194,5 +201,6 @@ public enum ResearchLinkDirection
     SouthWest,
     South,
     SouthEast,
-    SouthSouthEast // last: the catalog asset stores the numbers
+    SouthSouthEast,
+    WestNorthWest // new ones go last: the catalog asset stores the numbers
 }

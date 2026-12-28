@@ -65,7 +65,12 @@ namespace Code.Game.StaticData.Configs
                 Branch("Light Magic", ResearchLinkDirection.North,
                     Node(ResearchId.MagicLight, "Light Magic", "Opens light magic research.", 15, kind: ResearchNodeKind.Special)),
                 Branch("Fire Magic", ResearchLinkDirection.NorthEast,
-                    Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special))
+                    Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special)),
+                Branch("Mana", ResearchLinkDirection.WestNorthWest,
+                    Node(ResearchId.ManaFlow1, "Mana Flow I", "Brings 1 mana every 3 seconds while a wave is on.", 25, new ManaIncomeResearchEffect { Value = 1 }),
+                    Branch("Mana Flow", ResearchLinkDirection.West,
+                        Node(ResearchId.ManaFlow2, "Mana Flow II", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 40, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3),
+                        Node(ResearchId.ManaFlow3, "Mana Flow III", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 60, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3)))
             }, 2),
 
             // One branch per tower: its root needs the town building, then come its upgrades and,

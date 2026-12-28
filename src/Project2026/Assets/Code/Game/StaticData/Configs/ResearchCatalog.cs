@@ -11,6 +11,9 @@ namespace Code.Game.StaticData.Configs
 
         [field: SerializeField] public float NodeSpacing { get; private set; } = 108f;
 
+        [Tooltip("Seconds of a running wave between two payouts of the researched mana income.")]
+        [field: SerializeField, Min(0.1f)] public float ManaIncomeInterval { get; private set; } = 3f;
+
         [Tooltip("Clouds over the not yet reachable part of the tree.")]
         [field: SerializeField] public CloudVeilSettings Veil { get; private set; } = CloudVeilSettings.ForResearch();
         [field: SerializeField] public ResearchBranchDefinition[] Branches { get; private set; }
