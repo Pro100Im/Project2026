@@ -1,0 +1,45 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownChrome.uss?fileID=7433441132597879392&amp;guid=f3d65b45d3f907d4c9f2c1075b401c96&amp;type=3#TownChrome"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownBestiaryDetails.uss?fileID=7433441132597879392&amp;guid=2a56ab0a62564ea889ff52b442d8e90f&amp;type=3#TownBestiaryDetails"/>
+    <ui:VisualElement name="TownBestiaryDetails" picking-mode="Position" class="hide menu-fade town-overlay" style="display: none;">
+        <ui:VisualElement picking-mode="Position" class="bestiary-details">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <ui:VisualElement picking-mode="Ignore" class="bestiary-details__left">
+                <ui:Label text="GNOME" name="BestiaryDetailsTitle" picking-mode="Ignore" class="paperText bestiary-details__title"/>
+                <ui:VisualElement picking-mode="Ignore" class="bestiary-details__frame">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:Image name="BestiaryDetailsPortrait" picking-mode="Ignore" class="bestiary-details__portrait"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <!-- TownBestiaryDetails.cs adds the rows. -->
+            <ui:VisualElement picking-mode="Ignore" class="bestiary-details__right">
+                <ui:VisualElement picking-mode="Ignore" class="bestiary-details__columns">
+                    <ui:VisualElement name="BestiaryDetailsStats" picking-mode="Ignore" class="bestiary-details__column">
+                        <ui:VisualElement picking-mode="Ignore" class="bestiary-details__tag">
+                            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                            <ui:Label text="STATS" picking-mode="Ignore" class="paperText bestiary-details__tag-label"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="BestiaryDetailsDefense" picking-mode="Ignore" class="bestiary-details__column">
+                        <ui:VisualElement picking-mode="Ignore" class="bestiary-details__tag">
+                            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                            <ui:Label text="DEFENSE" picking-mode="Ignore" class="paperText bestiary-details__tag-label"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="BestiaryDetailsTraits" picking-mode="Ignore" class="bestiary-details__traits">
+                        <ui:VisualElement picking-mode="Ignore" class="bestiary-details__tag">
+                            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                            <ui:Label text="TRAITS" picking-mode="Ignore" class="paperText bestiary-details__tag-label"/>
+                        </ui:VisualElement>
+                    <ui:Label text="NO SPECIAL TRAITS" name="BestiaryDetailsNoTraits" picking-mode="Ignore" class="paperText bestiary-details__no-traits"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button text="" name="BestiaryDetailsCloseButton" class="plain-btn paper-dialog__close">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="paper-close__cross"/>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

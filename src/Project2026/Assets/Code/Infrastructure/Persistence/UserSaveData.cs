@@ -1,3 +1,4 @@
+using Code.Game.Features.Enemy;
 using Code.Game.Features.Town;
 using Code.Game.StaticData.Configs;
 using System;
@@ -13,6 +14,13 @@ namespace Code.Infrastructure.Persistence
         public string UserId;
         public TownProgressData Town = new();
         public CampaignProgressData Campaign = new();
+        public BestiaryProgressData Bestiary = new();
+    }
+
+    public class BestiaryProgressData
+    {
+        // Enemy kinds the player has killed at least once.
+        public List<EnemyKind> Discovered = new(32);
     }
 
     public class TownProgressData

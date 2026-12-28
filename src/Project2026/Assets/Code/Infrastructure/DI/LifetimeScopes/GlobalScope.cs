@@ -30,6 +30,7 @@ namespace Code.Infrastructure.DI.LifetimeScopes
         [SerializeField] private TowerRoster _towerRoster;
         [SerializeField] private AbilityRoster _abilityRoster;
         [SerializeField] private LevelCatalog _levelCatalog;
+        [SerializeField] private BestiaryCatalog _bestiaryCatalog;
         [SerializeField] private AudioConfig _audioConfig;
         [SerializeField] private StartingResourcesConfig _startingResources;
 
@@ -73,6 +74,10 @@ namespace Code.Infrastructure.DI.LifetimeScopes
 
             if (_levelCatalog != null)
                 builder.RegisterInstance(_levelCatalog);
+
+            builder.RegisterInstance(_bestiaryCatalog != null
+                ? _bestiaryCatalog
+                : ScriptableObject.CreateInstance<BestiaryCatalog>()); // an empty book until assigned
 
             if (_audioConfig != null)
                 builder.RegisterInstance(_audioConfig);

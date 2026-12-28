@@ -28,6 +28,7 @@ public class TownScreen : MonoBehaviour
     private Button _townButton;
     private Button _researchButton;
     private Button _equipmentButton;
+    private Button _bestiaryButton;
 
     [Inject]
     public void Construct(TransitionScreen transitionScreen, UIService uIService, ICameraService cameraService)
@@ -47,11 +48,13 @@ public class TownScreen : MonoBehaviour
         _townButton = _root.Q<Button>("TownButton");
         _researchButton = _root.Q<Button>("ResearchButton");
         _equipmentButton = _root.Q<Button>("EquipmentButton");
+        _bestiaryButton = _root.Q<Button>("BestiaryButton");
 
         _exitButton.clickable.clicked += ExitTown;
         _townButton.clickable.clicked += ToggleBuildMenuRequest;
         _researchButton.clickable.clicked += ToggleResearchMenuRequest;
         _equipmentButton.clickable.clicked += ToggleEquipmentMenuRequest;
+        _bestiaryButton.clickable.clicked += ToggleBestiaryMenuRequest;
 
         _uIService.Hide(_canvas).Forget();
     }
@@ -104,6 +107,20 @@ public class TownScreen : MonoBehaviour
         request.isInput = true;
     }
 
+    private void ToggleBestiaryMenuRequest()
+    {
+        var request = CreateInputEntity.Empty();
+        request.isTownBestiaryMenuToggleRequested = true;
+        request.isInput = true;
+    }
+
+    private void CloseBestiaryMenuRequest()
+    {
+        var request = CreateInputEntity.Empty();
+        request.isTownBestiaryMenuCloseRequested = true;
+        request.isInput = true;
+    }
+
     private void CloseResearchMenuRequest()
     {
         var request = CreateInputEntity.Empty();
@@ -130,6 +147,7 @@ public class TownScreen : MonoBehaviour
         CloseBuildMenuRequest();
         CloseResearchMenuRequest();
         CloseEquipmentMenuRequest();
+        CloseBestiaryMenuRequest();
 
         await _transitionScreen.Show();
 
@@ -165,6 +183,8 @@ public class TownScreen : MonoBehaviour
             _researchButton.clickable.clicked -= ToggleResearchMenuRequest;
         if (_equipmentButton != null)
             _equipmentButton.clickable.clicked -= ToggleEquipmentMenuRequest;
+        if (_bestiaryButton != null)
+            _bestiaryButton.clickable.clicked -= ToggleBestiaryMenuRequest;
         SceneManager.activeSceneChanged -= OnActiveSceneChanged;
     }
 }

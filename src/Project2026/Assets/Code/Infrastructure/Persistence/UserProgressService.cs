@@ -1,3 +1,4 @@
+using Code.Game.Features.Enemy;
 using Code.Game.Features.Town;
 using Code.Game.StaticData.Configs;
 using System;
@@ -35,6 +36,7 @@ namespace Code.Infrastructure.Persistence
         public int Crystal => _save.Town.Crystal;
         public int Wood => _save.Town.Wood;
         public int Knowledge => _save.Town.Knowledge;
+        public int DiscoveredEnemyCount => _save.Bestiary.Discovered.Count;
 
         public void Tick() => Advance(Time.unscaledDeltaTime);
 
@@ -353,6 +355,28 @@ namespace Code.Infrastructure.Persistence
             MarkDirty();
         }
 
+        public bool IsEnemyDiscovered(EnemyKind kind)
+        {
+            var discovered = _save.Bestiary.Discovered;
+
+            for (var i = 0; i < discovered.Count; i++)
+            {
+                if (discovered[i] == kind)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public void DiscoverEnemy(EnemyKind kind)
+        {
+            if (kind == EnemyKind.None || IsEnemyDiscovered(kind))
+                return;
+
+            _save.Bestiary.Discovered.Add(kind);
+            MarkDirty();
+        }
+
         private LevelSeenData FindSeen(string levelNodeId)
         {
             if (string.IsNullOrEmpty(levelNodeId))
@@ -440,9 +464,20 @@ namespace Code.Infrastructure.Persistence
             Flush();
         }
 
+        public void ResetBestiary()
+        {
+            if (_save.Bestiary.Discovered.Count == 0)
+                return;
+
+            _save.Bestiary.Discovered.Clear();
+            MarkDirty();
+            Flush();
+        }
+
         public void ResetPlayer()
         {
             SetStartResources();
+            _save.Bestiary.Discovered.Clear();
 
             if (_save.Campaign.Levels.Count > 0 || _save.Campaign.Seen.Count > 0)
             {
@@ -529,6 +564,8 @@ namespace Code.Infrastructure.Persistence
             _save.Campaign ??= new CampaignProgressData();
             _save.Campaign.Levels ??= new List<LevelProgressData>(8);
             _save.Campaign.Seen ??= new List<LevelSeenData>(8);
+            _save.Bestiary ??= new BestiaryProgressData();
+            _save.Bestiary.Discovered ??= new List<EnemyKind>(32);
 
             var mutated = MigrateCompletedLevels();
 

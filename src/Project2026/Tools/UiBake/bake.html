@@ -16,6 +16,8 @@ const starBody=on=>`<path d="M32 5l8.5 17.5 19 2.7-13.8 13.4 3.3 19L32 48.5 15 5
 const checkBody=`<path d="M12 34l14 14 26-30" fill="none" stroke="${O}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 34l14 14 26-30" fill="none" stroke="#9ada63" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
 const crossBody=`<path d="M14 14L50 50M50 14L14 50" stroke="${O}" stroke-width="21" stroke-linecap="round"/><path d="M14 14L50 50M50 14L14 50" stroke="#fffbe8" stroke-width="9" stroke-linecap="round"/>`;
 
+const arrowBody=`<path d="M22 10L46 32L22 54" fill="none" stroke="${O}" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 10L46 32L22 54" fill="none" stroke="#fffbe8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+
 /* ---------- hand-drawn chrome generator (from the mockup) ---------- */
 const PAL={
  blue:{f:'#3d74b8',l:'#244a80',h:'#a3c8f2',d:'#2f5f9e',x:'#1a3560'},
@@ -97,6 +99,18 @@ function dPanel(R,w,h,a){const s=a.includes('s'),lip=s?6:10,fh=h-lip,k=s?0:40,m=
   if(!s)for(const x of[30,w-30])o+=`<ellipse cx="${x+3}" cy="33" rx="10" ry="5" fill="rgba(40,25,10,.35)"/>`+rivet(x,26,8,'#aab4c6');
   if(a.includes('vine'))o+=vine(R,w-5,h*.16,h*.5,1)+vine(R,5,h*.6,h-20,-1);
   return o;}
+/* bestiary: leather cover of the open book, one page (l/r = side of the book it lies on), portrait frame */
+function dBook(R,w,h){
+  const g=`<path d="${box(R,12,12,w-24,h-34,{r:12,j:1.2,step:46})}" fill="none" stroke="#e3ad7f" stroke-width="3" opacity=".5"/><path d="M${w/2-34} 0V${h}M${w/2+34} 0V${h}" stroke="${OL}" stroke-width="4" opacity=".6"/>`;
+  let o=shadow(R,w,h,22,16)+plate(R,0,0,w,h,{fill:'#8a4b32',lipFill:'#552a20',lip:12,r:22,j:1.8,step:34,hl:'#a8623f',hd:'#6d3826',hop:.3,den:9000,inner:g});
+  for(const [x,y] of[[22,22],[w-22,22],[22,h-32],[w-22,h-32]])o+=rivet(x,y,8,'#d2a53c');
+  return o;}
+function dPage(R,w,h,a){const L=a[0]=='l',X=x=>L?w-x:x,fh=h-14,id='pg'+uid++;
+  const g=`<linearGradient id="${id}" x1="${L?1:0}" x2="${L?0:1}" y1="0" y2="0"><stop offset="0" stop-color="#6b5230" stop-opacity=".55"/><stop offset=".05" stop-color="#8d7950" stop-opacity=".25"/><stop offset=".16" stop-color="#b7a273" stop-opacity="0"/></linearGradient><rect width="${w}" height="${h}" fill="url(#${id})"/>`
+   +`<path d="${box(R,L?20:34,20,w-54,fh-40,{r:8,j:1.3,step:46})}" fill="none" stroke="${INK}" stroke-width="3" opacity=".3"/><path d="M${X(70)} 362H${X(w-60)}M${X(70)} 690H${X(w-60)}" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".3"/>`;
+  return plate(R,0,0,w,h,{fill:'#eee1bb',lipFill:'#c4b083',lip:14,r:9,j:1.3,step:40,sw:5,hl:'#fbf3da',hd:'#d3c294',hop:.22,den:9000,inner:g});}
+function dFrame(R,w,h){const g=`<ellipse cx="${w/2}" cy="${h*.86}" rx="${w*.34}" ry="${h*.05}" fill="${INK}" opacity=".16"/>`;
+  return plate(R,0,0,w,h,{fill:'#d9c795',lipFill:'#a8956a',lip:6,r:10,j:1.6,step:30,sw:5,hl:'#ebdcb2',hd:'#bda878',hop:.3,inner:g});}
 function dWood(R,w,h){const lip=8,fh=h-lip,k=26;
   const g=`<path d="${box(R,12,12,w-24,fh-24,{r:8,j:1.2,step:46})}" fill="none" stroke="${INK}" stroke-width="3" opacity=".28"/><path d="M0 ${(fh*.4).toFixed(0)}l13 3l6 -6" stroke="${OL}" stroke-width="3" fill="none" opacity=".55"/>`;
   return shadow(R,w,h,14,11)+plate(R,0,0,w,h,{fill:'#d2bf90',lipFill:'#8d7950',lip,r:14,j:2,step:30,cbr:k,hl:'#e6d7ad',hd:'#b7a273',hop:.22,den:9000,inner:g})+`<path d="M${w} ${h-k}L${w-k} ${h}L${w-k-3} ${h-k-3}Z" fill="#efe3c2" stroke="${OL}" stroke-width="4.5" stroke-linejoin="round"/>`;}
@@ -209,11 +223,11 @@ function dPill(R,w,h){const lip=7,fh=h-lip;
   const g=`<path d="M77 ${(fh*.26).toFixed(0)}L76 ${(fh*.76).toFixed(0)}" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".3"/>`;
   return shadow(R,w,h,16,7)+plate(R,0,0,w,h,{fill:'#efe3c2',lipFill:'#a8956a',lip,r:16,j:1.8,step:30,hl:'#fffaea',hd:'#cdbb8e',hop:.2,den:7000,inner:g});}
 
-const DRAW={btn:dBtn,panel:dPanel,wood:dWood,parch:dParch,row:dRow,scroll:dScroll,tab:dTab,slot:dSlot,round:dRound,rsock:(R,w,h,a)=>dRound(R,w,h,a,1),med:dMed,bar:dBar,pill:dPill,sel:dSel,crest:dCrest,flag:dFlag,tag:dTag,dia:(R,w,h,a)=>dShape(R,w,h,a,'dia'),hex:(R,w,h,a)=>dShape(R,w,h,a,'hex'),shd:(R,w,h,a)=>dShape(R,w,h,a,'shd'),chain:dChain};
+const DRAW={book:dBook,page:dPage,frame:dFrame,btn:dBtn,panel:dPanel,wood:dWood,parch:dParch,row:dRow,scroll:dScroll,tab:dTab,slot:dSlot,round:dRound,rsock:(R,w,h,a)=>dRound(R,w,h,a,1),med:dMed,bar:dBar,pill:dPill,sel:dSel,crest:dCrest,flag:dFlag,tag:dTag,dia:(R,w,h,a)=>dShape(R,w,h,a,'dia'),hex:(R,w,h,a)=>dShape(R,w,h,a,'hex'),shd:(R,w,h,a)=>dShape(R,w,h,a,'shd'),chain:dChain};
 
 /* ---------- baking ---------- */
 /* Icons drawn on a 64x64 grid; "glow" is the halo behind the current level node. */
-const ICON={lock:lockBody,star:starBody(1),starOff:starBody(0),check:checkBody,cross:crossBody};
+const ICON={lock:lockBody,star:starBody(1),starOff:starBody(0),check:checkBody,cross:crossBody,arrow:arrowBody};
 
 /* Same seed as the mockup's paint(), so a sprite of the same size and spec is drawn identically. */
 function seedOf(ui,w,h){let s=w*131+h*7;for(const ch of ui)s=(s*33+ch.charCodeAt(0))|0;return s;}

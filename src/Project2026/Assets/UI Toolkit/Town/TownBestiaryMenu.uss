@@ -1,0 +1,124 @@
+/* Bestiary: an open book 1960 wide, two pages of 944 with three enemies each.
+   A page is turned by scaling a leaf towards the spine, so the leaves pivot on their inner edge. */
+
+.bestiary-book {
+    width: 1960px;
+    height: 1120px;
+    flex-shrink: 0;
+}
+
+.bestiary-book > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/Book.png"); }
+.bestiary-book > .bestiary-book__tab { left: 770px; }
+
+.bestiary-page {
+    position: absolute;
+    top: 30px;
+    width: 944px;
+    height: 1050px;
+}
+
+.bestiary-page--left { left: 36px; padding: 34px 72px 32px 52px; transform-origin: right center; }
+.bestiary-page--right { left: 980px; padding: 34px 52px 32px 72px; transform-origin: left center; }
+.bestiary-page--left > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookPageL.png"); }
+.bestiary-page--right > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookPageR.png"); }
+
+.bestiary-page__shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    background-color: rgb(58, 44, 34);
+}
+
+.bestiary-card {
+    height: 328px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.bestiary-card__frame {
+    width: 240px;
+    height: 286px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.bestiary-card__frame > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookFrame.png"); }
+
+.bestiary-card__portrait {
+    width: 200px;
+    height: 240px;
+}
+
+.bestiary-card__info {
+    flex-grow: 1;
+    margin-left: 34px;
+}
+
+.bestiary-card__title {
+    height: 50px;
+    font-size: 50px;
+    -unity-text-align: middle-left;
+}
+
+.bestiary-card__details {
+    margin-top: 8px;
+    align-self: flex-end;
+}
+
+.bestiary-stat {
+    height: 37px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(58, 44, 34, 0.18);
+}
+
+.bestiary-stat__title { font-size: 34px; color: rgb(122, 92, 60); }
+.bestiary-stat__value { font-size: 36px; }
+
+/* Parchment labels over the spine: enemies found (top) and the page number (bottom). */
+.bestiary-tag {
+    position: absolute;
+    left: 880px;
+    width: 200px;
+    height: 60px;
+    padding-bottom: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.bestiary-tag > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookTag.png"); }
+.bestiary-tag--count { top: 54px; }
+.bestiary-tag--page { bottom: 14px; }
+.bestiary-tag__label { font-size: 38px; }
+
+.bestiary-nav {
+    position: absolute;
+    top: 508px;
+    width: 104px;
+    height: 104px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12px;
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+.bestiary-nav:hover { scale: 1.06 1.06; }
+.bestiary-nav:active { scale: 0.96 0.96; }
+.bestiary-nav > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/SlotBlueBtn.png"); }
+.bestiary-nav--previous { left: -132px; }
+.bestiary-nav--next { right: -132px; }
+
+.bestiary-nav__icon {
+    width: 56px;
+    height: 56px;
+    background-image: url("/Assets/Sources/My/UI/Paper/ArrowRight.png");
+}
+
+.bestiary-nav--previous > .bestiary-nav__icon { scale: -1 1; }

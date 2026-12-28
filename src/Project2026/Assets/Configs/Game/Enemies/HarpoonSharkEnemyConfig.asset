@@ -35,6 +35,10 @@ MonoBehaviour:
   - rid: 5344228912345678901
   - rid: 8000749747090751705
   - rid: 8000749747090751706
+  - rid: 8000749835533418622
+  - rid: 8000749835533418644
+  - rid: 8000749835533418645
+  - rid: 8000749835533418646
   references:
     version: 2
     RefIds:
@@ -92,6 +96,26 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Projectile>k__BackingField: {fileID: 11400000, guid: bab495c8999f18d4481aba5adb880db9, type: 2}
+    - rid: 8000749835533418622
+      type: {class: EnemyKindProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Kind>k__BackingField: 16
+    - rid: 8000749835533418644
+      type: {class: LightningResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
+    - rid: 8000749835533418645
+      type: {class: ChaosResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
+    - rid: 8000749835533418646
+      type: {class: LightResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
     - rid: 8171215584738410588
       type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:

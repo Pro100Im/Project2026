@@ -27,6 +27,24 @@ namespace Code.Infrastructure.Editor
         [MenuItem("Tools/Town/Reset Research", false, 4)]
         private static void ResetResearch() => Reset(false, false, true);
 
+        [MenuItem("Tools/Town/Reset Bestiary", false, 5)]
+        private static void ResetBestiary()
+        {
+            if (TryGetLiveProgress(out var progress))
+            {
+                progress.ResetBestiary();
+                return;
+            }
+
+            var storage = new JsonFileStorageService();
+
+            if (!storage.TryLoad<UserSaveData>(UserProgressService.SaveKey, out var save) || save?.Bestiary?.Discovered == null)
+                return;
+
+            save.Bestiary.Discovered.Clear();
+            storage.Save(UserProgressService.SaveKey, save);
+        }
+
         private static void Reset(bool resetResources, bool resetBuildings, bool resetResearch)
         {
             if (TryGetLiveProgress(out var progress))
@@ -104,7 +122,10 @@ namespace Code.Infrastructure.Editor
                 save.Town.ClearResearch();
 
             if (resetResources && resetBuildings && resetResearch)
+            {
                 save.Campaign?.Levels?.Clear();
+                save.Bestiary?.Discovered?.Clear();
+            }
 
             storage.Save(UserProgressService.SaveKey, save);
         }

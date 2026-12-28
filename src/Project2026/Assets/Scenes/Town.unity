@@ -10946,6 +10946,9 @@ GameObject:
   - component: {fileID: 91000000998}
   - component: {fileID: 91000001011}
   - component: {fileID: 91000001012}
+  - component: {fileID: 91000001021}
+  - component: {fileID: 91000001022}
+  - component: {fileID: 91000001023}
   m_Layer: 0
   m_Name: TownScreen
   m_TagString: Untagged
@@ -15257,6 +15260,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Town.Registrars.TownEquipmentMenuRegistrar
   EntityView: {fileID: 91000000991}
   _townEquipmentMenu: {fileID: 91000001011}
+--- !u!114 &91000001021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674529489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e143baafeed6f4458a618547b60cc46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Meta.Features.Town.TownBestiaryMenu
+  _townScreen: {fileID: 1674529492}
+--- !u!114 &91000001023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674529489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ef616fcd174bfd94d1bdc1324b9ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Meta.Features.Town.TownBestiaryDetails
+  _townScreen: {fileID: 1674529492}
+--- !u!114 &91000001022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674529489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5b87277139962a4695813be2e9e6606, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Town.Registrars.TownBestiaryMenuRegistrar
+  EntityView: {fileID: 91000000991}
+  _townBestiaryMenu: {fileID: 91000001021}
+  _townBestiaryDetails: {fileID: 91000001023}
 --- !u!114 &92000000101
 MonoBehaviour:
   m_ObjectHideFlags: 0

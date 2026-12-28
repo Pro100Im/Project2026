@@ -2,6 +2,7 @@ using Code.Game.Common.Destruct;
 using Code.Game.Features.Ability;
 using Code.Game.Features.Animator;
 using Code.Game.Features.Attack;
+using Code.Game.Features.Bestiary.Systems;
 using Code.Game.Features.Cooldown;
 using Code.Game.Features.Damage;
 using Code.Game.Features.Death;
@@ -65,6 +66,7 @@ namespace Code.Game.Features
             // Flashes age with the battle; the night itself runs in GameTickFeature (it must fade out on game over).
             Add(systemFactory.Create<LightFlashSystem>());
             Add(systemFactory.Create<DeathFeature>());
+            Add(systemFactory.Create<BestiaryDiscoverSystem>());
 
             Add(systemFactory.Create<RewardFeature>());
             Add(systemFactory.Create<GrantKillGoldSystem>());

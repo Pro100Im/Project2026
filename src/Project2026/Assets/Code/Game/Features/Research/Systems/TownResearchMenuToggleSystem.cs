@@ -8,6 +8,7 @@ namespace Code.Game.Features.Research.Systems
         private readonly IGroup<TownEntity> _menus;
         private readonly IGroup<TownEntity> _buildMenus;
         private readonly IGroup<TownEntity> _equipmentMenus;
+        private readonly IGroup<TownEntity> _bestiaryMenus;
 
         public TownResearchMenuToggleSystem() : base(Contexts.sharedInstance.input)
         {
@@ -15,6 +16,7 @@ namespace Code.Game.Features.Research.Systems
             _menus = town.GetGroup(TownMatcher.TownResearchMenu);
             _buildMenus = town.GetGroup(TownMatcher.TownBuildMenu);
             _equipmentMenus = town.GetGroup(TownMatcher.TownEquipmentMenu);
+            _bestiaryMenus = town.GetGroup(TownMatcher.TownBestiaryMenu);
         }
 
         protected override ICollector<InputEntity> GetTrigger(IContext<InputEntity> context) =>
@@ -44,6 +46,7 @@ namespace Code.Game.Features.Research.Systems
                     {
                         CloseBuildMenu();
                         CloseEquipmentMenu();
+                        CloseBestiaryMenu();
                     }
                 }
 
@@ -67,6 +70,14 @@ namespace Code.Game.Features.Research.Systems
 
             if (equipmentMenu != null)
                 equipmentMenu.isTownEquipmentMenuOpened = false;
+        }
+
+        private void CloseBestiaryMenu()
+        {
+            var bestiaryMenu = _bestiaryMenus.GetSingleEntity();
+
+            if (bestiaryMenu != null)
+                bestiaryMenu.isTownBestiaryMenuOpened = false;
         }
     }
 }

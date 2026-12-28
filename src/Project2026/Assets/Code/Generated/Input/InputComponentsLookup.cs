@@ -23,34 +23,39 @@ public static class InputComponentsLookup {
     public const int TownResearchPurchaseRequested = 12;
     public const int GameSpeedToggleRequested = 13;
     public const int TargetId = 14;
-    public const int TownBuildMenuCloseRequested = 15;
-    public const int TownBuildMenuToggleRequested = 16;
-    public const int TownBuildRequested = 17;
-    public const int TownEquipmentAbilityAssignRequested = 18;
-    public const int TownEquipmentAbilityClearRequested = 19;
-    public const int TownEquipmentAssignRequested = 20;
-    public const int TownEquipmentClearRequested = 21;
-    public const int TownEquipmentMenuCloseRequested = 22;
-    public const int TownEquipmentMenuToggleRequested = 23;
-    public const int TownEquipmentSlotSelectRequested = 24;
-    public const int AbilityCastIntent = 25;
-    public const int CancelClick = 26;
-    public const int CancelIntent = 27;
-    public const int ClickInput = 28;
-    public const int EntityInteractIntent = 29;
-    public const int Input = 30;
-    public const int InteractTarget = 31;
-    public const int PointerInput = 32;
-    public const int PointerOverUI = 33;
-    public const int PointerState = 34;
-    public const int PrimaryClick = 35;
-    public const int ScreenPointerInput = 36;
-    public const int WorldPointerInput = 37;
-    public const int LevelMapMenuCloseRequested = 38;
-    public const int LevelMapMenuOpenRequested = 39;
-    public const int LevelNodeChooseRequested = 40;
+    public const int TownBestiaryDetailsCloseRequested = 15;
+    public const int TownBestiaryDetailsRequested = 16;
+    public const int TownBestiaryMenuCloseRequested = 17;
+    public const int TownBestiaryMenuToggleRequested = 18;
+    public const int TownBestiaryPageRequested = 19;
+    public const int TownBuildMenuCloseRequested = 20;
+    public const int TownBuildMenuToggleRequested = 21;
+    public const int TownBuildRequested = 22;
+    public const int TownEquipmentAbilityAssignRequested = 23;
+    public const int TownEquipmentAbilityClearRequested = 24;
+    public const int TownEquipmentAssignRequested = 25;
+    public const int TownEquipmentClearRequested = 26;
+    public const int TownEquipmentMenuCloseRequested = 27;
+    public const int TownEquipmentMenuToggleRequested = 28;
+    public const int TownEquipmentSlotSelectRequested = 29;
+    public const int AbilityCastIntent = 30;
+    public const int CancelClick = 31;
+    public const int CancelIntent = 32;
+    public const int ClickInput = 33;
+    public const int EntityInteractIntent = 34;
+    public const int Input = 35;
+    public const int InteractTarget = 36;
+    public const int PointerInput = 37;
+    public const int PointerOverUI = 38;
+    public const int PointerState = 39;
+    public const int PrimaryClick = 40;
+    public const int ScreenPointerInput = 41;
+    public const int WorldPointerInput = 42;
+    public const int LevelMapMenuCloseRequested = 43;
+    public const int LevelMapMenuOpenRequested = 44;
+    public const int LevelNodeChooseRequested = 45;
 
-    public const int TotalComponents = 41;
+    public const int TotalComponents = 46;
 
     public static readonly string[] componentNames = {
         "ForcedPauseRequested",
@@ -68,6 +73,11 @@ public static class InputComponentsLookup {
         "TownResearchPurchaseRequested",
         "GameSpeedToggleRequested",
         "TargetId",
+        "TownBestiaryDetailsCloseRequested",
+        "TownBestiaryDetailsRequested",
+        "TownBestiaryMenuCloseRequested",
+        "TownBestiaryMenuToggleRequested",
+        "TownBestiaryPageRequested",
         "TownBuildMenuCloseRequested",
         "TownBuildMenuToggleRequested",
         "TownBuildRequested",
@@ -112,6 +122,11 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Features.Research.TownResearchPurchaseRequested),
         typeof(Code.Game.Features.Speed.GameSpeedToggleRequested),
         typeof(Code.Game.Features.Target.TargetId),
+        typeof(Code.Game.Features.Town.TownBestiaryDetailsCloseRequested),
+        typeof(Code.Game.Features.Town.TownBestiaryDetailsRequested),
+        typeof(Code.Game.Features.Town.TownBestiaryMenuCloseRequested),
+        typeof(Code.Game.Features.Town.TownBestiaryMenuToggleRequested),
+        typeof(Code.Game.Features.Town.TownBestiaryPageRequested),
         typeof(Code.Game.Features.Town.TownBuildMenuCloseRequested),
         typeof(Code.Game.Features.Town.TownBuildMenuToggleRequested),
         typeof(Code.Game.Features.Town.TownBuildRequested),

@@ -32,8 +32,19 @@ namespace Code.Game.Features.Damage.Systems
                 if (attacker == null || !attacker.hasLightningDamage)
                     continue;
 
+                var target = GetGameEntityById.Get(damage.targetId.Value);
+
+                if (target == null)
+                    continue;
+
+                var resistance = target.hasLightningResistance ? target.lightningResistance.Value : 0;
+
+                if (target.hasResistanceBonus)
+                    resistance += target.resistanceBonus.Value;
+
+                // Before the scale: the far links of a chain lose the same share as the first one.
                 var scale = damage.hasDamageScale ? damage.damageScale.Value : 1f;
-                var dealt = Mathf.RoundToInt(attacker.lightningDamage.Value * scale);
+                var dealt = Mathf.RoundToInt(Mathf.Max(0, attacker.lightningDamage.Value - resistance) * scale);
 
                 damage.ReplaceTotalDamage(damage.totalDamage.Value + dealt);
             }

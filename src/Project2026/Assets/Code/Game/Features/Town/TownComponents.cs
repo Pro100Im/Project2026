@@ -69,6 +69,19 @@ namespace Code.Game.Features.Town
     }
     [Input] public class TownEquipmentAbilityClearRequested : IComponent { public int Slot; }
 
+    [Town] public class TownBestiaryMenuComponent : IComponent { public Code.Meta.Features.Town.TownBestiaryMenu Value; }
+    [Town] public class TownBestiaryMenuOpened : IComponent { }
+    [Town] public class TownBestiaryPage : IComponent { public int Value; } // the open spread, from 0
+
+    [Town] public class TownBestiaryDetailsComponent : IComponent { public Code.Meta.Features.Town.TownBestiaryDetails Value; }
+    [Town] public class TownBestiaryDetailsIndex : IComponent { public int Value; } // BestiaryCatalog entry shown in full, absent while closed
+
+    [Input] public class TownBestiaryMenuToggleRequested : IComponent { }
+    [Input] public class TownBestiaryMenuCloseRequested : IComponent { }
+    [Input] public class TownBestiaryPageRequested : IComponent { public int Direction; } // 1 forward, -1 back
+    [Input] public class TownBestiaryDetailsRequested : IComponent { public int Index; }
+    [Input] public class TownBestiaryDetailsCloseRequested : IComponent { }
+
     public struct TownRestIdleView
     {
         public int Idle; // in TownBuildingConfig.RestIdles, -1 when the sprite has none

@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d043ffd10d567954c8c00411e204ab58, type: 3}
+  m_Name: BestiaryCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.BestiaryCatalog
+  _entries:
+  - <Kind>k__BackingField: 1
+    <Config>k__BackingField: {fileID: 11400000, guid: 54bb82d5f71195544b260afc9105c5de, type: 2}
+    <Portrait>k__BackingField: {fileID: -6685228973138069068, guid: 46674dc830e4a6c408fdcf0f31a7e162, type: 3}
+    <Title>k__BackingField: Gnome
+  - <Kind>k__BackingField: 2
+    <Config>k__BackingField: {fileID: 11400000, guid: 253165ac52affd6449f792f085b5c866, type: 2}
+    <Portrait>k__BackingField: {fileID: -8016088609946293374, guid: 54e5a2aba55965243ad987e87e736aba, type: 3}
+    <Title>k__BackingField: Thief
+  - <Kind>k__BackingField: 3
+    <Config>k__BackingField: {fileID: 11400000, guid: 97b94dad3beba9645bfd0bd8240de03f, type: 2}
+    <Portrait>k__BackingField: {fileID: -6387654501319037827, guid: 6df3bb2f09e410342aa5b9839081a2d6, type: 3}
+    <Title>k__BackingField: Pig
+  - <Kind>k__BackingField: 4
+    <Config>k__BackingField: {fileID: 11400000, guid: fce344918f01a66409ab07208c8c7f33, type: 2}
+    <Portrait>k__BackingField: {fileID: 6421328335178692989, guid: 9292c13a51d17e443b73859d43402e8e, type: 3}
+    <Title>k__BackingField: Torch Goblin
+  - <Kind>k__BackingField: 5
+    <Config>k__BackingField: {fileID: 11400000, guid: 1f755509dfc040c47850a9fe37963c88, type: 2}
+    <Portrait>k__BackingField: {fileID: 4599985800306272852, guid: da65d1c637a31414ab63e1a67dc86a9d, type: 3}
+    <Title>k__BackingField: Spear Goblin
+  - <Kind>k__BackingField: 6
+    <Config>k__BackingField: {fileID: 11400000, guid: e57e68b02237e984793f32554eb6f4b0, type: 2}
+    <Portrait>k__BackingField: {fileID: -2437316371446395974, guid: 1d6769d19b7a9cf45a06ed928f2591ce, type: 3}
+    <Title>k__BackingField: Pig Rider
+  - <Kind>k__BackingField: 7
+    <Config>k__BackingField: {fileID: 11400000, guid: e724d2f12191c2847a58b6cfe8d33bb6, type: 2}
+    <Portrait>k__BackingField: {fileID: -4933287429241211641, guid: 5368c3cc6d408fe45bb8a6698064aed5, type: 3}
+    <Title>k__BackingField: Hex Shaman
+  - <Kind>k__BackingField: 8
+    <Config>k__BackingField: {fileID: 11400000, guid: 641bf0174341ec344ad6098c79b804b8, type: 2}
+    <Portrait>k__BackingField: {fileID: 9082875200047847628, guid: 7f4a8e249d7582346999ce823286bf35, type: 3}
+    <Title>k__BackingField: Gnoll
+  - <Kind>k__BackingField: 9
+    <Config>k__BackingField: {fileID: 11400000, guid: 800d2aa11d7f2a5418c899ec0adfa43e, type: 2}
+    <Portrait>k__BackingField: {fileID: -8087194773366385567, guid: 9ece56ec260e78744946d7baf6cc71dd, type: 3}
+    <Title>k__BackingField: Skull
+  - <Kind>k__BackingField: 10
+    <Config>k__BackingField: {fileID: 11400000, guid: 8cf13819a3939f041bb79f4281fbaf7e, type: 2}
+    <Portrait>k__BackingField: {fileID: -8349879921151813256, guid: 14c4cec37f2d92a429c020d4aaff4325, type: 3}
+    <Title>k__BackingField: Snake
+  - <Kind>k__BackingField: 11
+    <Config>k__BackingField: {fileID: 11400000, guid: 6e8b6d2cabb32c940961f95632488da0, type: 2}
+    <Portrait>k__BackingField: {fileID: -8447236275720176182, guid: 4da2dd1e2827fc14b8c6b42cf709c04e, type: 3}
+    <Title>k__BackingField: Spider
+  - <Kind>k__BackingField: 12
+    <Config>k__BackingField: {fileID: 11400000, guid: f7900f73f601ba9458c503f19eb65420, type: 2}
+    <Portrait>k__BackingField: {fileID: -1176444210661895714, guid: 0355df1df1389d94ea9ef712b8977137, type: 3}
+    <Title>k__BackingField: Lizard
+  - <Kind>k__BackingField: 13
+    <Config>k__BackingField: {fileID: 11400000, guid: b7c8edf1f2596f442aca818cda6360c3, type: 2}
+    <Portrait>k__BackingField: {fileID: -8529701282356949190, guid: d3282f880c9bee14fbd2763ba8341d4e, type: 3}
+    <Title>k__BackingField: Turtle
+  - <Kind>k__BackingField: 14
+    <Config>k__BackingField: {fileID: 11400000, guid: a0bebb755ffc32c418fbbaacadf020c7, type: 2}
+    <Portrait>k__BackingField: {fileID: -2944567951543873532, guid: 174f41b609fc50a489428f56ec74a095, type: 3}
+    <Title>k__BackingField: Bear
+  - <Kind>k__BackingField: 15
+    <Config>k__BackingField: {fileID: 11400000, guid: 1ae25f706792f124abcc06f731b44912, type: 2}
+    <Portrait>k__BackingField: {fileID: -5028219285245639102, guid: a2f9d5dda2b06f247a5116aac35070dc, type: 3}
+    <Title>k__BackingField: Paddle Shark
+  - <Kind>k__BackingField: 16
+    <Config>k__BackingField: {fileID: 11400000, guid: 39b277044cbdfce4ea66bc2dde1ee289, type: 2}
+    <Portrait>k__BackingField: {fileID: -6203731254606862696, guid: 7bbbfc36e3f70124581e168005027e27, type: 3}
+    <Title>k__BackingField: Harpoon Shark
+  - <Kind>k__BackingField: 17
+    <Config>k__BackingField: {fileID: 11400000, guid: 06591bdbfd4cc3f4bb5795e9500cc689, type: 2}
+    <Portrait>k__BackingField: {fileID: -3655266905257318585, guid: e82939b87be770d4dadc0b202e35b4b0, type: 3}
+    <Title>k__BackingField: Bomb Fish
+  - <Kind>k__BackingField: 18
+    <Config>k__BackingField: {fileID: 11400000, guid: d1377cc726968cb41b4d140b2554d9f9, type: 2}
+    <Portrait>k__BackingField: {fileID: 2257106158081379060, guid: b18cbf34a59c674408a1bd1725d05bf8, type: 3}
+    <Title>k__BackingField: Panda
+  - <Kind>k__BackingField: 19
+    <Config>k__BackingField: {fileID: 11400000, guid: 5f9726e422b294642aa39dbee9bd178d, type: 2}
+    <Portrait>k__BackingField: {fileID: 7958138022343089664, guid: f7eae234fb88a574689da6765ce2b3d4, type: 3}
+    <Title>k__BackingField: Minotaur
+  - <Kind>k__BackingField: 20
+    <Config>k__BackingField: {fileID: 11400000, guid: fa2f62b81b52a9f46972a2254533656d, type: 2}
+    <Portrait>k__BackingField: {fileID: -193658498186545154, guid: 013819e520b61934e8349690b9261eff, type: 3}
+    <Title>k__BackingField: Troll

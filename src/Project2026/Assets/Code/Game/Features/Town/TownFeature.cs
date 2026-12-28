@@ -16,12 +16,16 @@ namespace Code.Game.Features.Town
             Add(systemFactory.Create<TownResearchMenuToggleSystem>());
             Add(systemFactory.Create<TownBuildMenuToggleSystem>());
             Add(systemFactory.Create<TownEquipmentMenuToggleSystem>());
+            Add(systemFactory.Create<TownBestiaryMenuToggleSystem>());
+            Add(systemFactory.Create<TownBestiaryPageSystem>());
+            Add(systemFactory.Create<TownBestiaryDetailsSystem>());
             Add(systemFactory.Create<TownEquipmentSlotSelectSystem>());
             Add(systemFactory.Create<TownEquipmentAssignSystem>());
             Add(systemFactory.Create<TownEquipmentAbilityAssignSystem>());
             Add(systemFactory.Create<TownBuildSystem>());
             Add(systemFactory.Create<TownBuildMenuOpenSystem>());
             Add(systemFactory.Create<TownEquipmentMenuOpenSystem>());
+            Add(systemFactory.Create<TownBestiaryMenuOpenSystem>());
             Add(systemFactory.Create<TownBuildingViewSystem>());
             Add(systemFactory.Create<TownWalkMapBuildSystem>());
             Add(systemFactory.Create<TownCitizenSpawnSystem>());
@@ -47,6 +51,8 @@ namespace Code.Game.Features.Town
             Add(systemFactory.Create<TownResearchMenuOpenSystem>());
             Add(systemFactory.Create<TownResearchMenuRenderSystem>());
             Add(systemFactory.Create<TownEquipmentMenuRenderSystem>());
+            Add(systemFactory.Create<TownBestiaryMenuRenderSystem>());
+            Add(systemFactory.Create<TownBestiaryDetailsRenderSystem>());
             Add(systemFactory.Create<TownResourceStockSystem>());
             Add(systemFactory.Create<TownResourceGainViewSystem>());
         }

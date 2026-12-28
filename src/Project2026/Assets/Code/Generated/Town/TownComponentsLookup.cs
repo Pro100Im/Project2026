@@ -65,43 +65,48 @@ public static class TownComponentsLookup {
     public const int TownCitizenView = 54;
     public const int TownWalkArea = 55;
     public const int TownWalkMap = 56;
-    public const int TownBuildEffectTargets = 57;
-    public const int TownBuilding = 58;
-    public const int TownBuildingBuilt = 59;
-    public const int TownBuildingConfig = 60;
-    public const int TownBuildingLevel = 61;
-    public const int TownBuildingMaxLevel = 62;
-    public const int TownBuildingType = 63;
-    public const int TownBuildingWorkers = 64;
-    public const int TownBuildMenu = 65;
-    public const int TownBuildMenuOpened = 66;
-    public const int TownCrystal = 67;
-    public const int TownEquipmentMenu = 68;
-    public const int TownEquipmentMenuOpened = 69;
-    public const int TownEquipmentSelectedSlot = 70;
-    public const int TownExchequer = 71;
-    public const int TownGold = 72;
-    public const int TownKnowledge = 73;
-    public const int TownProductionCooldown = 74;
-    public const int TownProductionMultiplier = 75;
-    public const int TownProductionRemainder = 76;
-    public const int TownResourceGained = 77;
-    public const int TownResources = 78;
-    public const int TownRestIdleViews = 79;
-    public const int TownStone = 80;
-    public const int TownView = 81;
-    public const int TownWood = 82;
-    public const int TownBuildingShake = 83;
-    public const int TownResourceGainPosition = 84;
-    public const int TownWorker = 85;
-    public const int TownWorkerHome = 86;
-    public const int TownWorkerInside = 87;
-    public const int TownWorkerMapVersion = 88;
-    public const int TownWorkerState = 89;
-    public const int TownWorkerTargets = 90;
-    public const int TownWorkerTimer = 91;
+    public const int TownBestiaryDetails = 57;
+    public const int TownBestiaryDetailsIndex = 58;
+    public const int TownBestiaryMenu = 59;
+    public const int TownBestiaryMenuOpened = 60;
+    public const int TownBestiaryPage = 61;
+    public const int TownBuildEffectTargets = 62;
+    public const int TownBuilding = 63;
+    public const int TownBuildingBuilt = 64;
+    public const int TownBuildingConfig = 65;
+    public const int TownBuildingLevel = 66;
+    public const int TownBuildingMaxLevel = 67;
+    public const int TownBuildingType = 68;
+    public const int TownBuildingWorkers = 69;
+    public const int TownBuildMenu = 70;
+    public const int TownBuildMenuOpened = 71;
+    public const int TownCrystal = 72;
+    public const int TownEquipmentMenu = 73;
+    public const int TownEquipmentMenuOpened = 74;
+    public const int TownEquipmentSelectedSlot = 75;
+    public const int TownExchequer = 76;
+    public const int TownGold = 77;
+    public const int TownKnowledge = 78;
+    public const int TownProductionCooldown = 79;
+    public const int TownProductionMultiplier = 80;
+    public const int TownProductionRemainder = 81;
+    public const int TownResourceGained = 82;
+    public const int TownResources = 83;
+    public const int TownRestIdleViews = 84;
+    public const int TownStone = 85;
+    public const int TownView = 86;
+    public const int TownWood = 87;
+    public const int TownBuildingShake = 88;
+    public const int TownResourceGainPosition = 89;
+    public const int TownWorker = 90;
+    public const int TownWorkerHome = 91;
+    public const int TownWorkerInside = 92;
+    public const int TownWorkerMapVersion = 93;
+    public const int TownWorkerState = 94;
+    public const int TownWorkerTargets = 95;
+    public const int TownWorkerTimer = 96;
 
-    public const int TotalComponents = 92;
+    public const int TotalComponents = 97;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -161,6 +166,11 @@ public static class TownComponentsLookup {
         "TownCitizenView",
         "TownWalkArea",
         "TownWalkMap",
+        "TownBestiaryDetails",
+        "TownBestiaryDetailsIndex",
+        "TownBestiaryMenu",
+        "TownBestiaryMenuOpened",
+        "TownBestiaryPage",
         "TownBuildEffectTargets",
         "TownBuilding",
         "TownBuildingBuilt",
@@ -256,6 +266,11 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Town.Citizens.TownCitizenViewComponent),
         typeof(Code.Game.Features.Town.Citizens.TownWalkAreaComponent),
         typeof(Code.Game.Features.Town.Citizens.TownWalkMapComponent),
+        typeof(Code.Game.Features.Town.TownBestiaryDetailsComponent),
+        typeof(Code.Game.Features.Town.TownBestiaryDetailsIndex),
+        typeof(Code.Game.Features.Town.TownBestiaryMenuComponent),
+        typeof(Code.Game.Features.Town.TownBestiaryMenuOpened),
+        typeof(Code.Game.Features.Town.TownBestiaryPage),
         typeof(Code.Game.Features.Town.TownBuildEffectTargets),
         typeof(Code.Game.Features.Town.TownBuilding),
         typeof(Code.Game.Features.Town.TownBuildingBuilt),

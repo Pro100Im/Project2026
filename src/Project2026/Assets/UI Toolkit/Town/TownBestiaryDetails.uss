@@ -1,0 +1,96 @@
+/* Bestiary details: one enemy on a sheet 2424x1264 (the research sheet), over the open book. */
+
+.bestiary-details {
+    width: 2424px;
+    height: 1264px;
+    flex-shrink: 0;
+    flex-direction: row;
+    padding: 80px 110px 90px 110px;
+}
+
+.bestiary-details > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/DialogResearch.png"); }
+
+.bestiary-details__left {
+    width: 700px;
+    align-items: center;
+}
+
+.bestiary-details__title {
+    height: 120px;
+    margin-bottom: 20px;
+    font-size: 88px;
+}
+
+.bestiary-details__frame {
+    width: 700px;
+    height: 920px;
+    align-items: center;
+    justify-content: center;
+}
+
+.bestiary-details__frame > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookFrameBig.png"); }
+
+.bestiary-details__portrait {
+    width: 580px;
+    height: 780px;
+}
+
+.bestiary-details__right {
+    flex-grow: 1;
+    margin-left: 90px;
+}
+
+.bestiary-details__columns {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.bestiary-details__column { width: 660px; }
+
+.bestiary-details__tag {
+    width: 240px;
+    height: 68px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.bestiary-details__tag > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BookTagBig.png"); }
+.bestiary-details__tag-label { font-size: 48px; }
+
+.bestiary-details-stat {
+    height: 72px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(58, 44, 34, 0.18);
+}
+
+.bestiary-details-stat__title { font-size: 46px; color: rgb(122, 92, 60); }
+.bestiary-details-stat__value { font-size: 50px; }
+
+.bestiary-details__traits { margin-top: 44px; }
+
+.bestiary-trait { margin-bottom: 18px; }
+
+.bestiary-trait__title {
+    height: 52px;
+    font-size: 48px;
+    -unity-text-align: middle-left;
+}
+
+.bestiary-trait__description {
+    height: 42px;
+    font-size: 38px;
+    color: rgb(122, 92, 60);
+    -unity-text-align: middle-left;
+}
+
+.bestiary-details__no-traits {
+    height: 60px;
+    font-size: 42px;
+    color: rgb(122, 92, 60);
+    -unity-text-align: middle-left;
+}

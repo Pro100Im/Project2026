@@ -5,7 +5,8 @@ using UnityEngine;
 
 namespace Code.Game.Features.Damage.Systems
 {
-    // Chaos damage ignores resistances: they are taken off every hit, and a beam deals many small ones.
+    // Resistance is taken off the base damage, before the beam build-up. A beam deals many small hits,
+    // so even 1 point of chaos resistance is a large share of a tick.
     public class ChaosDamageCalculateSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _damages;
@@ -33,8 +34,23 @@ namespace Code.Game.Features.Damage.Systems
                 if (attacker == null || !attacker.hasChaosDamage)
                     continue;
 
+                var target = GetGameEntityById.Get(damage.targetId.Value);
+
+                if (target == null)
+                    continue;
+
+                var resistance = target.hasChaosResistance ? target.chaosResistance.Value : 0;
+
+                if (target.hasResistanceBonus)
+                    resistance += target.resistanceBonus.Value;
+
+                var damageLeft = attacker.chaosDamage.Value - resistance;
+
+                if (damageLeft <= 0)
+                    continue;
+
                 var scale = damage.hasDamageScale ? damage.damageScale.Value : 1f;
-                var dealt = Mathf.Max(1, Mathf.RoundToInt(attacker.chaosDamage.Value * scale));
+                var dealt = Mathf.Max(1, Mathf.RoundToInt(damageLeft * scale));
 
                 damage.ReplaceTotalDamage(damage.totalDamage.Value + dealt);
             }

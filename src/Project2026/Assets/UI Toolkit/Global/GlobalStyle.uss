@@ -133,7 +133,7 @@
 .paper-btn--m.paper-btn--red:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMRedHover.png"); }
 .paper-btn--m.paper-btn--red:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnMRedPressed.png"); }
 
-/* Large button with an icon, 384x120 (baked at that size): the town's three actions. */
+/* Large button with an icon, 384x120 (baked at that size): the town's actions. */
 .paper-btn--l {
     width: 384px;
     height: 120px;
@@ -165,6 +165,10 @@
 .paper-btn--l.paper-btn--blue > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBlue.png"); }
 .paper-btn--l.paper-btn--blue:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBlueHover.png"); }
 .paper-btn--l.paper-btn--blue:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLBluePressed.png"); }
+
+.paper-btn--l.paper-btn--gold > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGold.png"); }
+.paper-btn--l.paper-btn--gold:hover > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGoldHover.png"); }
+.paper-btn--l.paper-btn--gold:active > .chrome { background-image: url("/Assets/Sources/My/UI/Paper/BtnLGoldPressed.png"); }
 
 /* Small button, 220x90 (baked at that size). Disabled: the plate is grey and sunk. */
 .paper-btn--s {

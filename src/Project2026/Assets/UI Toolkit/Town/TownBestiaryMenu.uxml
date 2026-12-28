@@ -1,0 +1,40 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownChrome.uss?fileID=7433441132597879392&amp;guid=f3d65b45d3f907d4c9f2c1075b401c96&amp;type=3#TownChrome"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Town/TownBestiaryMenu.uss?fileID=7433441132597879392&amp;guid=116ce0d157524e1384e6c3648481ae7c&amp;type=3#TownBestiaryMenu"/>
+    <ui:VisualElement name="TownBestiaryMenu" picking-mode="Position" class="hide menu-fade town-overlay" style="display: none;">
+        <ui:VisualElement name="TownBestiaryPanel" picking-mode="Position" class="bestiary-book">
+            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+            <!-- TownBestiaryMenu.cs adds the enemy cards to the pages. -->
+            <ui:VisualElement name="BestiaryPageLeft" picking-mode="Ignore" class="bestiary-page bestiary-page--left"><ui:VisualElement picking-mode="Ignore" class="chrome"/></ui:VisualElement>
+            <ui:VisualElement name="BestiaryPageRight" picking-mode="Ignore" class="bestiary-page bestiary-page--right"><ui:VisualElement picking-mode="Ignore" class="chrome"/></ui:VisualElement>
+            <!-- The leaf being turned: one side at a time, hidden while the book lies open. -->
+            <ui:VisualElement name="BestiaryLeafLeft" picking-mode="Ignore" class="bestiary-page bestiary-page--left"><ui:VisualElement picking-mode="Ignore" class="chrome"/></ui:VisualElement>
+            <ui:VisualElement name="BestiaryLeafRight" picking-mode="Ignore" class="bestiary-page bestiary-page--right"><ui:VisualElement picking-mode="Ignore" class="chrome"/></ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="bestiary-tag bestiary-tag--count">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:Label text="0 / 20" name="BestiaryCountLabel" picking-mode="Ignore" class="paperText bestiary-tag__label"/>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="bestiary-tag bestiary-tag--page">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:Label text="1 / 5" name="BestiaryPageLabel" picking-mode="Ignore" class="paperText bestiary-tag__label"/>
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="paper-dialog__tab paper-dialog__tab--paper bestiary-book__tab">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:Label text="BESTIARY" picking-mode="Ignore" class="paperText paper-dialog__title"/>
+            </ui:VisualElement>
+            <ui:Button text="" name="BestiaryPreviousButton" class="plain-btn bestiary-nav bestiary-nav--previous">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="bestiary-nav__icon"/>
+            </ui:Button>
+            <ui:Button text="" name="BestiaryNextButton" class="plain-btn bestiary-nav bestiary-nav--next">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="bestiary-nav__icon"/>
+            </ui:Button>
+            <ui:Button text="" name="TownBestiaryCloseButton" class="plain-btn paper-dialog__close">
+                <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                <ui:VisualElement picking-mode="Ignore" class="paper-close__cross"/>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

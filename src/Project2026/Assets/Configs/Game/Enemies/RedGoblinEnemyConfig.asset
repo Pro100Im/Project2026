@@ -35,20 +35,13 @@ MonoBehaviour:
   - rid: 4221333261860470872
   - rid: 5344228912345678901
   - rid: 7430000000000000109
+  - rid: 8000749835533418610
+  - rid: 8000749835533418668
+  - rid: 8000749835533418669
+  - rid: 8000749835533418670
   references:
     version: 2
     RefIds:
-    - rid: 7430000000000000109
-      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
-      data:
-        <Mode>k__BackingField: 0
-        <Shape>k__BackingField:
-          Radius: 0.75
-          Color: {r: 1, g: 0.85, b: 0.66, a: 1}
-          Intensity: 1
-          Offset: {x: 0, y: 0}
-          FlickerAmount: 0.3
-          FlickerSpeed: 2.5
     - rid: 2286602697378365525
       type: {class: MovementOffsetProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
@@ -98,6 +91,37 @@ MonoBehaviour:
       data:
         <Mode>k__BackingField: 0
         <Value>k__BackingField: 10
+    - rid: 7430000000000000109
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 0.75
+          Color: {r: 1, g: 0.85, b: 0.66, a: 1}
+          Intensity: 1
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0.3
+          FlickerSpeed: 2.5
+    - rid: 8000749835533418610
+      type: {class: EnemyKindProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Kind>k__BackingField: 4
+    - rid: 8000749835533418668
+      type: {class: LightningResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
+    - rid: 8000749835533418669
+      type: {class: ChaosResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
+    - rid: 8000749835533418670
+      type: {class: LightResistanceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Resistance>k__BackingField: 0
     - rid: 8171215584738410588
       type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
