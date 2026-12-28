@@ -1,5 +1,5 @@
 """
-Draws the gold coin of the kill reward in the style of the towers (100 PPU pixel art, dark outline, flat bands).
+Draws the gold coin and the piece of meat of the kill reward in the style of the towers (100 PPU pixel art, dark outline, flat bands).
 
     python Tools/Rewards/generate_coin.py [preview_dir]
 
@@ -8,7 +8,8 @@ Writes Assets/Sources/My/Rewards/Coin.png (+ .meta): one row of 20x20 cells, the
     0..5   the coin spinning around its vertical axis (face, turned, edge, turned, ...)
     6..9   a sparkle (grows and fades)
     10     a soft ground shadow
-CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtlasColumns = 11).
+    11..16 a steak turning in the plane of the screen (11 is how it lies at rest)
+CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtlasColumns = 17).
 With preview_dir also writes an enlarged contact sheet.
 
 The guid is derived from the name, so a re-run keeps every reference valid.
@@ -27,7 +28,8 @@ META_TEMPLATE = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "FireTow
 CELL = 20
 SPIN_FRAMES = 6
 SPARK_FRAMES = 4
-COLUMNS = SPIN_FRAMES + SPARK_FRAMES + 1
+MEAT_FRAMES = 6
+COLUMNS = SPIN_FRAMES + SPARK_FRAMES + 1 + MEAT_FRAMES
 C = (CELL - 1) / 2.0         # cell centre
 R = 6.5                      # coin radius
 
@@ -37,6 +39,13 @@ GOLD_DARK = (214, 150, 36)
 GOLD = (242, 207, 85)        # the HUD gold
 GOLD_LIGHT = (255, 232, 130)
 SHINE = (255, 250, 214)
+
+MEAT_OUTLINE = (62, 28, 40)
+MEAT_DARK = (168, 52, 66)
+MEAT = (222, 88, 92)
+MEAT_LIGHT = (246, 146, 140)  # close to the HUD meal
+FAT = (255, 226, 200)
+FAT_DARK = (222, 170, 150)
 
 # Half width of the face per spin frame, and how far the visible edge (the coin's thickness) sticks out to the right.
 SPIN = ((6.5, 0.0), (5.2, 1.4), (3.0, 2.0), (0.0, 1.5), (3.0, -2.0), (5.2, -1.4))
@@ -123,6 +132,31 @@ def shadow_frame():
     return rgba
 
 
+def meat_frame(index):
+    """The steak is turned as geometry, the light stays on the upper left, so every frame is clean pixel art."""
+    xs, ys = grid()
+    rgba = np.zeros((CELL, CELL, 4), np.uint8)
+    a = 2.0 * np.pi * index / MEAT_FRAMES - 0.35
+    u = xs * np.cos(a) + ys * np.sin(a)
+    v = -xs * np.sin(a) + ys * np.cos(a)
+
+    def steak(inset):
+        return (ellipse(u, v, 4.9 - inset, 4.5 - inset, cx=-1.7)
+                | ellipse(u, v, 3.7 - inset, 3.0 - inset, cx=2.9, cy=1.1))
+
+    body = steak(0.0)
+    inner = steak(1.2)
+    put(rgba, grow(body), MEAT_OUTLINE)
+    put(rgba, body, FAT)                                    # the rim of fat
+    put(rgba, body & (xs + ys > 3.5), FAT_DARK)
+    put(rgba, inner, MEAT)
+    put(rgba, inner & (xs + ys > 3.0), MEAT_DARK)
+    put(rgba, inner & (xs + ys < -4.0), MEAT_LIGHT)
+    put(rgba, ellipse(u, v, 1.9, 1.9, cx=-2.2, cy=-0.3), MEAT_DARK)   # the bone
+    put(rgba, ellipse(u, v, 1.3, 1.3, cx=-2.2, cy=-0.3), FAT)
+    return rgba
+
+
 def write_meta():
     """Texture settings of the tower sheets, as a single uncompressed sprite (the system reads cells by uv)."""
     with open(META_TEMPLATE, encoding="utf-8") as f:
@@ -156,6 +190,7 @@ def main():
     cells = [coin_frame(i) for i in range(SPIN_FRAMES)]
     cells += [spark_frame(i) for i in range(SPARK_FRAMES)]
     cells.append(shadow_frame())
+    cells += [meat_frame(i) for i in range(MEAT_FRAMES)]
     assert len(cells) == COLUMNS
 
     sheet = np.concatenate(cells, axis=1)

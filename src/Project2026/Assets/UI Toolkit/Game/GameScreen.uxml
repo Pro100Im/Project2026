@@ -24,6 +24,7 @@
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                 <ui:VisualElement picking-mode="Ignore" class="hud-pill__icon res-meal"/>
                 <ui:Label text="0" name="MealScoreValue" picking-mode="Ignore" class="commonText hud-pill__value hud-pill__value--meal"/>
+                <ui:Label text="+0" name="MealGainValue" picking-mode="Ignore" class="commonText hud-gain hud-gain--meal"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <!-- Top centre: the wave, how far the level is, enemies left. GameScreen.SetWaveHud fills it. -->

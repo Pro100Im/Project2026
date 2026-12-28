@@ -8,7 +8,7 @@ They are not stored in the repo (~700 MB). Get only the folders listed in INSTRU
     (on Git Bash prefix with MSYS_NO_PATHCONV=1 so the paths are not rewritten)
 
 Usage: python Tools/Audio/compose_music.py <VSCO-2-CE dir> [menu,town,battle]   (run from the Unity project root;
-needs numpy and soundfile). Writes Assets/Audio/Music/{menu,town,battle}_theme.wav, 16-bit mono 44.1 kHz,
+needs numpy and soundfile). Writes Assets/Sources/My/Audio/Music/{menu,town,battle}_theme.wav, 16-bit mono 44.1 kHz,
 seamless loops (note tails and reverb wrap around into the start). The fixed seed makes reruns identical.
 
 All three themes share one leitmotif (D F A G | F E D | C D E F | E), set as a waltz (menu),
@@ -27,7 +27,7 @@ import generate_audio as ga  # noqa: E402  reuse reverb, loop check and the wav 
 
 SR = 44100
 ROOT = os.getcwd()
-MUSIC_DIR = os.path.join(ROOT, "Assets", "Audio", "Music")
+MUSIC_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Audio", "Music")
 MAX_SAMPLE = 8.0  # seconds kept of each recording
 
 PC = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7,

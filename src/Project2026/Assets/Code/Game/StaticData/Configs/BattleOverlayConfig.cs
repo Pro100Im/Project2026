@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Code.Game.StaticData.Configs
 {
     /// <summary>
-    /// Look of the batched battle overlays: HP bars, damage numbers and reward coins. Each overlay is one mesh, one draw call
+    /// Look of the batched battle overlays: HP bars, damage numbers, reward coins and meat. Each overlay is one mesh, one draw call
     /// (see BatchedQuadMesh), instead of a GameObject per bar / per number.
     /// </summary>
     [CreateAssetMenu(menuName = "Rendering/BattleOverlayConfig")]
@@ -30,13 +30,15 @@ namespace Code.Game.StaticData.Configs
         [Tooltip("SDF padding around a glyph quad, atlas pixels (covers the outline).")]
         [field: SerializeField] public float GlyphPadding { get; private set; } = 5f;
 
-        [Header("Coin burst (kill reward)")]
+        [Header("Coin and meat burst (kill reward)")]
         [Tooltip("OverlaySprite material with the coin sheet made by Tools/Rewards/generate_coin.py.")]
         [field: SerializeField] public Material CoinMaterial { get; private set; }
         [field: SerializeField] public int CoinSortingOrder { get; private set; } = 8;
         [Tooltip("World size of one sheet cell (20 px: the coin itself is 13 px of it).")]
         [field: SerializeField] public float CoinSize { get; private set; } = 0.26f;
-        [field: SerializeField] public int CoinAtlasColumns { get; private set; } = 11;
+        [Tooltip("World size of one sheet cell of a piece of meat.")]
+        [field: SerializeField] public float MealSize { get; private set; } = 0.36f;
+        [field: SerializeField] public int CoinAtlasColumns { get; private set; } = 17;
         [Tooltip("Seconds from the kill until the coins are gone; they fade over the last quarter second.")]
         [field: SerializeField] public float CoinDuration { get; private set; } = 1.25f;
         [field: SerializeField] public float CoinGravity { get; private set; } = 16f;
@@ -48,6 +50,7 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public float CoinBounce { get; private set; } = 0.45f;
         [Tooltip("At most this many bursts on screen; extra ones are not drawn.")]
         [field: SerializeField] public int MaxCoinBursts { get; private set; } = 64;
+        [Tooltip("Coins and meat together.")]
         [field: SerializeField] public int MaxCoinsPerBurst { get; private set; } = 6;
 
         [Header("Tower beams")]

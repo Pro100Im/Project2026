@@ -31,8 +31,8 @@ namespace Code.Infrastructure.Editor
             };
         }
 
-        private const string SfxFolder = "Assets/Audio/Sfx";
-        private const string MusicFolder = "Assets/Audio/Music";
+        private const string SfxFolder = "Assets/Sources/My/Audio/Sfx";
+        private const string MusicFolder = "Assets/Sources/My/Audio/Music";
         private const string ConfigPath = "Assets/Configs/Audio/AudioConfig.asset";
         private const string GlobalScopePrefab = "Assets/Settings/DI/GlobalLifetimeScope.prefab";
 
@@ -54,6 +54,7 @@ namespace Code.Infrastructure.Editor
             [SoundId.UiClick] = (0.6f, 0.04f, 0.03f, 1),
             [SoundId.Victory] = (1f, 0f, 1f, 1),
             [SoundId.Defeat] = (1f, 0f, 1f, 1),
+            [SoundId.Meal] = (0.5f, 0.06f, 0.09f, 1),
         };
 
         [MenuItem("Tools/Audio/Rebuild Audio Config")]

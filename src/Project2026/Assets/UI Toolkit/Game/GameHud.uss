@@ -74,6 +74,8 @@
     transition-timing-function: ease-in, ease-in;
 }
 
+.hud-gain--meal { color: rgb(246, 160, 160); }
+
 .hud-gain--show {
     opacity: 1;
     translate: 0 0;

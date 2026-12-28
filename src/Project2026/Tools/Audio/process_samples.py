@@ -2,7 +2,7 @@
 
 Usage: python Tools/Audio/process_samples.py   (run from the Unity project root)
 Needs numpy and soundfile (pip install soundfile) to decode the .ogg sources.
-Writes Assets/Audio/Sfx/<name>.wav (16-bit mono 44.1 kHz) under the names AudioConfig already references.
+Writes Assets/Sources/My/Audio/Sfx/<name>.wav (16-bit mono 44.1 kHz) under the names AudioConfig already references.
 To try another sample, change its entry in RECIPES (the packs hold 5 variants of each impact).
 """
 
@@ -18,7 +18,7 @@ SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLES = os.path.join(HERE, "Samples")
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
-SFX_DIR = os.path.join(ROOT, "Assets", "Audio", "Sfx")
+SFX_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Audio", "Sfx")
 
 # name -> (sample, max length s, low-pass Hz or None, pitch factor)
 RECIPES = {
@@ -49,6 +49,10 @@ SWISH = "knifeSlice"
 GOLD = {"gold_1": (1.12, 3), "gold_2": (1.19, 4), "gold_3": (1.26, 3)}
 JINGLE = "handleCoins2"
 CLINK = "handleCoins"
+
+# Meal = pieces of meat slapping on the ground: soft thuds at shrinking gaps, like the coins of GOLD but dull.
+# name -> (pitch factor, slap count, first sample variant)
+MEAL = {"meal_1": (1.0, 3, 0), "meal_2": (1.08, 4, 1), "meal_3": (0.94, 3, 2)}
 
 
 def load(name):
@@ -169,6 +173,36 @@ def gold(name, pitch, clinks):
     return normalize(np.tanh(1.3 * out / np.max(np.abs(out))))
 
 
+def slap(variant, pitch):
+    """A piece of meat landing: a dull body (soft impact) with a short wet smack (punch) on top."""
+    body = normalize(lowpass(trim(load(f"impactSoft_medium_{variant % 5:03d}"), 0.16, 0.08), 2500), 1.0)
+    smack = trim(load(f"impactPunch_medium_{variant % 3:03d}"), 0.07, 0.05)
+    # Without the lows the smack is audible on small speakers too.
+    smack = normalize(lowpass(highpass(smack, 900), 5000), 1.0)
+    out = body.copy()
+    k = min(len(out), len(smack))
+    out[:k] += smack[:k] * 0.7
+    return normalize(resample(out, pitch), 1.0)
+
+
+def meal(name, pitch, slaps, variant):
+    rng = np.random.default_rng(zlib.crc32(name.encode()))
+    out = np.zeros(int(0.62 * SR))
+    at, gap, gain = 0.0, 0.11, 1.0
+    for k in range(slaps):
+        x = slap(variant + k, pitch * rng.uniform(0.94, 1.14))
+        i = int(at * SR)
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x * gain
+        at += gap * rng.uniform(0.85, 1.15)
+        gap *= 0.75
+        gain *= 0.68
+    out = highpass(out, 260)
+    last = int(np.nonzero(np.abs(out) > 0.01 * np.max(np.abs(out)))[0][-1])
+    out = cut(out, last / SR + 0.03, 0.06)
+    return normalize(np.tanh(1.3 * out / np.max(np.abs(out))))
+
+
 def write(name, x):
     os.makedirs(SFX_DIR, exist_ok=True)
     peak = float(np.max(np.abs(x)))
@@ -202,6 +236,9 @@ def main():
 
     for name, (pitch, clinks) in GOLD.items():
         write(name, gold(name, pitch, clinks))
+
+    for name, (pitch, slaps, variant) in MEAL.items():
+        write(name, meal(name, pitch, slaps, variant))
 
 
 if __name__ == "__main__":

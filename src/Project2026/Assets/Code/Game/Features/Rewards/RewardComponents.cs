@@ -9,10 +9,10 @@ namespace Code.Game.Features.Rewards
     [Game] public class BattleTownRewardsApplied : IComponent { }
 
     /// <summary>
-    /// Coins spilling out at SpawnPosition. The coins have no state of their own: CoinBurstRenderSystem works out
-    /// where each one is from Seed, its index and CoinBurstAge.
+    /// Coins (Count) and pieces of meat (MealCount) spilling out at SpawnPosition. They have no state of their own:
+    /// CoinBurstRenderSystem works out where each one is from Seed, its index and CoinBurstAge.
     /// </summary>
-    [Game] public class CoinBurst : IComponent { public int Count; public int Seed; }
+    [Game] public class CoinBurst : IComponent { public int Count; public int MealCount; public int Seed; }
 
     /// <summary>Seconds since the coins spilled. Render data, mutated in place.</summary>
     [Game] public class CoinBurstAge : IComponent { public float Value; }

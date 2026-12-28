@@ -18,6 +18,7 @@ namespace Code.Game.Features.Audio
         UiClick,
         Victory,
         Defeat,
+        Meal,
     }
 
     public enum MusicId

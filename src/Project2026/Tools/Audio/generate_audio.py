@@ -2,7 +2,7 @@
 Music is built from recorded CC0 orchestra samples by compose_music.py; impacts by process_samples.py.
 
 Usage: python Tools/Audio/generate_audio.py   (run from the Unity project root; needs numpy)
-Output: Assets/Audio/Sfx/*.wav, 16-bit mono 44.1 kHz.
+Output: Assets/Sources/My/Audio/Sfx/*.wav, 16-bit mono 44.1 kHz.
 File names are stable (AudioConfigBuilder maps them to SoundId), and the fixed seed makes reruns identical.
 """
 
@@ -16,7 +16,7 @@ import numpy as np
 
 SR = 44100
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
-SFX_DIR = os.path.join(ROOT, "Assets", "Audio", "Sfx")
+SFX_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Audio", "Sfx")
 
 rng = np.random.default_rng(2026)
 
@@ -563,7 +563,7 @@ KEEP = {"enemy_death_1", "enemy_death_2", "enemy_death_3", "wave_start"}
 
 # Made from recorded CC0 samples by process_samples.py, not synthesized here.
 SAMPLED = ({f"melee_hit_{k}" for k in range(1, 6)} | {f"hit_{k}" for k in range(1, 4)} | {f"arrow_shot_{k}" for k in range(1, 4)}
-           | {f"gold_{k}" for k in range(1, 4)})
+           | {f"gold_{k}" for k in range(1, 4)} | {f"meal_{k}" for k in range(1, 4)})
 
 
 def main():
