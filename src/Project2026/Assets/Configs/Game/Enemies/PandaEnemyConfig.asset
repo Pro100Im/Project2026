@@ -75,7 +75,7 @@ MonoBehaviour:
       type: {class: RewardProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Reward>k__BackingField: {fileID: 11400000, guid: 5e508f95685565b408931cae77ec79c5, type: 2}
+        <Reward>k__BackingField: {fileID: 11400000, guid: 24d5dde86505451bbbf7bb730d82871f, type: 2}
     - rid: 5344228912345678901
       type: {class: TownGoldRewardProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
