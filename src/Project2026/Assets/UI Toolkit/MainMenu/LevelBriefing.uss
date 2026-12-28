@@ -1,0 +1,92 @@
+/* Level briefing: the scouts' report on a sheet over the level map. The build sheet and the book frame are baked
+   for the bigger town panel, so they are sliced here: the borders keep their size, the middle shrinks. */
+
+.level-briefing,
+.level-briefing__scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.level-briefing {
+    align-items: center;
+    justify-content: center;
+}
+
+.level-briefing__scrim { background-color: rgba(8, 11, 24, 0.62); }
+
+.paper-dialog.level-briefing__sheet {
+    width: 1720px;
+    height: 820px;
+    align-items: center;
+}
+
+.level-briefing__sheet > .chrome {
+    background-image: url("/Assets/Sources/My/UI/Paper/DialogBuild.png");
+    -unity-slice-left: 110;
+    -unity-slice-top: 110;
+    -unity-slice-right: 110;
+    -unity-slice-bottom: 110;
+}
+.level-briefing__sheet > .paper-dialog__tab { left: 650px; }
+
+.level-briefing__waves {
+    height: 72px;
+    font-size: 60px;
+}
+
+.level-briefing__description {
+    width: 1560px;
+    height: 124px;
+    font-size: 40px;
+    color: rgb(122, 92, 60);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.level-briefing__cards {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.briefing-card {
+    width: 176px;
+    margin: 0 11px;
+    align-items: center;
+}
+
+.briefing-card__frame {
+    width: 176px;
+    height: 210px;
+    align-items: center;
+    justify-content: center;
+}
+
+.briefing-card__frame > .chrome {
+    background-image: url("/Assets/Sources/My/UI/Paper/BookFrame.png");
+    -unity-slice-left: 60;
+    -unity-slice-top: 60;
+    -unity-slice-right: 60;
+    -unity-slice-bottom: 60;
+}
+
+.briefing-card__portrait {
+    width: 146px;
+    height: 176px;
+}
+
+.briefing-card__title {
+    height: 52px;
+    margin-top: 10px;
+    font-size: 30px;
+}
+
+.briefing-card__amount {
+    height: 44px;
+    font-size: 30px;
+    color: rgb(122, 92, 60);
+}

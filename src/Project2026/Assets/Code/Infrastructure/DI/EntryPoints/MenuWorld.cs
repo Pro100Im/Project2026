@@ -49,6 +49,8 @@ namespace Code.Infrastructure.DI.LifetimeScopes
             DestroyAll(Contexts.sharedInstance.input.GetGroup(InputMatcher.AnyOf(
                 InputMatcher.LevelMapMenuOpenRequested,
                 InputMatcher.LevelMapMenuCloseRequested,
+                InputMatcher.LevelBriefingOpenRequested,
+                InputMatcher.LevelBriefingCloseRequested,
                 InputMatcher.LevelNodeChooseRequested)));
         }
 

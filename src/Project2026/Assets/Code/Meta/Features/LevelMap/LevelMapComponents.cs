@@ -13,6 +13,7 @@ namespace Code.Meta.Features.LevelMap
     [Meta] public class LevelNodeTitle : IComponent { public string Value; }
     [Meta] public class LevelNodeShapeComponent : IComponent { public LevelNodeShape Value; }
     [Meta] public class LevelNodeIcon : IComponent { public Sprite Value; }
+    [Meta] public class LevelNodeWaves : IComponent { public WavesConfig Value; }
     [Meta] public class LevelNodeCompleted : IComponent { }
     [Meta] public class LevelNodeStateComponent : IComponent { public LevelNodeState Value; }
     [Meta] public class LevelNodeStars : IComponent { public int Value; }
@@ -26,6 +27,11 @@ namespace Code.Meta.Features.LevelMap
     [Meta] public class LevelMapBackground : IComponent { public Sprite Value; }
     [Meta] public class LevelMapVeil : IComponent { public CloudVeilSettings Value; }
 
+    // On the menu entity: id of the node whose briefing is open over the map.
+    [Meta] public class LevelBriefingNode : IComponent { public string Value; }
+
+    [Input] public class LevelBriefingOpenRequested : IComponent { public string Value; }
+    [Input] public class LevelBriefingCloseRequested : IComponent { }
     [Input] public class LevelMapMenuOpenRequested : IComponent { }
     [Input] public class LevelMapMenuCloseRequested : IComponent { }
     [Input] public class LevelNodeChooseRequested : IComponent { public string Value; }

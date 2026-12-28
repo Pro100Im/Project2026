@@ -2,6 +2,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/Global/GlobalStyle.uss?fileID=7433441132597879392&amp;guid=f0b50401ae793a440bdbacc20d05f547&amp;type=3#GlobalStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/MainMenu/LevelMap.uss?fileID=7433441132597879392&amp;guid=d1d247ff461d90f4497627922761ab95&amp;type=3#LevelMap"/>
     <Style src="MainMenu.uss"/>
+    <Style src="LevelBriefing.uss"/>
     <ui:VisualElement name="MainMenuCanvas" picking-mode="Ignore" class="main-menu-canvas" style="background-image: url(&quot;project://database/Assets/Sources/My/UI/MenuBack.png?fileID=2800000&amp;guid=d43bb93aa05bc9749ac3d114332591c0&amp;type=3#MenuBack&quot;);">
         <ui:VisualElement name="MainMenu" picking-mode="Ignore" class="hide menu-fade main-menu">
             <ui:VisualElement name="ButtonContainer" picking-mode="Ignore" class="main-menu__sheet">
@@ -44,6 +45,34 @@
                 <ui:VisualElement picking-mode="Ignore" class="chrome level-map-back__chrome"/>
                 <ui:VisualElement picking-mode="Ignore" class="level-map-back__icon" style="background-image: url(&quot;project://database/Assets/Sources/Tiny%20Swords%20(Free%20Pack)/Tiny%20Swords%20(Free%20Pack)/UI%20Elements/UI%20Elements/Icons/Icon_08.png?fileID=2800000&amp;guid=eb11edec265f9eb42b9fee820381fede&amp;type=3#Icon_08&quot;);"/>
             </ui:Button>
+            <!-- LevelBriefingView.cs adds the cards. -->
+            <ui:VisualElement name="LevelBriefing" picking-mode="Ignore" class="hide menu-fade level-briefing" style="display: none;">
+                <ui:VisualElement name="LevelBriefingScrim" picking-mode="Position" class="level-briefing__scrim"/>
+                <ui:VisualElement picking-mode="Position" class="paper-dialog level-briefing__sheet">
+                    <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                    <ui:VisualElement picking-mode="Ignore" class="paper-dialog__tab paper-dialog__tab--paper">
+                        <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                        <ui:Label text="LEVEL 1" name="LevelBriefingTitle" picking-mode="Ignore" class="paperText paper-dialog__title"/>
+                    </ui:VisualElement>
+                    <ui:Label text="ABOUT 5 WAVES" name="LevelBriefingWaves" picking-mode="Ignore" class="paperText level-briefing__waves"/>
+                    <ui:Label text="Mostly something unknown." name="LevelBriefingDescription" picking-mode="Ignore" class="paperText level-briefing__description"/>
+                    <ui:VisualElement name="LevelBriefingCards" picking-mode="Ignore" class="level-briefing__cards"/>
+                    <ui:VisualElement picking-mode="Ignore" class="paper-dialog__buttons">
+                        <ui:Button text="" name="LevelBriefingBestiaryButton" class="paper-btn paper-btn--m paper-btn--gold">
+                            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                            <ui:Label text="BESTIARY" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                        </ui:Button>
+                        <ui:Button text="" name="LevelBriefingBattleButton" class="paper-btn paper-btn--m paper-btn--red">
+                            <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                            <ui:Label text="BATTLE" picking-mode="Ignore" class="commonText paper-btn__label"/>
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:Button text="" name="LevelBriefingCloseButton" class="plain-btn paper-dialog__close">
+                        <ui:VisualElement picking-mode="Ignore" class="chrome"/>
+                        <ui:VisualElement picking-mode="Ignore" class="paper-close__cross"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="Intro" picking-mode="Ignore" class="menu-fade main-menu-intro">
             <ui:VisualElement picking-mode="Ignore" class="crest crest--big main-menu-intro__crest">

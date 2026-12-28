@@ -32,26 +32,28 @@ public static class MetaComponentsLookup {
     public const int UnitRangeShowed = 21;
     public const int UnitRangeView = 22;
     public const int UnitSelectedView = 23;
-    public const int LevelMapBackground = 24;
-    public const int LevelMapDirty = 25;
-    public const int LevelMapMenu = 26;
-    public const int LevelMapMenuOpened = 27;
-    public const int LevelMapSize = 28;
-    public const int LevelMapVeil = 29;
-    public const int LevelNode = 30;
-    public const int LevelNodeCompleted = 31;
-    public const int LevelNodeIcon = 32;
-    public const int LevelNodeId = 33;
-    public const int LevelNodePosition = 34;
-    public const int LevelNodeRequireAll = 35;
-    public const int LevelNodeRequires = 36;
-    public const int LevelNodeSeenState = 37;
-    public const int LevelNodeShape = 38;
-    public const int LevelNodeStars = 39;
-    public const int LevelNodeState = 40;
-    public const int LevelNodeTitle = 41;
+    public const int LevelBriefingNode = 24;
+    public const int LevelMapBackground = 25;
+    public const int LevelMapDirty = 26;
+    public const int LevelMapMenu = 27;
+    public const int LevelMapMenuOpened = 28;
+    public const int LevelMapSize = 29;
+    public const int LevelMapVeil = 30;
+    public const int LevelNode = 31;
+    public const int LevelNodeCompleted = 32;
+    public const int LevelNodeIcon = 33;
+    public const int LevelNodeId = 34;
+    public const int LevelNodePosition = 35;
+    public const int LevelNodeRequireAll = 36;
+    public const int LevelNodeRequires = 37;
+    public const int LevelNodeSeenState = 38;
+    public const int LevelNodeShape = 39;
+    public const int LevelNodeStars = 40;
+    public const int LevelNodeState = 41;
+    public const int LevelNodeTitle = 42;
+    public const int LevelNodeWaves = 43;
 
-    public const int TotalComponents = 42;
+    public const int TotalComponents = 44;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -78,6 +80,7 @@ public static class MetaComponentsLookup {
         "UnitRangeShowed",
         "UnitRangeView",
         "UnitSelectedView",
+        "LevelBriefingNode",
         "LevelMapBackground",
         "LevelMapDirty",
         "LevelMapMenu",
@@ -95,7 +98,8 @@ public static class MetaComponentsLookup {
         "LevelNodeShape",
         "LevelNodeStars",
         "LevelNodeState",
-        "LevelNodeTitle"
+        "LevelNodeTitle",
+        "LevelNodeWaves"
     };
 
     public static readonly System.Type[] componentTypes = {
@@ -123,6 +127,7 @@ public static class MetaComponentsLookup {
         typeof(Code.Game.Features.Unit.UnitRangeShowed),
         typeof(Code.Game.Features.Unit.UnitRangeViewComponent),
         typeof(Code.Game.Features.Unit.UnitSelectedView),
+        typeof(Code.Meta.Features.LevelMap.LevelBriefingNode),
         typeof(Code.Meta.Features.LevelMap.LevelMapBackground),
         typeof(Code.Meta.Features.LevelMap.LevelMapDirty),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuComponent),
@@ -140,6 +145,7 @@ public static class MetaComponentsLookup {
         typeof(Code.Meta.Features.LevelMap.LevelNodeShapeComponent),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStars),
         typeof(Code.Meta.Features.LevelMap.LevelNodeStateComponent),
-        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle)
+        typeof(Code.Meta.Features.LevelMap.LevelNodeTitle),
+        typeof(Code.Meta.Features.LevelMap.LevelNodeWaves)
     };
 }

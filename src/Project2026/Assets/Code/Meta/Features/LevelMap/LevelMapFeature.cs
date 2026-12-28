@@ -14,7 +14,9 @@ namespace Code.Meta.Features.LevelMap
             Add(systems.Create<LevelNodeStateSystem>());
             Add(systems.Create<LevelMapRenderSystem>());
             Add(systems.Create<LevelNodeSeenSystem>());
+            Add(systems.Create<LevelBriefingToggleSystem>());
             Add(systems.Create<LevelNodeChooseSystem>());
+            Add(systems.Create<LevelBriefingRenderSystem>());
         }
     }
 }

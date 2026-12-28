@@ -54,6 +54,9 @@ namespace Code.Game.StaticData.Configs
             node.isLevelNodeCompleted = progress.TryGetLevelStars(Id, out var stars);
             node.AddLevelNodeStars(stars);
 
+            if (Level != null && Level.Waves != null)
+                node.AddLevelNodeWaves(Level.Waves);
+
             var icon = Level != null ? Level.Icon : null;
 
             if (icon != null)

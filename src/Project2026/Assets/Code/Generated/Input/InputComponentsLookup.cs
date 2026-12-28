@@ -51,11 +51,13 @@ public static class InputComponentsLookup {
     public const int PrimaryClick = 40;
     public const int ScreenPointerInput = 41;
     public const int WorldPointerInput = 42;
-    public const int LevelMapMenuCloseRequested = 43;
-    public const int LevelMapMenuOpenRequested = 44;
-    public const int LevelNodeChooseRequested = 45;
+    public const int LevelBriefingCloseRequested = 43;
+    public const int LevelBriefingOpenRequested = 44;
+    public const int LevelMapMenuCloseRequested = 45;
+    public const int LevelMapMenuOpenRequested = 46;
+    public const int LevelNodeChooseRequested = 47;
 
-    public const int TotalComponents = 46;
+    public const int TotalComponents = 48;
 
     public static readonly string[] componentNames = {
         "ForcedPauseRequested",
@@ -101,6 +103,8 @@ public static class InputComponentsLookup {
         "PrimaryClick",
         "ScreenPointerInput",
         "WorldPointerInput",
+        "LevelBriefingCloseRequested",
+        "LevelBriefingOpenRequested",
         "LevelMapMenuCloseRequested",
         "LevelMapMenuOpenRequested",
         "LevelNodeChooseRequested"
@@ -150,6 +154,8 @@ public static class InputComponentsLookup {
         typeof(Code.Game.Input.PrimaryClick),
         typeof(Code.Game.Input.ScreenPointerInput),
         typeof(Code.Game.Input.WorldPointerInput),
+        typeof(Code.Meta.Features.LevelMap.LevelBriefingCloseRequested),
+        typeof(Code.Meta.Features.LevelMap.LevelBriefingOpenRequested),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuCloseRequested),
         typeof(Code.Meta.Features.LevelMap.LevelMapMenuOpenRequested),
         typeof(Code.Meta.Features.LevelMap.LevelNodeChooseRequested)

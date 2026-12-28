@@ -53,6 +53,8 @@ namespace Code.Meta.UI.MainMenu
         private bool _dragging;
         private int _dragPointer = -1;
 
+        public LevelBriefingView Briefing { get; private set; }
+
         public event Action<string> LevelChosen;
         public event Action BackRequested;
 
@@ -79,6 +81,7 @@ namespace Code.Meta.UI.MainMenu
             if (_backButton != null)
                 _backButton.clickable.clicked += OnBackClicked;
 
+            Briefing = new LevelBriefingView(root, _uiService);
             _uiService.Hide(_panel).Forget();
         }
 
@@ -131,7 +134,7 @@ namespace Code.Meta.UI.MainMenu
 
             if (!_markers.TryGetValue(id, out var marker))
             {
-                var view = new LevelMapMarker(() => CreateInputEntity.Empty().AddLevelNodeChooseRequested(id));
+                var view = new LevelMapMarker(() => CreateInputEntity.Empty().AddLevelBriefingOpenRequested(id));
                 _content.Add(view);
                 marker = new Marker(view);
                 _markers.Add(id, marker);

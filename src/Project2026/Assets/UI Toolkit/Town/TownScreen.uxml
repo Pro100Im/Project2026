@@ -43,7 +43,8 @@
         <ui:Instance template="TownBuildMenu" name="TownBuildMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
         <ui:Instance template="TownResearchMenu" name="TownResearchMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
         <ui:Instance template="TownEquipmentMenu" name="TownEquipmentMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
-        <ui:Instance template="TownBestiaryMenu" name="TownBestiaryMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
-        <ui:Instance template="TownBestiaryDetails" name="TownBestiaryDetailsRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
     </ui:VisualElement>
+    <!-- Outside the canvas: the level briefing opens the book over the level map, while the town itself is hidden. -->
+    <ui:Instance template="TownBestiaryMenu" name="TownBestiaryMenuRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
+    <ui:Instance template="TownBestiaryDetails" name="TownBestiaryDetailsRoot" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;"/>
 </ui:UXML>

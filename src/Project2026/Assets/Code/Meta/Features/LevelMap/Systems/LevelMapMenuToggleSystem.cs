@@ -53,6 +53,9 @@ namespace Code.Meta.Features.LevelMap.Systems
             }
             else
             {
+                if (menu.hasLevelBriefingNode)
+                    menu.RemoveLevelBriefingNode();
+
                 menu.levelMapMenu.Value.Hide();
             }
         }
