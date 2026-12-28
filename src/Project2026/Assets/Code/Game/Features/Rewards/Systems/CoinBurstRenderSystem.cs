@@ -8,11 +8,11 @@ using UnityEngine;
 namespace Code.Game.Features.Rewards.Systems
 {
     /// <summary>
-    /// Draws the coins and meat of every kill reward as one batched mesh (one draw call, no GameObjects, no particles).
+    /// Draws the coins, meat and mana potions of every kill reward as one batched mesh (one draw call, no GameObjects, no particles).
     /// A coin keeps no state: its jump, bounces, spin frame, sparkle and fade are computed from the burst's seed,
     /// the coin index and the burst age, so the whole effect costs two small components per kill.
-    /// Atlas cells (see Tools/Rewards/generate_coin.py): 0..5 spin, 6..9 sparkle, 10 shadow, 11..16 meat turning.
-    /// Meat moves like a coin, but has its own size and no sparkle.
+    /// Atlas cells (see Tools/Rewards/generate_coin.py): 0..5 spin, 6..9 sparkle, 10 shadow, 11..16 meat turning,
+    /// 17..22 mana potion turning. Meat and potions move like a coin, but have their own size and no sparkle.
     /// </summary>
     public class CoinBurstRenderSystem : IExecuteSystem, ITearDownSystem
     {
@@ -22,6 +22,8 @@ namespace Code.Game.Features.Rewards.Systems
         private const int ShadowCell = 10;
         private const int MealFirstCell = 11;
         private const int MealFrames = 6;
+        private const int ManaFirstCell = 17;
+        private const int ManaFrames = 6;
         private const int QuadsPerCoin = 3; // shadow, coin, sparkle
         private const int Bounces = 3;      // the first jump and two bounces
 
@@ -73,17 +75,18 @@ namespace Code.Game.Features.Rewards.Systems
 
                 var age = burst.coinBurstAge.Value;
                 var fade = 1f - Mathf.Clamp01((age - (duration - FadeTime)) / FadeTime);
-                var wanted = burst.coinBurst.Count + burst.coinBurst.MealCount;
+                var wanted = burst.coinBurst.Count + burst.coinBurst.MealCount + burst.coinBurst.ManaCount;
                 var origin = burst.spawnPosition.Value;
 
                 if (wanted <= 0)
                     continue;
 
-                // Over the limit coins and meat are cut in proportion.
+                // Over the limit coins, meat and potions are cut in proportion.
                 var count = Mathf.Min(wanted, maxCoins);
                 var mealCount = burst.coinBurst.MealCount * count / wanted;
+                var manaCount = burst.coinBurst.ManaCount * count / wanted;
 
-                if (!DrawBurst(origin, burst.coinBurst.Seed, count, mealCount, age, fade))
+                if (!DrawBurst(origin, burst.coinBurst.Seed, count, mealCount, manaCount, age, fade))
                     break; // full: drop the rest this frame
             }
 
@@ -96,21 +99,25 @@ namespace Code.Game.Features.Rewards.Systems
             _mesh = null;
         }
 
-        private bool DrawBurst(Vector3 origin, int seed, int count, int mealCount, float age, float fade)
+        private bool DrawBurst(Vector3 origin, int seed, int count, int mealCount, int manaCount, float age, float fade)
         {
             var gravity = Mathf.Max(0.01f, _config.CoinGravity);
             var restitution = Mathf.Clamp(_config.CoinBounce, 0f, 0.95f);
             var alpha = (byte)(fade * 255f);
+            var notMealCount = count - mealCount;
 
             for (var c = 0; c < count; c++)
             {
                 var state = (uint)seed + ((uint)c * 0x9E3779B9u);
 
-                // Exactly mealCount of the pieces are meat, spread evenly among the coins.
-                var isMeal = (c + 1) * mealCount / count > c * mealCount / count;
-                var half = (isMeal ? _config.MealSize : _config.CoinSize) * 0.5f;
-                var firstCell = isMeal ? MealFirstCell : 0;
-                var frames = isMeal ? MealFrames : SpinFrames;
+                // Exactly mealCount of the pieces are meat, spread evenly; manaCount of the others are potions, spread the same way.
+                var mealBefore = c * mealCount / count;
+                var isMeal = (c + 1) * mealCount / count > mealBefore;
+                var other = c - mealBefore;
+                var isMana = !isMeal && (other + 1) * manaCount / notMealCount > other * manaCount / notMealCount;
+                var half = (isMeal ? _config.MealSize : isMana ? _config.ManaSize : _config.CoinSize) * 0.5f;
+                var firstCell = isMeal ? MealFirstCell : isMana ? ManaFirstCell : 0;
+                var frames = isMeal ? MealFrames : isMana ? ManaFrames : SpinFrames;
 
                 var time = age - (Next(ref state) * MaxStartDelay);
                 // Coins fan out evenly to both sides, each with its own jitter.
@@ -176,7 +183,7 @@ namespace Code.Game.Features.Rewards.Systems
                     return false;
 
                 // One sparkle shortly after the coin comes to rest.
-                if (!airborne && !isMeal)
+                if (!airborne && !isMeal && !isMana)
                 {
                     var sparkTime = left - sparkDelay;
 

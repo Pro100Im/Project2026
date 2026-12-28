@@ -519,6 +519,21 @@ def defeat():
     return reverb(mix(items), 2.2, 0.35)
 
 
+def mana(pitch, notes):
+    """Mana gained: a soft glass chime, two or three quick rising notes with a bubble under them."""
+    items = []
+    for k, m in enumerate(notes):
+        n = ns(0.34)
+        t = tt(n)
+        f = hz(m) * pitch
+        note = sum(g * np.sin(TAU * f * r * t) * np.exp(-t / tau)
+                   for r, g, tau in ((1.0, 1.0, 0.09), (2.76, 0.35, 0.04), (5.4, 0.12, 0.018)))
+        items.append((fade_tail(note * np.minimum(1.0, t / 0.002)), k * 0.065, 0.6 + 0.2 * k))
+    n = ns(0.09)
+    items.append((np.sin(phase(n, 320 * pitch, glide_to=760 * pitch)) * expenv(n, 0.035, 0.008), 0, 0.5))
+    return reverb(mix(items, ns(0.55)), 0.35, 0.15)
+
+
 def sfx_builders():
     builders = {}
     for i in range(3):
@@ -526,6 +541,8 @@ def sfx_builders():
         builders[f"magic_shot_{i + 1}"] = lambda j=j: magic_shot(j)
         builders[f"explosion_{i + 1}"] = lambda j=j: explosion(j)
         builders[f"enemy_death_{i + 1}"] = lambda j=j: enemy_death(j)
+    for i, notes in enumerate(((81, 86), (81, 84, 88), (79, 86))):
+        builders[f"mana_{i + 1}"] = lambda i=i, notes=notes: mana(1 + 0.02 * (i - 1), notes)
     for fn in (castle_hit, tower_build, tower_upgrade, wave_start, ability_cast, ui_click, victory, defeat):
         builders[fn.__name__] = fn
     return builders

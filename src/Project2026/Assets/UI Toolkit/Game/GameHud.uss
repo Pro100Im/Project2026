@@ -75,6 +75,7 @@
 }
 
 .hud-gain--meal { color: rgb(246, 160, 160); }
+.hud-gain--mana { color: rgb(158, 215, 255); }
 
 .hud-gain--show {
     opacity: 1;

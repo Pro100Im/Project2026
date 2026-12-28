@@ -9,6 +9,7 @@ namespace Code.Game.Features.Exchequer
         {
             Add(systemFactory.Create<GameGoldExchequerSystem>());
             Add(systemFactory.Create<GameMealExchequerSystem>());
+            Add(systemFactory.Create<GameManaExchequerSystem>());
         }
     }
 }

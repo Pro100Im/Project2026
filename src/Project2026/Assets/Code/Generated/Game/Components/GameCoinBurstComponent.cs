@@ -11,20 +11,22 @@ public partial class GameEntity {
     public Code.Game.Features.Rewards.CoinBurst coinBurst { get { return (Code.Game.Features.Rewards.CoinBurst)GetComponent(GameComponentsLookup.CoinBurst); } }
     public bool hasCoinBurst { get { return HasComponent(GameComponentsLookup.CoinBurst); } }
 
-    public void AddCoinBurst(int newCount, int newMealCount, int newSeed) {
+    public void AddCoinBurst(int newCount, int newMealCount, int newManaCount, int newSeed) {
         var index = GameComponentsLookup.CoinBurst;
         var component = (Code.Game.Features.Rewards.CoinBurst)CreateComponent(index, typeof(Code.Game.Features.Rewards.CoinBurst));
         component.Count = newCount;
         component.MealCount = newMealCount;
+        component.ManaCount = newManaCount;
         component.Seed = newSeed;
         AddComponent(index, component);
     }
 
-    public void ReplaceCoinBurst(int newCount, int newMealCount, int newSeed) {
+    public void ReplaceCoinBurst(int newCount, int newMealCount, int newManaCount, int newSeed) {
         var index = GameComponentsLookup.CoinBurst;
         var component = (Code.Game.Features.Rewards.CoinBurst)CreateComponent(index, typeof(Code.Game.Features.Rewards.CoinBurst));
         component.Count = newCount;
         component.MealCount = newMealCount;
+        component.ManaCount = newManaCount;
         component.Seed = newSeed;
         ReplaceComponent(index, component);
     }

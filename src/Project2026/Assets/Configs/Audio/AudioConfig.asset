@@ -148,6 +148,15 @@ MonoBehaviour:
     PitchJitter: 0.06
     MinInterval: 0.09
     MaxPerFrame: 1
+  - Id: 16
+    Clips:
+    - {fileID: 8300000, guid: 8a864e2e5ed917949a67dec844195e7d, type: 3}
+    - {fileID: 8300000, guid: 6eaa4efcb7e57e54f8ef3a8d1a622fdb, type: 3}
+    - {fileID: 8300000, guid: 44bbd8b6eb846554d864d81d1f252b97, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.06
+    MinInterval: 0.09
+    MaxPerFrame: 1
   Music:
   - Id: 1
     Clip: {fileID: 8300000, guid: 7db866242a5a92a4fb09759f4ee785a7, type: 3}

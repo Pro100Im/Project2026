@@ -19,6 +19,7 @@
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                 <ui:VisualElement picking-mode="Ignore" class="hud-pill__icon res-mana"/>
                 <ui:Label text="0" name="ManaScoreValue" picking-mode="Ignore" class="commonText hud-pill__value hud-pill__value--mana"/>
+                <ui:Label text="+0" name="ManaGainValue" picking-mode="Ignore" class="commonText hud-gain hud-gain--mana"/>
             </ui:VisualElement>
             <ui:VisualElement name="MealScore" picking-mode="Ignore" class="hud-pill">
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>

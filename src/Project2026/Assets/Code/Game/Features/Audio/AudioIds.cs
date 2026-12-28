@@ -19,6 +19,7 @@ namespace Code.Game.Features.Audio
         Victory,
         Defeat,
         Meal,
+        Mana,
     }
 
     public enum MusicId

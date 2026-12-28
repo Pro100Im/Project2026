@@ -1,5 +1,5 @@
 """
-Draws the gold coin and the piece of meat of the kill reward in the style of the towers (100 PPU pixel art, dark outline, flat bands).
+Draws the gold coin, the piece of meat and the mana potion of the kill reward in the style of the towers (100 PPU pixel art, dark outline, flat bands).
 
     python Tools/Rewards/generate_coin.py [preview_dir]
 
@@ -9,7 +9,8 @@ Writes Assets/Sources/My/Rewards/Coin.png (+ .meta): one row of 20x20 cells, the
     6..9   a sparkle (grows and fades)
     10     a soft ground shadow
     11..16 a steak turning in the plane of the screen (11 is how it lies at rest)
-CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtlasColumns = 17).
+    17..22 a mana potion turning the same way (17 is how it lies at rest)
+CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtlasColumns = 23).
 With preview_dir also writes an enlarged contact sheet.
 
 The guid is derived from the name, so a re-run keeps every reference valid.
@@ -29,7 +30,8 @@ CELL = 20
 SPIN_FRAMES = 6
 SPARK_FRAMES = 4
 MEAT_FRAMES = 6
-COLUMNS = SPIN_FRAMES + SPARK_FRAMES + 1 + MEAT_FRAMES
+POTION_FRAMES = 6
+COLUMNS = SPIN_FRAMES + SPARK_FRAMES + 1 + MEAT_FRAMES + POTION_FRAMES
 C = (CELL - 1) / 2.0         # cell centre
 R = 6.5                      # coin radius
 
@@ -46,6 +48,14 @@ MEAT = (222, 88, 92)
 MEAT_LIGHT = (246, 146, 140)  # close to the HUD meal
 FAT = (255, 226, 200)
 FAT_DARK = (222, 170, 150)
+
+POTION_OUTLINE = (24, 32, 72)   # the colours of the HUD icon (UI/Icons/ManaPotion.png)
+GLASS = (190, 228, 250)
+MANA_DARK = (34, 92, 190)
+MANA = (58, 146, 236)
+MANA_LIGHT = (128, 204, 255)
+CORK = (190, 128, 72)
+CORK_DARK = (136, 84, 48)
 
 # Half width of the face per spin frame, and how far the visible edge (the coin's thickness) sticks out to the right.
 SPIN = ((6.5, 0.0), (5.2, 1.4), (3.0, 2.0), (0.0, 1.5), (3.0, -2.0), (5.2, -1.4))
@@ -157,6 +167,32 @@ def meat_frame(index):
     return rgba
 
 
+def potion_frame(index):
+    """A round flask, turned as geometry like the steak; the mana inside stays level and the light on the upper left."""
+    xs, ys = grid()
+    rgba = np.zeros((CELL, CELL, 4), np.uint8)
+    a = 2.0 * np.pi * index / POTION_FRAMES + 0.35
+    u = xs * np.cos(a) + ys * np.sin(a)
+    v = -xs * np.sin(a) + ys * np.cos(a)
+    belly_x, belly_y = -1.9 * np.sin(a), 1.9 * np.cos(a)    # centre of the flask on the screen
+
+    belly = ellipse(u, v, 4.9, 4.9, cy=1.9)
+    neck = (np.abs(u) <= 1.6) & (v >= -4.6) & (v <= -1.5)
+    cork = (np.abs(u) <= 1.9) & (v >= -6.6) & (v <= -4.2)
+    inner = ellipse(u, v, 4.0, 4.0, cy=1.9)
+    dx, dy = xs - belly_x, ys - belly_y
+
+    put(rgba, grow(belly | neck | cork), POTION_OUTLINE)
+    put(rgba, belly | neck, GLASS)
+    put(rgba, inner & (dy > -1.6), MANA)
+    put(rgba, inner & (dy > -1.6) & (dy <= -0.6), MANA_LIGHT)                 # the surface
+    put(rgba, belly & (dx + dy > 3.4), MANA_DARK)
+    put(rgba, ellipse(dx, dy, 1.1, 1.1, cx=-1.8, cy=-1.6), (255, 255, 255))   # the glint
+    put(rgba, cork, CORK)
+    put(rgba, cork & (u > 0.4), CORK_DARK)
+    return rgba
+
+
 def write_meta():
     """Texture settings of the tower sheets, as a single uncompressed sprite (the system reads cells by uv)."""
     with open(META_TEMPLATE, encoding="utf-8") as f:
@@ -191,6 +227,7 @@ def main():
     cells += [spark_frame(i) for i in range(SPARK_FRAMES)]
     cells.append(shadow_frame())
     cells += [meat_frame(i) for i in range(MEAT_FRAMES)]
+    cells += [potion_frame(i) for i in range(POTION_FRAMES)]
     assert len(cells) == COLUMNS
 
     sheet = np.concatenate(cells, axis=1)

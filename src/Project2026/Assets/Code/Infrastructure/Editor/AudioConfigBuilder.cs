@@ -55,6 +55,7 @@ namespace Code.Infrastructure.Editor
             [SoundId.Victory] = (1f, 0f, 1f, 1),
             [SoundId.Defeat] = (1f, 0f, 1f, 1),
             [SoundId.Meal] = (0.5f, 0.06f, 0.09f, 1),
+            [SoundId.Mana] = (0.5f, 0.06f, 0.09f, 1),
         };
 
         [MenuItem("Tools/Audio/Rebuild Audio Config")]

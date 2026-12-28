@@ -30,6 +30,7 @@ namespace Code.Game.Features.Exchequer
         private IVisualElementScheduledItem _goldPopReset;
 
         private GainLabel _mealGain;
+        private GainLabel _manaGain;
         private GainLabel _goldGain;
 
         [Inject]
@@ -45,6 +46,7 @@ namespace Code.Game.Features.Exchequer
             _goldScore = _gameScreen.GetLabel("GoldScoreValue");
 
             _mealGain = new GainLabel(_gameScreen.GetLabel("MealGainValue"));
+            _manaGain = new GainLabel(_gameScreen.GetLabel("ManaGainValue"));
             _goldGain = new GainLabel(_gameScreen.GetLabel("GoldGainValue"));
 
             SetupPopTransition(_mealScore);
@@ -84,6 +86,9 @@ namespace Code.Game.Features.Exchequer
         {
             if (value != _manaValue)
                 _manaPopReset = PlayPopAnimation(_manaScore, _manaPopReset);
+
+            if (value > _manaValue)
+                _manaGain?.Show(value - _manaValue);
 
             _manaValue = value;
             _manaScore.text = NumberStrings.Get(value);
@@ -125,6 +130,7 @@ namespace Code.Game.Features.Exchequer
             _manaPopReset?.Pause();
             _goldPopReset?.Pause();
             _mealGain?.Stop();
+            _manaGain?.Stop();
             _goldGain?.Stop();
         }
 
