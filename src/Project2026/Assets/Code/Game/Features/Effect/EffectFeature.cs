@@ -11,6 +11,8 @@ namespace Code.Game.Features.Effect
             Add(systemFactory.Create<ApplyCombustionEffectSystem>());
             Add(systemFactory.Create<ApplyFreezeEffectSystem>());
             Add(systemFactory.Create<ApplyBlindEffectSystem>());
+            Add(systemFactory.Create<ShockEffectEndSystem>());
+            Add(systemFactory.Create<ApplyShockEffectSystem>());
             Add(systemFactory.Create<EffectCheckRequestCleanupSystem>());
 
             Add(systemFactory.Create<ChillEffectEndSystem>());

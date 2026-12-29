@@ -27,7 +27,7 @@ namespace Code.Game.Features.Ability
         public Code.Game.StaticData.Configs.EntityConfig HitEffect;
     }
 
-    // On a cast that has hit its first unit: where the chain is now. Mutated in place by AbilityChainSystem.
+    // On a cast, or the chain of a tower (ChainAttack), that has hit its first unit: where the chain is now. Mutated in place by AbilityChainSystem.
     [Game] public class AbilityChainState : IComponent
     {
         public float Timer;

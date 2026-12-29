@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: c225cced0d97bd5be63ff403316d7b2c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 977968042210133234
+    second: LightningTowerLvl3_Idle_0
+  - first:
+      213: 877495138462897275
+    second: LightningTowerLvl3_Idle_1
+  - first:
+      213: 833456559483762565
+    second: LightningTowerLvl3_Idle_2
+  - first:
+      213: 498415820204048667
+    second: LightningTowerLvl3_Idle_3
+  - first:
+      213: 939360261159252436
+    second: LightningTowerLvl3_Idle_4
+  - first:
+      213: 309629763681431677
+    second: LightningTowerLvl3_Idle_5
+  - first:
+      213: 618485114814965235
+    second: LightningTowerLvl3_Idle_6
+  - first:
+      213: 122612665621590188
+    second: LightningTowerLvl3_Idle_7
+  - first:
+      213: 418912771782638162
+    second: LightningTowerLvl3_Idle_8
+  - first:
+      213: 860752060218666623
+    second: LightningTowerLvl3_Idle_9
+  - first:
+      213: 978077268589038882
+    second: LightningTowerLvl3_Idle_10
+  - first:
+      213: 172507176109489988
+    second: LightningTowerLvl3_Idle_11
+  - first:
+      213: 1116558089226386744
+    second: LightningTowerLvl3_Windup_0
+  - first:
+      213: 631339068476305993
+    second: LightningTowerLvl3_Windup_1
+  - first:
+      213: 249390001464177668
+    second: LightningTowerLvl3_Windup_2
+  - first:
+      213: 378042389930085950
+    second: LightningTowerLvl3_Windup_3
+  - first:
+      213: 746409710541827369
+    second: LightningTowerLvl3_Shot_0
+  - first:
+      213: 948859143221062001
+    second: LightningTowerLvl3_Shot_1
+  - first:
+      213: 855391199559512362
+    second: LightningTowerLvl3_Shot_2
+  - first:
+      213: 1070908162530077304
+    second: LightningTowerLvl3_Shot_3
+  - first:
+      213: 537073894276009606
+    second: LightningTowerLvl3_Shot_4
+  - first:
+      213: 562249590247898303
+    second: LightningTowerLvl3_Shot_5
+  - first:
+      213: 308556225349523421
+    second: LightningTowerLvl3_Recharge_0
+  - first:
+      213: 89318096718187281
+    second: LightningTowerLvl3_Recharge_1
+  - first:
+      213: 945798696691609309
+    second: LightningTowerLvl3_Recharge_2
+  - first:
+      213: 471409909786372846
+    second: LightningTowerLvl3_Recharge_3
+  - first:
+      213: 1088603878790175277
+    second: LightningTowerLvl3_Recharge_4
+  - first:
+      213: 644207661972644329
+    second: LightningTowerLvl3_Recharge_5
+  - first:
+      213: 826800011904514455
+    second: LightningTowerLvl3_Recharge_6
+  - first:
+      213: 268628753768339362
+    second: LightningTowerLvl3_Recharge_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9270c0bd9e810a6634b7ada569fb28a
+      internalID: 977968042210133234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d7d2de4369093ce99b56a82d26f049
+      internalID: 877495138462897275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91085333bfb39d848010403fa522514
+      internalID: 833456559483762565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eaba8c39b27d3309ef6346e2584dfc1
+      internalID: 498415820204048667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09472e3a83edec5ef3ab54ff5f0f1a4
+      internalID: 939360261159252436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c06a12c1eac95bce82b1136fc3690e
+      internalID: 309629763681431677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8954cef5f69a20b475383f9bb767b895
+      internalID: 618485114814965235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b39b91db56acc46f86ec8158f0c71ab
+      internalID: 122612665621590188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d046f249fa766a8b7fac524fbd944aa
+      internalID: 418912771782638162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf201703504ea97bdae054f1faa4b2d7
+      internalID: 860752060218666623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92d417fd22493ab9e9f3a276c48411c
+      internalID: 978077268589038882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264de5cd9363b5ccaef9b20d6e14015e
+      internalID: 172507176109489988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Windup_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ecfaa976d79505aa4419be94ec590d
+      internalID: 1116558089226386744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Windup_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2f789ad5b2e61471639430d015afb3
+      internalID: 631339068476305993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Windup_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37602e28fce701c3178a9c26b24b206b
+      internalID: 249390001464177668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Windup_3
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f138cf9d28a56896cc82f58f166501
+      internalID: 378042389930085950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bc7ad55bf6941551ab4cae32c825f9
+      internalID: 746409710541827369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b065d0d92a5897040d42a3e2bf2cfe
+      internalID: 948859143221062001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdef5c391bd6d422e0e0f08a6fc44bff
+      internalID: 855391199559512362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edca14cc6abe6907f96371879dda7aab
+      internalID: 1070908162530077304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77411dc7e750a9eed67f4ef0df6dd233
+      internalID: 537073894276009606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Shot_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd8305fdd5b8d777597a8575e227c6d
+      internalID: 562249590247898303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_0
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44836408d3193f59a0ec059239115b0b
+      internalID: 308556225349523421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_1
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d5255f2e6c72951ecca5ad325a9266
+      internalID: 89318096718187281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2026e75154aaf52d167859784a8ae0b
+      internalID: 945798696691609309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_3
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ac8d0b86a67069794babde5baecb13
+      internalID: 471409909786372846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b7f75c866964541fe4eaf7f8bde9d2
+      internalID: 1088603878790175277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0af749576de01adc6e20a4cb8e947a
+      internalID: 644207661972644329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_6
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79623af1db75af8ee086c5b8d29e602
+      internalID: 826800011904514455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightningTowerLvl3_Recharge_7
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba5c6da4d153ba5fdcb0286ebeb5ba4
+      internalID: 268628753768339362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a08e87a509f9f42de119ce146a47ff21
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LightningTowerLvl3_Idle_0: 977968042210133234
+      LightningTowerLvl3_Idle_1: 877495138462897275
+      LightningTowerLvl3_Idle_2: 833456559483762565
+      LightningTowerLvl3_Idle_3: 498415820204048667
+      LightningTowerLvl3_Idle_4: 939360261159252436
+      LightningTowerLvl3_Idle_5: 309629763681431677
+      LightningTowerLvl3_Idle_6: 618485114814965235
+      LightningTowerLvl3_Idle_7: 122612665621590188
+      LightningTowerLvl3_Idle_8: 418912771782638162
+      LightningTowerLvl3_Idle_9: 860752060218666623
+      LightningTowerLvl3_Idle_10: 978077268589038882
+      LightningTowerLvl3_Idle_11: 172507176109489988
+      LightningTowerLvl3_Windup_0: 1116558089226386744
+      LightningTowerLvl3_Windup_1: 631339068476305993
+      LightningTowerLvl3_Windup_2: 249390001464177668
+      LightningTowerLvl3_Windup_3: 378042389930085950
+      LightningTowerLvl3_Shot_0: 746409710541827369
+      LightningTowerLvl3_Shot_1: 948859143221062001
+      LightningTowerLvl3_Shot_2: 855391199559512362
+      LightningTowerLvl3_Shot_3: 1070908162530077304
+      LightningTowerLvl3_Shot_4: 537073894276009606
+      LightningTowerLvl3_Shot_5: 562249590247898303
+      LightningTowerLvl3_Recharge_0: 308556225349523421
+      LightningTowerLvl3_Recharge_1: 89318096718187281
+      LightningTowerLvl3_Recharge_2: 945798696691609309
+      LightningTowerLvl3_Recharge_3: 471409909786372846
+      LightningTowerLvl3_Recharge_4: 1088603878790175277
+      LightningTowerLvl3_Recharge_5: 644207661972644329
+      LightningTowerLvl3_Recharge_6: 826800011904514455
+      LightningTowerLvl3_Recharge_7: 268628753768339362
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

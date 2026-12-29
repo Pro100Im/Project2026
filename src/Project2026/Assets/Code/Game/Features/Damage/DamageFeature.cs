@@ -16,6 +16,7 @@ namespace Code.Game.Features.Damage
             Add(systemFactory.Create<ChaosDamageCalculateSystem>());
             Add(systemFactory.Create<LightDamageCalculateSystem>());
             Add(systemFactory.Create<TowerDamageBonusSystem>());
+            Add(systemFactory.Create<ShockDamageSystem>());
 
             Add(systemFactory.Create<PassiveBlockFeature>());
 

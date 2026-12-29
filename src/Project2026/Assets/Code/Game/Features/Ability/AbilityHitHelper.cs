@@ -7,10 +7,11 @@ namespace Code.Game.Features.Ability
     /// <summary>What a spell does to a unit it hits; shared by the cast and the jumps of a chain.</summary>
     public static class AbilityHitHelper
     {
+        /// <param name="cast">A spell deals its own damage, the chain of a tower (it has an OwnerId) that of the tower.</param>
         /// <param name="damageScale">Multiplies the damage of the spell.</param>
         public static void Hit(GameEntity cast, GameEntity target, float damageScale = 1f)
         {
-            if (cast.hasLightningDamage)
+            if (cast.hasLightningDamage || cast.hasOwnerId)
                 RequestDamage(cast, target, damageScale);
 
             RequestEffectCheck(cast, target);
@@ -34,7 +35,7 @@ namespace Code.Game.Features.Ability
         {
             var damage = CreateGameEntity.Empty();
 
-            damage.AddOwnerId(cast.id.Value);
+            damage.AddOwnerId(cast.hasOwnerId ? cast.ownerId.Value : cast.id.Value);
             damage.AddTargetId(target.id.Value);
             damage.AddTargetPoint(target.woldPos.Value);
             damage.AddTotalDamage(0);

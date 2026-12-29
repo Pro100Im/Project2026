@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: LightningTowerUpgrate1Config
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 8171215588330831995
+  - rid: 8171215588330831996
+  - rid: 8171215588330831997
+  - rid: 8171215588330831999
+  - rid: 8171215588330832021
+  - rid: 2286602737992335451
+  - rid: 2286602853080629334
+  - rid: 2286603056206053663
+  - rid: 2286603194387136860
+  - rid: 2286603216724688994
+  - rid: 7430000000000000104
+  - rid: 7430000000000000201
+  - rid: 7450000000000000002
+  references:
+    version: 2
+    RefIds:
+    - rid: 7430000000000000201
+      type: {class: TowerAnimationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Idle>k__BackingField:
+        - {fileID: 513855999481840332, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 1109929010511218861, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 784134121776550729, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 94309074342685838, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 1075236561787899569, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 416106663283037024, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 694688051062803016, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 1119467876586584488, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 799103969497076648, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 455251485241410823, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 506163460844048897, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 783028994437368740, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        <Windup>k__BackingField:
+        - {fileID: 42052603484506450, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 15844674358204880, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 978322680597936562, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 892628977903556183, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        <Shot>k__BackingField:
+        - {fileID: 1120042341338872475, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 518739578844526680, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 54857735863840984, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 550372456188698968, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 1044234018747919538, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 602409584203735946, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        <Recharge>k__BackingField:
+        - {fileID: 403932666632695058, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 741706069812862749, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 179842281371855652, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 427711911499132596, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 770862375686308967, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 1081258200204956688, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 311535113790613816, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        - {fileID: 865746183722970263, guid: 9e9aac677c2aaceaa3ebca3a95d10fea, type: 3}
+        <IdleFps>k__BackingField: 7
+        <ShotFps>k__BackingField: 15
+    - rid: 7430000000000000104
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 4.2
+          Color: {r: 0.86, g: 0.91, b: 1, a: 1}
+          Intensity: 1.3
+          Offset: {x: 0, y: 0.5}
+          FlickerAmount: 0.05
+          FlickerSpeed: 0.5
+    - rid: 2286602737992335451
+      type: {class: TeamProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Team>k__BackingField: 1
+    - rid: 2286602853080629334
+      type: {class: ChainAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <MaxTargets>k__BackingField: 3
+        <JumpRadius>k__BackingField: 2.5
+        <JumpDelay>k__BackingField: 0.08
+        <Falloff>k__BackingField: 0.2
+        <Offset>k__BackingField: {x: -0.01, y: 0.519}
+        <HitEffect>k__BackingField: {fileID: 11400000, guid: 7c59508333614d63d431e22f752a85b2, type: 2}
+    - rid: 2286603056206053663
+      type: {class: LightningAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Damage>k__BackingField: 12
+    - rid: 2286603194387136860
+      type: {class: TowerUpgradeProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prices>k__BackingField: 14000000
+        <UpgradeIcons>k__BackingField:
+        - {fileID: 21300000, guid: bbd1f5bceb57c2ce6302e2b4d0a3178e, type: 3}
+        <Upgrades>k__BackingField:
+        - {fileID: 11400000, guid: 289e96e4b375cfd04c9178b729fd124f, type: 2}
+    - rid: 2286603216724688994
+      type: {class: UnitAnchorPointProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <AnchorPoint>k__BackingField: {x: 0, y: -0.6, z: 0}
+    - rid: 8171215588330831995
+      type: {class: TowerPlaceProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 2
+    - rid: 8171215588330831996
+      type: {class: TowerProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 8171215588330831997
+      type: {class: SpawnEffectProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <SpawnEffect>k__BackingField: {fileID: 11400000, guid: fdc1f4e91ba6e8540b533480e06b4730, type: 2}
+        <SpawnEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
+    - rid: 8171215588330831999
+      type: {class: AttackProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Range>k__BackingField: 6
+        <DetectionRange>k__BackingField: 6
+        <Cooldown>k__BackingField: 2.5
+        <Duration>k__BackingField: 0.6
+        <IsMelee>k__BackingField: 0
+    - rid: 8171215588330832021
+      type: {class: SpriteProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <_sprite>k__BackingField: {fileID: 21300000, guid: d744a61f511c77b3b6fe35f870c377c1, type: 3}
+    - rid: 7450000000000000002
+      type: {class: ShockEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 53a062b910ce0eb4f92be1eefa99a349, type: 2}

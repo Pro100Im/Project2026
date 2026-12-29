@@ -52,5 +52,6 @@ public enum TowerKind
     Ice,
     Fire,
     Chaos,
-    Light
+    Light,
+    Lightning
 }

@@ -13,16 +13,20 @@ namespace Code.Game.Features.Attack
             baseArcHeight * Mathf.Clamp01(distance / 10f);
 
         public static bool CanFire(GameEntity owner) =>
-            owner.hasBeamAttack ? IsTargetInRange(owner) : TryGetShot(owner, out _);
+            owner.hasBeamAttack || owner.hasChainAttack ? IsTargetInRange(owner) : TryGetShot(owner, out _);
 
         public static bool TryFire(GameEntity owner)
         {
-            if (owner.hasBeamAttack)
+            if (owner.hasBeamAttack || owner.hasChainAttack)
             {
                 if (!IsTargetInRange(owner))
                     return false;
 
-                BeamHelper.Fire(owner);
+                if (owner.hasBeamAttack)
+                    BeamHelper.Fire(owner);
+                else
+                    ChainAttackHelper.Fire(owner);
+
                 AudioRequests.Play(SoundId.MagicShot);
 
                 return true;

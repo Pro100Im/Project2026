@@ -126,7 +126,7 @@ namespace Code.Game.Features.Attack.Systems
         /// </summary>
         private void FireVolley(GameEntity tower)
         {
-            if (!tower.hasMultiShot || tower.hasBeamAttack)
+            if (!tower.hasMultiShot || tower.hasBeamAttack || tower.hasChainAttack)
                 return;
 
             var mapEntity = _maps.GetSingleEntity();

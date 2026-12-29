@@ -110,7 +110,8 @@ namespace Code.Game.Features.Town
         IceTower,
         FireTower,
         ChaosTower,
-        LightTower
+        LightTower,
+        LightningTower
     }
 
     public enum TownBuildSlotState

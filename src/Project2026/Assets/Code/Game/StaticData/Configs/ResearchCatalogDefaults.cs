@@ -20,21 +20,22 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.VeteranKnight, "Veteran", "Unlocks a stronger knight. Requires Barracks.", 50, new KnightUnlockResearchEffect { Priority = 1 }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
                     Node(ResearchId.EliteKnight, "Elite", "Unlocks the strongest knight.", 150, new KnightUnlockResearchEffect { Priority = 2 }, kind: ResearchNodeKind.Special)),
                 Branch("Archers", ResearchLinkDirection.NorthWest,
-                    Node(ResearchId.Archers, "Archers", "Unlocks archers. Requires Archery.", 10, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Archer }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special)),
-                // The upgrade configs of the monk nodes are assigned in the catalog asset.
-                Branch("Monks", ResearchLinkDirection.SouthWest,
-                    Node(ResearchId.Monks, "Monks", "Unlocks monks, who heal wounded defenders. Requires Archery.", 15, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Monk }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
-                    Node(ResearchId.MonkSelfHeal, "Self Heal", "Monks can heal themselves.", 30, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Defense),
-                    Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack))),
+                    Node(ResearchId.Archers, "Archers", "Unlocks archers. Requires Archery.", 10, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Archer }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
+                    // The upgrade configs of the monk nodes are assigned in the catalog asset.
+                    Branch("Monks", ResearchLinkDirection.West,
+                        Node(ResearchId.Monks, "Monks", "Unlocks monks, who heal wounded defenders. Requires Archery.", 15, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Monk }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
+                        Node(ResearchId.MonkSelfHeal, "Self Heal", "Monks can heal themselves.", 30, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Defense),
+                        Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack)))),
 
             Branch("Gold", ResearchLinkDirection.SouthWest,
                 Node(ResearchId.Gold1, "Gold I", "Gold income +20%.", 10, new GoldIncomeResearchEffect { Value = 0.2f }),
-                Branch("Bonus Pig", ResearchLinkDirection.South,
+                Branch("Bonus Pig", ResearchLinkDirection.West,
                     Node(ResearchId.BonusPig1, "Bonus Pig I", "Each wave has a 10% chance to bring an extra pig.", 10, new BonusPigResearchEffect { Value = 0.1f }),
-                    Node(ResearchId.BonusPig2, "Bonus Pig II", "The chance of an extra pig in each wave grows by 10%.", 20, new BonusPigResearchEffect { Value = 0.1f }),
-                    Node(ResearchId.BonusPig3, "Bonus Pig III", "The chance of an extra pig in each wave grows by 10%.", 40, new BonusPigResearchEffect { Value = 0.1f }),
-                    Node(ResearchId.BonusPig4, "Bonus Pig IV", "The chance of an extra pig in each wave grows by 10%.", 80, new BonusPigResearchEffect { Value = 0.1f }),
-                    Node(ResearchId.BonusPig5, "Bonus Pig V", "The chance of an extra pig in each wave grows by 10%.", 160, new BonusPigResearchEffect { Value = 0.1f })),
+                    Branch("Bonus Pig II", ResearchLinkDirection.SouthWest,
+                        Node(ResearchId.BonusPig2, "Bonus Pig II", "The chance of an extra pig in each wave grows by 10%.", 20, new BonusPigResearchEffect { Value = 0.1f }),
+                        Node(ResearchId.BonusPig3, "Bonus Pig III", "The chance of an extra pig in each wave grows by 10%.", 40, new BonusPigResearchEffect { Value = 0.1f }),
+                        Node(ResearchId.BonusPig4, "Bonus Pig IV", "The chance of an extra pig in each wave grows by 10%.", 80, new BonusPigResearchEffect { Value = 0.1f }),
+                        Node(ResearchId.BonusPig5, "Bonus Pig V", "The chance of an extra pig in each wave grows by 10%.", 160, new BonusPigResearchEffect { Value = 0.1f }))),
                 Node(ResearchId.Gold2, "Gold II", "Gold income +20%.", 20, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold3, "Gold III", "Gold income +20%.", 40, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold4, "Gold IV", "Gold income +20%.", 80, new GoldIncomeResearchEffect { Value = 0.2f }),
@@ -56,7 +57,7 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.Defense4, "Defense IV", "Defenders gain 4 resistance.", 80, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
                 Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense)),
 
-            // The mage tower is the church's second level. It sits two steps out so its five elements can fan around it;
+            // The mage tower is the church's second level. It sits three steps out, past the monks, so its five elements can fan around it;
             // the skills of an element go on along the element's own branch.
             new ResearchBranchDefinition("Magic", ResearchLinkDirection.NorthWest, new ResearchBranchEntry[]
             {
@@ -85,7 +86,7 @@ namespace Code.Game.StaticData.Configs
                     Branch("Mana Flow", ResearchLinkDirection.West,
                         Node(ResearchId.ManaFlow2, "Mana Flow II", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 40, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3),
                         Node(ResearchId.ManaFlow3, "Mana Flow III", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 60, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3)))
-            }, 2),
+            }, 3),
 
             // One branch per tower: its root needs the town building, then come its upgrades and,
             // down the middle, the bonuses for that tower kind only.
@@ -127,7 +128,8 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.FireArea3, "Area Radius III", "Fire tower explosions are 15% wider.", 90, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack))
             }),
 
-            ChaosTowerBranch()
+            ChaosTowerBranch(),
+            LightningTowerBranch()
         };
 
         // Its root sits between the defense and the fire tower branches (the eight main directions from the center are taken);
@@ -140,6 +142,17 @@ namespace Code.Game.StaticData.Configs
                 Branch("Chaos Tower II", ResearchLinkDirection.South,
                     Node(ResearchId.ChaosTower2, "Burning Skull", "Chaos towers can be upgraded to level 2: a stronger beam that reaches farther. Requires the second level of the Chaos Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 2, kind: ResearchNodeKind.Special),
                     Node(ResearchId.ChaosTower3, "Horned Skull", "Chaos towers can be upgraded to level 3: the beam grows up to three times stronger while it burns one enemy. Requires the third level of the Chaos Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ChaosTower, 3, kind: ResearchNodeKind.Special))
+            });
+
+        // The mirror of the chaos tower on the other side of the defense branch.
+        private static ResearchBranchDefinition LightningTowerBranch() =>
+            new("Storm Tower", ResearchLinkDirection.SouthSouthWest, new ResearchBranchEntry[]
+            {
+                Node(ResearchId.LightningTower, "Storm Tower", "Opens storm tower research. Requires Storm Tower.", 15, null, true, BuildingType.LightningTower, 1, kind: ResearchNodeKind.Special),
+                Bonuses("Storm Tower", ResearchLinkDirection.SouthWest, TowerKind.Lightning, ResearchId.LightningDamage),
+                Branch("Storm Tower II", ResearchLinkDirection.South,
+                    Node(ResearchId.LightningTower2, "Thundercloud", "Storm towers can be upgraded to level 2: the lightning jumps to four enemies, and shocked enemies take 20% more damage. Requires the second level of the Storm Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightningTower, 2, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.LightningTower3, "Tempest", "Storm towers can be upgraded to level 3: the lightning jumps to six enemies, and shocked enemies take 25% more damage. Requires the third level of the Storm Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightningTower, 3, kind: ResearchNodeKind.Special))
             });
 
         // root, then the upgrade branches, then the bonus chain of the kind (Damage, Speed, Range, Discount ids in a row) along the branch direction.

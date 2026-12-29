@@ -71,6 +71,6 @@ namespace Code.Game.StaticData.Configs
         [Tooltip("Height of the arc texture row in world units; the bolt itself takes about half of it.")]
         [field: SerializeField] public float ChainArcWidth { get; private set; } = 0.64f;
         [Tooltip("At most this many jumps on screen; extra ones are not drawn.")]
-        [field: SerializeField] public int MaxChainArcs { get; private set; } = 32;
+        [field: SerializeField] public int MaxChainArcs { get; private set; } = 64;
     }
 }

@@ -64,6 +64,10 @@ namespace Code.Game.Features.Ability.Systems
             if (state.HitIds.Length >= Mathf.Min(chain.MaxTargets, state.HitIds.Capacity))
                 return false;
 
+            // The tower of the chain is gone: there is nobody to deal the damage.
+            if (cast.hasOwnerId && GetGameEntityById.Get(cast.ownerId.Value) == null)
+                return false;
+
             // The chain goes on from where the last unit is now, or from where it was seen last.
             var last = GetGameEntityById.Get(state.LastTargetId);
 

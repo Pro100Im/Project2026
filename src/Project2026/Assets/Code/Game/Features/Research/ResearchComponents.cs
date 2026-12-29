@@ -176,7 +176,14 @@ public enum ResearchId
     LightDamage,
     LightSpeed,
     LightRange,
-    LightDiscount
+    LightDiscount,
+    LightningTower,
+    LightningTower2,
+    LightningTower3,
+    LightningDamage,
+    LightningSpeed,
+    LightningRange,
+    LightningDiscount
 }
 
 public enum TowerStat
@@ -218,5 +225,6 @@ public enum ResearchLinkDirection
     South,
     SouthEast,
     SouthSouthEast,
-    WestNorthWest // new ones go last: the catalog asset stores the numbers
+    WestNorthWest,
+    SouthSouthWest // new ones go last: the catalog asset stores the numbers
 }

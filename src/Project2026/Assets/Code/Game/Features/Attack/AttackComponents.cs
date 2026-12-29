@@ -48,6 +48,17 @@ namespace Code.Game.Features.Attack
         public Vector2 To;
     }
 
+    // On a tower: its attack is chain lightning (see ChainAttackProperty). ShockEffect on the same tower goes to the chain.
+    [Game] public class ChainAttack : IComponent
+    {
+        public int MaxTargets;   // together with the first one
+        public float JumpRadius; // cells
+        public float JumpDelay;
+        public float Falloff;    // fraction of the damage lost on every jump
+        public Vector2 Offset;   // where the lightning starts, from the tower position
+        public Code.Game.StaticData.Configs.EntityConfig HitEffect;
+    }
+
     public enum AttackDirection
     {
         Up,

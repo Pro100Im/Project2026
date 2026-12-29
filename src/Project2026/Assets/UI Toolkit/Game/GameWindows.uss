@@ -13,6 +13,7 @@
 .tower-icon-fire { background-image: url("project://database/Assets/Sources/My/Towers/FireTower/FireTowerLvl1.png?fileID=2800000&guid=57f518205be7e1c4490654ddb95779df&type=3#FireTowerLvl1"); }
 .tower-icon-chaos { background-image: url("project://database/Assets/Sources/My/Towers/ChaosTower/ChaosTowerLvl1.png?fileID=2800000&guid=3f267b3616112a7c3c90980e3769cd48&type=3#ChaosTowerLvl1"); }
 .tower-icon-light { background-image: url("project://database/Assets/Sources/My/Towers/LightTower/LightTowerLvl1.png?fileID=2800000&guid=488a9d6a20f754c6bbb64a69ef8df612&type=3#LightTowerLvl1"); }
+.tower-icon-storm { background-image: url("project://database/Assets/Sources/My/Towers/LightningTower/LightningTowerLvl1.png?fileID=2800000&guid=d744a61f511c77b3b6fe35f870c377c1&type=3#LightningTowerLvl1"); }
 
 /* Tower popups. UIService sets left/top (MoveBesideScreenPos, MoveToScreenToPos), so the size is fixed. */
 .tower-pop {
