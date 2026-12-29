@@ -29,7 +29,8 @@ namespace Code.Game.Features.Ability
         {
             results.Clear();
 
-            if (!ability.hasTeam || !ability.hasAbilityTargetFilter)
+            // A wall hits nobody.
+            if (!ability.hasTeam || !ability.hasAbilityTargetFilter || ability.hasAbilityBarrier)
                 return;
 
             var team = ability.team.Value;

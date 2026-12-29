@@ -1,4 +1,5 @@
 using Code.Game.Common.Time;
+using Code.Game.Features.Barrier;
 using Entitas;
 using Unity.Collections;
 using UnityEngine;
@@ -18,6 +19,11 @@ namespace Code.Game.Features.Level.Systems
         // standing there make a detour of a dozen cells worth it.
         private const float CongestionCost = 25f;
         private const float MaxCongestion = 4f;
+
+        // Going through a barrier costs an enemy about as much as 12 cells of walking: the time it takes to break it.
+        // Defenders can not break their own wall, so they go through only when there is no way around at all.
+        private const int EnemyBarrierCost = 120;
+        private const int DefenseBarrierCost = 10000;
 
         // One field is rebuilt per interval; with 6 fields each is refreshed about every 0.6 s.
         private const float RefreshInterval = 0.1f;
@@ -80,6 +86,7 @@ namespace Code.Game.Features.Level.Systems
             var integration = arena.Integration;
             var width = arena.Width;
             var height = arena.Height;
+            var barrierCost = field == NavField.EnemyGoal ? EnemyBarrierCost : DefenseBarrierCost;
 
             for (var i = 0; i < arena.CellCount; i++)
             {
@@ -113,7 +120,8 @@ namespace Code.Game.Features.Level.Systems
 
                     var newCost = cost
                         + ((dir & 1) == 0 ? StraightCost : DiagonalCost)
-                        + (int)(Mathf.Min(arena.Congestion[neighbor], MaxCongestion) * CongestionCost);
+                        + (int)(Mathf.Min(arena.Congestion[neighbor], MaxCongestion) * CongestionCost)
+                        + (BarrierNav.HasBarrier(arena, neighbor, clearance) || BarrierNav.CutsBarrier(arena, x, y, dir, clearance) ? barrierCost : 0);
 
                     if (newCost >= integration[offset + neighbor])
                         continue;
@@ -143,6 +151,13 @@ namespace Code.Game.Features.Level.Systems
                         continue;
 
                     var neighborCost = integration[offset + neighbor];
+
+                    if (neighborCost == LevelArena.Unreachable)
+                        continue;
+
+                    // The cost of the neighbour does not know about a barrier on the corner of this very step.
+                    if (BarrierNav.CutsBarrier(arena, x, y, dir, clearance))
+                        neighborCost += barrierCost;
 
                     if (neighborCost >= bestCost)
                         continue;

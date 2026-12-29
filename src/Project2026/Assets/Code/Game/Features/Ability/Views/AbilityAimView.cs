@@ -19,6 +19,9 @@ namespace Code.Game.Features.Ability.Views
         [SerializeField] private Sprite[] _castFrames;
         // Stars that drift off the ring; all of them exist in the prefab, nothing is created at run time.
         [SerializeField] private SpriteRenderer[] _sparks;
+        [Tooltip("Crystals of a wall spell, one per cell, shown where they would grow.")]
+        [SerializeField] private SpriteRenderer[] _ghosts;
+        [SerializeField, Range(0f, 1f)] private float _ghostOpacity = 0.55f;
         [Tooltip("Smallest spell radius the wand and the book keep their full size at, world units.")]
         [SerializeField] private float _fullCastRadius = 0.8f;
         [SerializeField] private float _castScale = 1.25f;
@@ -30,6 +33,7 @@ namespace Code.Game.Features.Ability.Views
 
         public int CastFrameCount => _castFrames.Length;
         public int SparkCount => _sparks.Length;
+        public int GhostCount => _ghosts.Length;
 
         private void Awake()
         {
@@ -79,6 +83,18 @@ namespace Code.Game.Features.Ability.Views
             spark.color = new Color(1f, 1f, 1f, alpha);
         }
 
+        /// <param name="position">World position of the cell.</param>
+        public void ShowGhost(int index, Vector2 position, float alpha)
+        {
+            var ghost = _ghosts[index];
+
+            ghost.enabled = true;
+            ghost.transform.position = position;
+            ghost.color = new Color(1f, 1f, 1f, alpha * _ghostOpacity);
+        }
+
+        public void HideGhost(int index) => _ghosts[index].enabled = false;
+
         /// <summary>Draws the circle over the units instead of under them.</summary>
         public void SetOverUnits(bool over)
         {
@@ -96,6 +112,10 @@ namespace Code.Game.Features.Ability.Views
 
             for (var i = 0; i < _sparks.Length; i++)
                 _sparks[i].enabled = visible;
+
+            // Shown one by one with ShowGhost.
+            for (var i = 0; i < _ghosts.Length; i++)
+                _ghosts[i].enabled = false;
         }
     }
 }

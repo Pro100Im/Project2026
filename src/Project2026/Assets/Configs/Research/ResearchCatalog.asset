@@ -1961,6 +1961,7 @@ MonoBehaviour:
         Entries:
         - rid: 9100000000000000607
         - rid: 9100000000000000608
+        - rid: 9100000000000009601
     - rid: 9100000000000000607
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2001,6 +2002,28 @@ MonoBehaviour:
       type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Kind: 0
+    - rid: 9100000000000009601
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 113
+        <Title>k__BackingField: Ice Wall I
+        <Description>k__BackingField: 'Unlocks the Ice Wall spell: a line of ice crystals blocks the way. Each one breaks after two hits, the rest melt in 15 seconds. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 2dd4c5d82a9ece2c2f8fae294575c2f9, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 2
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000009602
+    - rid: 9100000000000009602
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 3
     - rid: 9100000000000000610
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

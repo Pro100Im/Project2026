@@ -199,7 +199,8 @@ public enum ResearchId
     MicroStun12,
     MicroStun13,
     MicroStun14,
-    MicroStun15
+    MicroStun15,
+    IceWall1
 }
 
 public enum TowerStat

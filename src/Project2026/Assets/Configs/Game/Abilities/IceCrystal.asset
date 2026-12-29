@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: IceCrystal
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7430000000000009000
+  - rid: 7430000000000009001
+  - rid: 7430000000000009002
+  - rid: 7430000000000009003
+  - rid: 7430000000000009004
+  - rid: 7430000000000009005
+  - rid: 7430000000000009006
+  - rid: 7430000000000009007
+  - rid: 7430000000000009008
+  - rid: 7430000000000009009
+  - rid: 7430000000000009010
+  - rid: 8000749868299321436
+  references:
+    version: 2
+    RefIds:
+    - rid: 7430000000000009000
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7430000000000009001
+      type: {class: TargetableProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7430000000000009002
+      type: {class: TeamProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Team>k__BackingField: 1
+    - rid: 7430000000000009003
+      type: {class: UnitSizeProperty, ns: Assets.Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Size>k__BackingField: {x: 1, y: 1}
+    - rid: 7430000000000009004
+      type: {class: HealthProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Health>k__BackingField: 2
+    - rid: 7430000000000009005
+      type: {class: HealthBarProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <HpBar>k__BackingField: {fileID: 11400000, guid: 940e7d5b532b66741ab204f744f5205b, type: 2}
+        <SpawnOffset>k__BackingField: {x: 0, y: 0.52, z: 0}
+    - rid: 7430000000000009006
+      type: {class: KillableProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7430000000000009007
+      type: {class: DeathDurationProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Duration>k__BackingField: 0.36
+    - rid: 7430000000000009008
+      type: {class: CountsHitsProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7430000000000009009
+      type: {class: BarrierProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Lifetime>k__BackingField: 15
+        <Grow>k__BackingField:
+        - {fileID: 1123795996999914949, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 941303670758404100, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 553880301992338482, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 818140960528097457, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        <Whole>k__BackingField: {fileID: 1058396640922417244, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        <Cracked>k__BackingField: {fileID: 690680646429234932, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        <Break>k__BackingField:
+        - {fileID: 423474889697755047, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 1139305842011202770, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 795212174772489856, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        - {fileID: 32228160473314528, guid: 381c521831fed229e88e8eb8e05a085f, type: 3}
+        <GrowTime>k__BackingField: 0.28
+        <BreakTime>k__BackingField: 0.36
+    - rid: 7430000000000009010
+      type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 0.65
+          Color: {r: 0.7, g: 0.88, b: 1, a: 1}
+          Intensity: 0.4
+          Offset: {x: 0, y: 0.1}
+          FlickerAmount: 0
+          FlickerSpeed: 0
+    - rid: 8000749868299321436
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 1173770339548521524, guid: 3c3b5e6690f573b4eafb69b85c3bdb46, type: 3}

@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Features.Barrier;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
@@ -81,7 +82,8 @@ namespace Code.Game.Features.Target.Systems
                 if (attacker.hasTargetId)
                 {
                     var currentTarget = GetGameEntityById.Get(attacker.targetId.Value);
-                    var isCurrentValid = IsValidCombatTarget(currentTarget, myTeam);
+                    var isCurrentValid = IsValidCombatTarget(currentTarget, myTeam)
+                        && !IsBarrierAside(attacker, currentTarget, arena);
                     var currentSqrDist = isCurrentValid
                         ? GetSqrDistToTarget(attackOriginPos, currentTarget, arena)
                         : float.MaxValue;
@@ -137,7 +139,7 @@ namespace Code.Game.Features.Target.Systems
                     if (sDist > sqrPhysicalRange)
                         continue;
 
-                    if (sDist < bestSqrDist)
+                    if (sDist < bestSqrDist && !IsBarrierAside(attacker, target, arena))
                     {
                         bestSqrDist = sDist;
                         bestTargetId = targetId;
@@ -183,6 +185,10 @@ namespace Code.Game.Features.Target.Systems
 
         private static bool IsValidCombatTarget(GameEntity target, Team myTeam) =>
             TargetService.IsValidCombatTarget(target, myTeam);
+
+        /// <summary>A barrier the attacker can walk past: through a gap in the wall or around it.</summary>
+        private static bool IsBarrierAside(GameEntity attacker, GameEntity target, LevelArena arena) =>
+            target.isBarrier && attacker.hasSimSlot && !BarrierNav.IsOnTheWay(arena, attacker.simSlot.Value);
 
         private static float GetSqrDistToTarget(Vector2 attackOriginPos, GameEntity target, LevelArena arena)
         {

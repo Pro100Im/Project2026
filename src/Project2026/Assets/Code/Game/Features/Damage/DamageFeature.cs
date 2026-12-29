@@ -19,6 +19,7 @@ namespace Code.Game.Features.Damage
             Add(systemFactory.Create<ShockDamageSystem>());
 
             Add(systemFactory.Create<PassiveBlockFeature>());
+            Add(systemFactory.Create<CountsHitsDamageSystem>());
 
             Add(systemFactory.Create<PhysicalDamageHitEffectSystem>());
             Add(systemFactory.Create<FrostDamageHitEffectSystem>());

@@ -45,6 +45,13 @@ namespace Code.Game.Features.Ability
         public int Seed;
     }
 
+    // The spell hits nobody: it grows a line of barriers across the way of the enemies (AbilityBarrierCastSystem).
+    [Game] public class AbilityBarrier : IComponent
+    {
+        public Code.Game.StaticData.Configs.EntityConfig Config;
+        public int Length; // cells
+    }
+
     // Effect spawned at the point the spell is cast on.
     [Game] public class AbilityCastEffect : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
 
@@ -65,5 +72,6 @@ public enum AbilityKind
 {
     Freeze,
     Lightning,
-    ChainLightning // new kinds go last: saves and assets store the numbers
+    ChainLightning,
+    IceWall // new kinds go last: saves and assets store the numbers
 }

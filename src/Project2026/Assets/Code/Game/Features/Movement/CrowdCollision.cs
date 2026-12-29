@@ -5,7 +5,7 @@ namespace Code.Game.Features.Movement
 {
     /// <summary>
     /// Unit against wall collision on the navigation grid. A wall is everything that is not a walkable cell:
-    /// outside the tilemap, outside the grid, inside a building.
+    /// outside the tilemap, outside the grid, inside a building, and a cell with a barrier on it.
     /// Every change of a unit position goes through <see cref="Move"/>, which never returns a position that
     /// overlaps a wall, so a unit that starts in a valid place can not be pushed out of the map or into a building.
     /// </summary>
@@ -183,7 +183,9 @@ namespace Code.Game.Features.Movement
             if (x < 0 || y < 0 || x >= arena.Width || y >= arena.Height)
                 return true;
 
-            return arena.Clearance[x + (y * arena.Width)] == 0;
+            var index = x + (y * arena.Width);
+
+            return arena.Clearance[index] == 0 || arena.Barrier[index] != 0;
         }
 
         private static float SqrDistanceToCell(LevelArena arena, Vector2 point, int x, int y)

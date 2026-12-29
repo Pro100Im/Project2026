@@ -1,3 +1,4 @@
+using Code.Game.Features.Barrier;
 using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
 using Code.Game.StaticData.Configs;
@@ -12,6 +13,7 @@ namespace Code.Game.Features.Ability.Systems
         private readonly IGroup<InputEntity> _castIntents;
         private readonly IGroup<GameEntity> _targeting;
         private readonly IGroup<GameEntity> _slots;
+        private readonly IGroup<GameEntity> _maps;
         private readonly IGroup<MetaEntity> _exchequer;
 
         private readonly List<InputEntity> _castBuffer = new(4);
@@ -39,6 +41,8 @@ namespace Code.Game.Features.Ability.Systems
 
             _slots = Contexts.sharedInstance.game.GetGroup(GameMatcher.AbilitySlot);
 
+            _maps = Contexts.sharedInstance.game.GetGroup(GameMatcher.Arena);
+
             _exchequer = Contexts.sharedInstance.meta.GetGroup(MetaMatcher
                 .AllOf(
                     MetaMatcher.GameExchequer,
@@ -60,6 +64,10 @@ namespace Code.Game.Features.Ability.Systems
             {
                 var entity = targeting[i];
 
+                // No room for the wall at this point: nothing is spent and the aiming goes on.
+                if (entity.hasAbilityBarrier && !CanPlaceBarrier(targetPoint))
+                    continue;
+
                 entity.isAbilityTargeting = false;
                 entity.isAbilityRangeShowed = false;
 
@@ -78,6 +86,13 @@ namespace Code.Game.Features.Ability.Systems
                 entity.AddTargetPoint(targetPoint);
                 entity.isAbilityCastRequest = true;
             }
+        }
+
+        private bool CanPlaceBarrier(UnityEngine.Vector2 point)
+        {
+            var map = _maps.GetSingleEntity();
+
+            return map != null && BarrierLine.CanPlace(map.arena.Value, point);
         }
 
         // Only the slot the spell was picked from recharges.

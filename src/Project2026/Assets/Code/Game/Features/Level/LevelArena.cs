@@ -91,6 +91,9 @@ namespace Code.Game.Features.Level
         // Navigation grid, one element per cell.
         public NativeArray<byte> Tile;
         public NativeArray<byte> Blocked;
+
+        // 1 = a barrier (ice crystal) stands here: a wall for bodies, an expensive but open cell for the fields.
+        public NativeArray<byte> Barrier;
         public NativeArray<byte> Clearance;
 
         // Largest k (up to ClearanceClasses) for which the k x k block of cells starting at this cell is walkable.
@@ -229,6 +232,7 @@ namespace Code.Game.Features.Level
 
             Tile = Take<byte>(CellCount);
             Blocked = Take<byte>(CellCount);
+            Barrier = Take<byte>(CellCount);
             Clearance = Take<byte>(CellCount);
             Fit = Take<byte>(CellCount);
 

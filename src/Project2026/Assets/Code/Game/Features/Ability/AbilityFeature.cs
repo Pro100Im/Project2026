@@ -12,6 +12,7 @@ namespace Code.Game.Features.Ability
             Add(systemFactory.Create<HydrateAbilitySelectRequestSystem>());
             Add(systemFactory.Create<AbilitySelectSystem>());
             Add(systemFactory.Create<AbilityCastRequestSystem>());
+            Add(systemFactory.Create<AbilityBarrierCastSystem>());
             Add(systemFactory.Create<AbilityCastSystem>());
             Add(systemFactory.Create<AbilityChainSystem>());
             Add(systemFactory.Create<ChainArcRenderSystem>());

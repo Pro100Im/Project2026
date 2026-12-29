@@ -19,12 +19,15 @@ namespace Code.Game.Features.Level.Systems
         {
             var gameContext = Contexts.sharedInstance.game;
 
+            // An entity still waiting for its view has no position yet: it becomes a target on the next frame.
             _targetables = gameContext.GetGroup(GameMatcher
                 .AllOf(
                     GameMatcher.CurrentCell,
                     GameMatcher.Targetable,
                     GameMatcher.Id)
-                .NoneOf(GameMatcher.Dead));
+                .NoneOf(
+                    GameMatcher.Dead,
+                    GameMatcher.ViewPrefab));
 
             _maps = gameContext.GetGroup(GameMatcher.Arena);
         }

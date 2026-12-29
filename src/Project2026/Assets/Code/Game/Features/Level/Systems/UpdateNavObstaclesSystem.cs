@@ -5,14 +5,17 @@ namespace Code.Game.Features.Level.Systems
 {
     /// <summary>
     /// Stamps buildings (castle, towers, tower places) into the navigation grid as walls and derives the
-    /// clearance map. Runs only when the set of buildings changes.
+    /// clearance map. Barriers are stamped apart: they do not take part in the clearance.
+    /// Runs only when the set of buildings or barriers changes.
     /// </summary>
     public class UpdateNavObstaclesSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _maps;
         private readonly IGroup<GameEntity> _statics;
+        private readonly IGroup<GameEntity> _barriers;
 
         private readonly List<GameEntity> _buffer = new(LevelBuffers.DefaultCapacity);
+        private readonly List<GameEntity> _barriersBuffer = new(32);
 
         public UpdateNavObstaclesSystem()
         {
@@ -27,7 +30,15 @@ namespace Code.Game.Features.Level.Systems
                     GameMatcher.Id)
                 .NoneOf(
                     GameMatcher.GridMovement,
+                    GameMatcher.Barrier,
                     GameMatcher.Unit));
+
+            _barriers = gameContext.GetGroup(GameMatcher
+                .AllOf(
+                    GameMatcher.Barrier,
+                    GameMatcher.CurrentCell,
+                    GameMatcher.UnitSize,
+                    GameMatcher.Id));
         }
 
         public void Execute()
@@ -39,7 +50,8 @@ namespace Code.Game.Features.Level.Systems
 
             var arena = map.arena.Value;
             var statics = _statics.GetEntities(LevelBuffers.Fit(_buffer, arena));
-            var signature = GetSignature(statics);
+            var barriers = _barriers.GetEntities(_barriersBuffer);
+            var signature = unchecked(GetSignature(statics) + GetSignature(barriers));
 
             if (!arena.ObstaclesDirty && signature == arena.ObstacleSignature)
                 return;
@@ -48,12 +60,21 @@ namespace Code.Game.Features.Level.Systems
             arena.ObstaclesDirty = false;
             arena.FieldsDirty = true;
 
-            for (var i = 0; i < arena.CellCount; i++)
-                arena.Blocked[i] = 0;
+            Stamp(arena, statics, arena.Blocked);
+            Stamp(arena, barriers, arena.Barrier);
 
-            for (var i = 0; i < statics.Count; i++)
+            BuildClearance(arena);
+            BuildFit(arena);
+        }
+
+        private static void Stamp(LevelArena arena, List<GameEntity> entities, Unity.Collections.NativeArray<byte> cells)
+        {
+            for (var i = 0; i < arena.CellCount; i++)
+                cells[i] = 0;
+
+            for (var i = 0; i < entities.Count; i++)
             {
-                var entity = statics[i];
+                var entity = entities[i];
 
                 if (entity.isDead)
                     continue;
@@ -68,13 +89,10 @@ namespace Code.Game.Features.Level.Systems
                         var index = arena.IndexOf(origin.x + x, origin.y + y);
 
                         if (index >= 0)
-                            arena.Blocked[index] = 1;
+                            cells[index] = 1;
                     }
                 }
             }
-
-            BuildClearance(arena);
-            BuildFit(arena);
         }
 
         private static int GetSignature(List<GameEntity> statics)

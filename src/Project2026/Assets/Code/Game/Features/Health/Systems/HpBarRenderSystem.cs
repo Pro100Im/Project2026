@@ -118,7 +118,8 @@ namespace Code.Game.Features.Health.Systems
         {
             var target = GetGameEntityById.Get(bar.targetId.Value);
 
-            if (target == null)
+            // Whole crystals of a wall stand shoulder to shoulder: their bars would cover them, so a bar shows after the first hit.
+            if (target == null || (target.isBarrier && target.currentHealth.Value >= target.maxHealth.Value))
             {
                 position = default;
                 owner = default;

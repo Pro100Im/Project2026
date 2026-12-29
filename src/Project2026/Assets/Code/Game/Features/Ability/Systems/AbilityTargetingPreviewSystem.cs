@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Features.Barrier;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
@@ -43,6 +44,8 @@ namespace Code.Game.Features.Ability.Systems
         private readonly List<GameEntity> _targetingBuffer = new(2);
         private readonly List<InputEntity> _pointersBuffer = new(1);
         private readonly List<GameEntity> _targets = new(LevelBuffers.DefaultCapacity);
+
+        private readonly List<int> _barrierCells = new(BarrierLine.MaxLength);
 
         // Ids of the units lit up now and a frame ago; the two lists swap places every frame.
         private List<int> _highlighted = new(LevelBuffers.DefaultCapacity);
@@ -106,6 +109,7 @@ namespace Code.Game.Features.Ability.Systems
                 _appear = Mathf.Min(1f, _appear + deltaTime / ShowDuration);
                 SetCursorHidden(true);
                 HighlightTargets(ability);
+                CollectBarrier(ability);
             }
             else
             {
@@ -140,6 +144,32 @@ namespace Code.Game.Features.Ability.Systems
 
             view.Apply(_position, _radius, scale, _appear, _time * RingSpeed, _time * StarSpeed, frame);
             ApplySparks(view, scale);
+            ApplyBarrier(view);
+        }
+
+        // Where the crystals of a wall spell would grow if it was cast right now.
+        private void CollectBarrier(GameEntity ability)
+        {
+            _barrierCells.Clear();
+
+            var map = _maps.GetSingleEntity();
+
+            if (ability.hasAbilityBarrier && map != null)
+                BarrierLine.Collect(map.arena.Value, _position, ability.abilityBarrier.Length, _barrierCells);
+        }
+
+        // While the marker fades out the ghosts fade with it in their last cells.
+        private void ApplyBarrier(Views.AbilityAimView view)
+        {
+            var map = _maps.GetSingleEntity();
+
+            for (var i = 0; i < view.GhostCount; i++)
+            {
+                if (map != null && i < _barrierCells.Count)
+                    view.ShowGhost(i, map.arena.Value.CellCenter(_barrierCells[i]), _appear);
+                else
+                    view.HideGhost(i);
+            }
         }
 
         private bool IsPaused()
