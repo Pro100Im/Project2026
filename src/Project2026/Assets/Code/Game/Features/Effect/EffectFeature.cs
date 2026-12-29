@@ -13,6 +13,8 @@ namespace Code.Game.Features.Effect
             Add(systemFactory.Create<ApplyBlindEffectSystem>());
             Add(systemFactory.Create<ShockEffectEndSystem>());
             Add(systemFactory.Create<ApplyShockEffectSystem>());
+            Add(systemFactory.Create<MicroStunEffectEndSystem>());
+            Add(systemFactory.Create<ApplyMicroStunEffectSystem>());
             Add(systemFactory.Create<EffectCheckRequestCleanupSystem>());
 
             Add(systemFactory.Create<ChillEffectEndSystem>());

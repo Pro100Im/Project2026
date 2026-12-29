@@ -95,7 +95,7 @@ namespace Code.Game.Features.Movement.Systems
 
         private static void ApplyMoving(LevelArena arena, GameEntity unit, int slot, float deltaTime)
         {
-            var moving = arena.UnitMoving[slot] != 0 && !unit.isAttacking && !unit.isFreezeDebuff;
+            var moving = arena.UnitMoving[slot] != 0 && !unit.isAttacking && !unit.isFreezeDebuff && !unit.isMicroStunDebuff;
 
             if (unit.isMoving != moving)
                 unit.isMoving = moving;

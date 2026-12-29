@@ -38,6 +38,7 @@ namespace Code.Game.Features.Tower.Systems
                 var burnDamage = 0f;
                 var burnDuration = 0f;
                 var areaRadius = 0f;
+                var stunChance = 0f;
 
                 for (var j = 0; j < nodes.Count; j++)
                 {
@@ -56,20 +57,22 @@ namespace Code.Game.Features.Tower.Systems
                         case TowerStat.BurnDamage: burnDamage += stat.Value; break;
                         case TowerStat.BurnDuration: burnDuration += stat.Value; break;
                         case TowerStat.AreaRadius: areaRadius += stat.Value; break;
+                        case TowerStat.StunChance: stunChance += stat.Value; break;
                     }
                 }
 
                 if (!option.hasTowerResearchBonus)
                 {
-                    option.AddTowerResearchBonus(damage, speed, range, discount, burnDamage, burnDuration, areaRadius);
+                    option.AddTowerResearchBonus(damage, speed, range, discount, burnDamage, burnDuration, areaRadius, stunChance);
                     continue;
                 }
 
                 var current = option.towerResearchBonus;
 
                 if (current.Damage != damage || current.AttackSpeed != speed || current.Range != range || current.Discount != discount
-                    || current.BurnDamage != burnDamage || current.BurnDuration != burnDuration || current.AreaRadius != areaRadius)
-                    option.ReplaceTowerResearchBonus(damage, speed, range, discount, burnDamage, burnDuration, areaRadius);
+                    || current.BurnDamage != burnDamage || current.BurnDuration != burnDuration || current.AreaRadius != areaRadius
+                    || current.StunChance != stunChance)
+                    option.ReplaceTowerResearchBonus(damage, speed, range, discount, burnDamage, burnDuration, areaRadius, stunChance);
             }
         }
     }

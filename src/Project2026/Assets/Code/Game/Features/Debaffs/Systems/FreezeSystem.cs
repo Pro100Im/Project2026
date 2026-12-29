@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace Code.Game.Features.Debaffs.Systems
 {
+    // Holds frozen and stunned units in place.
     public class FreezeSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _frozenUnits;
@@ -13,8 +14,10 @@ namespace Code.Game.Features.Debaffs.Systems
         {
             _frozenUnits = Contexts.sharedInstance.game.GetGroup(GameMatcher
                 .AllOf(
-                    GameMatcher.Unit,
-                    GameMatcher.FreezeDebuff)
+                    GameMatcher.Unit)
+                .AnyOf(
+                    GameMatcher.FreezeDebuff,
+                    GameMatcher.MicroStunDebuff)
                 .NoneOf(GameMatcher.Dead));
         }
 

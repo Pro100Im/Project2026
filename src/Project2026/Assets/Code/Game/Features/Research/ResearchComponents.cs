@@ -52,6 +52,7 @@ namespace Code.Game.Features.Research
         public float BurnDamage;
         public float BurnDuration;
         public float AreaRadius;
+        public float StunChance;
     }
     [Game, Town] public class ResearchUnitUpgrade : IComponent
     {
@@ -183,7 +184,16 @@ public enum ResearchId
     LightningDamage,
     LightningSpeed,
     LightningRange,
-    LightningDiscount
+    LightningDiscount,
+    MicroStun1,
+    MicroStun2,
+    MicroStun3,
+    MicroStun4,
+    MicroStun5,
+    MicroStun6,
+    MicroStun7,
+    MicroStun8,
+    MicroStun9
 }
 
 public enum TowerStat
@@ -194,7 +204,8 @@ public enum TowerStat
     Discount,    // fraction taken off build and upgrade prices
     BurnDamage,  // fraction added to the damage of the burns a tower sets
     BurnDuration,// fraction added to the time those burns last
-    AreaRadius   // fraction added to the radius of a tower's area attack
+    AreaRadius,  // fraction added to the radius of a tower's area attack
+    StunChance   // chance (0..1) of a projectile to stun, for towers with MicroStunEffect
 }
 
 /// <summary>What a research is about; the tree draws each kind in its own frame.</summary>

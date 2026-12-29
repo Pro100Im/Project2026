@@ -45,6 +45,7 @@ namespace Code.Game.Features.Attack.Systems
                     || attacker.isDead
                     || attacker.isFreezeDebuff
                     || attacker.isBlindDebuff
+                    || attacker.isMicroStunDebuff
                     || !attacker.hasTargetId)
                     continue;
 

@@ -26,6 +26,9 @@ namespace Code.Game.Features.Effect
     [Game] public class ShockDuration : IComponent { public float Value; }
     [Game] public class ShockPower : IComponent { public float Value; } // on the effect: fraction added to the damage the unit takes
 
+    [Game] public class MicroStunEffect : IComponent { public EntityConfig Value; } // on a tower: its projectiles may stun, the chance is TowerResearchBonus.StunChance
+    [Game] public class MicroStunDuration : IComponent { public float Value; }
+
     // Frames of a timed effect on a unit (ice of the freeze, frost of the chill), played by DurationViewSystem.
     // Time is how long the view has been shown.
     [Game] public class DurationView : IComponent

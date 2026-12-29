@@ -55,6 +55,7 @@ namespace Code.Infrastructure.Editor
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_fireIcon"));
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_defenseIcon"));
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_archerIcon"));
+            EditorGUILayout.PropertyField(_catalogObject.FindProperty("_microStunIcon"));
 
             _catalogObject.ApplyModifiedProperties();
         }

@@ -37,6 +37,7 @@ namespace Code.Game.StaticData.Configs
         [SerializeField] private Sprite _chaosTowerIcon;
         [SerializeField] private Sprite _lightTowerIcon;
         [SerializeField] private Sprite _lightningTowerIcon;
+        [SerializeField] private Sprite _microStunIcon;
 
         private void OnEnable()
         {
@@ -245,6 +246,16 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.LightningTower2:
                 case ResearchId.LightningTower3:
                     return _lightningTowerIcon;
+                case ResearchId.MicroStun1:
+                case ResearchId.MicroStun2:
+                case ResearchId.MicroStun3:
+                case ResearchId.MicroStun4:
+                case ResearchId.MicroStun5:
+                case ResearchId.MicroStun6:
+                case ResearchId.MicroStun7:
+                case ResearchId.MicroStun8:
+                case ResearchId.MicroStun9:
+                    return _microStunIcon;
                 case ResearchId.FireBurnDamage1:
                 case ResearchId.FireBurnDamage2:
                 case ResearchId.FireBurnDuration1:

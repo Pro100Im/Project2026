@@ -13,6 +13,8 @@ namespace Code.Game.Features.Debaffs
     // Takes more damage from everything: Power is the fraction added, Carry what rounding has left of it for the next hit.
     [Game] public class ShockDebuff : IComponent { public float Power; public float Carry; }
 
+    [Game] public class MicroStunDebuff : IComponent { } // stands still, does not attack or heal, a blow it was about to land misses
+
     [Game] public class MoveSlowingDown : IComponent { public float Value; }
     [Game] public class AttackSlowingDown : IComponent { public float Value; }
 }

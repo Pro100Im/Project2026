@@ -11,7 +11,7 @@ public partial class GameEntity {
     public Code.Game.Features.Research.TowerResearchBonus towerResearchBonus { get { return (Code.Game.Features.Research.TowerResearchBonus)GetComponent(GameComponentsLookup.TowerResearchBonus); } }
     public bool hasTowerResearchBonus { get { return HasComponent(GameComponentsLookup.TowerResearchBonus); } }
 
-    public void AddTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius) {
+    public void AddTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius, float newStunChance) {
         var index = GameComponentsLookup.TowerResearchBonus;
         var component = (Code.Game.Features.Research.TowerResearchBonus)CreateComponent(index, typeof(Code.Game.Features.Research.TowerResearchBonus));
         component.Damage = newDamage;
@@ -21,10 +21,11 @@ public partial class GameEntity {
         component.BurnDamage = newBurnDamage;
         component.BurnDuration = newBurnDuration;
         component.AreaRadius = newAreaRadius;
+        component.StunChance = newStunChance;
         AddComponent(index, component);
     }
 
-    public void ReplaceTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius) {
+    public void ReplaceTowerResearchBonus(float newDamage, float newAttackSpeed, float newRange, float newDiscount, float newBurnDamage, float newBurnDuration, float newAreaRadius, float newStunChance) {
         var index = GameComponentsLookup.TowerResearchBonus;
         var component = (Code.Game.Features.Research.TowerResearchBonus)CreateComponent(index, typeof(Code.Game.Features.Research.TowerResearchBonus));
         component.Damage = newDamage;
@@ -34,6 +35,7 @@ public partial class GameEntity {
         component.BurnDamage = newBurnDamage;
         component.BurnDuration = newBurnDuration;
         component.AreaRadius = newAreaRadius;
+        component.StunChance = newStunChance;
         ReplaceComponent(index, component);
     }
 

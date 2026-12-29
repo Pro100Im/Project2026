@@ -61,7 +61,8 @@ namespace Code.Game.Features.Heal.Systems
                     || healer.isBlocking
                     || healer.isDead
                     || healer.isFreezeDebuff
-                    || healer.isBlindDebuff)
+                    || healer.isBlindDebuff
+                    || healer.isMicroStunDebuff)
                     continue;
 
                 var targetId = healer.healTargetId.Value;

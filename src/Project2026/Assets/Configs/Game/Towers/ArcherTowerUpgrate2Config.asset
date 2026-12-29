@@ -22,9 +22,15 @@ MonoBehaviour:
   - rid: 7430000000000000103
   - rid: 7430000000000000201
   - rid: 7430000000000000301
+  - rid: 7460000000000000001
   references:
     version: 2
     RefIds:
+    - rid: 7460000000000000001
+      type: {class: MicroStunEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: bafcfc5d3dbd54ceb73f69a561aa45bc, type: 2}
     - rid: 7430000000000000301
       type: {class: MultiShotProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:

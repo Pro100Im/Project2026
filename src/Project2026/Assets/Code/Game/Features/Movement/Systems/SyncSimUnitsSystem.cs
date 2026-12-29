@@ -150,7 +150,7 @@ namespace Code.Game.Features.Movement.Systems
 
             arena.UnitSpeed[slot] = Mathf.Max(unit.movementSpeed.Value * unit.movementSpeedBonus.Value, 0f);
 
-            if (!unit.isAttacking && !unit.isBlocking && !unit.isFreezeDebuff && unit.isMovementAvailable)
+            if (!unit.isAttacking && !unit.isBlocking && !unit.isFreezeDebuff && !unit.isMicroStunDebuff && unit.isMovementAvailable)
             {
                 if (unit.hasSurroundSlot)
                 {
