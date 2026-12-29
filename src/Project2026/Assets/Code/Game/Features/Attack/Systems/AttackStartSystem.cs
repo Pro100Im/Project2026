@@ -44,6 +44,7 @@ namespace Code.Game.Features.Attack.Systems
                     || attacker.isBlocking
                     || attacker.isDead
                     || attacker.isFreezeDebuff
+                    || attacker.isBlindDebuff
                     || !attacker.hasTargetId)
                     continue;
 

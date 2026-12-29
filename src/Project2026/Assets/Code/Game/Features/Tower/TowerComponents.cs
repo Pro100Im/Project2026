@@ -51,5 +51,6 @@ public enum TowerKind
     Archer,
     Ice,
     Fire,
-    Chaos
+    Chaos,
+    Light
 }

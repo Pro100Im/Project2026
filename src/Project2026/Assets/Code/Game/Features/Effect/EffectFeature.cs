@@ -10,12 +10,14 @@ namespace Code.Game.Features.Effect
             Add(systemFactory.Create<ApplyChillEffectSystem>());
             Add(systemFactory.Create<ApplyCombustionEffectSystem>());
             Add(systemFactory.Create<ApplyFreezeEffectSystem>());
+            Add(systemFactory.Create<ApplyBlindEffectSystem>());
             Add(systemFactory.Create<EffectCheckRequestCleanupSystem>());
 
             Add(systemFactory.Create<ChillEffectEndSystem>());
             Add(systemFactory.Create<CombustionEffectEndSystem>());
             Add(systemFactory.Create<DurationViewSystem>());
             Add(systemFactory.Create<FreezeEffectEndSystem>());
+            Add(systemFactory.Create<BlindEffectEndSystem>());
         }
     }
 }

@@ -40,12 +40,14 @@ namespace Code.Game.StaticData.Configs
                 Node(ResearchId.Gold4, "Gold IV", "Gold income +20%.", 80, new GoldIncomeResearchEffect { Value = 0.2f }),
                 Node(ResearchId.Gold5, "Gold V", "Gold income +20%.", 160, new GoldIncomeResearchEffect { Value = 0.2f })),
 
-            Branch("Fire", ResearchLinkDirection.North,
-                Node(ResearchId.Fire1, "Fire I", "Fire damage +1.", 10, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                Node(ResearchId.Fire2, "Fire II", "Fire damage +1.", 20, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                Node(ResearchId.Fire3, "Fire III", "Fire damage +1.", 40, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                Node(ResearchId.Fire4, "Fire IV", "Fire damage +1.", 80, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                Node(ResearchId.Fire5, "Fire V", "Fire damage +1.", 160, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack)),
+            // Its root sits three steps out: closer ones are beside the levels of the archer tower.
+            new ResearchBranchDefinition("Light Tower", ResearchLinkDirection.North, new ResearchBranchEntry[]
+            {
+                Node(ResearchId.LightTower, "Light Tower", "Opens light tower research. Requires Light Tower.", 15, null, true, BuildingType.LightTower, 1, kind: ResearchNodeKind.Special),
+                Bonuses("Light Tower", ResearchLinkDirection.NorthEast, TowerKind.Light, ResearchId.LightDamage),
+                Node(ResearchId.LightTower2, "Radiant Eye", "Light towers can be upgraded to level 2: a stronger ray that blinds for longer. Requires the second level of the Light Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 2, kind: ResearchNodeKind.Special),
+                Node(ResearchId.LightTower3, "Seraph Eye", "Light towers can be upgraded to level 3: a wide ray that blinds everyone it goes through for two seconds. Requires the third level of the Light Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 3, kind: ResearchNodeKind.Special)
+            }, 3),
 
             Branch("Defense", ResearchLinkDirection.South,
                 Node(ResearchId.Defense1, "Defense I", "Defenders gain 4 resistance.", 10, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
@@ -71,7 +73,13 @@ namespace Code.Game.StaticData.Configs
                 Branch("Light Magic", ResearchLinkDirection.North,
                     Node(ResearchId.MagicLight, "Light Magic", "Opens light magic research.", 15, kind: ResearchNodeKind.Special)),
                 Branch("Fire Magic", ResearchLinkDirection.NorthEast,
-                    Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special)),
+                    Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special),
+                    Branch("Fire", ResearchLinkDirection.North,
+                        Node(ResearchId.Fire1, "Fire I", "Fire damage +1.", 10, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.Fire2, "Fire II", "Fire damage +1.", 20, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.Fire3, "Fire III", "Fire damage +1.", 40, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.Fire4, "Fire IV", "Fire damage +1.", 80, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
+                        Node(ResearchId.Fire5, "Fire V", "Fire damage +1.", 160, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack))),
                 Branch("Mana", ResearchLinkDirection.WestNorthWest,
                     Node(ResearchId.ManaFlow1, "Mana Flow I", "Brings 1 mana every 3 seconds while a wave is on.", 25, new ManaIncomeResearchEffect { Value = 1 }),
                     Branch("Mana Flow", ResearchLinkDirection.West,

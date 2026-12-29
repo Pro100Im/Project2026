@@ -14,6 +14,7 @@ namespace Code.Game.Features.Attack.Systems
     /// stronger than the last (x1 up to MaxScale). When the target dies or leaves the range the beam jumps to the
     /// closest enemy it can reach and builds up anew; with nobody to burn it goes out.
     /// A beam with AreaAttack hits everyone in that radius around its target, one with ChillEffect also chills them.
+    /// A ray (BeamAttack.Pierce) hits everyone on its line once and then burns out in place.
     /// </summary>
     public class BeamSystem : IExecuteSystem
     {
@@ -82,6 +83,9 @@ namespace Code.Game.Features.Attack.Systems
             var attack = tower.beamAttack;
             var beam = entity.beam;
 
+            if (attack.Pierce > 0f)
+                return BurnRay(entity, tower, arena);
+
             if (beam.Age >= attack.Duration || !TryAim(entity, tower, arena, out var hitPoint))
                 return false;
 
@@ -104,6 +108,47 @@ namespace Code.Game.Features.Attack.Systems
             }
 
             return true;
+        }
+
+        private bool BurnRay(GameEntity entity, GameEntity tower, LevelArena arena)
+        {
+            var attack = tower.beamAttack;
+            var beam = entity.beam;
+
+            if (beam.Age >= attack.Duration)
+                return false;
+
+            if (beam.Hits == 0)
+            {
+                var rangeCenter = (Vector2)TargetService.GetAttackOrigin(tower);
+                var range = TargetService.GetPhysicalRange(tower.range.Value);
+
+                beam.To = BeamHelper.GetRayEnd(beam.From, AimRay(entity, tower, rangeCenter, range), rangeCenter, range);
+
+                AreaHitHelper.CollectLine(arena, tower.team.Value, tower.id.Value, beam.From, beam.To, attack.Pierce, LevelBuffers.Fit(_hits, arena));
+
+                for (var i = 0; i < _hits.Count; i++)
+                    HitUnit(entity, tower, _hits[i].UnitId, _hits[i].Point, 1f, false);
+
+                beam.Hits = 1;
+            }
+
+            beam.Age += _timeService.DeltaTime;
+
+            return true;
+        }
+
+        // Through the middle of the target: the edge of a body right beside the tower would turn the ray away from it.
+        private static Vector2 AimRay(GameEntity entity, GameEntity tower, Vector2 rangeCenter, float range)
+        {
+            var target = GetGameEntityById.Get(entity.targetId.Value);
+
+            if (!TargetService.IsValidCombatTarget(target, tower.team.Value))
+                return entity.beam.To;
+
+            var center = TargetService.GetBodyCenter(target);
+
+            return (center - rangeCenter).sqrMagnitude <= range * range ? center : entity.beam.To;
         }
 
         private static bool TryAim(GameEntity entity, GameEntity tower, LevelArena arena, out Vector2 hitPoint)
@@ -176,9 +221,10 @@ namespace Code.Game.Features.Attack.Systems
             damage.AddDamageScale(scale);
             damage.isDamageRequest = true;
             damage.isNoHitReaction = silent;
-            damage.isAreaDamage = entity.hasAreaAttack;
+            damage.isAreaDamage = entity.hasAreaAttack || tower.beamAttack.Pierce > 0f;
+            damage.isDamageEffectRequest = tower.beamAttack.Pierce > 0f; // a ray marks everyone it went through
 
-            if (entity.hasChillEffect)
+            if (entity.hasChillEffect || entity.hasBlindEffect)
                 AreaHitHelper.CreateEffectCheck(entity.id.Value, targetId, point);
         }
     }

@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 218af1253a48e18a6e3daf9c4a9ad475
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1022288990415880600
+    second: LightTowerLvl1_Idle_0
+  - first:
+      213: 144148721168469880
+    second: LightTowerLvl1_Idle_1
+  - first:
+      213: 548175651436845421
+    second: LightTowerLvl1_Idle_2
+  - first:
+      213: 452230714230225250
+    second: LightTowerLvl1_Idle_3
+  - first:
+      213: 143507076268838197
+    second: LightTowerLvl1_Idle_4
+  - first:
+      213: 251270248683815738
+    second: LightTowerLvl1_Idle_5
+  - first:
+      213: 385691468458160483
+    second: LightTowerLvl1_Idle_6
+  - first:
+      213: 449904170445416614
+    second: LightTowerLvl1_Idle_7
+  - first:
+      213: 566022561365498118
+    second: LightTowerLvl1_Idle_8
+  - first:
+      213: 70849975427653492
+    second: LightTowerLvl1_Idle_9
+  - first:
+      213: 756216184436809165
+    second: LightTowerLvl1_Idle_10
+  - first:
+      213: 746850604237812747
+    second: LightTowerLvl1_Idle_11
+  - first:
+      213: 200451264647168580
+    second: LightTowerLvl1_Windup_0
+  - first:
+      213: 563536728852175548
+    second: LightTowerLvl1_Windup_1
+  - first:
+      213: 464338487794895029
+    second: LightTowerLvl1_Windup_2
+  - first:
+      213: 762208815905745863
+    second: LightTowerLvl1_Windup_3
+  - first:
+      213: 776089838011515166
+    second: LightTowerLvl1_Shot_0
+  - first:
+      213: 900973597244866380
+    second: LightTowerLvl1_Shot_1
+  - first:
+      213: 776979182606225256
+    second: LightTowerLvl1_Shot_2
+  - first:
+      213: 919297870503575584
+    second: LightTowerLvl1_Shot_3
+  - first:
+      213: 330198711975057286
+    second: LightTowerLvl1_Shot_4
+  - first:
+      213: 126090182319780333
+    second: LightTowerLvl1_Shot_5
+  - first:
+      213: 278032086666976472
+    second: LightTowerLvl1_Recharge_0
+  - first:
+      213: 623727719285682538
+    second: LightTowerLvl1_Recharge_1
+  - first:
+      213: 302545139664517206
+    second: LightTowerLvl1_Recharge_2
+  - first:
+      213: 185357767306934285
+    second: LightTowerLvl1_Recharge_3
+  - first:
+      213: 1042685481060666665
+    second: LightTowerLvl1_Recharge_4
+  - first:
+      213: 158862107338472714
+    second: LightTowerLvl1_Recharge_5
+  - first:
+      213: 423211034218754822
+    second: LightTowerLvl1_Recharge_6
+  - first:
+      213: 53624178971959218
+    second: LightTowerLvl1_Recharge_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fe66ba387fdb0664e6ccbdb39b86be
+      internalID: 1022288990415880600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2001e7f8812cb902a4b913b1491c108f
+      internalID: 144148721168469880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b82d9c2695585b16a049d088cf6466
+      internalID: 548175651436845421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646a5704636b57ae678d2ccae3f72932
+      internalID: 452230714230225250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fdd6ecefc2494da061005d712d1bb95
+      internalID: 143507076268838197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cb0f5bb6c3f52d96c3ff2ac5c1c732
+      internalID: 251270248683815738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a4058da58ed7b6fb93207834cf9837
+      internalID: 385691468458160483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 864
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e6175965da4be55cec6788fbe3972e
+      internalID: 449904170445416614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7daea85490c151e5764c49285b5e14f4
+      internalID: 566022561365498118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbb5ad61b5db8c9da527d7a12dd91b5
+      internalID: 70849975427653492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e9e9cf6c1d9e5023415ad35e5339ad
+      internalID: 756216184436809165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Idle_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d58aae5e17023ffad201769bb468bd
+      internalID: 746850604237812747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Windup_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8255cf8127e5c48eeead6e0a224c07
+      internalID: 200451264647168580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Windup_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d215ab4d1e96d4a1ffa11f977aaa749
+      internalID: 563536728852175548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Windup_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671a964fc8e84cd9b41fd219fde88e92
+      internalID: 464338487794895029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Windup_3
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 576
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93e8e134bba7dfd596273ce079928ce
+      internalID: 762208815905745863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5399884777d366b2b39b7158b7e762
+      internalID: 776089838011515166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80e6b68fc93b64c9e67a484b59a97e3
+      internalID: 900973597244866380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac86273311e0b80ee3153b1d55acffd8
+      internalID: 776979182606225256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2008ae6237c388d27d37467934f441
+      internalID: 919297870503575584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49519faa490939ed10506cc3ea5fb9d7
+      internalID: 330198711975057286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Shot_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bff65a4ed5ae05b3d87a96ac76e72b2
+      internalID: 126090182319780333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_0
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbc4b5b1f218f0cbea4d793e7a66eea
+      internalID: 278032086666976472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_1
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 288
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7ed0e58966d82da8a356078feca66c
+      internalID: 623727719285682538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432db339a39746e6af1ed630a8e82042
+      internalID: 302545139664517206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_3
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29285e844b07425cbcda84c0123a274a
+      internalID: 185357767306934285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e785cebaf1409411af6ceef3e091c1bb
+      internalID: 1042685481060666665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234643eb42df922913af9646ff6624ac
+      internalID: 158862107338472714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_6
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df8c317fa26f1e9517b3c791e2a44f0
+      internalID: 423211034218754822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LightTowerLvl1_Recharge_7
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5, y: 0.444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be82e81afedbca8dce2ea131e182c6b
+      internalID: 53624178971959218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 634d7eed583d99813a30a9f4f84b1a28
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LightTowerLvl1_Idle_0: 1022288990415880600
+      LightTowerLvl1_Idle_1: 144148721168469880
+      LightTowerLvl1_Idle_2: 548175651436845421
+      LightTowerLvl1_Idle_3: 452230714230225250
+      LightTowerLvl1_Idle_4: 143507076268838197
+      LightTowerLvl1_Idle_5: 251270248683815738
+      LightTowerLvl1_Idle_6: 385691468458160483
+      LightTowerLvl1_Idle_7: 449904170445416614
+      LightTowerLvl1_Idle_8: 566022561365498118
+      LightTowerLvl1_Idle_9: 70849975427653492
+      LightTowerLvl1_Idle_10: 756216184436809165
+      LightTowerLvl1_Idle_11: 746850604237812747
+      LightTowerLvl1_Windup_0: 200451264647168580
+      LightTowerLvl1_Windup_1: 563536728852175548
+      LightTowerLvl1_Windup_2: 464338487794895029
+      LightTowerLvl1_Windup_3: 762208815905745863
+      LightTowerLvl1_Shot_0: 776089838011515166
+      LightTowerLvl1_Shot_1: 900973597244866380
+      LightTowerLvl1_Shot_2: 776979182606225256
+      LightTowerLvl1_Shot_3: 919297870503575584
+      LightTowerLvl1_Shot_4: 330198711975057286
+      LightTowerLvl1_Shot_5: 126090182319780333
+      LightTowerLvl1_Recharge_0: 278032086666976472
+      LightTowerLvl1_Recharge_1: 623727719285682538
+      LightTowerLvl1_Recharge_2: 302545139664517206
+      LightTowerLvl1_Recharge_3: 185357767306934285
+      LightTowerLvl1_Recharge_4: 1042685481060666665
+      LightTowerLvl1_Recharge_5: 158862107338472714
+      LightTowerLvl1_Recharge_6: 423211034218754822
+      LightTowerLvl1_Recharge_7: 53624178971959218
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

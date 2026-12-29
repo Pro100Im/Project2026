@@ -24,6 +24,7 @@ namespace Code.Game.Features.Bestiary
             text = Append(text, config.GetProperty<FrostAttackProperty>()?.Damage ?? 0, "FROST");
             text = Append(text, config.GetProperty<LightningAttackProperty>()?.Damage ?? 0, "LIGHTNING");
             text = Append(text, config.GetProperty<ChaosAttackProperty>()?.Damage ?? 0, "CHAOS");
+            text = Append(text, config.GetProperty<LightAttackProperty>()?.Damage ?? 0, "LIGHT");
             return text ?? None;
         }
 
@@ -95,6 +96,9 @@ namespace Code.Game.Features.Bestiary
 
             if (Has<FreezeEffectProperty>(config, projectile))
                 traits.Add(new BestiaryTrait("FREEZE", "Its hits freeze the target."));
+
+            if (Has<BlindEffectProperty>(config, projectile))
+                traits.Add(new BestiaryTrait("BLIND", "Its hits blind the target: it cannot attack for a while."));
         }
 
         private static bool Has<T>(EntityConfig config, EntityConfig projectile) where T : Code.Game.StaticData.EntityProperty =>

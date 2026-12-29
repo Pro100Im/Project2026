@@ -28,6 +28,9 @@ namespace Code.Game.Features.Attack
             // The beam is the source of the debuff, like a projectile.
             if (owner.hasChillEffect)
                 beam.AddChillEffect(owner.chillEffect.Value);
+
+            if (owner.hasBlindEffect)
+                beam.AddBlindEffect(owner.blindEffect.Value);
         }
 
         /// <summary>Where the beam leaves the tower (the mouth of the skull, the crystal); it is mirrored together with the sprite.</summary>
@@ -40,6 +43,26 @@ namespace Code.Game.Features.Attack
                 offset.x = -offset.x;
 
             return new Vector2(position.x + offset.x, position.y + offset.y);
+        }
+
+        /// <summary>End of a ray: where the line from the tower through the target leaves the range circle.</summary>
+        public static Vector2 GetRayEnd(Vector2 from, Vector2 target, Vector2 rangeCenter, float range)
+        {
+            var toTarget = target - from;
+            var distance = toTarget.magnitude;
+
+            if (distance < 1e-3f)
+                return target;
+
+            var direction = toTarget / distance;
+            var offset = from - rangeCenter;
+            var half = Vector2.Dot(offset, direction);
+            var rest = (half * half) - offset.sqrMagnitude + (range * range);
+
+            // Never shorter than the way to the target.
+            var length = rest > 0f ? Mathf.Max(distance, Mathf.Sqrt(rest) - half) : distance;
+
+            return from + (direction * length);
         }
 
         public static void FaceTarget(GameEntity owner, Vector2 target)

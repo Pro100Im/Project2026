@@ -14,6 +14,7 @@ namespace Code.Game.Features.Damage
             Add(systemFactory.Create<FireDamageCalculateSystem>());
             Add(systemFactory.Create<LightningDamageCalculateSystem>());
             Add(systemFactory.Create<ChaosDamageCalculateSystem>());
+            Add(systemFactory.Create<LightDamageCalculateSystem>());
             Add(systemFactory.Create<TowerDamageBonusSystem>());
 
             Add(systemFactory.Create<PassiveBlockFeature>());
@@ -21,6 +22,7 @@ namespace Code.Game.Features.Damage
             Add(systemFactory.Create<PhysicalDamageHitEffectSystem>());
             Add(systemFactory.Create<FrostDamageHitEffectSystem>());
             Add(systemFactory.Create<FireDamageHitEffectSystem>());
+            Add(systemFactory.Create<LightDamageHitEffectSystem>());
 
             Add(systemFactory.Create<CreateDamageFloatingTextSystem>());
             Add(systemFactory.Create<ApplyDamageSystem>());

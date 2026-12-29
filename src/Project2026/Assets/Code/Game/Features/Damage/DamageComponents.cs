@@ -17,10 +17,12 @@ namespace Code.Game.Features.Damage
     [Game] public class FrostDamage : IComponent { public int Value; }
     [Game] public class LightningDamage : IComponent { public int Value; }
     [Game] public class ChaosDamage : IComponent { public int Value; }
+    [Game] public class LightDamage : IComponent { public int Value; }
 
     [Game] public class PhysicalDamageHitEffect : IComponent { public EntityConfig Value; }
     [Game] public class FireDamageHitEffect : IComponent { public EntityConfig Value; }
     [Game] public class FrostDamageHitEffect : IComponent { public EntityConfig Value; }
     [Game] public class LightningDamageHitEffect : IComponent { public EntityConfig Value; }
     [Game] public class ChaosDamageHitEffect : IComponent { public EntityConfig Value; }
+    [Game] public class LightDamageHitEffect : IComponent { public EntityConfig Value; }
 }

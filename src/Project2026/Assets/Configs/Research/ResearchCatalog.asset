@@ -47,14 +47,14 @@ MonoBehaviour:
     - rid: 947547583889014866
     - rid: 947547583889014867
     - rid: 947547583889014868
-  - <Name>k__BackingField: Fire
+  - <Name>k__BackingField: Light Tower
     <Direction>k__BackingField: 2
+    <Distance>k__BackingField: 3
     Entries:
-    - rid: 947547583889014869
-    - rid: 947547583889014870
-    - rid: 947547583889014871
-    - rid: 947547583889014872
-    - rid: 947547583889014873
+    - rid: 9100000000000009001
+    - rid: 9100000000000009030
+    - rid: 9100000000000009002
+    - rid: 9100000000000009003
   - <Name>k__BackingField: Defense
     <Direction>k__BackingField: 6
     Entries:
@@ -115,6 +115,7 @@ MonoBehaviour:
   _iceTowerIcon: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
   _fireTowerIcon: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
   _chaosTowerIcon: {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
+  _lightTowerIcon: {fileID: 21300000, guid: 488a9d6a20f754c6bbb64a69ef8df612, type: 3}
   references:
     version: 2
     RefIds:
@@ -1642,6 +1643,7 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000613
+        - rid: 9100000000000009031
     - rid: 9100000000000000613
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2167,3 +2169,184 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 9100000000000000830
+    - rid: 9100000000000009001
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 84
+        <Title>k__BackingField: Light Tower
+        <Description>k__BackingField: 'Opens light tower research. Requires Light Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 488a9d6a20f754c6bbb64a69ef8df612, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 13
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: -2
+    - rid: 9100000000000009010
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: f1e459ecf7cd5d7e1329055995f96cf7, type: 2}
+    - rid: 9100000000000009002
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 85
+        <Title>k__BackingField: Radiant Eye
+        <Description>k__BackingField: 'Light towers can be upgraded to level 2: a stronger ray that blinds for longer. Requires the second level of the Light Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 24f5380e4deda7fc2e65fa8fc265284a, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 45
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 13
+        <RequiredBuildingLevel>k__BackingField: 2
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000009010
+    - rid: 9100000000000009011
+      type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Upgrade: {fileID: 11400000, guid: 0c1f64f82afab5bdafc239d3a59894de, type: 2}
+    - rid: 9100000000000009003
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 86
+        <Title>k__BackingField: Seraph Eye
+        <Description>k__BackingField: 'Light towers can be upgraded to level 3: a wide ray that blinds everyone it goes through for two seconds. Requires the third level of the Light Tower.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 623060e9f5303d03d477dbd41871b2b8, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 65
+        <Kind>k__BackingField: 3
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 2
+        <RequiredBuilding>k__BackingField: 13
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000009011
+    - rid: 9100000000000009020
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 5
+        Stat: 0
+        Value: 0.1
+    - rid: 9100000000000009004
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 87
+        <Title>k__BackingField: Light Damage
+        <Description>k__BackingField: 'These towers deal 10% more damage.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 15
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009020
+    - rid: 9100000000000009021
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 5
+        Stat: 1
+        Value: 0.1
+    - rid: 9100000000000009005
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 88
+        <Title>k__BackingField: Light Speed
+        <Description>k__BackingField: 'These towers attack 10% faster.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 20
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009021
+    - rid: 9100000000000009022
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 5
+        Stat: 2
+        Value: 0.1
+    - rid: 9100000000000009006
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 89
+        <Title>k__BackingField: Light Range
+        <Description>k__BackingField: 'These towers reach 10% farther.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009022
+    - rid: 9100000000000009023
+      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 5
+        Stat: 3
+        Value: 0.1
+    - rid: 9100000000000009007
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 90
+        <Title>k__BackingField: Light Cost
+        <Description>k__BackingField: 'These towers and their upgrades cost 10% less gold.'
+        <Icon>k__BackingField: {fileID: 0}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 30
+        <Kind>k__BackingField: 0
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 3
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009023
+    - rid: 9100000000000009031
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Fire
+        <Direction>k__BackingField: 2
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 947547583889014869
+        - rid: 947547583889014870
+        - rid: 947547583889014871
+        - rid: 947547583889014872
+        - rid: 947547583889014873
+    - rid: 9100000000000009030
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Light Tower Bonuses
+        <Direction>k__BackingField: 1
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000009004
+        - rid: 9100000000000009005
+        - rid: 9100000000000009006
+        - rid: 9100000000000009007

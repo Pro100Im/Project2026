@@ -169,7 +169,14 @@ public enum ResearchId
     BonusPig2,
     BonusPig3,
     BonusPig4,
-    BonusPig5
+    BonusPig5,
+    LightTower,
+    LightTower2,
+    LightTower3,
+    LightDamage,
+    LightSpeed,
+    LightRange,
+    LightDiscount
 }
 
 public enum TowerStat

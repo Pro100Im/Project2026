@@ -60,7 +60,8 @@ namespace Code.Game.Features.Heal.Systems
                 if (healer.isAttacking
                     || healer.isBlocking
                     || healer.isDead
-                    || healer.isFreezeDebuff)
+                    || healer.isFreezeDebuff
+                    || healer.isBlindDebuff)
                     continue;
 
                 var targetId = healer.healTargetId.Value;

@@ -17,6 +17,11 @@ namespace Code.Game.Features.Effect
     [Game] public class FreezeEffect : IComponent { public EntityConfig Value; }
     [Game] public class FreezeDuration : IComponent { public float Value; }
 
+    [Game] public class BlindEffect : IComponent { public EntityConfig Value; }
+    [Game] public class BlindDuration : IComponent { public float Value; }
+    [Game] public class BlindImmunity : IComponent { public float Value; } // on the effect: seconds after it when the unit cannot be blinded again
+    [Game] public class BlindRecovery : IComponent { } // effect entity that counts those seconds down
+
     // Frames of a timed effect on a unit (ice of the freeze, frost of the chill), played by DurationViewSystem.
     // Time is how long the view has been shown.
     [Game] public class DurationView : IComponent

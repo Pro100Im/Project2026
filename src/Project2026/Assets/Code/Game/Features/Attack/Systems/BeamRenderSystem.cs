@@ -11,13 +11,13 @@ namespace Code.Game.Features.Attack.Systems
     /// <summary>
     /// Draws every beam as one batched mesh (one draw call, no GameObjects): the body, a flash in the mouth and
     /// a flash on the target. The look is computed from the beam's age and hits in a row, nothing is stored.
-    /// Atlas (see Tools/TowerAnim/generate_chaos_tower_anim.py): one row per beam style, from the bottom up (chaos, ice).
+    /// Atlas (see Tools/TowerAnim/generate_chaos_tower_anim.py): one row per beam style, from the bottom up (chaos, ice, light).
     /// The lower half of a row is the body, seamless along U (the texture repeats), the upper half holds two flash frames.
     /// </summary>
     public class BeamRenderSystem : IExecuteSystem, ITearDownSystem
     {
         private const int QuadsPerBeam = 3;
-        private const int Styles = 2;
+        private const int Styles = 3;
         private const float RowHeight = 1f / Styles;
         private const float HalfTexelU = 0.5f / 64f;
         private const float HalfTexelV = HalfTexelU / Styles;
@@ -27,6 +27,7 @@ namespace Code.Game.Features.Attack.Systems
         private const float WobbleRate = 38f;
         private const float WobbleAmount = 0.12f;
         private const float FlashFps = 14f;
+        private const float RayTail = 1.6f;         // the far end of a ray narrows to a point over this length
 
         private readonly BattleOverlayConfig _config;
         private readonly IGroup<GameEntity> _beams;
@@ -85,6 +86,9 @@ namespace Code.Game.Features.Attack.Systems
             if (pop <= 0f)
                 return true;
 
+            if (attack.Pierce > 0f)
+                return DrawRay(beam, attack);
+
             // The beam gets thicker the longer it stays on one target.
             var growth = Mathf.Clamp01(beam.HitsInRow * attack.TickInterval / Mathf.Max(0.01f, attack.Duration));
             var wobble = 1f + (Mathf.Sin(age * WobbleRate) * WobbleAmount);
@@ -105,6 +109,36 @@ namespace Code.Game.Features.Attack.Systems
 
             return AddFlash(beam.From, flash * 0.8f, frame, row, white)
                 && AddFlash(beam.To, flash * (2f - wobble), 1 - frame, row, white);
+        }
+
+        // A ray is at its widest at once and thins out to a thread; it has no flash at the end, everyone it hit shows one.
+        private bool DrawRay(Beam beam, BeamAttack attack)
+        {
+            var left = 1f - Mathf.Clamp01(beam.Age / Mathf.Max(0.01f, attack.Duration));
+            var half = attack.Width * 0.5f * left * Mathf.Sqrt(left) * (1f + (Mathf.Sin(beam.Age * WobbleRate) * WobbleAmount));
+
+            if (half < 0.01f)
+                return true;
+
+            var line = beam.To - beam.From;
+            var length = line.magnitude;
+
+            if (length < 0.01f)
+                return true;
+
+            var tail = Mathf.Min(RayTail, length * 0.5f);
+            var neck = beam.To - (line * (tail / length));
+            var tile = attack.Width * BodyAspect;
+            var shift = Mathf.Repeat(beam.Age * _config.BeamFlowSpeed / tile, 1f);
+            var white = new Color32(255, 255, 255, 255);
+            var row = Mathf.Clamp(attack.Style, 0, Styles - 1) * RowHeight;
+            var low = row + HalfTexelV;
+            var high = row + (0.5f * RowHeight) - HalfTexelV;
+            var bend = ((length - tail) / tile) - shift;
+
+            return _mesh.TryAddLine(beam.From, neck, half, white, new Vector4(-shift, low, bend, high))
+                && _mesh.TryAddLine(neck, beam.To, half, white, new Vector4(bend, low, (length / tile) - shift, high), 0f)
+                && AddFlash(beam.From, half * 1.6f, (int)(beam.Age * FlashFps) & 1, row, white);
         }
 
         private bool AddFlash(Vector2 center, float half, int frame, float row, Color32 color)

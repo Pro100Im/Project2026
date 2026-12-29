@@ -91,6 +91,17 @@ namespace Code.Game.Features.Target.Services
                 ? ClosestPointOnSprite(target.bounds.Value, fromPoint)
                 : (Vector2)target.woldPos.Value;
 
+        /// <summary>Middle of the visible body.</summary>
+        public static Vector2 GetBodyCenter(GameEntity target)
+        {
+            if (!target.hasBounds || target.bounds.Value.sprite == null)
+                return target.woldPos.Value;
+
+            GetSpriteRect(target.bounds.Value, out var center, out _);
+
+            return center;
+        }
+
         /// <summary>
         /// Closest point on the sprite's world rect, computed from sprite.bounds and the transform. The bounds
         /// renderer is kept disabled (it is never drawn), and Renderer.bounds is not maintained for disabled
@@ -98,26 +109,27 @@ namespace Code.Game.Features.Target.Services
         /// </summary>
         private static Vector2 ClosestPointOnSprite(SpriteRenderer renderer, Vector2 fromPoint)
         {
+            if (renderer.sprite == null)
+                return renderer.transform.position;
+
+            GetSpriteRect(renderer, out var center, out var extents);
+
+            return new Vector2(
+                Mathf.Clamp(fromPoint.x, center.x - extents.x, center.x + extents.x),
+                Mathf.Clamp(fromPoint.y, center.y - extents.y, center.y + extents.y));
+        }
+
+        private static void GetSpriteRect(SpriteRenderer renderer, out Vector2 center, out Vector2 extents)
+        {
             var transform = renderer.transform;
-            var sprite = renderer.sprite;
-
-            if (sprite == null)
-                return transform.position;
-
-            var local = sprite.bounds;
+            var local = renderer.sprite.bounds;
             var scale = transform.lossyScale;
             var centerX = renderer.flipX ? -local.center.x : local.center.x;
             var centerY = renderer.flipY ? -local.center.y : local.center.y;
             var position = transform.position;
 
-            var cx = position.x + (centerX * scale.x);
-            var cy = position.y + (centerY * scale.y);
-            var ex = Mathf.Abs(local.extents.x * scale.x);
-            var ey = Mathf.Abs(local.extents.y * scale.y);
-
-            return new Vector2(
-                Mathf.Clamp(fromPoint.x, cx - ex, cx + ex),
-                Mathf.Clamp(fromPoint.y, cy - ey, cy + ey));
+            center = new Vector2(position.x + (centerX * scale.x), position.y + (centerY * scale.y));
+            extents = new Vector2(Mathf.Abs(local.extents.x * scale.x), Mathf.Abs(local.extents.y * scale.y));
         }
 
         public static Vector2 GetClosestPoint(

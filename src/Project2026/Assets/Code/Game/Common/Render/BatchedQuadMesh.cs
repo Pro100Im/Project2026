@@ -136,19 +136,25 @@ namespace Code.Game.Common.Render
         /// Adds a quad stretched from one point to another, uv.xz along the line and uv.yw across it. False when full.
         /// Not for a layer with <c>withShape</c>.
         /// </summary>
-        public bool TryAddLine(Vector2 from, Vector2 to, float halfWidth, Color32 color, Vector4 uv)
+        public bool TryAddLine(Vector2 from, Vector2 to, float halfWidth, Color32 color, Vector4 uv) =>
+            TryAddLine(from, to, halfWidth, color, uv, halfWidth);
+
+        /// <summary>The same with another half width at the far end; 0 makes a point.</summary>
+        public bool TryAddLine(Vector2 from, Vector2 to, float halfWidth, Color32 color, Vector4 uv, float endHalfWidth)
         {
             if (_count >= _capacity)
                 return false;
 
             var direction = (to - from).normalized;
-            var side = new Vector2(-direction.y, direction.x) * halfWidth;
+            var normal = new Vector2(-direction.y, direction.x);
+            var side = normal * halfWidth;
+            var endSide = normal * endHalfWidth;
             var v = _count * 4;
 
             _vertices[v] = new QuadVertex { Position = from - side, Color = color, Uv = new Vector2(uv.x, uv.y) };
             _vertices[v + 1] = new QuadVertex { Position = from + side, Color = color, Uv = new Vector2(uv.x, uv.w) };
-            _vertices[v + 2] = new QuadVertex { Position = to + side, Color = color, Uv = new Vector2(uv.z, uv.w) };
-            _vertices[v + 3] = new QuadVertex { Position = to - side, Color = color, Uv = new Vector2(uv.z, uv.y) };
+            _vertices[v + 2] = new QuadVertex { Position = to + endSide, Color = color, Uv = new Vector2(uv.z, uv.w) };
+            _vertices[v + 3] = new QuadVertex { Position = to - endSide, Color = color, Uv = new Vector2(uv.z, uv.y) };
 
             _count++;
             return true;

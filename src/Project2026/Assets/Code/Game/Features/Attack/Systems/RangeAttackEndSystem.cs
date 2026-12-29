@@ -59,7 +59,7 @@ namespace Code.Game.Features.Attack.Systems
 
                         FireVolley(entity);
                     }
-                    else if (entity == null || entity.isDead || !entity.hasTargetId)
+                    else if (entity == null || entity.isDead || entity.isBlindDebuff || !entity.hasTargetId)
                     {
                         if (entity != null && !entity.isDead)
                         {

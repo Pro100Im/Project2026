@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: BlindEffect
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 4221333628207759440
+  - rid: 4221333628207759441
+  - rid: 4221333628207759442
+  - rid: 4221333628207759443
+  - rid: 7430000000000000311
+  - rid: 7450000000000000001
+  references:
+    version: 2
+    RefIds:
+    - rid: 4221333628207759440
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 4221333628207759441
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 2715749001849539951, guid: 17160c23dc887845aeba38b5ded591c2, type: 3}
+    - rid: 4221333628207759442
+      type: {class: BlindDurationProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Duration>k__BackingField: 1
+    - rid: 4221333628207759443
+      type: {class: MovementOffsetProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Offset>k__BackingField: {x: 0, y: 0.5, z: 0}
+    - rid: 7430000000000000311
+      type: {class: DurationViewProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Grow>k__BackingField:
+        - {fileID: 1101701452758708450, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 911597081113686958, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 747449553661241463, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        <Hold>k__BackingField:
+        - {fileID: 978468509037311826, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 1144418248816649323, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 478841340004216673, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 114887816066075339, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 946645622377373726, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 842250415898361355, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 327827861072295335, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 499333770878176788, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        <Break>k__BackingField:
+        - {fileID: 146134002295460102, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 1115038487717972150, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        - {fileID: 44049052802080497, guid: e0f4cee36a7213c0cf5461801853eb21, type: 3}
+        <GrowTime>k__BackingField: 0.15
+        <BreakTime>k__BackingField: 0.2
+        <HoldFps>k__BackingField: 12
+        <Scale>k__BackingField: 1
+    - rid: 7450000000000000001
+      type: {class: BlindImmunityProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Duration>k__BackingField: 3

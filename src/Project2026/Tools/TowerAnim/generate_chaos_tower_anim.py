@@ -8,7 +8,7 @@ Builds the chaos tower sprites: the fire tower body turned acid green, with the 
 Writes to Assets/Sources/My/Towers/ChaosTower:
     ChaosTowerLvl1..3.png        128x256, first idle frame (icons, build menu)
     ChaosTowerLvl1..3_Anim.png   8x4 grid of 160x288 frames, pivot on the static sprite centre
-    chaos_beam.png               beam atlas (body tile, muzzle flash, impact flash), one row per beam style (chaos, ice), see make_beam_atlas
+    chaos_beam.png               beam atlas (body tile, muzzle flash, impact flash), one row per beam style (chaos, ice, light), see make_beam_atlas
 with their .meta files, and Tools/TowerAnim/chaos_tower_anim_manifest.json (guids, sprite ids, mouth position).
 
 Frames, in sheet order: Idle x6, Windup x4, Shot x8 (the mouth stays open while the beam burns), Recharge x8.
@@ -545,21 +545,23 @@ class ChaosTower:
 BEAM_W, BEAM_H = 64, 64
 BEAM_COLORS = ((0.0, (16, 92, 44)), (0.22, (44, 176, 48)), (0.48, (132, 238, 62)), (0.72, (236, 255, 186)))
 ICE_BEAM_COLORS = ((0.0, (30, 88, 168)), (0.22, (58, 164, 236)), (0.48, (150, 226, 255)), (0.72, (246, 253, 255)))
-BEAM_STYLES = (BEAM_COLORS, ICE_BEAM_COLORS)     # BeamAttackProperty.Style, rows of the atlas from the bottom up
+LIGHT_BEAM_COLORS = ((0.0, (196, 132, 44)), (0.16, (246, 200, 92)), (0.36, (255, 238, 164)), (0.58, (255, 254, 240)))
+BEAM_STYLES = (BEAM_COLORS, ICE_BEAM_COLORS, LIGHT_BEAM_COLORS)     # BeamAttackProperty.Style, rows of the atlas from the bottom up
+BEAM_WAVES = (1.0, 1.0, 0.3)            # chaos and ice crackle like lightning, light is a straight ray
 
 
 def make_beam_atlas():
     atlas = Image.new("RGBA", (BEAM_W, BEAM_H * len(BEAM_STYLES)))
-    for style, colors in enumerate(BEAM_STYLES):
-        atlas.paste(make_beam(colors), (0, BEAM_H * (len(BEAM_STYLES) - 1 - style)))
+    for style, (colors, wave) in enumerate(zip(BEAM_STYLES, BEAM_WAVES)):
+        atlas.paste(make_beam(colors, wave), (0, BEAM_H * (len(BEAM_STYLES) - 1 - style)))
     return atlas
 
 
-def make_beam(colors):
+def make_beam(colors, wave):
     """
     64x64 row of the atlas, texture repeats along U:
         rows 0..31    two 32x32 flash frames (muzzle and impact)
-        rows 32..63   the beam body, 64 px long, seamless along U
+        rows 32..63   the beam body, 64 px long, seamless along U; wave scales how much its edges ripple
     """
     img = np.zeros((BEAM_H, BEAM_W, 4), dtype=np.uint8)
     yy, xx = np.mgrid[0:32, 0:64].astype(np.float32)
@@ -569,9 +571,9 @@ def make_beam(colors):
         for limit, color in colors:
             region[field > limit] = (*color, 255)
 
-    middle = 15.5 + 1.0 * np.sin(k * xx * 2 + 0.6)
-    top = 9.0 + 2.0 * np.sin(k * xx * 3) + 1.4 * np.sin(k * xx * 7 + 1.0)
-    low = 9.0 + 2.0 * np.sin(k * xx * 4 + 2.0) + 1.4 * np.sin(k * xx * 6 + 0.4)
+    middle = 15.5 + wave * 1.0 * np.sin(k * xx * 2 + 0.6)
+    top = 9.0 + wave * (2.0 * np.sin(k * xx * 3) + 1.4 * np.sin(k * xx * 7 + 1.0))
+    low = 9.0 + wave * (2.0 * np.sin(k * xx * 4 + 2.0) + 1.4 * np.sin(k * xx * 6 + 0.4))
     dy = yy - middle
     paint(1 - np.abs(dy) / np.where(dy < 0, top, low), img[32:64])
 

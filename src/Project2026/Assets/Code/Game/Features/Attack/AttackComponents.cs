@@ -24,7 +24,7 @@ namespace Code.Game.Features.Attack
     [Game] public class MultiShot : IComponent { public int Value; } // on a tower: projectiles per attack, each at its own target while there are enough
 
     // On a tower: it burns its target with a beam instead of firing a projectile (see BeamAttackProperty).
-    // AreaAttack and ChillEffect on the same tower go to its beam: it then hits and chills everyone around the target.
+    // AreaAttack, ChillEffect and BlindEffect on the same tower go to its beam: it then hits everyone around the target and carries the debuffs.
     [Game] public class BeamAttack : IComponent
     {
         public float Duration;
@@ -35,9 +35,10 @@ namespace Code.Game.Features.Attack
         public LightSourceShape Light;
         public int Style;        // row of the beam atlas
         public bool FacesTarget; // the sprite is mirrored towards the target
+        public float Pierce;     // above 0: a ray through everyone on its line, half width of that line in world units
     }
 
-    // Beam entity: OwnerId, TargetId, Beam, optional AreaAttack and ChillEffect. Mutated in place by BeamSystem, drawn by BeamRenderSystem.
+    // Beam entity: OwnerId, TargetId, Beam, optional AreaAttack, ChillEffect and BlindEffect. Mutated in place by BeamSystem, drawn by BeamRenderSystem.
     [Game] public class Beam : IComponent
     {
         public float Age;

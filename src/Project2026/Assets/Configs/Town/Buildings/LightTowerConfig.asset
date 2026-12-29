@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1af465e3bec4ed98fe2dd077cb4d028, type: 3}
+  m_Name: LightTowerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.TownBuildingConfig
+  <Type>k__BackingField: 13
+  <Title>k__BackingField: Light Tower
+  <Resource>k__BackingField: 0
+  <GainColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <BuildEffectPrefab>k__BackingField: {fileID: 2769651622987638512, guid: 00a798bc72654294ab284913b713d841, type: 3}
+  <BuildEffectOffset>k__BackingField: {x: 0, y: 1, z: 0}
+  <BuildEffectScale>k__BackingField: 1
+  <BuildEffectDuration>k__BackingField: 1.2
+  <Levels>k__BackingField:
+  - <Title>k__BackingField: Light Tower
+    <Icon>k__BackingField: {fileID: 21300000, guid: 488a9d6a20f754c6bbb64a69ef8df612, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 1022288990415880600, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 144148721168469880, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 548175651436845421, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 452230714230225250, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 143507076268838197, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 251270248683815738, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 385691468458160483, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 449904170445416614, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 566022561365498118, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 70849975427653492, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 756216184436809165, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    - {fileID: 746850604237812747, guid: 218af1253a48e18a6e3daf9c4a9ad475, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 300
+      Stone: 200
+      Crystal: 0
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 1
+  - <Title>k__BackingField: Radiant Eye
+    <Icon>k__BackingField: {fileID: 21300000, guid: 24f5380e4deda7fc2e65fa8fc265284a, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 1084353849779291508, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 76530393048504007, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 523548039952840215, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 934586835600168495, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 242777894305496979, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 794984035324897481, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 802675617773434027, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 74029110319214264, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 910924550362988026, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 596746456871520001, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 865400949003403354, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    - {fileID: 580281678376378868, guid: 4738a80fdc32bc2381a1f4860c637cae, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 600
+      Stone: 400
+      Crystal: 25
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
+  - <Title>k__BackingField: Seraph Eye
+    <Icon>k__BackingField: {fileID: 21300000, guid: 623060e9f5303d03d477dbd41871b2b8, type: 3}
+    <IdleFrames>k__BackingField:
+    - {fileID: 612107034792826727, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 901973759256808519, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 820749422871005446, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 1011537098121556536, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 964191751157920746, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 798758097598025554, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 657381713032778338, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 1024065603828041268, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 388815216247400051, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 213210912893693387, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 133453929159543258, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    - {fileID: 76660041436169111, guid: f6a79164063ea90351fbf5125f2053ef, type: 3}
+    <IdleFps>k__BackingField: 4
+    <ProductionInterval>k__BackingField: 0
+    <ProductionAmount>k__BackingField: 0
+    <Cost>k__BackingField:
+      Gold: 900
+      Stone: 600
+      Crystal: 75
+      Wood: 0
+      Knowledge: 0
+    <RequiredBuilding>k__BackingField: 0
+    <RequiredBuildingLevel>k__BackingField: 0
