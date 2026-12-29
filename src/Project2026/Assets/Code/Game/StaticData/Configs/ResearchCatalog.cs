@@ -255,6 +255,12 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.MicroStun7:
                 case ResearchId.MicroStun8:
                 case ResearchId.MicroStun9:
+                case ResearchId.MicroStun10:
+                case ResearchId.MicroStun11:
+                case ResearchId.MicroStun12:
+                case ResearchId.MicroStun13:
+                case ResearchId.MicroStun14:
+                case ResearchId.MicroStun15:
                     return _microStunIcon;
                 case ResearchId.FireBurnDamage1:
                 case ResearchId.FireBurnDamage2:
