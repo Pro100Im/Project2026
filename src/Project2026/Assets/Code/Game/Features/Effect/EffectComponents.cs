@@ -29,6 +29,31 @@ namespace Code.Game.Features.Effect
     [Game] public class MicroStunEffect : IComponent { public EntityConfig Value; } // on a tower: its projectiles may stun, the chance is TowerResearchBonus.StunChance
     [Game] public class MicroStunDuration : IComponent { public float Value; }
 
+    [Game] public class PolymorphEffect : IComponent { public EntityConfig Value; }
+    [Game] public class PolymorphDuration : IComponent { public float Value; }
+
+    // On the effect: what the unit looks like while it lasts.
+    [Game] public class PolymorphLook : IComponent
+    {
+        public UnityEngine.RuntimeAnimatorController Controller;
+        public float VisualScale;
+        public UnityEngine.Vector2 ViewOffset;    // the same as MovementOffset of a unit with this look
+        public UnityEngine.Vector2 BoundsPosition;
+        public UnityEngine.Vector2 BoundsScale;
+        public float HpBarHeight;                 // of the bar over the unit
+        public EntityConfig EndEffect;            // spawned when the unit turns back
+    }
+
+    // On the unit: its own look, put back when the effect ends or the view goes to the pool.
+    [Game] public class PolymorphOrigin : IComponent
+    {
+        public UnityEngine.RuntimeAnimatorController Controller;
+        public UnityEngine.Vector3 VisualScale;
+        public UnityEngine.Vector3 BoundsPosition;
+        public UnityEngine.Vector3 BoundsScale;
+        public float HpBarHeight; // of the look it has now, read by HpBarRenderSystem
+    }
+
     // Frames of a timed effect on a unit (ice of the freeze, frost of the chill), played by DurationViewSystem.
     // Time is how long the view has been shown.
     [Game] public class DurationView : IComponent

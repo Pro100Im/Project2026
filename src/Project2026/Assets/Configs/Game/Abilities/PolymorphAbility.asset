@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: PolymorphAbility
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7460000000000002600
+  - rid: 7460000000000002601
+  - rid: 7460000000000002602
+  - rid: 7460000000000002603
+  - rid: 7460000000000002604
+  - rid: 7460000000000002605
+  - rid: 7460000000000002606
+  references:
+    version: 2
+    RefIds:
+    - rid: 7460000000000002600
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7460000000000002601
+      type: {class: AbilityRadiusProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Radius>k__BackingField: 1
+    - rid: 7460000000000002602
+      type: {class: AbilityTargetFilterProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <TargetType>k__BackingField: 0
+    - rid: 7460000000000002603
+      type: {class: TeamProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Team>k__BackingField: 1
+    - rid: 7460000000000002604
+      type: {class: AbilitySingleTargetProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7460000000000002605
+      type: {class: PolymorphEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 18c68704e4c88768f6505ea168fa5621, type: 2}
+    - rid: 7460000000000002606
+      type: {class: AbilityCastEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 96a01a33e72bceef8466d471a67d516a, type: 2}

@@ -15,6 +15,8 @@ namespace Code.Game.Features.Effect
             Add(systemFactory.Create<ApplyShockEffectSystem>());
             Add(systemFactory.Create<MicroStunEffectEndSystem>());
             Add(systemFactory.Create<ApplyMicroStunEffectSystem>());
+            Add(systemFactory.Create<PolymorphEffectEndSystem>());
+            Add(systemFactory.Create<ApplyPolymorphEffectSystem>());
             Add(systemFactory.Create<EffectCheckRequestCleanupSystem>());
 
             Add(systemFactory.Create<ChillEffectEndSystem>());

@@ -1857,18 +1857,19 @@ MonoBehaviour:
     - rid: 9100000000000000602
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
-        <Name>k__BackingField: Dark Magic
+        <Name>k__BackingField: Chaos Magic
         <Direction>k__BackingField: 5
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000603
+        - rid: 9100000000000009701
     - rid: 9100000000000000603
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 52
-        <Title>k__BackingField: Dark Magic
-        <Description>k__BackingField: Opens dark magic research.
-        <Icon>k__BackingField: {fileID: 0}
+        <Title>k__BackingField: Chaos Magic
+        <Description>k__BackingField: Opens chaos magic research.
+        <Icon>k__BackingField: {fileID: 21300000, guid: fbb794ca8014fd19c5d09f09752ee1af, type: 3}
         <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
@@ -1880,6 +1881,28 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: -2
+    - rid: 9100000000000009701
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 114
+        <Title>k__BackingField: Polymorph I
+        <Description>k__BackingField: 'Unlocks the Polymorph spell: it turns one enemy into a harmless pig for 8 seconds. Does not work on bosses. Equip it in a magic slot.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: fbb794ca8014fd19c5d09f09752ee1af, type: 3}
+        <MaxLevel>k__BackingField: 1
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009702
+    - rid: 9100000000000009702
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 4
     - rid: 9100000000000000604
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:

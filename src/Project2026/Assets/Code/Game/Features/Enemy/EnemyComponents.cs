@@ -4,6 +4,9 @@ namespace Code.Game.Features.Enemy
 {
     [Game] public class EnemyComponent : IComponent { }
 
+    // A boss: spells that change what an enemy is (PolymorphEffect) do not work on it.
+    [Game] public class Boss : IComponent { }
+
     // Which bestiary entry the enemy opens when it dies. Enemies without a kind are not in the book.
     [Game] public class EnemyKindComponent : IComponent { public EnemyKind Value; }
 

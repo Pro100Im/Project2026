@@ -112,202 +112,208 @@ public static class GameComponentsLookup {
     public const int FreezeDebuff = 101;
     public const int MicroStunDebuff = 102;
     public const int MoveSlowingDown = 103;
-    public const int ShockDebuff = 104;
-    public const int Duration = 105;
-    public const int BlindDuration = 106;
-    public const int BlindEffect = 107;
-    public const int BlindImmunity = 108;
-    public const int BlindRecovery = 109;
-    public const int ChillDuration = 110;
-    public const int ChillEffect = 111;
-    public const int CombustionCoolDown = 112;
-    public const int CombustionDuration = 113;
-    public const int CombustionEffect = 114;
-    public const int DurationView = 115;
-    public const int Effect = 116;
-    public const int EffectCheckRequest = 117;
-    public const int FreezeDuration = 118;
-    public const int FreezeEffect = 119;
-    public const int MicroStunDuration = 120;
-    public const int MicroStunEffect = 121;
-    public const int ShockDuration = 122;
-    public const int ShockEffect = 123;
-    public const int ShockPower = 124;
-    public const int Stackable = 125;
-    public const int Enemy = 126;
-    public const int EnemyKind = 127;
-    public const int ExchequerChangeSilent = 128;
-    public const int ExchequerGoldCapacity = 129;
-    public const int ExchequerGoldChangeRequest = 130;
-    public const int ExchequerManaCapacity = 131;
-    public const int ExchequerManaChangeRequest = 132;
-    public const int ExchequerMealCapacity = 133;
-    public const int ExchequerMealChangeRequest = 134;
-    public const int GameExchequer = 135;
-    public const int GoldIncomeScaled = 136;
-    public const int DamageFloatingText = 137;
-    public const int FloatingText = 138;
-    public const int FloatingTextAge = 139;
-    public const int FloatingTextColor = 140;
-    public const int HealFloatingText = 141;
-    public const int GameSession = 142;
-    public const int Victory = 143;
-    public const int HealAmount = 144;
-    public const int HealAvailable = 145;
-    public const int HealCast = 146;
-    public const int HealCooldown = 147;
-    public const int HealDetectionRange = 148;
-    public const int HealDuration = 149;
-    public const int HealEffect = 150;
-    public const int Healer = 151;
-    public const int Healing = 152;
-    public const int HealRange = 153;
-    public const int HealRequest = 154;
-    public const int HealSlot = 155;
-    public const int HealTargetId = 156;
-    public const int SelfHeal = 157;
-    public const int CurrentHealth = 158;
-    public const int HpBar = 159;
-    public const int HpBarFill = 160;
-    public const int MaxHealth = 161;
-    public const int HitReaction = 162;
-    public const int HitReactionRequest = 163;
-    public const int Arena = 164;
-    public const int SpawnMap = 165;
-    public const int ActiveLevel = 166;
-    public const int ActiveLevelNode = 167;
-    public const int LevelLoaded = 168;
-    public const int LevelSpawnRequested = 169;
-    public const int LevelStars = 170;
-    public const int WaveSchedule = 171;
-    public const int CurrentCell = 172;
-    public const int GridMovement = 173;
-    public const int LastDirection = 174;
-    public const int MoveCommit = 175;
-    public const int MovementAvailable = 176;
-    public const int MovementOffset = 177;
-    public const int MovementSpeed = 178;
-    public const int MovementSpeedBonus = 179;
-    public const int MoveWait = 180;
-    public const int Moving = 181;
-    public const int SimSlot = 182;
-    public const int TotalDistance = 183;
-    public const int Trajectory = 184;
-    public const int TrajectoryBaseArcHeight = 185;
-    public const int TrajectoryCurrentArcHeight = 186;
-    public const int TrajectoryMovement = 187;
-    public const int TrajectoryPathProgress = 188;
-    public const int Velocity = 189;
-    public const int LightFlash = 190;
-    public const int LightSource = 191;
-    public const int NightAmount = 192;
-    public const int Blocking = 193;
-    public const int BlockRequest = 194;
-    public const int BlockTimer = 195;
-    public const int PassiveBlockChance = 196;
-    public const int PassiveBlockDuration = 197;
-    public const int CastleUnderAttack = 198;
-    public const int PlayerCastle = 199;
-    public const int PlayerCastleCells = 200;
-    public const int Player = 201;
-    public const int BonusPigChance = 202;
-    public const int BonusPigRolledWave = 203;
-    public const int FireDamageBonus = 204;
-    public const int GoldIncomeBonus = 205;
-    public const int KnightBlockBonus = 206;
-    public const int ManaIncomeBonus = 207;
-    public const int ManaIncomeTimer = 208;
-    public const int ResearchAbilityUnlock = 209;
-    public const int ResearchBlockBonus = 210;
-    public const int ResearchBonus = 211;
-    public const int ResearchCost = 212;
-    public const int ResearchFireBonus = 213;
-    public const int ResearchGoldBonus = 214;
-    public const int ResearchId = 215;
-    public const int ResearchKnightUnlock = 216;
-    public const int ResearchLevel = 217;
-    public const int ResearchManaBonus = 218;
-    public const int ResearchMaxLevel = 219;
-    public const int ResearchNode = 220;
-    public const int ResearchParent = 221;
-    public const int ResearchPigBonus = 222;
-    public const int ResearchRequiredBuilding = 223;
-    public const int ResearchRequiredBuildingLevel = 224;
-    public const int ResearchResistanceBonus = 225;
-    public const int ResearchStartingLevel = 226;
-    public const int ResearchTowerStat = 227;
-    public const int ResearchTowerUpgradeUnlock = 228;
-    public const int ResearchUnitSlotUnlock = 229;
-    public const int ResearchUnitUpgrade = 230;
-    public const int TowerResearchBonus = 231;
-    public const int UnlockedKnight = 232;
-    public const int ChaosResistance = 233;
-    public const int FireResistance = 234;
-    public const int FrostResistance = 235;
-    public const int LightningResistance = 236;
-    public const int LightResistance = 237;
-    public const int PhysicalResistance = 238;
-    public const int ResistanceBonus = 239;
-    public const int BattleTownGold = 240;
-    public const int BattleTownRewardsApplied = 241;
-    public const int CoinBurst = 242;
-    public const int CoinBurstAge = 243;
-    public const int Reward = 244;
-    public const int TownGoldReward = 245;
-    public const int SpawnPosition = 246;
-    public const int SpawnRequsted = 247;
-    public const int SpawnSlot = 248;
-    public const int WaitingToSpawn = 249;
-    public const int GameSpeed = 250;
-    public const int DefensePatrolCell = 251;
-    public const int DefensePatrolIdleDuration = 252;
-    public const int DefensePatrolWait = 253;
-    public const int RallyToCastle = 254;
-    public const int SurroundSlot = 255;
-    public const int SurroundTargetId = 256;
-    public const int Targetable = 257;
-    public const int TargetCell = 258;
-    public const int TargetCellRequest = 259;
-    public const int TargetId = 260;
-    public const int TargetPoint = 261;
-    public const int TargetSelected = 262;
-    public const int Tower = 263;
-    public const int TowerAnim = 264;
-    public const int TowerBuildPrice = 265;
-    public const int TowerBuildRequest = 266;
-    public const int TowerKind = 267;
-    public const int TowerOption = 268;
-    public const int TowerOptionAvailable = 269;
-    public const int TowerOptionConfig = 270;
-    public const int TowerOptionDefault = 271;
-    public const int TowerPlace = 272;
-    public const int TowerRequiredBuilding = 273;
-    public const int TowerStatsPending = 274;
-    public const int TowerUpgrade = 275;
-    public const int TowerUpgradeIcon = 276;
-    public const int TowerUpgradePrice = 277;
-    public const int TowerUpgradeRequest = 278;
-    public const int DefaultUnitConfig = 279;
-    public const int ResolvedUnitConfig = 280;
-    public const int Unit = 281;
-    public const int UnitAnchorPoint = 282;
-    public const int UnitIcon = 283;
-    public const int UnitKind = 284;
-    public const int UnitRadius = 285;
-    public const int UnitSize = 286;
-    public const int UnitSlot = 287;
-    public const int UnitSlotAvailable = 288;
-    public const int UnitSlotPrice = 289;
-    public const int UnitUpgradesApplied = 290;
-    public const int CurrentWaveEnemies = 291;
-    public const int CurrentWaveNumber = 292;
-    public const int WaveEarlyStartBonus = 293;
-    public const int WaveEnemiesAlive = 294;
-    public const int WaveInProgress = 295;
-    public const int WaveStartRequsted = 296;
-    public const int Projectile = 297;
+    public const int PolymorphDebuff = 104;
+    public const int ShockDebuff = 105;
+    public const int Duration = 106;
+    public const int BlindDuration = 107;
+    public const int BlindEffect = 108;
+    public const int BlindImmunity = 109;
+    public const int BlindRecovery = 110;
+    public const int ChillDuration = 111;
+    public const int ChillEffect = 112;
+    public const int CombustionCoolDown = 113;
+    public const int CombustionDuration = 114;
+    public const int CombustionEffect = 115;
+    public const int DurationView = 116;
+    public const int Effect = 117;
+    public const int EffectCheckRequest = 118;
+    public const int FreezeDuration = 119;
+    public const int FreezeEffect = 120;
+    public const int MicroStunDuration = 121;
+    public const int MicroStunEffect = 122;
+    public const int PolymorphDuration = 123;
+    public const int PolymorphEffect = 124;
+    public const int PolymorphLook = 125;
+    public const int PolymorphOrigin = 126;
+    public const int ShockDuration = 127;
+    public const int ShockEffect = 128;
+    public const int ShockPower = 129;
+    public const int Stackable = 130;
+    public const int Boss = 131;
+    public const int Enemy = 132;
+    public const int EnemyKind = 133;
+    public const int ExchequerChangeSilent = 134;
+    public const int ExchequerGoldCapacity = 135;
+    public const int ExchequerGoldChangeRequest = 136;
+    public const int ExchequerManaCapacity = 137;
+    public const int ExchequerManaChangeRequest = 138;
+    public const int ExchequerMealCapacity = 139;
+    public const int ExchequerMealChangeRequest = 140;
+    public const int GameExchequer = 141;
+    public const int GoldIncomeScaled = 142;
+    public const int DamageFloatingText = 143;
+    public const int FloatingText = 144;
+    public const int FloatingTextAge = 145;
+    public const int FloatingTextColor = 146;
+    public const int HealFloatingText = 147;
+    public const int GameSession = 148;
+    public const int Victory = 149;
+    public const int HealAmount = 150;
+    public const int HealAvailable = 151;
+    public const int HealCast = 152;
+    public const int HealCooldown = 153;
+    public const int HealDetectionRange = 154;
+    public const int HealDuration = 155;
+    public const int HealEffect = 156;
+    public const int Healer = 157;
+    public const int Healing = 158;
+    public const int HealRange = 159;
+    public const int HealRequest = 160;
+    public const int HealSlot = 161;
+    public const int HealTargetId = 162;
+    public const int SelfHeal = 163;
+    public const int CurrentHealth = 164;
+    public const int HpBar = 165;
+    public const int HpBarFill = 166;
+    public const int MaxHealth = 167;
+    public const int HitReaction = 168;
+    public const int HitReactionRequest = 169;
+    public const int Arena = 170;
+    public const int SpawnMap = 171;
+    public const int ActiveLevel = 172;
+    public const int ActiveLevelNode = 173;
+    public const int LevelLoaded = 174;
+    public const int LevelSpawnRequested = 175;
+    public const int LevelStars = 176;
+    public const int WaveSchedule = 177;
+    public const int CurrentCell = 178;
+    public const int GridMovement = 179;
+    public const int LastDirection = 180;
+    public const int MoveCommit = 181;
+    public const int MovementAvailable = 182;
+    public const int MovementOffset = 183;
+    public const int MovementSpeed = 184;
+    public const int MovementSpeedBonus = 185;
+    public const int MoveWait = 186;
+    public const int Moving = 187;
+    public const int SimSlot = 188;
+    public const int TotalDistance = 189;
+    public const int Trajectory = 190;
+    public const int TrajectoryBaseArcHeight = 191;
+    public const int TrajectoryCurrentArcHeight = 192;
+    public const int TrajectoryMovement = 193;
+    public const int TrajectoryPathProgress = 194;
+    public const int Velocity = 195;
+    public const int LightFlash = 196;
+    public const int LightSource = 197;
+    public const int NightAmount = 198;
+    public const int Blocking = 199;
+    public const int BlockRequest = 200;
+    public const int BlockTimer = 201;
+    public const int PassiveBlockChance = 202;
+    public const int PassiveBlockDuration = 203;
+    public const int CastleUnderAttack = 204;
+    public const int PlayerCastle = 205;
+    public const int PlayerCastleCells = 206;
+    public const int Player = 207;
+    public const int BonusPigChance = 208;
+    public const int BonusPigRolledWave = 209;
+    public const int FireDamageBonus = 210;
+    public const int GoldIncomeBonus = 211;
+    public const int KnightBlockBonus = 212;
+    public const int ManaIncomeBonus = 213;
+    public const int ManaIncomeTimer = 214;
+    public const int ResearchAbilityUnlock = 215;
+    public const int ResearchBlockBonus = 216;
+    public const int ResearchBonus = 217;
+    public const int ResearchCost = 218;
+    public const int ResearchFireBonus = 219;
+    public const int ResearchGoldBonus = 220;
+    public const int ResearchId = 221;
+    public const int ResearchKnightUnlock = 222;
+    public const int ResearchLevel = 223;
+    public const int ResearchManaBonus = 224;
+    public const int ResearchMaxLevel = 225;
+    public const int ResearchNode = 226;
+    public const int ResearchParent = 227;
+    public const int ResearchPigBonus = 228;
+    public const int ResearchRequiredBuilding = 229;
+    public const int ResearchRequiredBuildingLevel = 230;
+    public const int ResearchResistanceBonus = 231;
+    public const int ResearchStartingLevel = 232;
+    public const int ResearchTowerStat = 233;
+    public const int ResearchTowerUpgradeUnlock = 234;
+    public const int ResearchUnitSlotUnlock = 235;
+    public const int ResearchUnitUpgrade = 236;
+    public const int TowerResearchBonus = 237;
+    public const int UnlockedKnight = 238;
+    public const int ChaosResistance = 239;
+    public const int FireResistance = 240;
+    public const int FrostResistance = 241;
+    public const int LightningResistance = 242;
+    public const int LightResistance = 243;
+    public const int PhysicalResistance = 244;
+    public const int ResistanceBonus = 245;
+    public const int BattleTownGold = 246;
+    public const int BattleTownRewardsApplied = 247;
+    public const int CoinBurst = 248;
+    public const int CoinBurstAge = 249;
+    public const int Reward = 250;
+    public const int TownGoldReward = 251;
+    public const int SpawnPosition = 252;
+    public const int SpawnRequsted = 253;
+    public const int SpawnSlot = 254;
+    public const int WaitingToSpawn = 255;
+    public const int GameSpeed = 256;
+    public const int DefensePatrolCell = 257;
+    public const int DefensePatrolIdleDuration = 258;
+    public const int DefensePatrolWait = 259;
+    public const int RallyToCastle = 260;
+    public const int SurroundSlot = 261;
+    public const int SurroundTargetId = 262;
+    public const int Targetable = 263;
+    public const int TargetCell = 264;
+    public const int TargetCellRequest = 265;
+    public const int TargetId = 266;
+    public const int TargetPoint = 267;
+    public const int TargetSelected = 268;
+    public const int Tower = 269;
+    public const int TowerAnim = 270;
+    public const int TowerBuildPrice = 271;
+    public const int TowerBuildRequest = 272;
+    public const int TowerKind = 273;
+    public const int TowerOption = 274;
+    public const int TowerOptionAvailable = 275;
+    public const int TowerOptionConfig = 276;
+    public const int TowerOptionDefault = 277;
+    public const int TowerPlace = 278;
+    public const int TowerRequiredBuilding = 279;
+    public const int TowerStatsPending = 280;
+    public const int TowerUpgrade = 281;
+    public const int TowerUpgradeIcon = 282;
+    public const int TowerUpgradePrice = 283;
+    public const int TowerUpgradeRequest = 284;
+    public const int DefaultUnitConfig = 285;
+    public const int ResolvedUnitConfig = 286;
+    public const int Unit = 287;
+    public const int UnitAnchorPoint = 288;
+    public const int UnitIcon = 289;
+    public const int UnitKind = 290;
+    public const int UnitRadius = 291;
+    public const int UnitSize = 292;
+    public const int UnitSlot = 293;
+    public const int UnitSlotAvailable = 294;
+    public const int UnitSlotPrice = 295;
+    public const int UnitUpgradesApplied = 296;
+    public const int CurrentWaveEnemies = 297;
+    public const int CurrentWaveNumber = 298;
+    public const int WaveEarlyStartBonus = 299;
+    public const int WaveEnemiesAlive = 300;
+    public const int WaveInProgress = 301;
+    public const int WaveStartRequsted = 302;
+    public const int Projectile = 303;
 
-    public const int TotalComponents = 298;
+    public const int TotalComponents = 304;
 
     public static readonly string[] componentNames = {
         "ForcedPause",
@@ -414,6 +420,7 @@ public static class GameComponentsLookup {
         "FreezeDebuff",
         "MicroStunDebuff",
         "MoveSlowingDown",
+        "PolymorphDebuff",
         "ShockDebuff",
         "Duration",
         "BlindDuration",
@@ -432,10 +439,15 @@ public static class GameComponentsLookup {
         "FreezeEffect",
         "MicroStunDuration",
         "MicroStunEffect",
+        "PolymorphDuration",
+        "PolymorphEffect",
+        "PolymorphLook",
+        "PolymorphOrigin",
         "ShockDuration",
         "ShockEffect",
         "ShockPower",
         "Stackable",
+        "Boss",
         "Enemy",
         "EnemyKind",
         "ExchequerChangeSilent",
@@ -715,6 +727,7 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Debaffs.FreezeDebuff),
         typeof(Code.Game.Features.Debaffs.MicroStunDebuff),
         typeof(Code.Game.Features.Debaffs.MoveSlowingDown),
+        typeof(Code.Game.Features.Debaffs.PolymorphDebuff),
         typeof(Code.Game.Features.Debaffs.ShockDebuff),
         typeof(Code.Game.Features.Duration.Duration),
         typeof(Code.Game.Features.Effect.BlindDuration),
@@ -733,10 +746,15 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Effect.FreezeEffect),
         typeof(Code.Game.Features.Effect.MicroStunDuration),
         typeof(Code.Game.Features.Effect.MicroStunEffect),
+        typeof(Code.Game.Features.Effect.PolymorphDuration),
+        typeof(Code.Game.Features.Effect.PolymorphEffect),
+        typeof(Code.Game.Features.Effect.PolymorphLook),
+        typeof(Code.Game.Features.Effect.PolymorphOrigin),
         typeof(Code.Game.Features.Effect.ShockDuration),
         typeof(Code.Game.Features.Effect.ShockEffect),
         typeof(Code.Game.Features.Effect.ShockPower),
         typeof(Code.Game.Features.Effect.Stackable),
+        typeof(Code.Game.Features.Enemy.Boss),
         typeof(Code.Game.Features.Enemy.EnemyComponent),
         typeof(Code.Game.Features.Enemy.EnemyKindComponent),
         typeof(Code.Game.Features.Exchequer.ExchequerChangeSilent),

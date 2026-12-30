@@ -1,6 +1,8 @@
 using Code.Game.Features.Barrier;
 using Code.Game.Features.Cooldown;
 using Code.Game.Features.Exchequer;
+using Code.Game.Features.Level;
+using Code.Game.Features.Target.Services;
 using Code.Game.StaticData.Configs;
 using Entitas;
 using System.Collections.Generic;
@@ -19,6 +21,7 @@ namespace Code.Game.Features.Ability.Systems
         private readonly List<InputEntity> _castBuffer = new(4);
         private readonly List<GameEntity> _targetingBuffer = new(2);
         private readonly List<GameEntity> _slotsBuffer = new(4);
+        private readonly List<GameEntity> _targetsBuffer = new(LevelBuffers.DefaultCapacity);
 
         public AbilityCastRequestSystem(AbilityRoster roster)
         {
@@ -68,6 +71,10 @@ namespace Code.Game.Features.Ability.Systems
                 if (entity.hasAbilityBarrier && !CanPlaceBarrier(targetPoint))
                     continue;
 
+                // Nobody to turn into a pig here: the same.
+                if (entity.hasPolymorphEffect && !HasTarget(entity, targetPoint))
+                    continue;
+
                 entity.isAbilityTargeting = false;
                 entity.isAbilityRangeShowed = false;
 
@@ -93,6 +100,19 @@ namespace Code.Game.Features.Ability.Systems
             var map = _maps.GetSingleEntity();
 
             return map != null && BarrierLine.CanPlace(map.arena.Value, point);
+        }
+
+        private bool HasTarget(GameEntity ability, UnityEngine.Vector2 point)
+        {
+            var map = _maps.GetSingleEntity();
+
+            if (map == null)
+                return false;
+
+            var radius = ability.abilityRadius.Value * TargetService.CellSize;
+            AbilityTargetHelper.CollectTargets(ability, map.arena.Value, point, radius, _targetsBuffer);
+
+            return _targetsBuffer.Count > 0;
         }
 
         // Only the slot the spell was picked from recharges.

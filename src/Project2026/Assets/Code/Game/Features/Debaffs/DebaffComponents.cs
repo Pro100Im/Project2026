@@ -15,6 +15,8 @@ namespace Code.Game.Features.Debaffs
 
     [Game] public class MicroStunDebuff : IComponent { } // stands still, does not attack or heal, a blow it was about to land misses
 
+    [Game] public class PolymorphDebuff : IComponent { } // turned into a pig: walks on to the castle, does not attack or heal
+
     [Game] public class MoveSlowingDown : IComponent { public float Value; }
     [Game] public class AttackSlowingDown : IComponent { public float Value; }
 }

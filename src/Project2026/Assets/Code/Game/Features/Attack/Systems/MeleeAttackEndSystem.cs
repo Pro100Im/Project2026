@@ -36,8 +36,8 @@ namespace Code.Game.Features.Attack.Systems
 
                     var entity = GetGameEntityById.Get(attack.ownerId.Value);
 
-                    // Blinded or stunned in the middle of the swing: the blow misses.
-                    if (entity == null || entity.isDead || entity.isBlindDebuff || entity.isMicroStunDebuff || !entity.hasTargetId)
+                    // Blinded, stunned or turned into a pig in the middle of the swing: the blow misses.
+                    if (entity == null || entity.isDead || entity.isBlindDebuff || entity.isMicroStunDebuff || entity.isPolymorphDebuff || !entity.hasTargetId)
                     {
                         attack.isAttackHitPending = false;
 

@@ -46,6 +46,7 @@ namespace Code.Game.Features.Attack.Systems
                     || attacker.isFreezeDebuff
                     || attacker.isBlindDebuff
                     || attacker.isMicroStunDebuff
+                    || attacker.isPolymorphDebuff
                     || !attacker.hasTargetId)
                     continue;
 

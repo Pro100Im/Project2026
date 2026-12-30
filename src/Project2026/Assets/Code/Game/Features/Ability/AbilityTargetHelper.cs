@@ -13,13 +13,17 @@ namespace Code.Game.Features.Ability
         private const float SameDistance = 0.0001f;
         private const float Far = 100f;
 
-        private static bool IsValidTarget(GameEntity target, Team casterTeam, AbilityTargetType filter) =>
+        /// <summary>Bosses cannot be turned into a pig, and a unit that does not fight (a real pig) has nothing to lose.</summary>
+        public static bool CanPolymorph(GameEntity target) => !target.isBoss && target.hasRange;
+
+        private static bool IsValidTarget(GameEntity ability, GameEntity target, Team casterTeam, AbilityTargetType filter) =>
             target != null
             && !target.isDead
             && target.isUnit
             && target.hasTeam
             && target.hasWoldPos
-            && MatchesFilter(casterTeam, target.team.Value, filter);
+            && MatchesFilter(casterTeam, target.team.Value, filter)
+            && (!ability.hasPolymorphEffect || CanPolymorph(target));
 
         /// <summary>
         /// Everyone the spell hits when it is cast at the center (world units): the closest unit for a single target
@@ -38,7 +42,7 @@ namespace Code.Game.Features.Ability
 
             if (ability.isAbilitySingleTarget)
             {
-                var closest = FindClosest(arena, team, filter, center, worldRadius, default);
+                var closest = FindClosest(ability, arena, team, filter, center, worldRadius, default);
 
                 if (closest != null)
                     results.Add(closest);
@@ -53,7 +57,7 @@ namespace Code.Game.Features.Ability
             {
                 var target = GetGameEntityById.Get(arena.QueryResults[i]);
 
-                if (IsValidTarget(target, team, filter) && ((Vector2)target.woldPos.Value - center).sqrMagnitude <= sqrRadius)
+                if (IsValidTarget(ability, target, team, filter) && ((Vector2)target.woldPos.Value - center).sqrMagnitude <= sqrRadius)
                     results.Add(target);
             }
         }
@@ -61,14 +65,14 @@ namespace Code.Game.Features.Ability
         /// <summary>The unit a chain jumps to from the point: the closest one within the radius (world units) it has not hit yet, or null.</summary>
         public static GameEntity FindNextInChain(GameEntity ability, LevelArena arena, Vector2 from, float worldRadius, in FixedList64Bytes<int> hitIds) =>
             ability.hasTeam && ability.hasAbilityTargetFilter
-                ? FindClosest(arena, ability.team.Value, ability.abilityTargetFilter.Value, from, worldRadius, hitIds)
+                ? FindClosest(ability, arena, ability.team.Value, ability.abilityTargetFilter.Value, from, worldRadius, hitIds)
                 : null;
 
         /// <summary>
         /// The unit whose body is closest to the center within the radius (world units), or null. When the center is on
         /// several bodies at once, the one with the closer position wins. Units from <paramref name="excluded"/> are skipped.
         /// </summary>
-        private static GameEntity FindClosest(LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius,
+        private static GameEntity FindClosest(GameEntity ability, LevelArena arena, Team casterTeam, AbilityTargetType filter, Vector2 center, float worldRadius,
             in FixedList64Bytes<int> excluded)
         {
             var candidates = QueryAround(arena, center, worldRadius);
@@ -81,7 +85,7 @@ namespace Code.Game.Features.Ability
             {
                 var target = GetGameEntityById.Get(arena.QueryResults[i]);
 
-                if (!IsValidTarget(target, casterTeam, filter) || Contains(excluded, target.id.Value))
+                if (!IsValidTarget(ability, target, casterTeam, filter) || Contains(excluded, target.id.Value))
                     continue;
 
                 var sqr = (TargetService.GetImpactPoint(target, arena, center) - center).sqrMagnitude;

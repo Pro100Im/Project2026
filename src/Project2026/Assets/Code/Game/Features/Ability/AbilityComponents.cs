@@ -73,5 +73,6 @@ public enum AbilityKind
     Freeze,
     Lightning,
     ChainLightning,
-    IceWall // new kinds go last: saves and assets store the numbers
+    IceWall,
+    Polymorph // new kinds go last: saves and assets store the numbers
 }

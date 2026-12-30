@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: PolymorphPuff
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7460000000000000401
+  - rid: 7460000000000000402
+  - rid: 7460000000000000403
+  - rid: 7460000000000000404
+  references:
+    version: 2
+    RefIds:
+    - rid: 7460000000000000401
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7460000000000000402
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 6400000000000000004, guid: 3ef41062e56b0448ca2dfc2546e73bb0, type: 3}
+    - rid: 7460000000000000403
+      type: {class: SpriteOnceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: 909769013275809128, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 1035699837962644338, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 992419038829731986, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 1082402039900976449, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 602424677241867744, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 710009996578750178, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        - {fileID: 990554114414340428, guid: 8bdc0e2901ac01a67fb0ed3f68b380d6, type: 3}
+        <Fps>k__BackingField: 14
+    - rid: 7460000000000000404
+      type: {class: LightFlashProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 1.4
+          Color: {r: 0.75, g: 1, b: 0.7, a: 1}
+          Intensity: 1.4
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0
+          FlickerSpeed: 0
+        <Duration>k__BackingField: 0.3

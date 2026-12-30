@@ -139,7 +139,7 @@ public enum ResearchId
     MagicFire,
     MagicIce,
     MagicLightning,
-    MagicDark,
+    MagicDark, // Chaos Magic in the game: saves store the name, so it cannot be renamed
     MagicLight,
     IceFreeze1,
     FireBurnDamage1,
@@ -200,7 +200,8 @@ public enum ResearchId
     MicroStun13,
     MicroStun14,
     MicroStun15,
-    IceWall1
+    IceWall1,
+    Polymorph1
 }
 
 public enum TowerStat

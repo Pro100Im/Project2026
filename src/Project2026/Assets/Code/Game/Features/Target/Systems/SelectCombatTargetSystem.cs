@@ -53,6 +53,17 @@ namespace Code.Game.Features.Target.Systems
                 if (attacker.isDead)
                     continue;
 
+                // A pig fights nobody: it leaves its place at the target and goes on to the castle.
+                if (attacker.isPolymorphDebuff)
+                {
+                    ReleaseSurroundIfOwned(attacker, arena);
+
+                    if (attacker.hasTargetId)
+                        attacker.RemoveTargetId();
+
+                    continue;
+                }
+
                 // Healing comes before fighting: a healer with a heal target holds no combat target.
                 if (attacker.hasHealTargetId)
                 {

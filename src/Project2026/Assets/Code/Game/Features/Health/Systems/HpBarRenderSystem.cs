@@ -128,6 +128,10 @@ namespace Code.Game.Features.Health.Systems
 
             var offset = bar.hasMovementOffset ? bar.movementOffset.Value : Vector3.zero;
 
+            // Over a pig that was a troll the bar comes down to the pig.
+            if (target.hasPolymorphOrigin)
+                offset.y = target.polymorphOrigin.HpBarHeight;
+
             if (target.hasSimSlot && target.hasTransform)
             {
                 owner = target.transform.Value.position;

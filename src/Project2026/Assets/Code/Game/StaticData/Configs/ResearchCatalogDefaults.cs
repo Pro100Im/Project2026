@@ -62,8 +62,9 @@ namespace Code.Game.StaticData.Configs
             new ResearchBranchDefinition("Magic", ResearchLinkDirection.NorthWest, new ResearchBranchEntry[]
             {
                 Node(ResearchId.MageTower, "Mage Tower", "Opens magic research. Requires the Mage Tower, the second level of the Church.", 20, null, true, BuildingType.Church, 2, kind: ResearchNodeKind.Special),
-                Branch("Dark Magic", ResearchLinkDirection.SouthWest,
-                    Node(ResearchId.MagicDark, "Dark Magic", "Opens dark magic research.", 15, kind: ResearchNodeKind.Special)),
+                Branch("Chaos Magic", ResearchLinkDirection.SouthWest,
+                    Node(ResearchId.MagicDark, "Chaos Magic", "Opens chaos magic research.", 15, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.Polymorph1, "Polymorph I", "Unlocks the Polymorph spell: it turns one enemy into a harmless pig for 8 seconds. Does not work on bosses. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Polymorph }, kind: ResearchNodeKind.Attack)),
                 Branch("Lightning Magic", ResearchLinkDirection.West,
                     Node(ResearchId.MagicLightning, "Lightning Magic", "Opens lightning magic research.", 15, kind: ResearchNodeKind.Special),
                     Node(ResearchId.LightningStrike1, "Lightning Strike I", "Unlocks the Lightning Strike spell: it hits one enemy. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Lightning }, kind: ResearchNodeKind.Attack),

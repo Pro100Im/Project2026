@@ -1,6 +1,7 @@
 using Code.Game.Features.Audio;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
+using Code.Game.StaticData.Property;
 using Entitas;
 using System.Collections.Generic;
 using Unity.Collections;
@@ -68,7 +69,7 @@ namespace Code.Game.Features.Ability.Systems
 
             // A strike lands on its unit; with nobody in the radius it hits the ground at the point of the cast.
             var effectPoint = cast.isAbilitySingleTarget && targets.Count > 0
-                ? AbilityTargetHelper.GetFeet(targets[0])
+                ? GetEffectPoint(cast, targets[0])
                 : center;
 
             // The burst over the spell area; its view scales itself to AreaRadius.
@@ -77,6 +78,19 @@ namespace Code.Game.Features.Ability.Systems
 
             for (var i = 0; i < targets.Count; i++)
                 AbilityHitHelper.Hit(cast, targets[i]);
+        }
+
+        // Lightning strikes the ground under the unit; the puff of Polymorph covers the place where the pig appears,
+        // which is lower than the middle of a tall unit.
+        private static UnityEngine.Vector2 GetEffectPoint(GameEntity cast, GameEntity target)
+        {
+            var point = AbilityTargetHelper.GetFeet(target);
+            var look = cast.hasPolymorphEffect ? cast.polymorphEffect.Value.GetProperty<PolymorphLookProperty>() : null;
+
+            if (look != null)
+                point.y += look.BoundsScale.y * 0.5f;
+
+            return point;
         }
 
         private static void StartChain(GameEntity cast, GameEntity target)
