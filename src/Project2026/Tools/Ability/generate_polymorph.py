@@ -1,11 +1,10 @@
 """
-Draws the Polymorph spell of chaos magic: its icon and the puff in which a unit turns into a pig and back.
+Draws the Polymorph spell of chaos magic: the puff in which a unit turns into a pig and back.
 Same flat shapes as the lightning spells, in the greens of the chaos tower.
 
     python Tools/Ability/generate_polymorph.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities:
-    PolymorphIcon.png (+ .meta)       64x64, the pig of the enemy pack inside a chaos swirl, one sprite
     PolymorphPuff_Anim.png (+ .meta)  PolymorphPuff_0..6, 96x96, pivot in the middle
 and Tools/Ability/polymorph_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
 """
@@ -17,15 +16,13 @@ import sys
 import numpy as np
 from PIL import Image
 
-from generate_lightning import IS, OUTLINE, cut, disc, drop, paint, star
-from generate_fire_bolt import ROOT, grow, stable_guid, stable_id, write_meta
-from generate_freeze import OUT_DIR, write_icon_meta
+from generate_lightning import cut, disc, drop, paint, star
+from generate_fire_bolt import stable_guid, stable_id, write_meta
+from generate_freeze import OUT_DIR
 
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "polymorph_manifest.json")
 ICON = "PolymorphIcon.png"
 PUFF = "PolymorphPuff_Anim.png"
-PIG = os.path.join(ROOT, "Assets", "Sources", "NotMy", *["Tiny Swords (Enemy Pack)"] * 2, "Enemy Pack", "Enemies",
-                   "Goblin Raiders", "Pig", "Pig_Idle.png")
 
 PS, PUFFS = 96, 7
 
@@ -98,41 +95,9 @@ def puff_frame(index):
     return Image.fromarray(rgba, "RGBA")
 
 
-def icon_frame():
-    size, c = (IS, IS), (IS - 1) / 2
-    rgba = np.zeros((IS, IS, 4), dtype=np.uint8)
-    body = cut(size, swirl(c, c, 27, 19, -2.5, 13, sweep=1.0))
-    bits = cut(size, [star(56, 9, 6, 2.2, 4, 1, 1.0), star(8, 55, 6, 2.2, 4, 3, 1.0)])
-    rgba[grow(grow(body | bits))] = (*OUTLINE, 255)
-    paint(rgba, body, (GREEN, LIME, PALE))
-    rgba[bits] = (*PALE, 255)
-
-    # The first idle frame, without its half transparent shadow; two pixels of outline as on the other icons.
-    pig = Image.open(PIG).convert("RGBA")
-    pig = np.array(pig.crop((0, 0, pig.height, pig.height)))
-    pig[pig[..., 3] < 255] = 0
-    solid = pig[..., 3] > 0
-    ys, xs = np.nonzero(solid)
-    pig = pig[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    h, w = pig.shape[:2]
-    if w > IS - 4:
-        raise ValueError("the pig does not fit the icon")
-    x, y = (IS - w) // 2, (IS - h) // 2
-    layer = np.zeros_like(rgba)
-    layer[y:y + h, x:x + w] = pig
-    solid = layer[..., 3] > 0
-    rgba[grow(solid)] = (*OUTLINE, 255)
-    rgba[solid] = layer[solid]
-    return Image.fromarray(rgba, "RGBA")
-
-
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
 
-    icon = icon_frame()
-    path = os.path.join(OUT_DIR, ICON)
-    icon.save(path)
-    write_icon_meta(path)
 
     sheet = Image.new("RGBA", (PUFFS * PS, PS), (0, 0, 0, 0))
     sprites = []
@@ -155,8 +120,8 @@ def main():
         contact = Image.new("RGBA", (PUFFS * PS, PS + 72), (92, 152, 112, 255))
         contact.alpha_composite(sheet)
         contact.paste((38, 43, 66, 255), (0, PS, contact.width, contact.height))
-        names = ("IceWallIcon.png", "ChainLightningIcon.png")
-        for i, image in enumerate([icon] + [Image.open(os.path.join(OUT_DIR, n)).convert("RGBA") for n in names]):
+        names = (ICON, "IceWallIcon.png", "ChainLightningIcon.png")
+        for i, image in enumerate(Image.open(os.path.join(OUT_DIR, n)).convert("RGBA") for n in names):
             contact.alpha_composite(image, (4 + i * 72, PS + 4))
         contact.resize((contact.width * 2, contact.height * 2), Image.NEAREST).save(
             os.path.join(preview_dir, "polymorph_contact.png"))

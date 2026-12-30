@@ -1,11 +1,10 @@
 """
-Draws the Freeze spell in the style of the ice towers: its icon, the ice that grows on a frozen unit and the
+Draws the Freeze spell in the style of the ice towers: the ice that grows on a frozen unit and the
 burst over the spell area.
 
     python Tools/Ability/generate_freeze.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities:
-    FreezeIcon.png (+ .meta)     64x64 snowflake, one sprite
     Freeze_Anim.png (+ .meta)    FreezeIce_Grow_0..3    gems like the one on the ice towers rise around the unit, 48x56, pivot at the base
                                  FreezeIce_Hold_0..5    the finished ice, a glint runs over it
                                  FreezeIce_Break_0..3   it cracks and the shards fly off
@@ -90,21 +89,6 @@ def snowflake(rgba, cx, cy, size, core=True):
         rgba[hexagon < r] = (*MID, 255)
         rgba[(hexagon < r) & (dx + dy < 0)] = (*CYAN, 255)
         rgba[hexagon < r * 0.55] = (*WHITE, 255)
-
-
-def spark(rgba, x, y, size):
-    for d in range(-size, size + 1):
-        rgba[y, x + d] = (*WHITE, 255)
-        rgba[y + d, x] = (*WHITE, 255)
-
-
-def icon_frame():
-    rgba = np.zeros((IS, IS, 4), dtype=np.uint8)
-    snowflake(rgba, (IS - 1) / 2.0, (IS - 1) / 2.0, 26.0)
-    spark(rgba, 10, 12, 2)
-    spark(rgba, 54, 50, 2)
-    spark(rgba, 52, 9, 1)
-    return Image.fromarray(outlined(rgba), "RGBA")
 
 
 # ---------------------------------------------------------------- ice on a unit
@@ -320,10 +304,6 @@ def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    icon = icon_frame()
-    path = os.path.join(OUT_DIR, ICON)
-    icon.save(path)
-    write_icon_meta(path)
 
     ice = {
         "Grow": [grow_frame(i) for i in range(GROW)],
@@ -367,6 +347,7 @@ def main():
 
     if preview_dir:
         os.makedirs(preview_dir, exist_ok=True)
+        icon = Image.open(os.path.join(OUT_DIR, ICON)).convert("RGBA")
         grass = (92, 152, 112, 255)
         slot = (38, 43, 66, 255)
 

@@ -1,12 +1,11 @@
 """
-Draws the Lightning Strike spell: its icon and the bolt that falls on one unit.
+Draws the Lightning Strike spell: the bolt that falls on one unit.
 The look follows the Tiny Swords explosions: a few flat colours, no soft edges, fat shapes with sharp ends
 that break up into dark drops.
 
     python Tools/Ability/generate_lightning.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities:
-    LightningIcon.png (+ .meta)     64x64 bolt hitting the ground, one sprite
     Lightning_Anim.png (+ .meta)    LightningStrike_0..8   the bolt hits, bursts and falls apart, 128x224,
                                                            pivot at the point it hits
 and Tools/Ability/lightning_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
@@ -22,7 +21,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Projectile"))
 from generate_fire_bolt import grow, stable_guid, stable_id, write_meta
-from generate_freeze import OUT_DIR, write_icon_meta
+from generate_freeze import OUT_DIR
 
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lightning_manifest.json")
 ICON = "LightningIcon.png"
@@ -254,29 +253,7 @@ def strike_frame(index):
     return Image.fromarray(rgba, "RGBA")
 
 
-def icon_frame():
-    size = (IS, IS)
-    rgba = np.zeros((IS, IS, 4), dtype=np.uint8)
-    burst = cut(size, [star(31, 48, 25, 12, 8, 11, 0.5)])
-    body = cut(size, [[(30, 4), (47, 4), (39, 19), (50, 19), (30, 52), (31, 32), (18, 32)]])
-    bits = cut(size, [drop(9, 35, math.radians(215), 9, 3.0), drop(54, 36, math.radians(-40), 9, 3.0),
-                      drop(55, 24, math.radians(-60), 6, 2.0)])
-
-    def solid(mask, base, shade, lit):
-        rgba[grow(grow(mask))] = (*OUTLINE, 255)
-        rgba[mask] = (*base, 255)
-        rgba[mask & ~move(mask, -3, -2)] = (*shade, 255)              # shade at the bottom right
-        rgba[mask & ~move(mask, 2, 2)] = (*lit, 255)                  # light from the top left
-
-    solid(bits, YELLOW, ORANGE, YELLOW)
-    solid(burst, ORANGE, BROWN, YELLOW)
-    rgba[cut(size, [star(31, 48, 15, 8, 8, 11, 0.5)])] = (*YELLOW, 255)
-    solid(body, YELLOW, ORANGE, WHITE)
-    rgba[cut(size, [star(30, 49, 7, 4, 6, 3, 0.52)])] = (*WHITE, 255)
-    return Image.fromarray(rgba, "RGBA")
-
-
-def write_preview(preview_dir, sheet, icon):
+def write_preview(preview_dir, sheet):
     assets = os.path.join(OUT_DIR, "..", "..")
     pack = os.path.join(assets, "NotMy", *["Tiny Swords (Free Pack)"] * 2)
     explosion = Image.open(os.path.join(pack, "Particle FX", "Explosion_02.png")).convert("RGBA")
@@ -284,7 +261,7 @@ def write_preview(preview_dir, sheet, icon):
     contact.alpha_composite(sheet)
     contact.alpha_composite(explosion.crop((0, 0, sheet.width, 192)), (0, sheet.height + 4))
     contact.paste((38, 43, 66, 255), (0, sheet.height + 200, sheet.width, contact.height))
-    icons = [icon, Image.open(os.path.join(OUT_DIR, "FreezeIcon.png")).convert("RGBA")]
+    icons = [Image.open(os.path.join(OUT_DIR, name)).convert("RGBA") for name in (ICON, "FreezeIcon.png")]
     icons += [Image.open(os.path.join(pack, "UI Elements", "UI Elements", "Icons", f"Icon_{i:02}.png")).convert("RGBA")
               for i in (1, 3, 4, 5, 6)]
     for i, image in enumerate(icons):
@@ -299,12 +276,8 @@ def write_preview(preview_dir, sheet, icon):
 
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
-    icon = icon_frame()
     frames = [strike_frame(i) for i in range(STRIKE)]
 
-    path = os.path.join(OUT_DIR, ICON)
-    icon.save(path)
-    write_icon_meta(path)
 
     sheet = Image.new("RGBA", (STRIKE * W, H), (0, 0, 0, 0))
     manifest = {ICON: {"guid": stable_guid(ICON)}, SHEET: {"guid": stable_guid(SHEET), "Strike": []}}
@@ -324,7 +297,7 @@ def main():
     print("written", OUT_DIR)
 
     if preview_dir:
-        write_preview(preview_dir, sheet, icon)
+        write_preview(preview_dir, sheet)
 
 
 if __name__ == "__main__":

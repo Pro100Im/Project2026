@@ -1,10 +1,9 @@
 """
-Draws the Ice Wall spell with the gems of the ice towers: its icon and the crystal that stands on one cell.
+Draws the Ice Wall spell with the gems of the ice towers: the crystal that stands on one cell.
 
     python Tools/Ability/generate_ice_wall.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities:
-    IceWallIcon.png (+ .meta)    64x64, one sprite
     IceWall_Anim.png (+ .meta)   IceWall_Grow_0..3    the crystal shoots out of the ground, 48x60, pivot in the middle of the cell
                                  IceWall_Whole_0      it stands
                                  IceWall_Cracked_0    after the first hit
@@ -20,7 +19,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-from generate_freeze import (CYAN, IS, OUT_DIR, OUTLINE, PALE, WHITE, crystal, outlined, spark, write_icon_meta)
+from generate_freeze import (CYAN, OUT_DIR, OUTLINE, PALE, WHITE, crystal, outlined)
 from generate_fire_bolt import grid, stable_guid, stable_id, write_meta
 
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ice_wall_manifest.json")
@@ -121,24 +120,8 @@ def break_frame(index):
     return Image.fromarray(rgba, "RGBA")
 
 
-def icon_frame():
-    image = Image.new("RGBA", (IS, IS), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    for rx, length, half, tilt, y in ((13.0, 36.0, 8.0, -7.0, 53.0), (50.0, 34.0, 8.0, 7.0, 53.0), (22.5, 46.0, 9.5, -3.0, 56.0),
-                                      (42.0, 43.0, 9.5, 4.0, 56.0), (32.0, 53.0, 11.0, 0.0, 59.0)):
-        crystal(draw, rx, length, half, tilt, y)
-    rgba = np.array(image)
-    spark(rgba, 8, 12, 2)
-    spark(rgba, 55, 10, 1)
-    return Image.fromarray(outlined(rgba), "RGBA")
-
-
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
-    icon = icon_frame()
-    path = os.path.join(OUT_DIR, ICON)
-    icon.save(path)
-    write_icon_meta(path)
 
     phases = {"Grow": [grow_frame(i) for i in range(4)], "Whole": [whole_frame()], "Cracked": [cracked_frame()],
               "Break": [break_frame(i) for i in range(4)]}
@@ -170,7 +153,7 @@ def main():
             contact.alpha_composite(phases["Cracked" if i == 3 else "Whole"][0], (10 + i * 40, H + 10))
         for i in range(4):
             contact.alpha_composite(phases["Whole"][0], (260, H - 10 + i * 40 if i < 3 else H - 10))
-        contact.alpha_composite(icon, (380, H + 20))
+        contact.alpha_composite(Image.open(os.path.join(OUT_DIR, ICON)).convert("RGBA"), (380, H + 20))
         contact.resize((contact.width * 3, contact.height * 3), Image.NEAREST).save(os.path.join(preview_dir, "ice_wall.png"))
 
 
