@@ -23,6 +23,12 @@ def _number(value):
     return re.sub(r"\.?0+$", "", f"{value:.4f}") if value % 1 else str(int(value))
 
 
+def rects(text):
+    """(x, y, width, height) of the sprites of a sheet, y from below."""
+    found = re.findall(r"^      rect:\n.*\n((?:        (?:x|y|width|height): .*\n){4})", text, re.M)
+    return [tuple(int(float(v)) for v in re.findall(r": ([-\d.]+)$", body, re.M)) for body in found]
+
+
 def scale_png_meta(text, k, size, rects=None):
     """size: (width, height) of the new picture. rects: {sprite name: (x, y, w, h)} when the sheet has a new layout."""
     ppu = float(re.search(r"^  spritePixelsToUnits: (.*)$", text, re.M).group(1))

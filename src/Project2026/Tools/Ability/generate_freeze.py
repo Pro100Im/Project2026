@@ -12,6 +12,11 @@ Writes to Assets/Sources/My/Abilities:
                                                         the rim ends RIM pixels from the centre
 and Tools/Ability/freeze_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
 With preview_dir also writes a contact sheet and GIFs.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose Freeze
+    python Tools/Repaint/repaint.py install Freeze
 """
 import json
 import math

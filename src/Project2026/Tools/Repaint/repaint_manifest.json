@@ -18,7 +18,16 @@
    "{pack}/Buildings/Blue Buildings/House1.png", "{pack}/Buildings/Blue Buildings/House2.png",
    "{pack}/Buildings/Blue Buildings/House3.png", "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_21.png",
    "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_23.png",
-   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_24.png"
+   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_24.png", "{pack}/UI Elements/UI Elements/Icons/Icon_01.png",
+   "{pack}/UI Elements/UI Elements/Icons/Icon_02.png", "{pack}/UI Elements/UI Elements/Icons/Icon_03.png",
+   "{pack}/UI Elements/UI Elements/Icons/Icon_04.png", "{pack}/UI Elements/UI Elements/Icons/Icon_05.png",
+   "{pack}/UI Elements/UI Elements/Icons/Icon_08.png", "{my}/Abilities/FreezeIcon.png",
+   "{my}/Abilities/LightningIcon.png", "{my}/Abilities/ChainLightningIcon.png", "{my}/Abilities/IceWallIcon.png",
+   "{my}/Abilities/PolymorphIcon.png", "{my}/Abilities/MeteorIcon.png", "{my}/Abilities/IgniteIcon.png",
+   "{my}/UI/Icons/ManaPotion.png", "{my}/Other/Equipment/Helm.png", "{my}/Other/Equipment/Iron Armor.png",
+   "{my}/Other/Equipment/Iron Helmet.png", "{my}/Other/Misc/Book 3.png", "{my}/Other/Misc/Rune Stone.png",
+   "{my}/Other/Ore & Gem/Diamond.png", "{my}/Other/Ore & Gem/Gold Nugget.png", "{my}/UI/Paper/BestiaryIcon.png",
+   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_25.png"
   ],
   "in the world too": [
    "{my}/GoldMine/GoldMine_Active.png", "{my}/GoldMine/GoldMine_Active_Lvl2.png",
@@ -27,7 +36,7 @@
    "{my}/Town/RuneStoneMine_Lvl3.png", "{my}/Town/Sawmill.png", "{my}/Town/Sawmill_Lvl2.png",
    "{my}/Town/Sawmill_Lvl3.png", "{my}/Town/MonasteryMageTower.png", "{my}/Town/MonasteryMageTower_Lvl2.png",
    "{pack}/Buildings/Black Buildings/Archery.png", "{pack}/Buildings/Black Buildings/Barracks.png",
-   "{pack}/Buildings/Black Buildings/Monastery.png"
+   "{pack}/Buildings/Black Buildings/Monastery.png", "{pack}/Terrain/Resources/Meat/Meat Resource/Meat Resource.png"
   ]
  },
  "sprites": {
@@ -1380,6 +1389,321 @@
    "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 14, "rare": 2},
    "key_seed": 4,
    "compose": {"lock": 0.85}
+  },
+  "Dust": {
+   "fx": [64, 64],
+   "clips": ["{pack}/Particle FX/Dust_01.png", "{pack}/Particle FX/Dust_02.png"],
+   "palette": "SMOKE",
+   "scale": 4,
+   "hand": {"out": 0.3, "inside": 0.45, "step": 5, "wobble": 0.6},
+   "seed": 1
+  },
+  "ParticleFX": {
+   "aseprite": "{pack}/Particle FX/Particle FX.aseprite",
+   "fx": [192, 192],
+   "palette": "SMOKE+BLAST",
+   "seed": 1
+  },
+  "Explosion": {
+   "fx": [192, 192],
+   "clips": ["{pack}/Particle FX/Explosion_01.png", "{pack}/Particle FX/Explosion_02.png"],
+   "palette": "SMOKE+BLAST",
+   "hand": {"out": 0.45, "inside": 0.65},
+   "seed": 1
+  },
+  "FireBolt": {
+   "fx": [48, 32],
+   "clips": ["{my}/Projectiles/Bolts/FireBolt_Anim.png"],
+   "palette": "FLAME",
+   "line": ["#4a1416"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02},
+   "seed": 1
+  },
+  "FireBoltTrail": {
+   "fx": [16, 16],
+   "clips": ["{my}/Projectiles/Bolts/FireBoltTrail.png"],
+   "palette": "FLAME",
+   "seed": 1
+  },
+  "FrostBolt": {
+   "fx": [72, 48],
+   "clips": ["{my}/Projectiles/Bolts/FrostBolt_Anim.png"],
+   "palette": "ICE",
+   "line": ["#2e3950"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.5},
+   "soft": 0.45,
+   "seed": 1
+  },
+  "FrostBoltTrail": {
+   "fx": [24, 24],
+   "clips": ["{my}/Projectiles/Bolts/FrostBoltTrail.png"],
+   "palette": "ICE",
+   "seed": 1
+  },
+  "Freeze": {
+   "fx": "rects",
+   "clips": ["{my}/Abilities/Freeze_Anim.png"],
+   "palette": "ICE",
+   "line": ["#2e3950"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.5},
+   "soft": 0.45,
+   "seed": 1,
+   "light": {"frames": [14, 15, 16, 17, 18, 19, 20, 21], "soft": 0.3}
+  },
+  "IceWall": {
+   "fx": [48, 60],
+   "clips": ["{my}/Abilities/IceWall_Anim.png"],
+   "palette": "ICE",
+   "line": ["#2e3950"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.5},
+   "soft": 0.45,
+   "seed": 1
+  },
+  "Lightning": {
+   "fx": [128, 224],
+   "clips": ["{my}/Abilities/Lightning_Anim.png"],
+   "palette": "BLAST",
+   "dense": 2,
+   "seed": 1
+  },
+  "ChainLightningHit": {
+   "fx": [96, 96],
+   "clips": ["{my}/Abilities/ChainLightningHit_Anim.png"],
+   "palette": "BLAST",
+   "dense": 2,
+   "seed": 1
+  },
+  "ChainLightningArc": {
+   "fx": [128, 64],
+   "clips": ["{my}/Abilities/ChainLightningArc.png"],
+   "palette": "BLAST",
+   "wrap": true,
+   "dense": 2,
+   "seed": 1
+  },
+  "MeteorFall": {
+   "fx": [160, 320],
+   "clips": ["{my}/Abilities/MeteorFall_Anim.png"],
+   "palette": "FLAME",
+   "line": ["#4a1416"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02},
+   "seed": 1
+  },
+  "MeteorBurst": {
+   "fx": [192, 176],
+   "clips": ["{my}/Abilities/MeteorBurst_Anim.png"],
+   "palette": "FLAME",
+   "line": ["#4a1416"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02},
+   "seed": 1
+  },
+  "IgniteBurst": {
+   "fx": [96, 96],
+   "clips": ["{my}/Abilities/IgniteBurst_Anim.png"],
+   "palette": "FLAME",
+   "soft": 0.5,
+   "seed": 1
+  },
+  "PolymorphPuff": {
+   "fx": [96, 96],
+   "clips": ["{my}/Abilities/PolymorphPuff_Anim.png"],
+   "palette": "MAGIC",
+   "seed": 1
+  },
+  "SpellAim": {
+   "fx": "rects",
+   "clips": ["{my}/Abilities/SpellAim.png"],
+   "palette": "MAGIC",
+   "line": ["#1c2338"],
+   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.45},
+   "seed": 1,
+   "soft": 0.35,
+   "light": {"frames": [0, 1, 10], "soft": 0.5}
+  },
+  "Blind": {
+   "fx": "rects",
+   "clips": ["{my}/Debuffs/Blind_Anim.png"],
+   "dense": 2,
+   "seed": 1
+  },
+  "MicroStun": {
+   "fx": [64, 64],
+   "clips": ["{my}/Debuffs/MicroStun_Anim.png"],
+   "dense": 2,
+   "palette": "ICE",
+   "seed": 1
+  },
+  "Shock": {
+   "fx": [64, 64],
+   "clips": ["{my}/Debuffs/Shock_Anim.png"],
+   "dense": 2,
+   "seed": 1
+  },
+  "Chill": {
+   "fx": [64, 44],
+   "clips": ["{my}/Debuffs/Chill_Anim.png"],
+   "tones": [4, 5],
+   "dense": 2,
+   "seed": 1
+  },
+  "Combustion": {
+   "fx": [48, 84],
+   "clips": ["{my}/Debuffs/Combustion_Anim.png"],
+   "tones": [8, 6],
+   "dense": 2,
+   "seed": 1
+  },
+  "Beams": {
+   "fx": [64, 32],
+   "clips": ["{my}/Towers/ChaosTower/chaos_beam.png"],
+   "wrap": true,
+   "dense": 2,
+   "seed": 1
+  },
+  "HelmIcon": {
+   "target": "{my}/Other/Equipment/Helm.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "An icon of a great helm of a knight: a closed grey steel bucket helmet with a golden brass cross, a dark horizontal eye slit and small breathing holes.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "ArmorIcon": {
+   "target": "{my}/Other/Equipment/Iron Armor.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 3,
+   "prompt": "An icon of a steel cuirass: a grey iron chest armor with round shoulder plates.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "IronHelmetIcon": {
+   "target": "{my}/Other/Equipment/Iron Helmet.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 3,
+   "prompt": "An icon of a grey iron knight helmet with a closed visor, a dark eye slit and a crest, seen from the side.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "BookIcon": {
+   "target": "{my}/Other/Misc/Book 3.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "An icon of a closed book: a brown leather cover with golden metal corners and cream paper pages.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "RuneStoneIcon": {
+   "target": "{my}/Other/Misc/Rune Stone.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "An icon of a rune stone: a smooth light grey-beige boulder with a carved spiral.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "DiamondIcon": {
+   "target": "{my}/Other/Ore & Gem/Diamond.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "An icon of a gem: a pale blue faceted crystal.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "GoldNuggetIcon": {
+   "target": "{my}/Other/Ore & Gem/Gold Nugget.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 3,
+   "prompt": "An icon of a small heap of golden nuggets.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "BestiaryIcon": {
+   "target": "{my}/UI/Paper/BestiaryIcon.png",
+   "palette": "STEEL",
+   "soft": true,
+   "enlarge": 2,
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "An icon of a closed old book: a brown leather cover with an embossed frame and cream paper pages.",
+   "hand": {"out": 0.5, "inside": 1.6, "tones": 12, "strokes": 5, "cracks": 0}
+  },
+  "Avatars_25": {
+   "target": "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_25.png",
+   "palette": "UNITS+ALLIES+PORTRAITS",
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "The portrait of a worker: a big fluffy brown fur hat with ear flaps, a round cream face with two black dot eyes and a small smile, on a slanted steel-blue plate with notched corners.",
+   "hand": {"rare": 4}
+  },
+  "ResourceIcons": {
+   "fx": [64, 64],
+   "clips": [
+    "{pack}/UI Elements/UI Elements/Icons/Icon_01.png", "{pack}/UI Elements/UI Elements/Icons/Icon_02.png",
+    "{pack}/UI Elements/UI Elements/Icons/Icon_03.png", "{pack}/UI Elements/UI Elements/Icons/Icon_04.png",
+    "{pack}/UI Elements/UI Elements/Icons/Icon_05.png", "{pack}/UI Elements/UI Elements/Icons/Icon_08.png",
+    "{pack}/Terrain/Resources/Meat/Meat Resource/Meat Resource.png"
+   ],
+   "palette": "ICONS",
+   "line": ["#161c2e"],
+   "soft": 0.6,
+   "hand": {"out": 0.35, "inside": 1.0, "line": 0.05, "wobble": 0.75, "strokes": 9, "length": 7, "width": 1.2, "power": 0.08},
+   "seed": 1
+  },
+  "SpellIcons": {
+   "fx": [64, 64],
+   "clips": [
+    "{my}/Abilities/FreezeIcon.png", "{my}/Abilities/LightningIcon.png", "{my}/Abilities/ChainLightningIcon.png",
+    "{my}/Abilities/IceWallIcon.png", "{my}/Abilities/PolymorphIcon.png", "{my}/Abilities/MeteorIcon.png",
+    "{my}/Abilities/IgniteIcon.png"
+   ],
+   "palette": "ICE+BLAST+FLAME+MAGIC",
+   "line": ["#161c2e"],
+   "soft": 0.6,
+   "hand": {"out": 0.35, "inside": 1.0, "line": 0.05, "wobble": 0.75, "strokes": 9, "length": 7, "width": 1.2, "power": 0.08},
+   "seed": 1
+  },
+  "ManaPotion": {
+   "fx": [64, 64],
+   "clips": ["{my}/UI/Icons/ManaPotion.png"],
+   "palette": "ICONS",
+   "line": ["#161c2e"],
+   "soft": 0.6,
+   "hand": {"out": 0.35, "inside": 1.0, "line": 0.05, "wobble": 0.75, "strokes": 9, "length": 7, "width": 1.2, "power": 0.08},
+   "seed": 1
+  },
+  "Coin": {
+   "fx": [20, 20],
+   "clips": ["{my}/Rewards/Coin.png"],
+   "palette": "COIN",
+   "line": ["#182048", "#3e1c28", "#4a2812"],
+   "soft": 0.55,
+   "hand": {"out": 0.2, "inside": 0.75, "line": 0.0, "wobble": 0.4, "step": 4, "strokes": 0},
+   "scale": 4,
+   "light": {"frames": [6, 7, 8, 9, 10], "soft": 0.4},
+   "seed": 1
+  },
+  "Cursor": {
+   "fx": [64, 64],
+   "clips": ["{pack}/UI Elements/UI Elements/Cursors/Cursor_03.png"],
+   "palette": "ICONS",
+   "line": ["#161c2e"],
+   "soft": 0.6,
+   "hand": {"out": 0.35, "inside": 1.0, "line": 0.05, "wobble": 0.75, "strokes": 9, "length": 7, "width": 1.2, "power": 0.08},
+   "scale": 1,
+   "seed": 1
   }
  }
 }

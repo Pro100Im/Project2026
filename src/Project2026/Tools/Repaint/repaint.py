@@ -11,6 +11,8 @@ in place, twice the size at twice the pixels per unit, so nothing in the game ha
     python Tools/Repaint/repaint.py solid   Pig Skull       imported .aseprite units: no pinholes after BC7, install again
     python Tools/Repaint/repaint.py icons                   mipmaps for the pictures that windows show as icons
 
+Effects (entries with "fx") need no painter: effects.py draws them from the pack's frames, so only compose and install.
+
 What to paint and how is listed in repaint_manifest.json. Untouched originals are kept in Tools/Repaint/source.
 """
 import argparse
@@ -31,6 +33,7 @@ sys.path.insert(0, HERE)
 import aseprite_io as A                                                                 # noqa: E402
 import compose as M                                                                     # noqa: E402
 import drawn as D                                                                       # noqa: E402
+import effects as F                                                                     # noqa: E402
 import motion as V                                                                      # noqa: E402
 import paint as P                                                                       # noqa: E402
 import palette as C                                                                     # noqa: E402
@@ -109,6 +112,19 @@ def table(names):
     return {k: v for name in names.split("+") for k, v in getattr(C, name).items()}
 
 
+def icon_shape(rgba, n):
+    """A small icon with a white or black rim one pixel wide: enlarged, with the outline of the pack instead of the rim."""
+    solid = rgba[..., 3] > 127
+    near = np.pad(solid, 1)
+    edge = solid & ~(near[:-2, 1:-1] & near[2:, 1:-1] & near[1:-1, :-2] & near[1:-1, 2:])
+    light = rgba[..., :3].astype(int).mean(-1)
+    out = rgba.copy()
+    out[edge & ((light > 235) | (light < 45)), :3] = C.rgb(C.OUTLINE)
+    rgb = np.asarray(Image.fromarray(out[..., :3]).resize((out.shape[1] * n, out.shape[0] * n), Image.BICUBIC))
+    alpha = Image.fromarray((solid * 255).astype(np.uint8)).resize((out.shape[1] * n, out.shape[0] * n), Image.BICUBIC)
+    return np.dstack([rgb, np.where(np.asarray(alpha) > 127, 255, 0).astype(np.uint8)])
+
+
 def effect_of(entry, rgba, frame=0):
     """Mask of the arcs, fire and foam of a picture; None without them. "effect" is one set of colours or a list; a set
     may be for some frames only."""
@@ -128,13 +144,18 @@ def style(name, k):
 
 class Still:
     """One picture that does not move. "also": other files that get the same picture. "base": another entry whose paint is
-    used wherever both show the same in the pack, like the next level of a building; "at": where the base lies in it."""
+    used wherever both show the same in the pack, like the next level of a building; "at": where the base lies in it.
+    "enlarge": for icons of 32 pixels: they are painted from a picture so many times larger."""
 
     def __init__(self, name, entry, roots):
         self.name, self.entry, self._maps = name, entry, None
         self.target = expand(entry["target"], roots)
         self.also = [expand(p, roots) for p in entry.get("also", [])]
-        rgba = self.rgba = S.load(original(expand(entry.get("shape", entry["target"]), roots)))
+        rgba = S.load(original(expand(entry.get("shape", entry["target"]), roots)))
+        self.size_up = SCALE * entry.get("enlarge", 1)
+        if "enlarge" in entry:
+            rgba = icon_shape(rgba, entry["enlarge"])
+        self.rgba = rgba
         self.base = None
         if "base" in entry:
             self.base = Still(entry["base"], manifest()[1][entry["base"]], roots)
@@ -248,7 +269,7 @@ class Still:
             shutil.copyfile(path, os.path.join(ROOT, target))
             if not os.path.exists(kept):                                                 # a file of Tools, not of Unity
                 continue
-            meta = U.scale_png_meta(open(kept, encoding="utf-8").read(), SCALE, size)
+            meta = U.scale_png_meta(open(kept, encoding="utf-8").read(), self.size_up, size)
             with open(os.path.join(ROOT, target) + ".meta", "w", encoding="utf-8", newline="\n") as f:
                 f.write(U.icon_meta(meta, icons()[target]) if target in icons() else meta)
         return " ".join([self.target, *self.also])
@@ -257,6 +278,7 @@ class Still:
 class Plain:
     """Clouds, foam, magic: flat colours without an outline. Nothing to paint, they are only recoloured and enlarged."""
     also = ()
+    size_up = SCALE
 
     def __init__(self, name, entry, roots):
         self.name, self.entry = name, entry
@@ -283,6 +305,7 @@ class Unit:
     paint fills what the key frame has not got, like a raised sword."""
 
     MARGIN = 5
+    size_up = SCALE
 
     def __init__(self, name, entry, roots):
         self.name, self.entry = name, entry
@@ -507,15 +530,71 @@ class Unit:
             if path.endswith(".aseprite"):
                 w = strip.shape[1] // count
                 A.write(target, self.source, [strip[:, i * w:(i + 1) * w].copy() for i in range(count)])
-                meta = U.scale_aseprite_meta(meta, SCALE, self.entry.get("atlas", 2048), self.entry.get("pivot"))
+                meta = U.scale_aseprite_meta(meta, self.size_up, self.entry.get("atlas", 2048), self.entry.get("pivot"))
             else:
                 with Image.open(original(path)) as im:                                   # a sheet of several rows
-                    strip = np.concatenate(np.split(strip, im.height * SCALE // strip.shape[0], 1), 0)
+                    strip = np.concatenate(np.split(strip, im.height * self.size_up // strip.shape[0], 1), 0)
                 Image.fromarray(strip).save(target)
-                meta = U.scale_png_meta(meta, SCALE, (strip.shape[1], strip.shape[0]))
+                if self.size_up == 1:                                                    # the cursor: only its look changes
+                    continue
+                meta = U.scale_png_meta(meta, self.size_up, (strip.shape[1], strip.shape[0]))
+                if path in icons():
+                    meta = U.icon_meta(meta, icons()[path])
             with open(target + ".meta", "w", encoding="utf-8", newline="\n") as f:
                 f.write(meta)
         return f"{len(self.files)} files"
+
+
+class Effect:
+    """An animated effect or a trail, drawn by effects.py alone. "clips": the sheets, "fx": size of their frames or "rects"
+    where they differ: every sprite of the .meta is a frame then. "light": {"frames": [...]}: frames that are light in the
+    air, without an outline, and what else is different for them. "scale": more than SCALE for what prefabs enlarge."""
+
+    def __init__(self, name, entry, roots):
+        self.name, self.entry, self.files, self.frames = name, entry, [], []
+        self.size_up = entry.get("scale", SCALE)
+        if "aseprite" in entry:
+            path = expand(entry["aseprite"], roots)
+            self.source = A.read(original(path))
+            pictures = [(path, self.source.frames)]
+        else:
+            pictures = [(target, self._cut(original(source))) for source, target in clip_files(entry, roots)]
+        for path, frames in pictures:
+            self.files.append((path, len(frames)))
+            self.frames += frames
+        if "tones" in entry:
+            self.frames = F.posterize(self.frames, *entry["tones"])
+
+    def _cut(self, path):
+        rgba = S.load(path)
+        if self.entry["fx"] != "rects":
+            return cells(rgba, *self.entry["fx"])
+        self.size, self.rects = rgba.shape[:2], U.rects(open(path + ".meta.txt", encoding="utf-8").read())
+        return [rgba[self.size[0] - y - h:self.size[0] - y, x:x + w] for x, y, w, h in self.rects]
+
+    def compose(self, seed):
+        colors = table(self.entry["palette"]) if "palette" in self.entry else {}
+        missing = C.strangers(sorted({h for f in self.frames for h in C.unknown(S.palette(f)[0], colors)}), colors)
+        with ProcessPoolExecutor(min(PROCESSES, len(self.frames))) as pool:
+            n = len(self.frames)
+            light = {**self.entry, "dense": 2, "line": [], **self.entry.get("light", {})}
+            entries = [light if i in light.get("frames", ()) else self.entry for i in range(n)]
+            done = list(pool.map(F.draw, self.frames, [colors] * n, entries, [self.size_up] * n, [seed] * n))
+        folder = os.path.join(OUT, self.name)
+        os.makedirs(folder, exist_ok=True)
+        if self.entry["fx"] == "rects":
+            sheet = np.zeros((self.size[0] * self.size_up, self.size[1] * self.size_up, 4), np.uint8)
+            for (x, y, w, h), frame in zip(self.rects, done):
+                top = (self.size[0] - y - h) * self.size_up
+                sheet[top:top + h * self.size_up, x * self.size_up:(x + w) * self.size_up] = frame
+            done = [sheet]
+        for path, count in self.files:
+            Image.fromarray(np.concatenate(done[:count], 1)).save(
+                os.path.join(folder, os.path.splitext(os.path.basename(path))[0] + ".png"))
+            done = done[count:]
+        return folder, f"kept colours: {missing}" if colors and missing else ""
+
+    install = Unit.install
 
 
 def floats(image):
@@ -602,7 +681,7 @@ def main():
         return
     for name in args.names:
         entry = sprites[name]
-        item = (Unit if "key" in entry else Plain if entry.get("plain") else Still)(name, entry, roots)
+        item = (Unit if "key" in entry else Effect if "fx" in entry else Plain if entry.get("plain") else Still)(name, entry, roots)
         seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else entry.get("seeds", [entry.get("seed")])
         if args.action == "key":
             print(f"{name}: key frame queued, painter's scale {item.paint_key(seeds, args.frame)}")

@@ -60,12 +60,31 @@ def sprites(meta):
     return out
 
 
+def scale_of(path):
+    """How many times larger the new picture is: effects may have a "scale" of their own, small icons are enlarged first."""
+    roots, entries = R.manifest()
+    for e in entries.values():
+        if "fx" in e and path in [target for _, target in R.clip_files(e, roots)]:
+            return e.get("scale", 2)
+        if "enlarge" in e and R.expand(e["target"], roots) == path:
+            return 2 * e["enlarge"]
+    return 2
+
+
 def half(rgba):
     """Picture averaged 2 x 2, premultiplied floats."""
     a = rgba.astype(np.float32) / 255
     a[..., :3] *= a[..., 3:]
     h, w = a.shape[0] // 2, a.shape[1] // 2
     return a.reshape(h, 2, w, 2, 4).mean((1, 3))
+
+
+def shrink(rgba, scale):
+    """The new picture at twice the size of the old one, whatever its own scale is."""
+    if scale == 1:
+        return rgba.repeat(2, 0).repeat(2, 1)
+    n = scale // 2
+    return rgba if n == 1 else R.S.unpremultiply(R.S.box_down(R.S.premultiply(rgba), n))
 
 
 def around(mask):
@@ -170,12 +189,12 @@ def check_frames(old, new, effects):
     return lost, extra, worst, jumps
 
 
-def check_meta(old, new, size):
+def check_meta(old, new, size, scale=2):
     """Problems of a sheet's .meta and its sprites: {name: (old rect, new rect)}."""
     bad = []
     if field(old, "guid") != field(new, "guid"):
         bad.append("guid")
-    if float(field(new, "spritePixelsToUnits")) != 2 * float(field(old, "spritePixelsToUnits")):
+    if float(field(new, "spritePixelsToUnits")) != scale * float(field(old, "spritePixelsToUnits")):
         bad.append("pixels per unit")
     if min(int(v) for v in re.findall(r"maxTextureSize: (\d+)", new)) < max(size):
         bad.append(f"the size limit cuts the picture {size}")
@@ -188,7 +207,7 @@ def check_meta(old, new, size):
         rect2, i2, rest2 = b[name]
         if i != i2:
             bad.append(f"{name}: id")
-        if [v * 2 for v in rect[2:]] != list(rect2[2:]):
+        if [v * scale for v in rect[2:]] != list(rect2[2:]):
             bad.append(f"{name}: size {rect[2:]} -> {rect2[2:]}")
         if rest != rest2:
             bad.append(f"{name}: pivot, border or shape")
@@ -234,14 +253,15 @@ def check_picture(job):
         names = [tag[0] for tag in old.tags] or [""]
         note = f"{len(old.frames)} frames, {len(old.tags)} tags"
     else:
+        scale = scale_of(path)
         old, new = (np.asarray(Image.open(p).convert("RGBA")) for p in (io.BytesIO(data), os.path.join(ROOT, path)))
-        bad, pairs, added = check_meta(old_meta, new_meta, (new.shape[1], new.shape[0]))
-        if not pairs and [v * 2 for v in old.shape[:2]] != list(new.shape[:2]):
+        bad, pairs, added = check_meta(old_meta, new_meta, (new.shape[1], new.shape[0]), scale)
+        if not pairs and [v * scale for v in old.shape[:2]] != list(new.shape[:2]):
             bad.append(f"canvas {old.shape} -> {new.shape}")
         if "Tilemap_color" in path:                                                      # Water Foam draws that line now
             old = np.where((old[..., :3] == HALO).all(-1)[..., None], 0, old).astype(np.uint8)
         rects = list(pairs.values()) or [((0, 0, old.shape[1], old.shape[0]), (0, 0, new.shape[1], new.shape[0]))]
-        groups = [([cut(old, a) for a, _ in rects], [cut(new, b) for _, b in rects], effect_masks(path, None))]
+        groups = [([cut(old, a) for a, _ in rects], [shrink(cut(new, b), scale) for _, b in rects], effect_masks(path, None))]
         names = [os.path.basename(path)] * len(groups)
         note = f"{len(rects)} sprites" + (f", {added} new" if added else "")
         if added:                                                                        # tiles are no animation
@@ -268,11 +288,15 @@ def check_tile(base, path):
 
 
 def check_kept(base):
-    """First drawings that differ from the files of the base commit. Those of Tools never were in it."""
+    """First drawings that differ from the base commit: from the same drawing when it was already kept there, otherwise from
+    the picture it was copied from. Those of Tools never were in it."""
     top = os.path.join(HERE, "source")
     files = [os.path.relpath(os.path.join(folder, f), top).replace("\\", "/") for folder, _, names in os.walk(top) for f in names]
     files = [f for f in files if not f.startswith("Tools/")]
-    ask = "".join(f"{base}:./Assets/Sources/{f[:-4] if f.endswith('.meta.txt') else f}\n" for f in files)
+    kept = subprocess.run(["git", "ls-tree", "-r", "-z", "--name-only", base, "Tools/Repaint/source/"], cwd=ROOT, capture_output=True,
+                          check=True).stdout.decode().split("\0")
+    ask = "".join(f"{base}:./" + (f"Tools/Repaint/source/{f}" if f"Tools/Repaint/source/{f}" in kept else
+                                  f"Assets/Sources/{f[:-4] if f.endswith('.meta.txt') else f}") + "\n" for f in files)
     data = io.BytesIO(subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input=ask.encode(), capture_output=True, check=True).stdout)
     bad = []
     for f in files:

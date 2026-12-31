@@ -10,6 +10,11 @@ Writes to Assets/Sources/My/Abilities:
                                  IceWall_Break_0..3   it falls apart
 and Tools/Ability/ice_wall_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
 With preview_dir also writes a contact sheet.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose IceWall
+    python Tools/Repaint/repaint.py install IceWall
 """
 import json
 import math

@@ -8,6 +8,11 @@ Writes to Assets/Sources/My/Debuffs:
     Blind_Anim.png (+ .meta)    Blind_Grow_0..2, Blind_Hold_0..7 (loops), Blind_Break_0..2, 48x32, pivot in the centre
                                 LightHit_0..5, 64x64, pivot in the centre
 and Tools/Ability/blind_manifest.json (guid + sprite ids, used to fill the configs).
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose Blind
+    python Tools/Repaint/repaint.py install Blind
 """
 import json
 import math

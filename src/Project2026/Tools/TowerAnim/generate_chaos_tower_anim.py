@@ -18,6 +18,11 @@ Ids and guids are derived from names, so a re-run keeps every reference valid.
 The body of a tower is a painted picture: --bodies writes its first drawing into Tools/Repaint/source, Tools/Repaint
 paints it (entries ChaosTowerLvl1_Body..) into Tools/TowerAnim/bodies. The head, the fire and all that moves is drawn here,
 in the same hand: flat tones, navy ink and lines that wander a little.
+
+The beam atlas is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose Beams
+    python Tools/Repaint/repaint.py install Beams
 """
 import json
 import math

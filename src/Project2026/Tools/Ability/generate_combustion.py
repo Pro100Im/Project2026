@@ -13,6 +13,11 @@ Writes Assets/Sources/My/Debuffs/Combustion_Anim.png (+ .meta):
     Combustion_Break_0..2   they sink, darken and leave as smoke
 and Tools/Ability/combustion_manifest.json (guid + sprite ids, used to fill the configs).
 With preview_dir also writes a contact sheet and a GIF.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose Combustion
+    python Tools/Repaint/repaint.py install Combustion
 """
 import json
 import math

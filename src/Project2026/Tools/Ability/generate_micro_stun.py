@@ -8,6 +8,11 @@ Writes to Assets/Sources/My/Debuffs:
     MicroStun_Anim.png (+ .meta)    MicroStun_Grow_0..1, MicroStun_Hold_0..7 (loops), MicroStun_Break_0..1,
                                     MicroStun_Icon_0 (research node), 64x64, pivot in the centre
 and Tools/Ability/micro_stun_manifest.json (guid + sprite ids, used to fill the configs).
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose MicroStun
+    python Tools/Repaint/repaint.py install MicroStun
 """
 import json
 import math

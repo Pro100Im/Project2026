@@ -9,6 +9,12 @@ Writes to Assets/Sources/My/Abilities, each 64x64 and one sprite (+ .meta):
     MeteorIcon.png, IgniteIcon.png
 The sockets of the spells are round, so everything stays inside a circle of RADIUS pixels around the middle.
 With preview_dir also writes a contact sheet: the icons in the sockets, at the sizes of the game.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose SpellIcons
+    python Tools/Repaint/repaint.py install SpellIcons
+    python Tools/Repaint/repaint.py icons
 """
 import math
 import os

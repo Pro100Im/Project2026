@@ -8,6 +8,11 @@ Writes to Assets/Sources/My/Abilities:
     ChainLightningArc.png (+ .meta)        128x256, 4 shapes of the bolt in rows, seamless along U (the texture repeats)
     ChainLightningHit_Anim.png (+ .meta)   ChainLightningHit_0..5, 96x96, pivot in the middle
 and Tools/Ability/chain_lightning_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose ChainLightningArc ChainLightningHit
+    python Tools/Repaint/repaint.py install ChainLightningArc ChainLightningHit
 """
 import json
 import math

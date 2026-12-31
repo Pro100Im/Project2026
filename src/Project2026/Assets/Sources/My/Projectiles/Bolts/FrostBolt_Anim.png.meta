@@ -84,7 +84,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -108,7 +108,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,7 +121,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -134,7 +134,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -150,9 +150,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 48
-        width: 72
-        height: 48
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,10 +171,10 @@ TextureImporter:
       name: FrostBolt_Fly_1
       rect:
         serializedVersion: 2
-        x: 72
-        y: 48
-        width: 72
-        height: 48
+        x: 144
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,10 +193,10 @@ TextureImporter:
       name: FrostBolt_Fly_2
       rect:
         serializedVersion: 2
-        x: 144
-        y: 48
-        width: 72
-        height: 48
+        x: 288
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,10 +215,10 @@ TextureImporter:
       name: FrostBolt_Fly_3
       rect:
         serializedVersion: 2
-        x: 216
-        y: 48
-        width: 72
-        height: 48
+        x: 432
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,10 +237,10 @@ TextureImporter:
       name: FrostBolt_Fly_4
       rect:
         serializedVersion: 2
-        x: 288
-        y: 48
-        width: 72
-        height: 48
+        x: 576
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,10 +259,10 @@ TextureImporter:
       name: FrostBolt_Fly_5
       rect:
         serializedVersion: 2
-        x: 360
-        y: 48
-        width: 72
-        height: 48
+        x: 720
+        y: 96
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -283,8 +283,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,10 +303,10 @@ TextureImporter:
       name: FrostBolt2_Fly_1
       rect:
         serializedVersion: 2
-        x: 72
+        x: 144
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -325,10 +325,10 @@ TextureImporter:
       name: FrostBolt2_Fly_2
       rect:
         serializedVersion: 2
-        x: 144
+        x: 288
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -347,10 +347,10 @@ TextureImporter:
       name: FrostBolt2_Fly_3
       rect:
         serializedVersion: 2
-        x: 216
+        x: 432
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -369,10 +369,10 @@ TextureImporter:
       name: FrostBolt2_Fly_4
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,10 +391,10 @@ TextureImporter:
       name: FrostBolt2_Fly_5
       rect:
         serializedVersion: 2
-        x: 360
+        x: 720
         y: 0
-        width: 72
-        height: 48
+        width: 144
+        height: 96
       alignment: 9
       pivot: {x: 0.75, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

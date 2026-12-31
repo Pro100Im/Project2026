@@ -11,6 +11,11 @@ and Tools/Projectile/fire_bolt_manifest.json (guid + sprite ids, used to fill th
 With preview_dir also writes a contact sheet and a GIF.
 
 Ids and guids are derived from names, so a re-run keeps every reference valid.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose FireBolt FireBoltTrail
+    python Tools/Repaint/repaint.py install FireBolt FireBoltTrail
 """
 import hashlib
 import json

@@ -90,7 +90,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -114,7 +114,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -127,7 +127,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -140,7 +140,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -157,8 +157,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,10 +177,10 @@ TextureImporter:
       name: Combustion_Grow_1
       rect:
         serializedVersion: 2
-        x: 48
+        x: 96
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -199,10 +199,10 @@ TextureImporter:
       name: Combustion_Grow_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 192
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -221,10 +221,10 @@ TextureImporter:
       name: Combustion_Hold_0
       rect:
         serializedVersion: 2
-        x: 144
+        x: 288
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,10 +243,10 @@ TextureImporter:
       name: Combustion_Hold_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 384
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -265,10 +265,10 @@ TextureImporter:
       name: Combustion_Hold_2
       rect:
         serializedVersion: 2
-        x: 240
+        x: 480
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -287,10 +287,10 @@ TextureImporter:
       name: Combustion_Hold_3
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -309,10 +309,10 @@ TextureImporter:
       name: Combustion_Hold_4
       rect:
         serializedVersion: 2
-        x: 336
+        x: 672
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -331,10 +331,10 @@ TextureImporter:
       name: Combustion_Hold_5
       rect:
         serializedVersion: 2
-        x: 384
+        x: 768
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -353,10 +353,10 @@ TextureImporter:
       name: Combustion_Hold_6
       rect:
         serializedVersion: 2
-        x: 432
+        x: 864
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -375,10 +375,10 @@ TextureImporter:
       name: Combustion_Hold_7
       rect:
         serializedVersion: 2
-        x: 480
+        x: 960
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -397,10 +397,10 @@ TextureImporter:
       name: Combustion_Break_0
       rect:
         serializedVersion: 2
-        x: 528
+        x: 1056
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -419,10 +419,10 @@ TextureImporter:
       name: Combustion_Break_1
       rect:
         serializedVersion: 2
-        x: 576
+        x: 1152
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -441,10 +441,10 @@ TextureImporter:
       name: Combustion_Break_2
       rect:
         serializedVersion: 2
-        x: 624
+        x: 1248
         y: 0
-        width: 48
-        height: 84
+        width: 96
+        height: 168
       alignment: 9
       pivot: {x: 0.5, y: 0.0297619}
       border: {x: 0, y: 0, z: 0, w: 0}

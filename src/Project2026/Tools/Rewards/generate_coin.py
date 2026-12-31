@@ -14,6 +14,11 @@ CoinBurstRenderSystem addresses the cells by index (BattleOverlayConfig.CoinAtla
 With preview_dir also writes an enlarged contact sheet.
 
 The guid is derived from the name, so a re-run keeps every reference valid.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose Coin
+    python Tools/Repaint/repaint.py install Coin
 """
 import hashlib
 import os

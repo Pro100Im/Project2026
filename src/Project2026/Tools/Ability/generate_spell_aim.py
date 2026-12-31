@@ -10,6 +10,11 @@ Writes to Assets/Sources/My/Abilities:
                               SpellAimSpark     star that drifts off the ring, 16x16
 and Tools/Ability/spell_aim_manifest.json (guid + sprite ids, used to fill the prefab).
 With preview_dir also writes a contact sheet and a GIF.
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose SpellAim
+    python Tools/Repaint/repaint.py install SpellAim
 """
 import json
 import math

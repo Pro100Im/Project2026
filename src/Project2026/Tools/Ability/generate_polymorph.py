@@ -7,6 +7,11 @@ Same flat shapes as the lightning spells, in the greens of the chaos tower.
 Writes to Assets/Sources/My/Abilities:
     PolymorphPuff_Anim.png (+ .meta)  PolymorphPuff_0..6, 96x96, pivot in the middle
 and Tools/Ability/polymorph_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
+
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
+and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+    python Tools/Repaint/repaint.py compose PolymorphPuff
+    python Tools/Repaint/repaint.py install PolymorphPuff
 """
 import json
 import math
