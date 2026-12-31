@@ -34,6 +34,8 @@ namespace Code.Infrastructure.Editor
 
         // Sprites stand on their cells, so the objects sit above the center of the footprint.
         private const float TowerLift = 0.6f;
+        // Right above a road the base would touch its edge, so a strip of grass is left under it.
+        private const float TowerAboveRoadLift = 0.8f;
         private const float CastleLift = 0.81f;
 
         private static readonly Vector3Int[] Sides = { Vector3Int.right, Vector3Int.left, Vector3Int.up, Vector3Int.down };
@@ -101,7 +103,7 @@ namespace Code.Infrastructure.Editor
                 Fill(FindTilemap(root, "PLayerSpawn"), Cells(scheme, "P"));
                 Fill(FindTilemap(root, "EnemyAttackZone"), goals);
 
-                PlaceTowers(root, level, slots);
+                PlaceTowers(root, level, slots, walkable);
 
                 var castleCell = new Vector3Int(castle.Min(c => c.x), castle.Min(c => c.y));
                 Place(root.transform.Find("Castle").gameObject, level, castleCell,
@@ -223,7 +225,8 @@ namespace Code.Infrastructure.Editor
             tilemap.CompressBounds();
         }
 
-        private static void PlaceTowers(GameObject root, Tilemap level, List<Vector3Int> slots)
+        private static void PlaceTowers(GameObject root, Tilemap level, List<Vector3Int> slots,
+            HashSet<Vector3Int> walkable)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TowerPrefabPath);
             var towers = new List<GameObject>();
@@ -243,7 +246,12 @@ namespace Code.Infrastructure.Editor
             for (var i = 0; i < slots.Count; i++)
             {
                 towers[i].name = $"Tower ({i + 1})";
-                Place(towers[i], level, slots[i], new Vector2Int(TowerSize, TowerSize), TowerLift);
+
+                var slot = slots[i];
+                var aboveRoad = Enumerable.Range(0, TowerSize).Any(x => walkable.Contains(slot + new Vector3Int(x, -1)));
+
+                Place(towers[i], level, slot, new Vector2Int(TowerSize, TowerSize),
+                    aboveRoad ? TowerAboveRoadLift : TowerLift);
             }
         }
 
