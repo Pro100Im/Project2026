@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color5_6
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: -1863273150, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: -1863273150, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 1405684672673969327, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 3327153196790896826, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 8208547762480330790, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -124617208469353014, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 8846066391284922913, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -6887451454136552634, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5770398381662473689, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -8430147103322127738, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5060167678424862683, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -2580720607458936508, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -1903556208025449555, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 227644359893973090, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 2235651533177511598, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5357884874726984466, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5910225862432951488, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  m_Columns: 4

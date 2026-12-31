@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -123,17 +124,20 @@ def scale_about(pm, sx, sy, ax, ay):
 
 
 class Painter:
-    """Flat cartoon shapes, 4x supersampled, one colour per layer."""
+    """Flat cartoon shapes, 4x supersampled, one colour per layer. Coordinates are those of a 160x288 frame;
+    k: how many times larger the frame really is."""
     SS = 4
 
-    def __init__(self):
-        self.out = np.zeros((FH, FW, 4), dtype=np.float32)
+    def __init__(self, k=1):
+        self.k = k
+        self.out = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
 
     def _layer(self, color, alpha, draw_fn):
-        img = Image.new("L", (FW * self.SS, FH * self.SS), 0)
-        draw_fn(ImageDraw.Draw(img), self.SS)
-        cov = np.asarray(img.resize((FW, FH), Image.BOX), dtype=np.float32) / 255.0 * alpha
-        self.out = over(premul(np.broadcast_to(np.array(color) / 255.0, (FH, FW, 3)), cov), self.out)
+        h, w = self.out.shape[:2]
+        img = Image.new("L", (w * self.SS, h * self.SS), 0)
+        draw_fn(ImageDraw.Draw(img), self.SS * self.k)
+        cov = np.asarray(img.resize((w, h), Image.BOX), dtype=np.float32) / 255.0 * alpha
+        self.out = over(premul(np.broadcast_to(np.array(color) / 255.0, (h, w, 3)), cov), self.out)
 
     def circle(self, x, y, r, color, alpha=1.0):
         self._layer(color, alpha, lambda d, s: d.ellipse(
@@ -150,6 +154,16 @@ class Painter:
             a = rot + math.pi * i / points - math.pi / 2
             pts.append((x + math.cos(a) * r, y + math.sin(a) * r))
         self._layer(color, alpha, lambda d, s: d.polygon([(px * s, py * s) for px, py in pts], fill=255))
+
+
+def as_drawn(path, k):
+    """RGBA 0..1 of the sprite as it was before Tools/Repaint, k times enlarged. Windows, crystals and flames are found
+    by their colours, and those are certain only in the first drawing."""
+    first = os.path.join(ROOT, "Tools", "Repaint", "source", os.path.relpath(path, os.path.join(ROOT, "Assets", "Sources")))
+    img = Image.open(first if k > 1 else path).convert("RGBA")
+    if k > 1:
+        img = img.resize((img.width * k, img.height * k), Image.BICUBIC)
+    return np.asarray(img, dtype=np.float32) / 255.0
 
 
 # ---------------------------------------------------------------- tower analysis
@@ -374,9 +388,15 @@ def stable_id(name):
     return int(hashlib.md5(name.encode()).hexdigest()[:15], 16) + 1000   # positive, fits in int64
 
 
-def write_meta(source_meta, sheet_path, sprites, sheet_h):
+def write_meta(source_meta, sheet_path, sprites, sheet_h, k=1):
+    """k: how many times larger than 160x288 a frame is. sheet_h is the real height of the sheet."""
     with open(source_meta, encoding="utf-8") as f:
         text = f.read()
+    side = max(COLS * FW * k, sheet_h)
+    limit = 2048
+    while limit < side:
+        limit *= 2
+    text = re.sub(r"^( *maxTextureSize: )(\d+)$", lambda m: m.group(1) + str(max(limit, int(m.group(2)))), text, flags=re.M)
 
     def cut(text, start, end, replacement):
         a = text.index(start)
@@ -400,10 +420,10 @@ def write_meta(source_meta, sheet_path, sprites, sheet_h):
             f"      name: {sname}\n"
             "      rect:\n"
             "        serializedVersion: 2\n"
-            f"        x: {col * FW}\n"
-            f"        y: {sheet_h - (row + 1) * FH}\n"
-            f"        width: {FW}\n"
-            f"        height: {FH}\n"
+            f"        x: {col * FW * k}\n"
+            f"        y: {sheet_h - (row + 1) * FH * k}\n"
+            f"        width: {FW * k}\n"
+            f"        height: {FH * k}\n"
             "      alignment: 9\n"
             f"      pivot: {{x: {pivot_x:.6g}, y: {pivot_y:.6g}}}\n"
             "      border: {x: 0, y: 0, z: 0, w: 0}\n"

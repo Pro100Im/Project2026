@@ -19,6 +19,9 @@ Frames, in sheet order: Idle x8, Windup x4, Shot x3, Recharge x9.
 
 ArcherTowerLvl3 has no drawn source: its sprite is composed from level 2 (compose_lvl3) and written too.
 It shoots volleys, so the arrow tips and the flashes are in all three windows.
+
+A sprite may be drawn larger than 128x256 (Tools/Repaint makes them twice the size): the scale k is read from the
+picture and the sheet gets it too. All numbers below are in the pixels of the 128x256 sprite.
 """
 import json
 import math
@@ -111,6 +114,8 @@ def ramp(lum, stops):
 def compose_lvl3():
     """Level 2 with gilded roof ribs and shields, a crimson flag, one more shield and more stakes."""
     low = ArcherTower("ArcherTowerLvl2", None)
+    if low.k > 1:
+        return                                          # repainted: level 3 has a picture of its own
     rgb, alpha, lum = low.rgb.copy(), low.alpha.copy(), low.lum
     yy, xx = np.mgrid[0:SH, 0:SW]
 
@@ -166,23 +171,25 @@ class ArcherTower:
         self.flag = flag
         src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
                          dtype=np.float32) / 255.0
-        assert src.shape[:2] == (SH, SW), src.shape
+        k = self.k = src.shape[0] // SH
+        assert src.shape[:2] == (SH * k, SW * k), src.shape
         self.rgb = src[..., :3]
         self.alpha = src[..., 3]
         self.lum = self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
 
-        xs = np.arange(SW, dtype=np.float32)
+        xs = (np.arange(SW * k, dtype=np.float32) + 0.5) / k - 0.5
         edge = np.interp(xs, [p[0] for p in ROOF_EDGE], [p[1] for p in ROOF_EDGE], left=-1, right=-1)
-        yy = np.arange(SH, dtype=np.float32)[:, None]
+        yy = ((np.arange(SH * k, dtype=np.float32) + 0.5) / k - 0.5)[:, None]
         self.roof = (yy < edge[None, :]) & (self.alpha > 0.02)
         # what shows when the roof lifts: the dark inside of the tower right under the rim
         self.gap = self.roof & (yy >= edge[None, :] - 9) & (xs[None, :] > 21) & (xs[None, :] < 107)
 
+        dark = base.as_drawn(os.path.join(SRC_DIR, name + ".png"), k)[..., :3] @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
         self.windows = []
         for x0, y0, x1, y1 in WINDOWS:
-            mask = np.zeros((SH, SW), dtype=bool)
-            mask[y0:y1, x0:x1] = True
-            mask &= (self.lum < 0.2) & (self.alpha > 0.6) & ~self.roof
+            mask = np.zeros((SH * k, SW * k), dtype=bool)
+            mask[y0 * k:y1 * k, x0 * k:x1 * k] = True
+            mask &= (dark < 0.2) & (self.alpha > 0.6) & ~self.roof
             self.windows.append(mask)
 
     # ---- one frame --------------------------------------------------------
@@ -195,9 +202,11 @@ class ArcherTower:
         where across the window somebody's shadow is. roof_dy < 0 lifts the roof.
         paint_slit is drawn on the tower (moves with it), paint_over on top of everything.
         """
+        k = self.k
         rgb = self.rgb.copy()
-        yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
-        spill = np.zeros((SH, SW), dtype=np.float32)
+        yy, xx = (np.mgrid[0:SH * k, 0:SW * k].astype(np.float32) + 0.5) / k - 0.5
+        spill = np.zeros((SH * k, SW * k), dtype=np.float32)
+        inside = np.s_[OY * k:(OY + SH) * k, OX * k:(OX + SW) * k]
 
         for mask, level, sh, (x0, y0, x1, y1) in zip(self.windows, light, shadow, WINDOWS):
             lit = mask * float(level)
@@ -208,29 +217,30 @@ class ArcherTower:
             spill += lit
 
         # a little of the light falls on the stone around the windows
-        rgb = np.clip(rgb + (blur(spill, 3) * 0.3 * ~self.roof)[..., None] * WARM * 0.6, 0, 1)
+        rgb = np.clip(rgb + (blur(spill, 3 * k) * 0.3 * ~self.roof)[..., None] * WARM * 0.6, 0, 1)
 
         body_rgb = np.where(self.gap[..., None], GAP, rgb)
         body_alpha = np.where(self.gap, 1.0, self.alpha * ~self.roof)
-        body = np.zeros((FH, FW, 4), dtype=np.float32)
-        body[OY:OY + SH, OX:OX + SW] = premul(body_rgb, body_alpha)
+        body = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
+        body[inside] = premul(body_rgb, body_alpha)
 
         if paint_slit:
-            p = ActionPainter()
+            p = ActionPainter(k)
             paint_slit(p)
             body = over(p.out, body)
 
         roof_rgb, roof_alpha = self._wave_flag(flag_phase)
-        roof = np.zeros((FH, FW, 4), dtype=np.float32)
-        roof[OY:OY + SH, OX:OX + SW] = premul(roof_rgb, roof_alpha)
-        roof = move(roof, 0, roof_dy, roof_tilt, OX + ROOF_PIVOT[0], OY + ROOF_PIVOT[1])
+        roof = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
+        roof[inside] = premul(roof_rgb, roof_alpha)
+        roof = move(roof, 0, roof_dy * k, roof_tilt, (OX + ROOF_PIVOT[0]) * k, (OY + ROOF_PIVOT[1]) * k)
         body = over(roof, body)
 
-        body = scale_about(body, body_scale[0], body_scale[1], OX + SW / 2, OY + BASE_Y)
-        body = move(body, shift, 0, sway, OX + SW / 2, OY + BASE_Y)
+        foot = (OX + SW / 2) * k, (OY + BASE_Y) * k
+        body = scale_about(body, body_scale[0], body_scale[1], *foot)
+        body = move(body, shift * k, 0, sway, *foot)
 
         if paint_over:
-            p = ActionPainter()
+            p = ActionPainter(k)
             paint_over(p)
             body = over(p.out, body)
 
@@ -241,11 +251,11 @@ class ArcherTower:
         alpha = self.alpha * self.roof
         if not self.flag:
             return rgb, alpha
-        x0, y0, x1, y1 = self.flag
+        x0, y0, x1, y1 = (v * self.k for v in self.flag)
         rgb, alpha = rgb.copy(), alpha.copy()
         for x in range(x0, x1):
-            k = (x - x0) / (x1 - x0)
-            dy = int(round(2.6 * k * math.sin(phase - k * 4.2)))
+            far = (x - x0) / (x1 - x0)
+            dy = int(round(2.6 * self.k * far * math.sin(phase - far * 4.2)))
             if dy:
                 rgb[y0:y1, x] = np.roll(rgb[y0:y1, x], dy, axis=0)
                 alpha[y0:y1, x] = np.roll(alpha[y0:y1, x], dy, axis=0)
@@ -361,7 +371,8 @@ def main():
         tower = ArcherTower(name, **params)
         frames = tower.frames()
         rows = math.ceil(len(frames) / COLS)
-        sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
+        fw, fh = FW * tower.k, FH * tower.k
+        sheet = Image.new("RGBA", (COLS * fw, rows * fh), (0, 0, 0, 0))
         sprites = []
         entry = {"guid": base.stable_guid(name + "_Anim.png")}
         if name == "ArcherTowerLvl3":
@@ -369,14 +380,14 @@ def main():
 
         for index, (phase, i, image) in enumerate(frames):
             col, row = index % COLS, index // COLS
-            sheet.paste(image, (col * FW, row * FH))
+            sheet.paste(image, (col * fw, row * fh))
             sprite_name = f"{name}_{phase}_{i}"
             sprites.append((sprite_name, base.stable_id(sprite_name), (col, row)))
             entry.setdefault(phase, []).append(base.stable_id(sprite_name))
 
         sheet_path = os.path.join(SRC_DIR, name + "_Anim.png")
         sheet.save(sheet_path)
-        base.write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height)
+        base.write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height, tower.k)
         manifest[name] = entry
         print(f"{name}: {len(frames)} frames -> {sheet_path}")
 
@@ -395,14 +406,14 @@ def main():
             for phase, ms in timeline:
                 k = counters.get(phase, 0)
                 counters[phase] = k + 1
-                canvas = Image.new("RGBA", (FW, FH), (92, 122, 72, 255))
+                canvas = Image.new("RGBA", (fw, fh), (92, 122, 72, 255))
                 canvas.alpha_composite(by_phase[phase][k % len(by_phase[phase])])
                 gif.append(canvas.convert("RGB").resize((FW * 2, FH * 2), Image.NEAREST))
                 durations.append(ms)
             gif[0].save(os.path.join(preview_dir, name + ".gif"), save_all=True,
                         append_images=gif[1:], duration=durations, loop=0)
 
-            debug = np.zeros((SH, SW, 3), dtype=np.float32)
+            debug = np.zeros((*tower.lum.shape, 3), dtype=np.float32)
             debug[..., 0] = tower.lum
             debug[..., 1] = tower.lum * (1 - 0.6 * tower.roof) + 0.5 * tower.gap
             debug[..., 2] = np.maximum(tower.lum, sum(tower.windows))

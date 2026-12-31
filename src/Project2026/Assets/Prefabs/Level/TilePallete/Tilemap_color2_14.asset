@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color2_14
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 379385744, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 379385744, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 8783771644033968653, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: -1623183785206399189, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: -17605992587358555, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: -8861460849235359128, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 8676569170709210361, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 8119954219863389731, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: -1765182602278928428, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 3647646370965850021, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 7451977642293335801, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 1526464201253471719, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 2474128448040585130, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 3595409282853822032, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 1775622349664653393, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: 3122618646046424229, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  - {fileID: -1153829527088430964, guid: 3b91c7ede2052374d81c5bd31f69bee5, type: 3}
+  m_Columns: 4

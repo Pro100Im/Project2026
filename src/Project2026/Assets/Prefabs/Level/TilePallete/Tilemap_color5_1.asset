@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color5_1
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 2450241133140344560, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 2450241133140344560, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 4514177276967618800, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5233923125530349612, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 6286340780741522524, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 9122269506514309073, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 5773479570239240139, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -6548068672639738425, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 2599076260162318962, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 7547707836359265142, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 7794954168686317867, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -8898741874362921541, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -173211442878446900, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -4313044402509306830, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -3854826944034393559, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -790621464265200959, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -5910621652924440103, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  m_Columns: 4

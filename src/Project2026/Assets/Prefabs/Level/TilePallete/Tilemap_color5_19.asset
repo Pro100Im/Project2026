@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color5_19
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 1165660709, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,9 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 1165660709, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -4553725192177067969, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: 8854774163470337050, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  - {fileID: -68292747644598306, guid: 5308c77023d71ea4a949a5bc7e2468f2, type: 3}
+  m_Columns: 1

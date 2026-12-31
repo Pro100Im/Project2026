@@ -1,0 +1,99 @@
+{
+ "roots": {
+  "pack": "Assets/Sources/NotMy/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)",
+  "enemies": "Assets/Sources/NotMy/Tiny Swords (Enemy Pack)/Tiny Swords (Enemy Pack)/Enemy Pack/Enemies",
+  "my": "Assets/Sources/My"
+ },
+ "sprites": {
+  "Castle": {
+   "shape": "{pack}/Buildings/Blue Buildings/Castle.png",
+   "target": "{pack}/Buildings/Black Buildings/Castle.png",
+   "palette": "BUILDINGS",
+   "look": [["tower", 4]],
+   "seed": 3,
+   "prompt": "A castle: blue stone battlements, cream plaster walls, orange wooden plank floors, a brown wooden gate, weathered grey-green stone base.",
+   "regions": [{"area": [[136, 190], [184, 190], [184, 234], [136, 234]], "palette": "DOOR"}]
+  },
+  "House1": {
+   "shape": "{pack}/Buildings/Blue Buildings/House1.png",
+   "target": "{pack}/Buildings/Black Buildings/House1.png",
+   "palette": "BUILDINGS",
+   "look": [["houses", 3]],
+   "seed": 1,
+   "prompt": "A small house: blue slate shingle roof, brown wooden beams, cream plaster wall, a brown wooden door.",
+   "regions": [{"area": [[48, 124], [80, 124], [80, 180], [48, 180]], "palette": "DOOR"}]
+  },
+  "ArcherTowerLvl1": {
+   "target": "{my}/Towers/ArcherTower/ArcherTowerLvl1.png",
+   "palette": "TOWERS",
+   "look": [["tower", 4]],
+   "seed": 3,
+   "prompt": "A round archer tower: brown wooden plank cone roof, blue stone battlements, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "soft": true,
+   "regions": [
+    {
+     "area": [
+      [64, 8], [72, 38], [90, 48], [108, 59], [114, 66], [114, 76], [111, 86], [109, 98], [104, 112], [98, 122],
+      [30, 122], [24, 112], [19, 98], [17, 86], [14, 76], [14, 66], [20, 59], [38, 48], [56, 38]
+     ],
+     "palette": "ROOF_WOOD"
+    },
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "strength": 0.85
+  },
+  "Warrior": {
+   "shape": "{pack}/Units/Blue Units/Warrior/Warrior_{clip}.png",
+   "target": "{pack}/Units/Black Units/Warrior/Warrior_{clip}.png",
+   "clips": ["Idle", "Run", "Attack1", "Attack2", "Guard"],
+   "frame": [192, 192],
+   "palette": "UNITS",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12, 21, 22],
+   "anchors": {"24": 4},
+   "prompt": "A small stout knight: a closed cream metal helmet covers the whole head, dark cross slit, no face, blue plume, blue tunic, a quartered blue and cream shield, a steel sword with a blue hilt.",
+   "effect": {"colors": ["#d4edc2", "#9cbeaa", "#a2beaf", "#688c8a", "#ffffff"], "open": 0.7}
+  },
+  "Torch Goblin": {
+   "aseprite": "{enemies}/Goblin Raiders/Torch Goblin/Torch Goblin.aseprite",
+   "palette": "GOBLINS",
+   "key": 0,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12, 21, 22],
+   "prompt": "A small green goblin raider: brown leather hood, green skin, pink nose, dark teal shirt, brown pants, a dark wooden club.",
+   "effect": {"colors": ["#cf8935", "#ffdc00", "#ffffff", "#955c3c"], "open": 0.0}
+  },
+  "Tree3": {
+   "shape": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
+   "target": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
+   "clips": ["Tree3"],
+   "frame": [192, 192],
+   "palette": "TREES",
+   "key": 0,
+   "key_seed": 3,
+   "look": [["trees", 3]],
+   "seeds": [],
+   "compose": {"lock": 0.75},
+   "prompt": "A leafy tree: a rounded crown of fresh green leaves in soft clumps, sunlit yellow-green on top and dark green below, a short brown trunk."
+  },
+  "Tree4": {
+   "shape": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
+   "target": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
+   "clips": ["Tree4"],
+   "frame": [192, 192],
+   "palette": "TREES",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["trees", 3]],
+   "seeds": [],
+   "compose": {"lock": 0.75},
+   "prompt": "A leafy tree: a rounded crown of fresh green leaves in soft clumps, sunlit yellow-green on top and dark green below, a short brown trunk."
+  }
+ }
+}
