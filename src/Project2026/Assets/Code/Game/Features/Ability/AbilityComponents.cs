@@ -65,7 +65,7 @@ namespace Code.Game.Features.Ability
     // The spell sets off the burns of the units it hits (AbilityIgniteSystem); it cannot target a unit that does not burn.
     [Game] public class AbilityIgnite : IComponent
     {
-        public float Multiplier; // of the damage the burn had left
+        public float Multiplier; // of the damage of the whole burn
         public Code.Game.StaticData.Configs.EntityConfig HitEffect;
     }
 

@@ -8,8 +8,8 @@ using UnityEngine;
 namespace Code.Game.Features.Ability.Systems
 {
     /// <summary>
-    /// Sets off the burns in the area of an igniting spell: the ticks a burn had left hit at once, multiplied, and the
-    /// burn is over. The burn itself deals the damage, so the bonuses of its tower count. The cast is finished by
+    /// Sets off the burns in the area of an igniting spell: all the ticks of a whole burn hit at once, multiplied,
+    /// however long it has burned already, and the burn is over. The burn itself deals the damage, so the bonuses of its tower count. The cast is finished by
     /// AbilityCastSystem, which runs next.
     /// </summary>
     public class AbilityIgniteSystem : IExecuteSystem
@@ -45,6 +45,7 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.Duration,
                     GameMatcher.Cooldown,
                     GameMatcher.CombustionCoolDown,
+                    GameMatcher.CombustionDuration,
                     GameMatcher.Effect)
                 .NoneOf(GameMatcher.Destructed));
 
@@ -94,14 +95,14 @@ namespace Code.Game.Features.Ability.Systems
             return null;
         }
 
-        // The next tick comes when the cooldown is over, the others follow it while the burn lasts. One at least.
-        private static int TicksLeft(float duration, float cooldown, float interval) =>
-            interval > 0f ? Mathf.Max(1, Mathf.FloorToInt((duration - cooldown) / interval + Rounding) + 1) : 1;
+        // One at least.
+        private static int TicksOfWholeBurn(float duration, float interval) =>
+            interval > 0f ? Mathf.Max(1, Mathf.FloorToInt(duration / interval + Rounding)) : 1;
 
         private static void SetOff(AbilityIgnite ignite, GameEntity burn, GameEntity target)
         {
             var interval = burn.combustionCoolDown.Value;
-            var ticks = TicksLeft(burn.duration.Value, burn.cooldown.Value, interval);
+            var ticks = TicksOfWholeBurn(burn.combustionDuration.Value, interval);
             var damage = CreateGameEntity.Empty();
 
             damage.AddOwnerId(burn.id.Value);

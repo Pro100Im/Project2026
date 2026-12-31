@@ -44,5 +44,5 @@ MonoBehaviour:
       type: {class: AbilityIgniteProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Multiplier>k__BackingField: 2
+        <Multiplier>k__BackingField: 3
         <HitEffect>k__BackingField: {fileID: 11400000, guid: 40309de7f0672d791ed2f342ad3e918c, type: 2}

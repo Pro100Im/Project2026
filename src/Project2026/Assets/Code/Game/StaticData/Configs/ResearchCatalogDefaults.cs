@@ -64,7 +64,7 @@ namespace Code.Game.StaticData.Configs
                     Branch("Fire", ResearchLinkDirection.NorthEast,
                         Node(ResearchId.Fire1, "Fire", "Fire damage +1 per level.", 10, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack, nextLevels: Costs(20, 40, 80, 160))),
                     Node(ResearchId.Meteor1, "Meteor I", "Unlocks Meteor: it falls after a moment, hits every enemy in the area and sets them on fire.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Meteor }, kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.Ignite1, "Ignite I", "Unlocks Ignite: burning enemies in the area take the rest of the burn at once, doubled. Requires the Mage Tower II.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.Ignite }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Attack)),
+                    Node(ResearchId.Ignite1, "Ignite I", "Unlocks Ignite: burning enemies in the area take the whole burn at once, tripled. Requires the Mage Tower II.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.Ignite }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Attack)),
                 Branch("Mana", ResearchLinkDirection.WestNorthWest,
                     Node(ResearchId.ManaFlow1, "Mana Flow", "Brings 1 mana per level every 3 seconds of a wave. Levels 2 and 3 require the Mage Tower II.", 25, new ManaIncomeResearchEffect { Value = 1 }, nextLevels: new ResearchLevelDefinition[] { new(40, BuildingType.Church, 3), new(60, BuildingType.Church, 3) }))
             }, 5),

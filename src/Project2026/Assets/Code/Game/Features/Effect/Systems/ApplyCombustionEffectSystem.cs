@@ -81,7 +81,9 @@ namespace Code.Game.Features.Effect.Systems
                     foreach (var property in config.Properties)
                         property.Apply(entity);
 
-                    entity.AddDuration(entity.combustionDuration.Value * durationScale);
+                    // The whole length of the burn is kept: Ignite deals the damage of all of it.
+                    entity.ReplaceCombustionDuration(entity.combustionDuration.Value * durationScale);
+                    entity.AddDuration(entity.combustionDuration.Value);
                     entity.AddCooldown(entity.combustionCoolDown.Value);
 
                     targetEntity.isCombustionDebuff = true;
@@ -116,6 +118,9 @@ namespace Code.Game.Features.Effect.Systems
                     continue;
 
                 var duration = combustionDuration.Duration * durationScale;
+
+                if (duration > active.combustionDuration.Value)
+                    active.ReplaceCombustionDuration(duration);
 
                 if (duration > active.duration.Value)
                     active.ReplaceDuration(duration);

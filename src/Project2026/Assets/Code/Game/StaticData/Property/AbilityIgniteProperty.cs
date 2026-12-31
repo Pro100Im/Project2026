@@ -8,8 +8,8 @@ namespace Code.Game.StaticData.Property
     [Serializable]
     public class AbilityIgniteProperty : EntityProperty
     {
-        [Tooltip("Of the damage the burn had left.")]
-        [field: SerializeField, Min(0f)] public float Multiplier { get; private set; } = 2f;
+        [Tooltip("Of the damage of the whole burn, however long it has burned already.")]
+        [field: SerializeField, Min(0f)] public float Multiplier { get; private set; } = 3f;
 
         [Tooltip("Appears on every unit whose burn is set off.")]
         [field: SerializeField] public EntityConfig HitEffect { get; private set; }
