@@ -8,7 +8,9 @@
             <ui:VisualElement name="EquipmentPicker" picking-mode="Position" class="equipment-picker">
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                 <ui:Label text="SELECT UNIT" name="EquipmentPickerTitle" picking-mode="Ignore" class="paperText equipment-picker__title"/>
-                <ui:ScrollView name="EquipmentPickerList" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="equipment-picker__list"/>
+                <ui:ScrollView name="EquipmentPickerList" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" touch-scroll-type="Clamped" mouse-wheel-scroll-size="60" class="equipment-picker__list">
+                    <ui:VisualElement name="EquipmentPickerRows" picking-mode="Ignore" class="equipment-picker__rows"/>
+                </ui:ScrollView>
             </ui:VisualElement>
             <ui:VisualElement name="TownEquipmentPanel" picking-mode="Position" class="paper-dialog equipment-dialog">
                 <ui:VisualElement picking-mode="Ignore" class="chrome"/>

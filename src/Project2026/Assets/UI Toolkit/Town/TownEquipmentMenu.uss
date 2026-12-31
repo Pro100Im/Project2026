@@ -152,20 +152,62 @@
     font-size: 46px;
 }
 
-/* Five rows in view; 12px wider than the rows on every side so the hover frame is not clipped. */
+/* Five rows in view; 12px wider than the rows on every side so the hover frame is not clipped,
+   and 8px more on the right for the scroll bar. */
 .equipment-picker__list {
-    width: 418px;
+    width: 426px;
     height: 494px;
-    margin: -8px -12px -30px -12px;
+    margin: -8px -20px -30px -12px;
 }
 
-.equipment-picker__list .unity-scroll-view__content-container {
-    padding: 12px;
+/* Clipped to its own box: the 32px transparent margin of the row chrome must not count as content to scroll.
+   The last row adds its own 10px at the bottom. */
+.equipment-picker__rows {
+    flex-shrink: 0;
+    padding: 12px 12px 2px 12px;
+    overflow: hidden;
 }
+
+/* The scroll bar: the same ink track and gold handle as in the build window, out of the flow. */
+.equipment-picker__list .unity-scroller--vertical {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    right: 0;
+    width: 12px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.equipment-picker__list .unity-scroller--vertical > .unity-scroller__low-button,
+.equipment-picker__list .unity-scroller--vertical > .unity-scroller__high-button { display: none; }
+
+.equipment-picker__list .unity-scroller--vertical > .unity-scroller__slider {
+    width: 12px;
+    margin: 0;
+}
+
+.equipment-picker__list .unity-scroller--vertical .unity-base-slider__tracker {
+    border-width: 0;
+    border-radius: 6px;
+    background-color: rgba(28, 35, 56, 0.35);
+}
+
+.equipment-picker__list .unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: 12px;
+    border-width: 2px;
+    border-color: rgb(28, 35, 56);
+    border-radius: 6px;
+    background-color: rgb(242, 207, 85);
+}
+
+.equipment-picker__list .unity-scroller--vertical .unity-base-slider__dragger-border { display: none; }
 
 .equipment-row {
     width: 394px;
     height: 84px;
+    flex-shrink: 0;
     margin-bottom: 10px;
     padding: 0 18px 6px 18px;
     flex-direction: row;

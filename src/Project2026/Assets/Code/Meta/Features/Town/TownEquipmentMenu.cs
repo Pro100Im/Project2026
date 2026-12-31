@@ -29,6 +29,7 @@ namespace Code.Meta.Features.Town
         private VisualElement _stage;
         private Label _pickerTitle;
         private ScrollView _pickerList;
+        private VisualElement _pickerRows;
         private Button _closeButton;
 
         private readonly Slot[] _unitSlots = new Slot[UnitRoster.SlotCount];
@@ -55,6 +56,8 @@ namespace Code.Meta.Features.Town
             _stage = _townScreen.GetVisualElement("EquipmentStage");
             _pickerTitle = _townScreen.GetLabel("EquipmentPickerTitle");
             _pickerList = _menu.Q<ScrollView>("EquipmentPickerList");
+            _pickerList.AddManipulator(new ScrollDragManipulator());
+            _pickerRows = _pickerList.Q<VisualElement>("EquipmentPickerRows");
             _closeButton = _townScreen.GetButton("TownEquipmentCloseButton");
 
             for (var i = 0; i < _unitSlots.Length; i++)
@@ -105,6 +108,10 @@ namespace Code.Meta.Features.Town
 
             if (_pickerOpen == open && (!open || (_section == section && _selectedSlot == slot)))
                 return;
+
+            // Another list starts from its top; another slot of the same section keeps the position.
+            if (open && (!_pickerOpen || _section != section))
+                _pickerList.scrollOffset = Vector2.zero;
 
             _pickerOpen = open;
             _section = section;
@@ -197,7 +204,7 @@ namespace Code.Meta.Features.Town
             button.Add(icon);
             button.Add(title);
             button.clickable.clicked += () => Pick(index);
-            _pickerList.Add(button);
+            _pickerRows.Add(button);
 
             return new Slot(button, icon, title);
         }
