@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: MeteorAbility
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7470000000000000400
+  - rid: 7470000000000000401
+  - rid: 7470000000000000402
+  - rid: 7470000000000000403
+  - rid: 7470000000000000404
+  - rid: 7470000000000000405
+  - rid: 7470000000000000406
+  - rid: 7470000000000000407
+  references:
+    version: 2
+    RefIds:
+    - rid: 7470000000000000400
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7470000000000000401
+      type: {class: AbilityRadiusProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Radius>k__BackingField: 2
+    - rid: 7470000000000000402
+      type: {class: AbilityTargetFilterProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <TargetType>k__BackingField: 0
+    - rid: 7470000000000000403
+      type: {class: TeamProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Team>k__BackingField: 1
+    - rid: 7470000000000000404
+      type: {class: AbilityDelayProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Duration>k__BackingField: 0.9
+        <Effect>k__BackingField: {fileID: 11400000, guid: 54bf8fd757076c71771f8b0013160674, type: 2}
+    - rid: 7470000000000000405
+      type: {class: FireAttackProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Damage>k__BackingField: 30
+        <HitEffect>k__BackingField: {fileID: 11400000, guid: 3c295d148209973419938951cd307d8a, type: 2}
+    - rid: 7470000000000000406
+      type: {class: CombustionEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 627b622d3659ba348bb523693cfef421, type: 2}
+    - rid: 7470000000000000407
+      type: {class: AbilityCastEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: 7a82a55f79e08fb926eccd9d0f11b310, type: 2}

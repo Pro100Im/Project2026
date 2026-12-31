@@ -8,6 +8,8 @@ namespace Code.Game.Features.Effect
         public EffectFeature(ISystemFactory systemFactory)
         {
             Add(systemFactory.Create<ApplyChillEffectSystem>());
+            // Before the new burns: the end of an old one takes the mark off the unit.
+            Add(systemFactory.Create<CombustionEffectEndSystem>());
             Add(systemFactory.Create<ApplyCombustionEffectSystem>());
             Add(systemFactory.Create<ApplyFreezeEffectSystem>());
             Add(systemFactory.Create<ApplyBlindEffectSystem>());
@@ -20,7 +22,6 @@ namespace Code.Game.Features.Effect
             Add(systemFactory.Create<EffectCheckRequestCleanupSystem>());
 
             Add(systemFactory.Create<ChillEffectEndSystem>());
-            Add(systemFactory.Create<CombustionEffectEndSystem>());
             Add(systemFactory.Create<DurationViewSystem>());
             Add(systemFactory.Create<FreezeEffectEndSystem>());
             Add(systemFactory.Create<BlindEffectEndSystem>());

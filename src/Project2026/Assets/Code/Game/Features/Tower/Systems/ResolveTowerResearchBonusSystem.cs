@@ -45,19 +45,23 @@ namespace Code.Game.Features.Tower.Systems
                     var node = nodes[j];
                     var stat = node.researchTowerStat;
 
-                    if (node.researchLevel.Value <= 0 || stat.Kind != kind)
+                    var level = node.researchLevel.Value;
+
+                    if (level <= 0 || stat.Kind != kind)
                         continue;
+
+                    var value = stat.Value * level;
 
                     switch (stat.Stat)
                     {
-                        case TowerStat.Damage: damage += stat.Value; break;
-                        case TowerStat.AttackSpeed: speed += stat.Value; break;
-                        case TowerStat.Range: range += stat.Value; break;
-                        case TowerStat.Discount: discount += stat.Value; break;
-                        case TowerStat.BurnDamage: burnDamage += stat.Value; break;
-                        case TowerStat.BurnDuration: burnDuration += stat.Value; break;
-                        case TowerStat.AreaRadius: areaRadius += stat.Value; break;
-                        case TowerStat.StunChance: stunChance += stat.Value; break;
+                        case TowerStat.Damage: damage += value; break;
+                        case TowerStat.AttackSpeed: speed += value; break;
+                        case TowerStat.Range: range += value; break;
+                        case TowerStat.Discount: discount += value; break;
+                        case TowerStat.BurnDamage: burnDamage += value; break;
+                        case TowerStat.BurnDuration: burnDuration += value; break;
+                        case TowerStat.AreaRadius: areaRadius += value; break;
+                        case TowerStat.StunChance: stunChance += value; break;
                     }
                 }
 

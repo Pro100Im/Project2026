@@ -11,7 +11,7 @@ namespace Code.Game.Features.Ability
         /// <param name="damageScale">Multiplies the damage of the spell.</param>
         public static void Hit(GameEntity cast, GameEntity target, float damageScale = 1f)
         {
-            if (cast.hasLightningDamage || cast.hasOwnerId)
+            if (cast.hasLightningDamage || cast.hasFireDamage || cast.hasOwnerId)
                 RequestDamage(cast, target, damageScale);
 
             RequestEffectCheck(cast, target);

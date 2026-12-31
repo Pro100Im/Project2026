@@ -1,4 +1,3 @@
-using Code.Game.Features.Town;
 using Entitas;
 using System.Collections.Generic;
 
@@ -46,11 +45,12 @@ namespace Code.Game.Features.Research.Systems
 
             var knowledge = exchequer.townKnowledge.Value;
             var nodes = _nodes.GetEntities(_nodesBuffer);
+            var buildings = _buildings.GetEntities(_buildingsBuffer);
 
             for (var i = 0; i < nodes.Count; i++)
             {
                 var node = nodes[i];
-                var state = ResolveState(node, nodes, knowledge);
+                var state = ResolveState(node, nodes, buildings, knowledge);
 
                 if (node.hasResearchNodeState && node.researchNodeState.Value == state)
                     continue;
@@ -62,62 +62,17 @@ namespace Code.Game.Features.Research.Systems
             }
         }
 
-        private ResearchNodeState ResolveState(TownEntity node, List<TownEntity> nodes, int knowledge)
+        private static ResearchNodeState ResolveState(TownEntity node, List<TownEntity> nodes, List<TownEntity> buildings, int knowledge)
         {
-            if (node.researchLevel.Value >= node.researchMaxLevel.Value)
+            if (ResearchLevelQuery.IsMaxed(node))
                 return ResearchNodeState.Owned;
 
-            if (!ParentOwned(node, nodes) || !BuildingReady(node))
+            if (!ResearchLevelQuery.ParentReady(node, nodes) || !ResearchLevelQuery.BuildingReady(node, buildings))
                 return ResearchNodeState.Locked;
 
-            return knowledge < node.researchCost.Value
+            return knowledge < ResearchLevelQuery.NextCost(node)
                 ? ResearchNodeState.Unaffordable
                 : ResearchNodeState.Available;
-        }
-
-        private static bool ParentOwned(TownEntity node, List<TownEntity> nodes)
-        {
-            if (!node.hasResearchParent)
-                return true;
-
-            var parentId = node.researchParent.Value;
-
-            for (var i = 0; i < nodes.Count; i++)
-            {
-                var candidate = nodes[i];
-
-                if (candidate.researchId.Value != parentId)
-                    continue;
-
-                return candidate.researchLevel.Value > 0;
-            }
-
-            return false;
-        }
-
-        private bool BuildingReady(TownEntity node)
-        {
-            if (!node.hasResearchRequiredBuilding)
-                return true;
-
-            var requiredLevel = node.hasResearchRequiredBuildingLevel
-                ? node.researchRequiredBuildingLevel.Value
-                : 1;
-
-            var buildings = _buildings.GetEntities(_buildingsBuffer);
-            var type = node.researchRequiredBuilding.Value;
-
-            for (var i = 0; i < buildings.Count; i++)
-            {
-                var building = buildings[i];
-
-                if (building.townBuildingType.Value != type)
-                    continue;
-
-                return building.townBuildingLevel.Value >= requiredLevel;
-            }
-
-            return false;
         }
     }
 }

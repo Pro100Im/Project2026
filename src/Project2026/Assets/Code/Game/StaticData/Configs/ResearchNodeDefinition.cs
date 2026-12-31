@@ -6,6 +6,33 @@ using UnityEngine;
 
 namespace Code.Game.StaticData.Configs
 {
+    /// <summary>One more level of a node: what it costs and which building it needs.</summary>
+    [Serializable]
+    public class ResearchLevelDefinition
+    {
+        [field: SerializeField] public int Cost { get; private set; }
+        [field: SerializeField] public bool HasBuildingRequirement { get; private set; }
+        [field: SerializeField] public BuildingType RequiredBuilding { get; private set; }
+        [field: SerializeField] public int RequiredBuildingLevel { get; private set; }
+
+        public ResearchLevelDefinition()
+        {
+        }
+
+        public ResearchLevelDefinition(int cost)
+        {
+            Cost = cost;
+        }
+
+        public ResearchLevelDefinition(int cost, BuildingType requiredBuilding, int requiredBuildingLevel)
+        {
+            Cost = cost;
+            HasBuildingRequirement = true;
+            RequiredBuilding = requiredBuilding;
+            RequiredBuildingLevel = requiredBuildingLevel;
+        }
+    }
+
     [Serializable]
     public class ResearchNodeDefinition : ResearchBranchEntry
     {
@@ -13,10 +40,12 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField] public string Title { get; private set; }
         [field: SerializeField] public string Description { get; private set; }
         [field: SerializeField] public Sprite Icon { get; private set; }
-        [field: SerializeField] public int MaxLevel { get; private set; } = 1;
         [field: SerializeField] public int StartingLevel { get; private set; }
         [field: SerializeField] public int Cost { get; private set; }
         [field: SerializeField] public ResearchNodeKind Kind { get; private set; }
+
+        [Tooltip("Levels from the second one. The first level uses the cost and the building of the node; the effect is multiplied by the level.")]
+        [field: SerializeField] public ResearchLevelDefinition[] NextLevels { get; private set; } = Array.Empty<ResearchLevelDefinition>();
 
         // Kept so the flat catalog can be migrated. Layout is bound from the branch.
         [field: SerializeField, HideInInspector] public ResearchId Parent { get; private set; }
@@ -31,9 +60,10 @@ namespace Code.Game.StaticData.Configs
         // Bound from the branch on every collect, like the parent and the direction.
         [NonSerialized] private int _linkLength = 1;
 
+        public int MaxLevel => 1 + (NextLevels?.Length ?? 0);
+
         public ResearchNodeDefinition()
         {
-            MaxLevel = 1;
         }
 
         public ResearchNodeDefinition(
@@ -46,7 +76,8 @@ namespace Code.Game.StaticData.Configs
             bool hasBuildingRequirement = false,
             BuildingType requiredBuilding = BuildingType.Houses,
             int requiredBuildingLevel = 0,
-            ResearchNodeKind kind = ResearchNodeKind.Normal)
+            ResearchNodeKind kind = ResearchNodeKind.Normal,
+            ResearchLevelDefinition[] nextLevels = null)
         {
             Id = id;
             Title = title;
@@ -54,11 +85,11 @@ namespace Code.Game.StaticData.Configs
             Cost = cost;
             Effect = effect;
             StartingLevel = startingLevel;
-            MaxLevel = 1;
             HasBuildingRequirement = hasBuildingRequirement;
             RequiredBuilding = requiredBuilding;
             RequiredBuildingLevel = requiredBuildingLevel;
             Kind = kind;
+            NextLevels = nextLevels ?? Array.Empty<ResearchLevelDefinition>();
         }
 
         public void Bind(ResearchId parent, ResearchLinkDirection direction, int linkLength = 1)
@@ -90,6 +121,9 @@ namespace Code.Game.StaticData.Configs
             node.AddResearchStartingLevel(StartingLevel);
             node.AddResearchCost(Cost);
             node.AddResearchDirection(Direction);
+
+            if (MaxLevel > 1)
+                node.AddResearchNextLevels(NextLevels);
 
             if (_linkLength > 1)
                 node.AddResearchLinkLength(_linkLength);

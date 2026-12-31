@@ -6,6 +6,9 @@ namespace Assets.Code.Game.Features.Debaffs.Systems
 {
     public class CombustionSystem : IExecuteSystem
     {
+        // The last tick falls on the very end of the burn; the two timers may differ by a rounding error there.
+        private const float SameTime = 0.001f;
+
         private readonly IGroup<GameEntity> _effects;
 
         private readonly List<GameEntity> _effectsBuffer = new(256);
@@ -30,7 +33,9 @@ namespace Assets.Code.Game.Features.Debaffs.Systems
             {
                 var effect = effects[i];
 
-                if (effect.cooldown.Value > 0)
+                var ending = effect.hasDuration && effect.duration.Value <= 0f;
+
+                if (effect.cooldown.Value > (ending ? SameTime : 0f))
                     continue;
 
                 var targetEntity = GetGameEntityById.Get(effect.targetId.Value);
@@ -45,7 +50,8 @@ namespace Assets.Code.Game.Features.Debaffs.Systems
                     damage.AddTotalDamage(0);
                     damage.isDamageRequest = true;
 
-                    effect.ReplaceCooldown(effect.combustionCoolDown.Value);
+                    // The time the frame ran over counts towards the next tick, else the last one comes after the end of the burn.
+                    effect.ReplaceCooldown(effect.cooldown.Value + effect.combustionCoolDown.Value);
                 }
             }
         }

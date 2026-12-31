@@ -25,6 +25,8 @@ namespace Code.Game.Features.Research.Systems
                     TownMatcher.ResearchId,
                     TownMatcher.ResearchTitle,
                     TownMatcher.ResearchDescription,
+                    TownMatcher.ResearchLevel,
+                    TownMatcher.ResearchMaxLevel,
                     TownMatcher.ResearchCost,
                     TownMatcher.ResearchNodePosition,
                     TownMatcher.ResearchNodeState));
@@ -34,6 +36,7 @@ namespace Code.Game.Features.Research.Systems
             context.CreateCollector(
                 TownMatcher.TownResearchMenuOpened.Added(),
                 TownMatcher.ResearchNodeState.Added(),
+                TownMatcher.ResearchLevel.Added(),
                 TownMatcher.ResearchNodePosition.Added());
 
         protected override bool Filter(TownEntity entity) => entity.isEnabled;
@@ -55,7 +58,7 @@ namespace Code.Game.Features.Research.Systems
                 var node = nodes[i];
                 var position = node.researchNodePosition.Value;
                 var icon = node.hasResearchIcon ? node.researchIcon.Value : null;
-                var revealed = Revealed(node, nodes);
+                var revealed = ResearchLevelQuery.ParentReady(node, nodes);
 
                 view.SetNode(
                     node.researchId.Value,
@@ -63,7 +66,9 @@ namespace Code.Game.Features.Research.Systems
                     node.researchDescription.Value,
                     icon,
                     node.hasResearchKind ? node.researchKind.Value : ResearchNodeKind.Normal,
-                    node.researchCost.Value,
+                    ResearchLevelQuery.NextCost(node),
+                    node.researchLevel.Value,
+                    node.researchMaxLevel.Value,
                     node.researchNodeState.Value,
                     position,
                     !revealed);
@@ -94,27 +99,6 @@ namespace Code.Game.Features.Research.Systems
             }
 
             return Vector2.zero;
-        }
-
-        private bool Revealed(TownEntity node, List<TownEntity> nodes)
-        {
-            if (node.researchNodeState.Value == ResearchNodeState.Owned || !node.hasResearchParent)
-                return true;
-
-            var parentId = node.researchParent.Value;
-
-            for (var i = 0; i < nodes.Count; i++)
-            {
-                var candidate = nodes[i];
-
-                if (!candidate.hasResearchId || candidate.researchId.Value != parentId)
-                    continue;
-
-                return candidate.hasResearchNodeState
-                    && candidate.researchNodeState.Value == ResearchNodeState.Owned;
-            }
-
-            return false;
         }
     }
 }

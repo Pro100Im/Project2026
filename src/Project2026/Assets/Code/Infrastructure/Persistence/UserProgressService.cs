@@ -585,6 +585,10 @@ namespace Code.Infrastructure.Persistence
                 mutated = true;
             }
 
+            // Version 8 turned the chains of research nodes into levels of one node.
+            if (_save.Version < 8 && ResearchSaveMigration.MergeChains(_save.Town.Research))
+                mutated = true;
+
             if (string.IsNullOrEmpty(_save.UserId))
             {
                 _save.UserId = NewUserId();

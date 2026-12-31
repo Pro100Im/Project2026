@@ -23,7 +23,8 @@ namespace Code.Game.Features.Ability
             && target.hasTeam
             && target.hasWoldPos
             && MatchesFilter(casterTeam, target.team.Value, filter)
-            && (!ability.hasPolymorphEffect || CanPolymorph(target));
+            && (!ability.hasPolymorphEffect || CanPolymorph(target))
+            && (!ability.hasAbilityIgnite || target.isCombustionDebuff);
 
         /// <summary>
         /// Everyone the spell hits when it is cast at the center (world units): the closest unit for a single target

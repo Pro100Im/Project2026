@@ -9,7 +9,7 @@ namespace Code.Game.StaticData.Configs
     {
         public const string AssetPath = "Assets/Configs/Research/ResearchCatalog.asset";
 
-        [field: SerializeField] public float NodeSpacing { get; private set; } = 108f;
+        [field: SerializeField] public float NodeSpacing { get; private set; } = 190f;
 
         [Tooltip("Seconds of a running wave between two payouts of the researched mana income.")]
         [field: SerializeField, Min(0.1f)] public float ManaIncomeInterval { get; private set; } = 3f;
@@ -59,7 +59,7 @@ namespace Code.Game.StaticData.Configs
 
         public void ApplyDefaults()
         {
-            NodeSpacing = 108f;
+            NodeSpacing = 190f;
             Branches = ResearchCatalogDefaults.CreateBranches();
             Nodes = System.Array.Empty<ResearchNodeDefinition>();
             PrepareNodes();
@@ -191,28 +191,12 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.EliteKnight:
                     return _knightIcon;
                 case ResearchId.Block1:
-                case ResearchId.Block2:
-                case ResearchId.Block3:
-                case ResearchId.Block4:
-                case ResearchId.Block5:
                     return _blockIcon;
                 case ResearchId.Gold1:
-                case ResearchId.Gold2:
-                case ResearchId.Gold3:
-                case ResearchId.Gold4:
-                case ResearchId.Gold5:
                     return _goldIcon;
                 case ResearchId.Fire1:
-                case ResearchId.Fire2:
-                case ResearchId.Fire3:
-                case ResearchId.Fire4:
-                case ResearchId.Fire5:
                     return _fireIcon;
                 case ResearchId.Defense1:
-                case ResearchId.Defense2:
-                case ResearchId.Defense3:
-                case ResearchId.Defense4:
-                case ResearchId.Defense5:
                     return _defenseIcon;
                 case ResearchId.Archers:
                     return _archerIcon;
@@ -222,8 +206,6 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.IceTower2:
                 case ResearchId.IceTower3:
                 case ResearchId.IceArea1:
-                case ResearchId.IceArea2:
-                case ResearchId.IceArea3:
                     return _iceTowerIcon;
                 case ResearchId.MagicFire:
                     return _fireIcon;
@@ -231,8 +213,6 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.FireTower2:
                 case ResearchId.FireTower3:
                 case ResearchId.FireArea1:
-                case ResearchId.FireArea2:
-                case ResearchId.FireArea3:
                     return _fireTowerIcon;
                 case ResearchId.ChaosTower:
                 case ResearchId.ChaosTower2:
@@ -247,25 +227,9 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.LightningTower3:
                     return _lightningTowerIcon;
                 case ResearchId.MicroStun1:
-                case ResearchId.MicroStun2:
-                case ResearchId.MicroStun3:
-                case ResearchId.MicroStun4:
-                case ResearchId.MicroStun5:
-                case ResearchId.MicroStun6:
-                case ResearchId.MicroStun7:
-                case ResearchId.MicroStun8:
-                case ResearchId.MicroStun9:
-                case ResearchId.MicroStun10:
-                case ResearchId.MicroStun11:
-                case ResearchId.MicroStun12:
-                case ResearchId.MicroStun13:
-                case ResearchId.MicroStun14:
-                case ResearchId.MicroStun15:
                     return _microStunIcon;
                 case ResearchId.FireBurnDamage1:
-                case ResearchId.FireBurnDamage2:
                 case ResearchId.FireBurnDuration1:
-                case ResearchId.FireBurnDuration2:
                     return _fireIcon;
                 case ResearchId.ArcherTower:
                 case ResearchId.ArcherTower2:

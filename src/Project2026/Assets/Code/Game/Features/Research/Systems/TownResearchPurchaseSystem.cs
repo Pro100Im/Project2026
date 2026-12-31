@@ -1,4 +1,3 @@
-using Code.Game.Features.Town;
 using Code.Infrastructure.Persistence;
 using Entitas;
 using System.Collections.Generic;
@@ -68,18 +67,19 @@ namespace Code.Game.Features.Research.Systems
                 return;
 
             var nodes = _nodes.GetEntities(_nodesBuffer);
-            var node = Find(nodes, id);
+            var node = ResearchLevelQuery.Find(nodes, id);
 
             if (node == null)
                 return;
 
-            if (node.researchLevel.Value >= node.researchMaxLevel.Value)
+            if (ResearchLevelQuery.IsMaxed(node))
                 return;
 
-            if (!ParentOwned(node, nodes) || !BuildingReady(node))
+            if (!ResearchLevelQuery.ParentReady(node, nodes)
+                || !ResearchLevelQuery.BuildingReady(node, _buildings.GetEntities(_buildingsBuffer)))
                 return;
 
-            var cost = node.researchCost.Value;
+            var cost = ResearchLevelQuery.NextCost(node);
             var knowledge = exchequer.townKnowledge.Value;
 
             if (knowledge < cost)
@@ -101,51 +101,6 @@ namespace Code.Game.Features.Research.Systems
                 exchequer.townCrystal.Value,
                 exchequer.townWood.Value,
                 nextKnowledge);
-        }
-
-        private static TownEntity Find(List<TownEntity> nodes, ResearchId id)
-        {
-            for (var i = 0; i < nodes.Count; i++)
-            {
-                if (nodes[i].researchId.Value == id)
-                    return nodes[i];
-            }
-
-            return null;
-        }
-
-        private static bool ParentOwned(TownEntity node, List<TownEntity> nodes)
-        {
-            if (!node.hasResearchParent)
-                return true;
-
-            var parent = Find(nodes, node.researchParent.Value);
-            return parent != null && parent.researchLevel.Value > 0;
-        }
-
-        private bool BuildingReady(TownEntity node)
-        {
-            if (!node.hasResearchRequiredBuilding)
-                return true;
-
-            var requiredLevel = node.hasResearchRequiredBuildingLevel
-                ? node.researchRequiredBuildingLevel.Value
-                : 1;
-
-            var buildings = _buildings.GetEntities(_buildingsBuffer);
-            var type = node.researchRequiredBuilding.Value;
-
-            for (var i = 0; i < buildings.Count; i++)
-            {
-                var building = buildings[i];
-
-                if (building.townBuildingType.Value != type)
-                    continue;
-
-                return building.townBuildingLevel.Value >= requiredLevel;
-            }
-
-            return false;
         }
     }
 }

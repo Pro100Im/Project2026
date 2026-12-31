@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c8e1a7b5d2f4e6a9b0c1d2e3f4a5b6c, type: 3}
   m_Name: ResearchCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.ResearchCatalog
-  <NodeSpacing>k__BackingField: 170
+  <NodeSpacing>k__BackingField: 190
   <ManaIncomeInterval>k__BackingField: 3
   <BonusPig>k__BackingField: {fileID: 11400000, guid: 97b94dad3beba9645bfd0bd8240de03f, type: 2}
   <Veil>k__BackingField:
-    RevealRadius: 145
+    RevealRadius: 150
     PreviewRadius: 145
     RoadRadius: 90
     RoadStep: 60
@@ -37,31 +37,24 @@ MonoBehaviour:
     - rid: 947547583889014886
     - rid: 947547583889014887
     - rid: 947547583889014884
+    - rid: 9100000000000009201
   - <Name>k__BackingField: Gold
     <Direction>k__BackingField: 5
+    <Distance>k__BackingField: 1
     Entries:
     - rid: 947547583889014864
-    - rid: 9100000000000000616
-    - rid: 947547583889014865
-    - rid: 947547583889014866
-    - rid: 947547583889014867
-    - rid: 947547583889014868
   - <Name>k__BackingField: Light Tower
-    <Direction>k__BackingField: 2
-    <Distance>k__BackingField: 3
+    <Direction>k__BackingField: 3
+    <Distance>k__BackingField: 1
     Entries:
     - rid: 9100000000000009001
     - rid: 9100000000000009030
-    - rid: 9100000000000009002
-    - rid: 9100000000000009003
-  - <Name>k__BackingField: Defense
+    - rid: 9100000000000009200
+  - <Name>k__BackingField: Bonus Pig
     <Direction>k__BackingField: 6
+    <Distance>k__BackingField: 1
     Entries:
-    - rid: 947547583889014874
-    - rid: 947547583889014875
-    - rid: 947547583889014876
-    - rid: 947547583889014877
-    - rid: 947547583889014878
+    - rid: 9100000000000007901
   - <Name>k__BackingField: Archer Tower
     <Direction>k__BackingField: 1
     Entries:
@@ -84,8 +77,8 @@ MonoBehaviour:
     - rid: 9100000000000000532
     - rid: 9100000000000000558
   - <Name>k__BackingField: Magic
-    <Direction>k__BackingField: 3
-    <Distance>k__BackingField: 3
+    <Direction>k__BackingField: 2
+    <Distance>k__BackingField: 5
     Entries:
     - rid: 9100000000000000601
     - rid: 9100000000000000602
@@ -143,39 +136,7 @@ MonoBehaviour:
       type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 0.1
-    - rid: 947547580571058255
-      type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 947547580571058256
-      type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 947547580571058257
-      type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 947547580571058258
-      type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
     - rid: 947547580571058259
-      type: {class: GoldIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.2
-    - rid: 947547580571058260
-      type: {class: GoldIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.2
-    - rid: 947547580571058261
-      type: {class: GoldIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.2
-    - rid: 947547580571058262
-      type: {class: GoldIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.2
-    - rid: 947547580571058263
       type: {class: GoldIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 0.2
@@ -183,39 +144,7 @@ MonoBehaviour:
       type: {class: FireDamageResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 1
-    - rid: 947547580571058265
-      type: {class: FireDamageResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
-    - rid: 947547580571058266
-      type: {class: FireDamageResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
-    - rid: 947547580571058267
-      type: {class: FireDamageResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
-    - rid: 947547580571058268
-      type: {class: FireDamageResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
     - rid: 947547580571058269
-      type: {class: ResistanceResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 4
-    - rid: 947547580571058270
-      type: {class: ResistanceResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 4
-    - rid: 947547580571058271
-      type: {class: ResistanceResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 4
-    - rid: 947547580571058272
-      type: {class: ResistanceResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 4
-    - rid: 947547580571058273
       type: {class: ResistanceResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 4
@@ -226,10 +155,10 @@ MonoBehaviour:
         <Title>k__BackingField: Knights
         <Description>k__BackingField: Unlocks the basic knight. Requires Barracks.
         <Icon>k__BackingField: {fileID: 21300000, guid: 6509adb73ba1de04d898264b898cdf2e, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 1
@@ -244,10 +173,6 @@ MonoBehaviour:
         <Direction>k__BackingField: 5
         Entries:
         - rid: 947547583889014879
-        - rid: 947547583889014880
-        - rid: 947547583889014881
-        - rid: 947547583889014882
-        - rid: 947547583889014883
     - rid: 947547583889014862
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -255,10 +180,10 @@ MonoBehaviour:
         <Title>k__BackingField: Veteran
         <Description>k__BackingField: Unlocks a stronger knight. Requires Barracks.
         <Icon>k__BackingField: {fileID: 21300000, guid: 6509adb73ba1de04d898264b898cdf2e, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 50
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 1
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 1
@@ -273,10 +198,10 @@ MonoBehaviour:
         <Title>k__BackingField: Elite
         <Description>k__BackingField: Unlocks the strongest knight.
         <Icon>k__BackingField: {fileID: 21300000, guid: 6509adb73ba1de04d898264b898cdf2e, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 150
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 2
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 1
@@ -288,13 +213,29 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 9
-        <Title>k__BackingField: Gold I
-        <Description>k__BackingField: Gold income +20%.
+        <Title>k__BackingField: Gold
+        <Description>k__BackingField: Gold income +20% per level.
         <Icon>k__BackingField: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 80
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 160
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 1
@@ -302,89 +243,33 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 947547580571058259
-    - rid: 947547583889014865
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 10
-        <Title>k__BackingField: Gold II
-        <Description>k__BackingField: Gold income +20%.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 9
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058260
-    - rid: 947547583889014866
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 11
-        <Title>k__BackingField: Gold III
-        <Description>k__BackingField: Gold income +20%.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 10
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058261
-    - rid: 947547583889014867
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 12
-        <Title>k__BackingField: Gold IV
-        <Description>k__BackingField: Gold income +20%.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 80
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 11
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058262
-    - rid: 947547583889014868
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 13
-        <Title>k__BackingField: Gold V
-        <Description>k__BackingField: Gold income +20%.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 160
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 12
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058263
     - rid: 947547583889014869
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 14
-        <Title>k__BackingField: Fire I
-        <Description>k__BackingField: Fire damage +1.
+        <Title>k__BackingField: Fire
+        <Description>k__BackingField: Fire damage +1 per level.
         <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 80
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 160
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 1
@@ -392,89 +277,33 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 947547580571058264
-    - rid: 947547583889014870
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 15
-        <Title>k__BackingField: Fire II
-        <Description>k__BackingField: Fire damage +1.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 14
-        <Direction>k__BackingField: 2
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058265
-    - rid: 947547583889014871
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 16
-        <Title>k__BackingField: Fire III
-        <Description>k__BackingField: Fire damage +1.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 15
-        <Direction>k__BackingField: 2
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058266
-    - rid: 947547583889014872
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 17
-        <Title>k__BackingField: Fire IV
-        <Description>k__BackingField: Fire damage +1.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 80
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 16
-        <Direction>k__BackingField: 2
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058267
-    - rid: 947547583889014873
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 18
-        <Title>k__BackingField: Fire V
-        <Description>k__BackingField: Fire damage +1.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 160
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 17
-        <Direction>k__BackingField: 2
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058268
     - rid: 947547583889014874
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 19
-        <Title>k__BackingField: Defense I
-        <Description>k__BackingField: Defenders gain 4 resistance.
+        <Title>k__BackingField: Defense
+        <Description>k__BackingField: Defenders gain 4 resistance per level.
         <Icon>k__BackingField: {fileID: 21300000, guid: 567fdd2e557fefc478f8aaa7ae56fb11, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 2
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 80
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 160
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 1
@@ -482,89 +311,33 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 947547580571058269
-    - rid: 947547583889014875
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 20
-        <Title>k__BackingField: Defense II
-        <Description>k__BackingField: Defenders gain 4 resistance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 567fdd2e557fefc478f8aaa7ae56fb11, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 19
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058270
-    - rid: 947547583889014876
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 21
-        <Title>k__BackingField: Defense III
-        <Description>k__BackingField: Defenders gain 4 resistance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 567fdd2e557fefc478f8aaa7ae56fb11, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 20
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058271
-    - rid: 947547583889014877
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 22
-        <Title>k__BackingField: Defense IV
-        <Description>k__BackingField: Defenders gain 4 resistance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 567fdd2e557fefc478f8aaa7ae56fb11, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 80
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 21
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058272
-    - rid: 947547583889014878
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 23
-        <Title>k__BackingField: Defense V
-        <Description>k__BackingField: Defenders gain 4 resistance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 567fdd2e557fefc478f8aaa7ae56fb11, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 160
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 22
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058273
     - rid: 947547583889014879
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 4
-        <Title>k__BackingField: Block I
-        <Description>k__BackingField: Knights gain 10% block chance.
+        <Title>k__BackingField: Block
+        <Description>k__BackingField: Each level gives knights 10% block chance.
         <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 2
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 30
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 45
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 60
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 80
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
         <Parent>k__BackingField: 1
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 1
@@ -572,78 +345,6 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 947547580571058254
-    - rid: 947547583889014880
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 5
-        <Title>k__BackingField: Block II
-        <Description>k__BackingField: Knights gain 10% block chance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 30
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 4
-        <Direction>k__BackingField: 5
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058255
-    - rid: 947547583889014881
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 6
-        <Title>k__BackingField: Block III
-        <Description>k__BackingField: Knights gain 10% block chance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 45
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 5
-        <Direction>k__BackingField: 5
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058256
-    - rid: 947547583889014882
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 7
-        <Title>k__BackingField: Block IV
-        <Description>k__BackingField: Knights gain 10% block chance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 60
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 6
-        <Direction>k__BackingField: 5
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058257
-    - rid: 947547583889014883
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 8
-        <Title>k__BackingField: Block V
-        <Description>k__BackingField: Knights gain 10% block chance.
-        <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 80
-        <Kind>k__BackingField: 2
-        <Parent>k__BackingField: 7
-        <Direction>k__BackingField: 5
-        <RequiredBuilding>k__BackingField: 1
-        <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 947547580571058258
     - rid: 947547580571058274
       type: {class: UnitSlotUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -667,10 +368,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archers
         <Description>k__BackingField: Unlocks archers. Requires Archery.
         <Icon>k__BackingField: {fileID: -7245848890258496006, guid: bb7ce7d8e4758ef408f778df2952e0c4, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 1
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 7
@@ -689,10 +390,10 @@ MonoBehaviour:
         <Title>k__BackingField: Pawn
         <Description>k__BackingField: Unlocks the knife pawn. Requires Houses.
         <Icon>k__BackingField: {fileID: -8426932590203072280, guid: 7eb338f46095cbc4c8c1303c728fb030, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 5
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 0
@@ -726,10 +427,10 @@ MonoBehaviour:
         <Title>k__BackingField: Monks
         <Description>k__BackingField: Unlocks monks, who heal wounded defenders. Requires Archery.
         <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 7
@@ -744,10 +445,10 @@ MonoBehaviour:
         <Title>k__BackingField: Self Heal
         <Description>k__BackingField: Monks can heal themselves.
         <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 2
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 1
@@ -762,10 +463,10 @@ MonoBehaviour:
         <Title>k__BackingField: Smite
         <Description>k__BackingField: Monks attack enemies when nobody needs healing.
         <Icon>k__BackingField: {fileID: 699685992253955964, guid: 038aa81f2b4337d428e40d3e805fc3f1, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 60
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 1
@@ -794,10 +495,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Tower
         <Description>k__BackingField: Opens archer tower research. Requires Archer Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 27a9b08c06b9d0345965c2029f6c961c, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 5
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 9
@@ -816,10 +517,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Tower II
         <Description>k__BackingField: 'Archer towers can be upgraded to level 2: they shoot two arrows at two different enemies. Requires the second level of the Archer Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 8f238b596aa7400498ea7fdbb6b7d291, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 9
@@ -844,20 +545,6 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000009502
-        - rid: 9100000000000009504
-        - rid: 9100000000000009506
-        - rid: 9100000000000009508
-        - rid: 9100000000000009510
-        - rid: 9100000000000009512
-        - rid: 9100000000000009514
-        - rid: 9100000000000009516
-        - rid: 9100000000000009518
-        - rid: 9100000000000009520
-        - rid: 9100000000000009522
-        - rid: 9100000000000009524
-        - rid: 9100000000000009526
-        - rid: 9100000000000009528
-        - rid: 9100000000000009530
     - rid: 9100000000000009501
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -868,13 +555,69 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 98
-        <Title>k__BackingField: Micro Stun I
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
+        <Title>k__BackingField: Micro Stun
+        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% stun chance per level, for 0.5 seconds.
         <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 10
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 15
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 15
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 25
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 25
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 30
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 35
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 45
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 50
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 55
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 60
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 65
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -882,342 +625,6 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 9100000000000009501
-    - rid: 9100000000000009503
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009504
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 99
-        <Title>k__BackingField: Micro Stun II
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 10
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009503
-    - rid: 9100000000000009505
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009506
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 100
-        <Title>k__BackingField: Micro Stun III
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 15
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009505
-    - rid: 9100000000000009507
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009508
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 101
-        <Title>k__BackingField: Micro Stun IV
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 15
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009507
-    - rid: 9100000000000009509
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009510
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 102
-        <Title>k__BackingField: Micro Stun V
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009509
-    - rid: 9100000000000009511
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009512
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 103
-        <Title>k__BackingField: Micro Stun VI
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 25
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009511
-    - rid: 9100000000000009513
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009514
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 104
-        <Title>k__BackingField: Micro Stun VII
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 25
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009513
-    - rid: 9100000000000009515
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009516
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 105
-        <Title>k__BackingField: Micro Stun VIII
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 30
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009515
-    - rid: 9100000000000009517
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009518
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 106
-        <Title>k__BackingField: Micro Stun IX
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 35
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009517
-    - rid: 9100000000000009519
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009520
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 107
-        <Title>k__BackingField: Micro Stun X
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009519
-    - rid: 9100000000000009521
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009522
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 108
-        <Title>k__BackingField: Micro Stun XI
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 45
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009521
-    - rid: 9100000000000009523
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009524
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 109
-        <Title>k__BackingField: Micro Stun XII
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 50
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009523
-    - rid: 9100000000000009525
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009526
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 110
-        <Title>k__BackingField: Micro Stun XIII
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 55
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009525
-    - rid: 9100000000000009527
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009528
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 111
-        <Title>k__BackingField: Micro Stun XIV
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 60
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009527
-    - rid: 9100000000000009529
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 1
-        Stat: 7
-        Value: 0.05
-    - rid: 9100000000000009530
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 112
-        <Title>k__BackingField: Micro Stun XV
-        <Description>k__BackingField: Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.
-        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 65
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 1
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000009529
     - rid: 9100000000000000505
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1231,10 +638,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Damage
         <Description>k__BackingField: These towers deal 10% more damage.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -1255,10 +662,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Speed
         <Description>k__BackingField: These towers attack 10% faster.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -1279,10 +686,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Range
         <Description>k__BackingField: These towers reach 10% farther.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -1303,10 +710,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Cost
         <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -1331,10 +738,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Tower
         <Description>k__BackingField: Opens ice tower research. Requires Ice Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 5fdd65c9ff91f634d88404bbebc2a074, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 10
@@ -1353,10 +760,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Tower II
         <Description>k__BackingField: 'Ice towers can be upgraded to level 2: more damage and a longer reach. Requires the second level of the Ice Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 7924b74e873967c4b8ec17158f304da6, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 40
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 10
@@ -1386,10 +793,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Damage
         <Description>k__BackingField: These towers deal 10% more damage.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1410,10 +817,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Speed
         <Description>k__BackingField: These towers attack 10% faster.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1434,10 +841,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Range
         <Description>k__BackingField: These towers reach 10% farther.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1458,10 +865,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Cost
         <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1486,10 +893,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Tower
         <Description>k__BackingField: Opens fire tower research. Requires Fire Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 57f518205be7e1c4490654ddb95779df, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 11
@@ -1508,10 +915,10 @@ MonoBehaviour:
         <Title>k__BackingField: Combustion Tower
         <Description>k__BackingField: Fire towers can be upgraded to level 2 and set enemies on fire. Requires the Combustion Tower, the second level of the Fire Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 9f67b10ae592efe48b853292d18ac27d, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 40
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 11
@@ -1530,10 +937,10 @@ MonoBehaviour:
         <Title>k__BackingField: Inferno Tower
         <Description>k__BackingField: 'Fire towers can be upgraded to level 3: their fireballs explode and set every enemy around on fire. Requires the Inferno Tower, the third level of the Fire Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 37c3698bae4d430468c96b085555df48, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 60
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 11
@@ -1554,10 +961,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Damage
         <Description>k__BackingField: These towers deal 10% more damage.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1578,10 +985,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Speed
         <Description>k__BackingField: These towers attack 10% faster.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1602,10 +1009,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Range
         <Description>k__BackingField: These towers reach 10% farther.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1626,10 +1033,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Cost
         <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1657,13 +1064,17 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 55
-        <Title>k__BackingField: Burn Damage I
-        <Description>k__BackingField: Burns set by fire towers deal 25% more damage.
+        <Title>k__BackingField: Burn Damage
+        <Description>k__BackingField: Burns set by fire towers deal 25% more damage per level.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 45
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1671,47 +1082,27 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 9100000000000000543
-    - rid: 9100000000000000545
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 3
-        Stat: 4
-        Value: 0.25
-    - rid: 9100000000000000546
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 56
-        <Title>k__BackingField: Burn Damage II
-        <Description>k__BackingField: Burns set by fire towers deal 25% more damage.
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 45
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000545
     - rid: 9100000000000000547
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Kind: 3
         Stat: 5
-        Value: 0.25
+        Value: 0.34
     - rid: 9100000000000000548
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 57
-        <Title>k__BackingField: Burn Duration I
-        <Description>k__BackingField: Burns set by fire towers last 25% longer.
+        <Title>k__BackingField: Burn Duration
+        <Description>k__BackingField: Burns set by fire towers last 34% longer per level.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 55
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 70
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1719,30 +1110,6 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 9100000000000000547
-    - rid: 9100000000000000549
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 3
-        Stat: 5
-        Value: 0.25
-    - rid: 9100000000000000550
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 58
-        <Title>k__BackingField: Burn Duration II
-        <Description>k__BackingField: Burns set by fire towers last 25% longer.
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 70
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000549
     - rid: 9100000000000000551
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -1751,9 +1118,7 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000544
-        - rid: 9100000000000000546
         - rid: 9100000000000000548
-        - rid: 9100000000000000550
     - rid: 9100000000000000552
       type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -1764,13 +1129,21 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 59
-        <Title>k__BackingField: Area Radius I
-        <Description>k__BackingField: Fire tower explosions are 15% wider.
+        <Title>k__BackingField: Area Radius
+        <Description>k__BackingField: Fire tower explosions are 15% wider per level.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 50
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 70
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 90
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -1778,54 +1151,6 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 9100000000000000552
-    - rid: 9100000000000000554
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 3
-        Stat: 6
-        Value: 0.15
-    - rid: 9100000000000000555
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 60
-        <Title>k__BackingField: Area Radius II
-        <Description>k__BackingField: Fire tower explosions are 15% wider.
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 70
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000554
-    - rid: 9100000000000000556
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 3
-        Stat: 6
-        Value: 0.15
-    - rid: 9100000000000000557
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 61
-        <Title>k__BackingField: Area Radius III
-        <Description>k__BackingField: Fire tower explosions are 15% wider.
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 90
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000556
     - rid: 9100000000000000558
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -1834,8 +1159,6 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000553
-        - rid: 9100000000000000555
-        - rid: 9100000000000000557
     - rid: 9100000000000000601
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -1843,10 +1166,10 @@ MonoBehaviour:
         <Title>k__BackingField: Mage Tower
         <Description>k__BackingField: Opens magic research. Requires the Mage Tower, the second level of the Church.
         <Icon>k__BackingField: {fileID: 8914311643168696518, guid: 29624e6c015d48b38bc3373c03973b30, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 6
@@ -1858,7 +1181,7 @@ MonoBehaviour:
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Chaos Magic
-        <Direction>k__BackingField: 5
+        <Direction>k__BackingField: 4
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000603
@@ -1870,10 +1193,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Magic
         <Description>k__BackingField: Opens chaos magic research.
         <Icon>k__BackingField: {fileID: 21300000, guid: fbb794ca8014fd19c5d09f09752ee1af, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -1888,10 +1211,10 @@ MonoBehaviour:
         <Title>k__BackingField: Polymorph I
         <Description>k__BackingField: 'Unlocks the Polymorph spell: it turns one enemy into a harmless pig for 8 seconds. Does not work on bosses. Equip it in a magic slot.'
         <Icon>k__BackingField: {fileID: 21300000, guid: fbb794ca8014fd19c5d09f09752ee1af, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -1907,7 +1230,7 @@ MonoBehaviour:
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Lightning Magic
-        <Direction>k__BackingField: 4
+        <Direction>k__BackingField: 1
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000605
@@ -1920,10 +1243,10 @@ MonoBehaviour:
         <Title>k__BackingField: Lightning Magic
         <Description>k__BackingField: Opens lightning magic research.
         <Icon>k__BackingField: {fileID: 21300000, guid: 89097118b921e23ddf3d39efc6d5203d, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 0
@@ -1938,10 +1261,10 @@ MonoBehaviour:
         <Title>k__BackingField: Lightning Strike I
         <Description>k__BackingField: 'Unlocks the Lightning Strike spell: it hits one enemy. Equip it in a magic slot.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 89097118b921e23ddf3d39efc6d5203d, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 0
@@ -1960,10 +1283,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chain Lightning I
         <Description>k__BackingField: 'Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.'
         <Icon>k__BackingField: {fileID: 21300000, guid: a032f3ba9d2bf916a0190783d577b072, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 40
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 4
         <RequiredBuilding>k__BackingField: 6
@@ -1992,10 +1315,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Magic
         <Description>k__BackingField: Opens ice magic research.
         <Icon>k__BackingField: {fileID: 21300000, guid: 85240d2d34f9853211ebb584bebdbc9b, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2010,10 +1333,10 @@ MonoBehaviour:
         <Title>k__BackingField: Freeze I
         <Description>k__BackingField: Unlocks the Freeze spell. Equip it in a magic slot.
         <Icon>k__BackingField: {fileID: 21300000, guid: 85240d2d34f9853211ebb584bebdbc9b, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2032,10 +1355,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Wall I
         <Description>k__BackingField: 'Unlocks the Ice Wall spell: a line of ice crystals blocks the way. Each one breaks after two hits, the rest melt in 15 seconds. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 2dd4c5d82a9ece2c2f8fae294575c2f9, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 40
         <Kind>k__BackingField: 2
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 6
@@ -2062,10 +1385,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Magic
         <Description>k__BackingField: Opens light magic research.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 0
@@ -2077,11 +1400,13 @@ MonoBehaviour:
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Fire Magic
-        <Direction>k__BackingField: 1
+        <Direction>k__BackingField: 0
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000000613
         - rid: 9100000000000009031
+        - rid: 9100000000000009801
+        - rid: 9100000000000009803
     - rid: 9100000000000000613
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2089,10 +1414,10 @@ MonoBehaviour:
         <Title>k__BackingField: Fire Magic
         <Description>k__BackingField: Opens fire magic research.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 0
@@ -2100,6 +1425,50 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: -2
+    - rid: 9100000000000009801
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 115
+        <Title>k__BackingField: Meteor I
+        <Description>k__BackingField: 'Unlocks Meteor: it falls after a moment, hits every enemy in the area and sets them on fire.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 2bab9145d9726e2ca5106f345913a1fa, type: 3}
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 25
+        <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 0
+        <RequiredBuildingLevel>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009802
+    - rid: 9100000000000009802
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 5
+    - rid: 9100000000000009803
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 116
+        <Title>k__BackingField: Ignite I
+        <Description>k__BackingField: 'Unlocks Ignite: burning enemies in the area take the rest of the burn at once, doubled. Requires the Mage Tower II.'
+        <Icon>k__BackingField: {fileID: 21300000, guid: 8413bab5d95f6f2ae4d08eba6651e6c7, type: 3}
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 40
+        <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 0
+        <RequiredBuilding>k__BackingField: 6
+        <RequiredBuildingLevel>k__BackingField: 3
+        <HasBuildingRequirement>k__BackingField: 1
+        Effect:
+          rid: 9100000000000009804
+    - rid: 9100000000000009804
+      type: {class: AbilityUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Kind: 6
     - rid: 9100000000000000614
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2108,18 +1477,25 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000007601
-        - rid: 9100000000000000615
     - rid: 9100000000000007601
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 76
-        <Title>k__BackingField: Mana Flow I
-        <Description>k__BackingField: Brings 1 mana every 3 seconds while a wave is on.
+        <Title>k__BackingField: Mana Flow
+        <Description>k__BackingField: Brings 1 mana per level every 3 seconds of a wave. Levels 2 and 3 require the Mage Tower II.
         <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 1
+          <RequiredBuilding>k__BackingField: 6
+          <RequiredBuildingLevel>k__BackingField: 3
+        - <Cost>k__BackingField: 60
+          <HasBuildingRequirement>k__BackingField: 1
+          <RequiredBuilding>k__BackingField: 6
+          <RequiredBuildingLevel>k__BackingField: 3
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 9
         <RequiredBuilding>k__BackingField: 0
@@ -2131,79 +1507,33 @@ MonoBehaviour:
       type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 1
-    - rid: 9100000000000000615
-      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Name>k__BackingField: Mana Flow
-        <Direction>k__BackingField: 4
-        <Distance>k__BackingField: 1
-        Entries:
-        - rid: 9100000000000007701
-        - rid: 9100000000000007801
-    - rid: 9100000000000007701
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 77
-        <Title>k__BackingField: Mana Flow II
-        <Description>k__BackingField: Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.
-        <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 4
-        <RequiredBuilding>k__BackingField: 6
-        <RequiredBuildingLevel>k__BackingField: 3
-        <HasBuildingRequirement>k__BackingField: 1
-        Effect:
-          rid: 9100000000000007702
-    - rid: 9100000000000007702
-      type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
-    - rid: 9100000000000007801
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 78
-        <Title>k__BackingField: Mana Flow III
-        <Description>k__BackingField: Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.
-        <Icon>k__BackingField: {fileID: 21300000, guid: a9dfc9e6fef0409aba868b15d48fef25, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 60
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 4
-        <RequiredBuilding>k__BackingField: 6
-        <RequiredBuildingLevel>k__BackingField: 3
-        <HasBuildingRequirement>k__BackingField: 1
-        Effect:
-          rid: 9100000000000007802
-    - rid: 9100000000000007802
-      type: {class: ManaIncomeResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 1
-    - rid: 9100000000000000616
-      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Name>k__BackingField: Bonus Pig
-        <Direction>k__BackingField: 4
-        <Distance>k__BackingField: 1
-        Entries:
-        - rid: 9100000000000007901
-        - rid: 9100000000000009130
     - rid: 9100000000000007901
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 79
-        <Title>k__BackingField: Bonus Pig I
-        <Description>k__BackingField: Each wave has a 10% chance to bring an extra pig.
+        <Title>k__BackingField: Bonus Pig
+        <Description>k__BackingField: Each level adds a 10% chance of an extra pig in each wave.
         <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 10
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 80
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 160
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 0
@@ -2215,94 +1545,6 @@ MonoBehaviour:
       type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
         Value: 0.1
-    - rid: 9100000000000008001
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 80
-        <Title>k__BackingField: Bonus Pig II
-        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
-        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 20
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000008002
-    - rid: 9100000000000008002
-      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 9100000000000008101
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 81
-        <Title>k__BackingField: Bonus Pig III
-        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
-        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 40
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000008102
-    - rid: 9100000000000008102
-      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 9100000000000008201
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 82
-        <Title>k__BackingField: Bonus Pig IV
-        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
-        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 80
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000008202
-    - rid: 9100000000000008202
-      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
-    - rid: 9100000000000008301
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 83
-        <Title>k__BackingField: Bonus Pig V
-        <Description>k__BackingField: The chance of an extra pig in each wave grows by 10%.
-        <Icon>k__BackingField: {fileID: -1003252732417706655, guid: e83080b454b383141b71bb0c51f9c605, type: 3}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 160
-        <Kind>k__BackingField: 0
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 6
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000008302
-    - rid: 9100000000000008302
-      type: {class: BonusPigResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Value: 0.1
     - rid: 9100000000000000701
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2310,10 +1552,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Tower
         <Description>k__BackingField: Opens chaos tower research. Requires Chaos Tower.
         <Icon>k__BackingField: {fileID: 21300000, guid: 3f267b3616112a7c3c90980e3769cd48, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 12
@@ -2332,10 +1574,10 @@ MonoBehaviour:
         <Title>k__BackingField: Burning Skull
         <Description>k__BackingField: 'Chaos towers can be upgraded to level 2: a stronger beam that reaches farther. Requires the second level of the Chaos Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 4c6442903d3339805680ce4380706c61, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 45
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 12
@@ -2354,10 +1596,10 @@ MonoBehaviour:
         <Title>k__BackingField: Horned Skull
         <Description>k__BackingField: 'Chaos towers can be upgraded to level 3: the beam grows up to three times stronger while it burns one enemy. Requires the third level of the Chaos Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 58830c074952e7f31f6442d22d1f12cb, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 65
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 12
@@ -2378,10 +1620,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Damage
         <Description>k__BackingField: These towers deal 10% more damage.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 0
@@ -2402,10 +1644,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Speed
         <Description>k__BackingField: These towers attack 10% faster.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 0
@@ -2426,10 +1668,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Range
         <Description>k__BackingField: These towers reach 10% farther.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 0
@@ -2450,10 +1692,10 @@ MonoBehaviour:
         <Title>k__BackingField: Chaos Cost
         <Description>k__BackingField: These towers and their upgrades cost 10% less gold.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 7
         <RequiredBuilding>k__BackingField: 0
@@ -2490,10 +1732,10 @@ MonoBehaviour:
         <Title>k__BackingField: Ice Tower III
         <Description>k__BackingField: 'Ice towers can be upgraded to level 3: a freezing beam that strongly slows the target and every enemy around it. Requires the third level of the Ice Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 450a9806d00e8a654c0f6763c16be682, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 60
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 1
         <RequiredBuilding>k__BackingField: 10
@@ -2511,13 +1753,21 @@ MonoBehaviour:
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Id>k__BackingField: 70
-        <Title>k__BackingField: Area Radius I
-        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
+        <Title>k__BackingField: Area Radius
+        <Description>k__BackingField: Ice towers of every level freeze a 15% wider area per level.
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 50
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 70
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
+        - <Cost>k__BackingField: 90
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 0
+          <RequiredBuildingLevel>k__BackingField: 0
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 0
         <RequiredBuilding>k__BackingField: 0
@@ -2525,54 +1775,6 @@ MonoBehaviour:
         <HasBuildingRequirement>k__BackingField: 0
         Effect:
           rid: 9100000000000000810
-    - rid: 9100000000000000812
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 2
-        Stat: 6
-        Value: 0.15
-    - rid: 9100000000000000813
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 71
-        <Title>k__BackingField: Area Radius II
-        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 70
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000812
-    - rid: 9100000000000000814
-      type: {class: TowerStatResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
-      data:
-        Kind: 2
-        Stat: 6
-        Value: 0.15
-    - rid: 9100000000000000815
-      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
-      data:
-        <Id>k__BackingField: 72
-        <Title>k__BackingField: Area Radius III
-        <Description>k__BackingField: 'Ice towers of every level freeze a 15% wider area.'
-        <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
-        <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 90
-        <Kind>k__BackingField: 1
-        <Parent>k__BackingField: 0
-        <Direction>k__BackingField: 0
-        <RequiredBuilding>k__BackingField: 0
-        <RequiredBuildingLevel>k__BackingField: 0
-        <HasBuildingRequirement>k__BackingField: 0
-        Effect:
-          rid: 9100000000000000814
     - rid: 9100000000000000820
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2580,8 +1782,6 @@ MonoBehaviour:
         <Direction>k__BackingField: 0
         Entries:
         - rid: 9100000000000000811
-        - rid: 9100000000000000813
-        - rid: 9100000000000000815
     - rid: 9100000000000000830
       type: {class: TowerUpgradeUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -2593,10 +1793,10 @@ MonoBehaviour:
         <Title>k__BackingField: Archer Tower III
         <Description>k__BackingField: 'Archer towers can be upgraded to level 3: volleys of three stronger arrows at three different enemies. Requires the third level of the Archer Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: e4743329a94ec04a5f2bb79b28873d9f, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 55
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 9
@@ -2611,10 +1811,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Tower
         <Description>k__BackingField: 'Opens light tower research. Requires Light Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 488a9d6a20f754c6bbb64a69ef8df612, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 13
@@ -2633,10 +1833,10 @@ MonoBehaviour:
         <Title>k__BackingField: Radiant Eye
         <Description>k__BackingField: 'Light towers can be upgraded to level 2: a stronger ray that blinds for longer. Requires the second level of the Light Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 24f5380e4deda7fc2e65fa8fc265284a, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 45
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 13
@@ -2655,10 +1855,10 @@ MonoBehaviour:
         <Title>k__BackingField: Seraph Eye
         <Description>k__BackingField: 'Light towers can be upgraded to level 3: a wide ray that blinds everyone it goes through for two seconds. Requires the third level of the Light Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: 623060e9f5303d03d477dbd41871b2b8, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 65
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 2
         <RequiredBuilding>k__BackingField: 13
@@ -2679,10 +1879,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Damage
         <Description>k__BackingField: 'These towers deal 10% more damage.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2703,10 +1903,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Speed
         <Description>k__BackingField: 'These towers attack 10% faster.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2727,10 +1927,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Range
         <Description>k__BackingField: 'These towers reach 10% farther.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2751,10 +1951,10 @@ MonoBehaviour:
         <Title>k__BackingField: Light Cost
         <Description>k__BackingField: 'These towers and their upgrades cost 10% less gold.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 3
         <RequiredBuilding>k__BackingField: 0
@@ -2766,19 +1966,15 @@ MonoBehaviour:
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Fire
-        <Direction>k__BackingField: 2
+        <Direction>k__BackingField: 1
         <Distance>k__BackingField: 1
         Entries:
         - rid: 947547583889014869
-        - rid: 947547583889014870
-        - rid: 947547583889014871
-        - rid: 947547583889014872
-        - rid: 947547583889014873
     - rid: 9100000000000009030
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
         <Name>k__BackingField: Light Tower Bonuses
-        <Direction>k__BackingField: 1
+        <Direction>k__BackingField: 3
         <Distance>k__BackingField: 1
         Entries:
         - rid: 9100000000000009004
@@ -2792,10 +1988,10 @@ MonoBehaviour:
         <Title>k__BackingField: Storm Tower
         <Description>k__BackingField: 'Opens storm tower research. Requires Storm Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: d744a61f511c77b3b6fe35f870c377c1, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 10
         <RequiredBuilding>k__BackingField: 14
@@ -2814,10 +2010,10 @@ MonoBehaviour:
         <Title>k__BackingField: Thundercloud
         <Description>k__BackingField: 'Storm towers can be upgraded to level 2: the lightning jumps to four enemies, and shocked enemies take 20% more damage. Requires the second level of the Storm Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: bbd1f5bceb57c2ce6302e2b4d0a3178e, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 45
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 14
@@ -2836,10 +2032,10 @@ MonoBehaviour:
         <Title>k__BackingField: Tempest
         <Description>k__BackingField: 'Storm towers can be upgraded to level 3: the lightning jumps to six enemies, and shocked enemies take 25% more damage. Requires the third level of the Storm Tower.'
         <Icon>k__BackingField: {fileID: 21300000, guid: b1b2322982319de57a160c633d969dfb, type: 3}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 65
         <Kind>k__BackingField: 3
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 6
         <RequiredBuilding>k__BackingField: 14
@@ -2860,10 +2056,10 @@ MonoBehaviour:
         <Title>k__BackingField: Storm Damage
         <Description>k__BackingField: 'These towers deal 10% more damage.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -2884,10 +2080,10 @@ MonoBehaviour:
         <Title>k__BackingField: Storm Speed
         <Description>k__BackingField: 'These towers attack 10% faster.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 20
         <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -2908,10 +2104,10 @@ MonoBehaviour:
         <Title>k__BackingField: Storm Range
         <Description>k__BackingField: 'These towers reach 10% farther.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 25
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -2932,10 +2128,10 @@ MonoBehaviour:
         <Title>k__BackingField: Storm Cost
         <Description>k__BackingField: 'These towers and their upgrades cost 10% less gold.'
         <Icon>k__BackingField: {fileID: 0}
-        <MaxLevel>k__BackingField: 1
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 30
         <Kind>k__BackingField: 0
+        <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 0
         <Direction>k__BackingField: 5
         <RequiredBuilding>k__BackingField: 0
@@ -2963,14 +2159,20 @@ MonoBehaviour:
         Entries:
         - rid: 9100000000000009102
         - rid: 9100000000000009103
-    - rid: 9100000000000009130
+    - rid: 9100000000000009200
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
-        <Name>k__BackingField: Bonus Pig II
+        <Name>k__BackingField: Light Tower II
+        <Direction>k__BackingField: 2
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000009002
+        - rid: 9100000000000009003
+    - rid: 9100000000000009201
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Defense
         <Direction>k__BackingField: 5
         <Distance>k__BackingField: 1
         Entries:
-        - rid: 9100000000000008001
-        - rid: 9100000000000008101
-        - rid: 9100000000000008201
-        - rid: 9100000000000008301
+        - rid: 947547583889014874

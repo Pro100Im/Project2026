@@ -52,6 +52,23 @@ namespace Code.Game.Features.Ability
         public int Length; // cells
     }
 
+    // The spell hits this long after the cast (AbilityDelaySystem); the component is gone once the time is up.
+    [Game] public class AbilityDelay : IComponent
+    {
+        public float Duration;
+        public Code.Game.StaticData.Configs.EntityConfig Effect; // spawned at the start, e.g. the falling meteor
+    }
+
+    // On a cast that waits or has waited for its hit. Mutated in place by AbilityDelaySystem.
+    [Game] public class AbilityDelayState : IComponent { public float Timer; }
+
+    // The spell sets off the burns of the units it hits (AbilityIgniteSystem); it cannot target a unit that does not burn.
+    [Game] public class AbilityIgnite : IComponent
+    {
+        public float Multiplier; // of the damage the burn had left
+        public Code.Game.StaticData.Configs.EntityConfig HitEffect;
+    }
+
     // Effect spawned at the point the spell is cast on.
     [Game] public class AbilityCastEffect : IComponent { public Code.Game.StaticData.Configs.EntityConfig Value; }
 
@@ -74,5 +91,7 @@ public enum AbilityKind
     Lightning,
     ChainLightning,
     IceWall,
-    Polymorph // new kinds go last: saves and assets store the numbers
+    Polymorph,
+    Meteor,
+    Ignite // new kinds go last: saves and assets store the numbers
 }

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: MeteorBurst
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7470000000000000200
+  - rid: 7470000000000000201
+  - rid: 7470000000000000202
+  - rid: 7470000000000000203
+  references:
+    version: 2
+    RefIds:
+    - rid: 7470000000000000200
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7470000000000000201
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 6510000000000000004, guid: bbed010ed8b7c246cf583781bb6c46f7, type: 3}
+    - rid: 7470000000000000202
+      type: {class: SpriteOnceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: 239051554317742882, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 753549461918625796, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 505111529944497876, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 379602061186908404, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 69469059063358715, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 49367191930305335, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 165128561400323052, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 431661701702707777, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        - {fileID: 963848365109816952, guid: dac04af5ba7f05e254a0eb2c2de89873, type: 3}
+        <Fps>k__BackingField: 13
+    - rid: 7470000000000000203
+      type: {class: LightFlashProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Shape>k__BackingField:
+          Radius: 2.6
+          Color: {r: 1, g: 0.78, b: 0.6, a: 1}
+          Intensity: 3
+          Offset: {x: 0, y: 0}
+          FlickerAmount: 0
+          FlickerSpeed: 0
+        <Duration>k__BackingField: 0.5

@@ -47,7 +47,9 @@ namespace Code.Game.Features.Damage.Systems
                 if (target.hasResistanceBonus)
                     resistance += target.resistanceBonus.Value;
 
-                var dealt = Mathf.Max(0, fireDamage - resistance);
+                // Before the scale: a burn set off by a spell meets the resistance on every tick, as it does when it burns.
+                var scale = damage.hasDamageScale ? damage.damageScale.Value : 1f;
+                var dealt = Mathf.RoundToInt(Mathf.Max(0, fireDamage - resistance) * scale);
                 damage.ReplaceTotalDamage(damage.totalDamage.Value + dealt);
             }
         }

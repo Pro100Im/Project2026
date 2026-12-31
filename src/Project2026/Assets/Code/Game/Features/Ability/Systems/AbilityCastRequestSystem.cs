@@ -71,8 +71,8 @@ namespace Code.Game.Features.Ability.Systems
                 if (entity.hasAbilityBarrier && !CanPlaceBarrier(targetPoint))
                     continue;
 
-                // Nobody to turn into a pig here: the same.
-                if (entity.hasPolymorphEffect && !HasTarget(entity, targetPoint))
+                // Nobody to turn into a pig or nobody burning here: the same.
+                if ((entity.hasPolymorphEffect || entity.hasAbilityIgnite) && !HasTarget(entity, targetPoint))
                     continue;
 
                 entity.isAbilityTargeting = false;

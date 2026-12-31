@@ -39,4 +39,14 @@ MonoBehaviour:
     <Icon>k__BackingField: {fileID: 21300000, guid: fbb794ca8014fd19c5d09f09752ee1af, type: 3}
     <Title>k__BackingField: Polymorph
     <ManaPrice>k__BackingField: 15
+  - <Kind>k__BackingField: 5
+    <Config>k__BackingField: {fileID: 11400000, guid: 9d8c9d34b10160ebe8903ab4e9292a87, type: 2}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 2bab9145d9726e2ca5106f345913a1fa, type: 3}
+    <Title>k__BackingField: Meteor
+    <ManaPrice>k__BackingField: 25
+  - <Kind>k__BackingField: 6
+    <Config>k__BackingField: {fileID: 11400000, guid: b770b901a98872c40e535ea47d678cb3, type: 2}
+    <Icon>k__BackingField: {fileID: 21300000, guid: 8413bab5d95f6f2ae4d08eba6651e6c7, type: 3}
+    <Title>k__BackingField: Ignite
+    <ManaPrice>k__BackingField: 10
   <SlotCooldown>k__BackingField: 3

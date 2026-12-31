@@ -39,26 +39,28 @@ namespace Code.Game.Features.Research.Systems
             {
                 var node = nodes[i];
 
-                if (node.researchLevel.Value <= 0)
+                var level = node.researchLevel.Value;
+
+                if (level <= 0)
                     continue;
 
                 if (node.hasResearchFireBonus)
-                    fire += node.researchFireBonus.Value;
+                    fire += node.researchFireBonus.Value * level;
 
                 if (node.hasResearchResistanceBonus)
-                    resistance += node.researchResistanceBonus.Value;
+                    resistance += node.researchResistanceBonus.Value * level;
 
                 if (node.hasResearchGoldBonus)
-                    gold += node.researchGoldBonus.Value;
+                    gold += node.researchGoldBonus.Value * level;
 
                 if (node.hasResearchBlockBonus)
-                    block += node.researchBlockBonus.Value;
+                    block += node.researchBlockBonus.Value * level;
 
                 if (node.hasResearchManaBonus)
-                    mana += node.researchManaBonus.Value;
+                    mana += node.researchManaBonus.Value * level;
 
                 if (node.hasResearchPigBonus)
-                    pig += node.researchPigBonus.Value;
+                    pig += node.researchPigBonus.Value * level;
 
                 if (!node.hasResearchKnightUnlock || node.researchKnightUnlock.Priority <= knightPriority)
                     continue;

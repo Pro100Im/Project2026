@@ -8,7 +8,7 @@ namespace Code.Infrastructure.Persistence
 {
     public class UserSaveData
     {
-        public const int CurrentVersion = 7;
+        public const int CurrentVersion = 8;
 
         public int Version = CurrentVersion;
         public string UserId;

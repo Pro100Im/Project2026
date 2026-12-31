@@ -12,6 +12,8 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchMaxLevel : IComponent { public int Value; }
     [Game, Town] public class ResearchStartingLevel : IComponent { public int Value; }
     [Game, Town] public class ResearchCost : IComponent { public int Value; }
+    // Levels from the second one; ResearchCost and the required building belong to the first.
+    [Town] public class ResearchNextLevels : IComponent { public ResearchLevelDefinition[] Value; }
     [Game, Town] public class ResearchParent : IComponent { public ResearchId Value; }
     [Town] public class ResearchDirection : IComponent { public ResearchLinkDirection Value; }
     // Steps of the link to the parent when it is longer than one.
@@ -85,6 +87,8 @@ namespace Code.Game.Features.Research
     [Input] public class TownResearchPurchaseRequested : IComponent { public ResearchId Value; }
 }
 
+// Saves store the names and the catalog the numbers, so members are never renamed, removed or reordered.
+// Gold2-5 and the other old chains are now levels of their first node: ResearchSaveMigration still reads them.
 public enum ResearchId
 {
     None,
@@ -201,7 +205,9 @@ public enum ResearchId
     MicroStun14,
     MicroStun15,
     IceWall1,
-    Polymorph1
+    Polymorph1,
+    Meteor1,
+    Ignite1
 }
 
 public enum TowerStat

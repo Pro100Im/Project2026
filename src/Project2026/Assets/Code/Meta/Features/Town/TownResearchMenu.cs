@@ -40,10 +40,13 @@ namespace Code.Meta.Features.Town
         private const float ContentMargin = 420f;
         private const float RoadBend = 0f;
 
+        // The clearing of a node also holds the level under its frame, so its middle is lower than the node.
+        private static readonly Vector2 HoleShift = new(0f, 30f);
+
         private const string OwnedClass = "research-node--owned";
         private const string AvailableClass = "research-node--available";
         private const string LockedClass = "research-node--locked";
-        private const string UnaffordableClass = "research-node--unaffordable";
+        private const string MaxLevelClass = "research-detail__level--max";
         private const string SelectedClass = "research-node--selected";
 
         private static readonly Color RoadOwned = new Color32(0xe3, 0xb8, 0x3c, 0xff);
@@ -77,6 +80,7 @@ namespace Code.Meta.Features.Town
         private int _detailKind = -1;
         private Label _detailTitle;
         private Label _detailDescription;
+        private Label _detailLevel;
         private Label _detailPrice;
         private Button _detailClose;
         private Button _detailBuy;
@@ -117,6 +121,7 @@ namespace Code.Meta.Features.Town
             _detailFrame = _townScreen.GetVisualElement("TownResearchDetailFrame");
             _detailTitle = _townScreen.GetLabel("TownResearchDetailTitle");
             _detailDescription = _townScreen.GetLabel("TownResearchDetailDescription");
+            _detailLevel = _townScreen.GetLabel("TownResearchDetailLevel");
             _detailPrice = _townScreen.GetLabel("TownResearchDetailPrice");
             _detailClose = _townScreen.GetButton("TownResearchDetailClose");
             _detailBuy = _townScreen.GetButton("TownResearchDetailBuy");
@@ -170,7 +175,7 @@ namespace Code.Meta.Features.Town
             _clouds.SetSettings(veil);
         }
 
-        public void SetNode(ResearchId id, string title, string description, Sprite icon, ResearchNodeKind kind, int cost, ResearchNodeState state, Vector2 position, bool veiled)
+        public void SetNode(ResearchId id, string title, string description, Sprite icon, ResearchNodeKind kind, int cost, int level, int maxLevel, ResearchNodeState state, Vector2 position, bool veiled)
         {
             if (_content == null)
                 return;
@@ -183,11 +188,18 @@ namespace Code.Meta.Features.Town
             node.Offset = position;
             node.Title = title;
             node.Description = description;
-            if (node.Cost != cost || string.IsNullOrEmpty(node.Price.text))
-                node.Price.text = NumberStrings.Get(cost);
+
+            // The text is built only when the level changes.
+            if (node.Level != level || node.MaxLevel != maxLevel)
+            {
+                node.Level = level;
+                node.MaxLevel = maxLevel;
+                node.LevelLabel.text = NumberStrings.Get(level) + "/" + NumberStrings.Get(maxLevel);
+            }
 
             SetKind(node, kind);
             node.Cost = cost;
+            SetDepth(node, state);
             node.State = state;
             node.Veiled = veiled;
             node.HoleScale = 1f;
@@ -200,7 +212,6 @@ namespace Code.Meta.Features.Town
             node.Button.EnableInClassList(OwnedClass, state == ResearchNodeState.Owned);
             node.Button.EnableInClassList(AvailableClass, state == ResearchNodeState.Available);
             node.Button.EnableInClassList(LockedClass, state == ResearchNodeState.Locked);
-            node.Button.EnableInClassList(UnaffordableClass, state == ResearchNodeState.Unaffordable);
 
             if (id != _selectedId)
                 return;
@@ -282,7 +293,7 @@ namespace Code.Meta.Features.Town
             glow.AddToClassList("research-node__glow");
             button.Add(glow);
 
-            // The frame is a child, so that a locked node can grey it without touching the lock and the price.
+            // The frame is a child, so that a locked node can grey it without touching the lock and the level.
             var frame = new VisualElement { pickingMode = PickingMode.Ignore };
             frame.AddToClassList("research-node__frame");
             button.Add(frame);
@@ -291,30 +302,16 @@ namespace Code.Meta.Features.Town
             icon.AddToClassList("research-node__icon");
             button.Add(icon);
 
-            // Shown by USS on owned nodes only.
-            var check = new VisualElement { pickingMode = PickingMode.Ignore };
-            check.AddToClassList("research-node__check");
-            button.Add(check);
-
             // Shown by USS around the node whose card is open.
             var selection = new VisualElement { pickingMode = PickingMode.Ignore };
             selection.AddToClassList("research-node__sel");
             button.Add(selection);
 
-            // Shown by USS while the node can be bought (or is too expensive).
-            var plate = new VisualElement { pickingMode = PickingMode.Ignore };
-            plate.AddToClassList("research-node__price");
-            button.Add(plate);
-
-            var priceIcon = new VisualElement { pickingMode = PickingMode.Ignore };
-            priceIcon.AddToClassList("research-node__price-icon");
-            priceIcon.AddToClassList("res-knowledge");
-            plate.Add(priceIcon);
-
-            var price = new Label { pickingMode = PickingMode.Ignore };
-            price.AddToClassList("commonText");
-            price.AddToClassList("research-node__price-value");
-            plate.Add(price);
+            // Under the frame, so that the icon has the frame to itself: bought levels out of all, "2/5".
+            var level = new Label { pickingMode = PickingMode.Ignore };
+            level.AddToClassList("commonText");
+            level.AddToClassList("research-node__level");
+            button.Add(level);
 
             // Shown by USS on locked nodes only.
             var padlock = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -324,9 +321,23 @@ namespace Code.Meta.Features.Town
             button.clickable.clicked += () => OpenDetail(id);
             _content.Insert(_content.IndexOf(_clouds), button);
 
-            var node = new NodeView(button, icon, price);
+            var node = new NodeView(button, icon, level);
             _nodes.Add(id, node);
             return node;
+        }
+
+        // A node that can be bought glows: it lies under the others, so the glow does not tint their plates.
+        private void SetDepth(NodeView node, ResearchNodeState state)
+        {
+            var glows = state == ResearchNodeState.Available;
+
+            if (glows == (node.State == ResearchNodeState.Available))
+                return;
+
+            if (glows)
+                node.Button.PlaceInFront(_center);
+            else
+                node.Button.PlaceBehind(_clouds);
         }
 
         private static void SetKind(NodeView node, ResearchNodeKind kind)
@@ -406,7 +417,7 @@ namespace Code.Meta.Features.Town
             foreach (var node in _nodes.Values)
             {
                 if (!node.Veiled)
-                    AddHole(_origin + node.Offset, _veil.RevealRadius, node.HoleScale);
+                    AddHole(_origin + node.Offset + HoleShift, _veil.RevealRadius, node.HoleScale);
             }
 
             var step = Mathf.Max(10f, _veil.RoadStep);
@@ -613,10 +624,17 @@ namespace Code.Meta.Features.Town
 
             _detailIcon.sprite = node.Icon.sprite;
             _detailIcon.style.display = node.Icon.sprite == null ? DisplayStyle.None : DisplayStyle.Flex;
-            _detailPrice.text = owned ? "OWNED" : NumberStrings.Get(node.Cost);
+            var ownedText = node.MaxLevel > 1 ? "MAX" : "OWNED";
+            _detailPrice.text = owned ? ownedText : NumberStrings.Get(node.Cost);
+
+            if (_detailLevel != null)
+            {
+                _detailLevel.text = node.LevelLabel.text;
+                _detailLevel.EnableInClassList(MaxLevelClass, owned);
+            }
 
             if (_detailBuyLabel != null)
-                _detailBuyLabel.text = owned ? "OWNED" : "BUY";
+                _detailBuyLabel.text = owned ? ownedText : node.Level > 0 ? "UPGRADE" : "BUY";
 
             _detailBuy.SetEnabled(node.State == ResearchNodeState.Available);
             _detail.style.display = DisplayStyle.Flex;
@@ -685,10 +703,12 @@ namespace Code.Meta.Features.Town
         {
             public readonly Button Button;
             public readonly Image Icon;
-            public readonly Label Price;
+            public readonly Label LevelLabel;
             public string Title;
             public string Description;
             public int Cost = -1;
+            public int Level = -1;
+            public int MaxLevel = -1;
             public int KindIndex = -1;
             public ResearchNodeState State;
             public Vector2 Offset;
@@ -699,11 +719,11 @@ namespace Code.Meta.Features.Town
             public bool JustRevealed;
             public float HoleScale = 1f;
 
-            public NodeView(Button button, Image icon, Label price)
+            public NodeView(Button button, Image icon, Label levelLabel)
             {
                 Button = button;
                 Icon = icon;
-                Price = price;
+                LevelLabel = levelLabel;
             }
         }
     }

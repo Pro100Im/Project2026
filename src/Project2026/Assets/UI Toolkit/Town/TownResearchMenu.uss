@@ -95,12 +95,13 @@
 
 .research-node--available > .research-node__glow { display: flex; }
 
+/* The dark field of every frame has its middle at (56, 51) of the box: the icon and the lock are centred there. */
 .research-node__icon {
     position: absolute;
-    left: 32px;
-    top: 26px;
-    width: 48px;
-    height: 48px;
+    left: 28px;
+    top: 23px;
+    width: 56px;
+    height: 56px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -109,22 +110,30 @@
     -unity-background-image-tint-color: rgb(110, 110, 110);
 }
 
-.research-node__check {
+/* Under the frame: bought levels out of all ("2/5"). The price is on the card of the research.
+   The dark plate is as wide as its text and keeps it readable over the roads. */
+.research-node__level {
     position: absolute;
-    right: 0;
-    bottom: 8px;
-    width: 42px;
-    height: 42px;
-    background-image: url("/Assets/Sources/My/UI/Paper/Check.png");
-    display: none;
+    left: 50%;
+    top: 120px;
+    height: 36px;
+    padding: 0 10px;
+    translate: -50% 0;
+    background-color: rgb(38, 43, 66);
+    border-radius: 8px;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
 }
 
-.research-node--owned > .research-node__check { display: flex; }
+.research-node--owned .research-node__level { color: rgb(255, 244, 200); }
+.research-node--locked .research-node__level { color: rgb(150, 153, 164); }
 
 .research-node__lock {
     position: absolute;
     left: 34px;
-    top: 28px;
+    top: 29px;
     width: 44px;
     height: 44px;
     background-image: url("/Assets/Sources/My/UI/Paper/Lock.png");
@@ -132,35 +141,6 @@
 }
 
 .research-node--locked > .research-node__lock { display: flex; }
-
-.research-node__price {
-    position: absolute;
-    left: -44px;
-    right: -44px;
-    top: 108px;
-    height: 34px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    display: none;
-}
-
-.research-node--available > .research-node__price,
-.research-node--unaffordable > .research-node__price { display: flex; }
-
-.research-node__price-icon {
-    width: 28px;
-    height: 28px;
-    margin-right: 6px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.research-node__price-value {
-    font-size: 32px;
-    color: rgb(196, 168, 255);
-}
-
-.research-node--unaffordable .research-node__price-value { color: rgb(255, 143, 128); }
 
 .research-node__sel {
     position: absolute;
@@ -222,6 +202,20 @@
     height: 64px;
     -unity-background-scale-mode: scale-to-fit;
 }
+
+/* Beside the frame: the note has no free height under it. */
+.research-detail__level {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    bottom: 14px;
+    width: 108px;
+    font-size: 46px;
+    letter-spacing: 6px;
+    -unity-text-align: middle-center;
+}
+
+.research-detail__level--max { color: rgb(255, 222, 110); }
 
 .research-detail__description {
     width: 372px;

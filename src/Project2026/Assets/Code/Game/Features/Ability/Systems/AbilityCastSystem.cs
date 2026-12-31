@@ -28,7 +28,9 @@ namespace Code.Game.Features.Ability.Systems
                     GameMatcher.TargetPoint,
                     GameMatcher.Team,
                     GameMatcher.Id)
-                .NoneOf(GameMatcher.Destructed));
+                .NoneOf(
+                    GameMatcher.Destructed,
+                    GameMatcher.AbilityDelay));
 
             _maps = gameContext.GetGroup(GameMatcher
                 .AllOf(GameMatcher.Arena));
@@ -48,7 +50,8 @@ namespace Code.Game.Features.Ability.Systems
                 var cast = casts[i];
 
                 ApplyAbility(cast, map);
-                AudioRequests.Play(SoundId.AbilityCast);
+                // A delayed spell has made its cast sound at the start of the delay.
+                AudioRequests.Play(cast.hasAbilityDelayState ? SoundId.Explosion : SoundId.AbilityCast);
 
                 // The cast of a chain lives on until the chain ends (AbilityChainSystem).
                 if (cast.hasAbilityChain && _targetsBuffer.Count > 0)

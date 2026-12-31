@@ -12,11 +12,7 @@ namespace Code.Game.StaticData.Configs
                 Branch("Knights", ResearchLinkDirection.West,
                     Node(ResearchId.Knights, "Knights", "Unlocks the basic knight. Requires Barracks.", 0, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Knight }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
                     Branch("Block", ResearchLinkDirection.SouthWest,
-                        Node(ResearchId.Block1, "Block I", "Knights gain 10% block chance.", 15, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense),
-                        Node(ResearchId.Block2, "Block II", "Knights gain 10% block chance.", 30, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense),
-                        Node(ResearchId.Block3, "Block III", "Knights gain 10% block chance.", 45, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense),
-                        Node(ResearchId.Block4, "Block IV", "Knights gain 10% block chance.", 60, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense),
-                        Node(ResearchId.Block5, "Block V", "Knights gain 10% block chance.", 80, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense)),
+                        Node(ResearchId.Block1, "Block", "Each level gives knights 10% block chance.", 15, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense, nextLevels: Costs(30, 45, 60, 80))),
                     Node(ResearchId.VeteranKnight, "Veteran", "Unlocks a stronger knight. Requires Barracks.", 50, new KnightUnlockResearchEffect { Priority = 1 }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
                     Node(ResearchId.EliteKnight, "Elite", "Unlocks the strongest knight.", 150, new KnightUnlockResearchEffect { Priority = 2 }, kind: ResearchNodeKind.Special)),
                 Branch("Archers", ResearchLinkDirection.NorthWest,
@@ -25,47 +21,35 @@ namespace Code.Game.StaticData.Configs
                     Branch("Monks", ResearchLinkDirection.West,
                         Node(ResearchId.Monks, "Monks", "Unlocks monks, who heal wounded defenders. Requires Archery.", 15, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Monk }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
                         Node(ResearchId.MonkSelfHeal, "Self Heal", "Monks can heal themselves.", 30, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Defense),
-                        Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack)))),
+                        Node(ResearchId.MonkSmite, "Smite", "Monks attack enemies when nobody needs healing.", 60, new UnitUpgradeResearchEffect { Kind = UnitKind.Monk }, kind: ResearchNodeKind.Attack))),
+                Branch("Defense", ResearchLinkDirection.SouthWest,
+                    Node(ResearchId.Defense1, "Defense", "Defenders gain 4 resistance per level.", 10, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense, nextLevels: Costs(20, 40, 80, 160)))),
 
             Branch("Gold", ResearchLinkDirection.SouthWest,
-                Node(ResearchId.Gold1, "Gold I", "Gold income +20%.", 10, new GoldIncomeResearchEffect { Value = 0.2f }),
-                Branch("Bonus Pig", ResearchLinkDirection.West,
-                    Node(ResearchId.BonusPig1, "Bonus Pig I", "Each wave has a 10% chance to bring an extra pig.", 10, new BonusPigResearchEffect { Value = 0.1f }),
-                    Branch("Bonus Pig II", ResearchLinkDirection.SouthWest,
-                        Node(ResearchId.BonusPig2, "Bonus Pig II", "The chance of an extra pig in each wave grows by 10%.", 20, new BonusPigResearchEffect { Value = 0.1f }),
-                        Node(ResearchId.BonusPig3, "Bonus Pig III", "The chance of an extra pig in each wave grows by 10%.", 40, new BonusPigResearchEffect { Value = 0.1f }),
-                        Node(ResearchId.BonusPig4, "Bonus Pig IV", "The chance of an extra pig in each wave grows by 10%.", 80, new BonusPigResearchEffect { Value = 0.1f }),
-                        Node(ResearchId.BonusPig5, "Bonus Pig V", "The chance of an extra pig in each wave grows by 10%.", 160, new BonusPigResearchEffect { Value = 0.1f }))),
-                Node(ResearchId.Gold2, "Gold II", "Gold income +20%.", 20, new GoldIncomeResearchEffect { Value = 0.2f }),
-                Node(ResearchId.Gold3, "Gold III", "Gold income +20%.", 40, new GoldIncomeResearchEffect { Value = 0.2f }),
-                Node(ResearchId.Gold4, "Gold IV", "Gold income +20%.", 80, new GoldIncomeResearchEffect { Value = 0.2f }),
-                Node(ResearchId.Gold5, "Gold V", "Gold income +20%.", 160, new GoldIncomeResearchEffect { Value = 0.2f })),
+                Node(ResearchId.Gold1, "Gold", "Gold income +20% per level.", 10, new GoldIncomeResearchEffect { Value = 0.2f }, nextLevels: Costs(20, 40, 80, 160))),
 
-            // Its root sits three steps out: closer ones are beside the levels of the archer tower.
-            new ResearchBranchDefinition("Light Tower", ResearchLinkDirection.North, new ResearchBranchEntry[]
+            // The mirror of the archer tower on the other side of the road to the magic.
+            new ResearchBranchDefinition("Light Tower", ResearchLinkDirection.NorthWest, new ResearchBranchEntry[]
             {
                 Node(ResearchId.LightTower, "Light Tower", "Opens light tower research. Requires Light Tower.", 15, null, true, BuildingType.LightTower, 1, kind: ResearchNodeKind.Special),
-                Bonuses("Light Tower", ResearchLinkDirection.NorthEast, TowerKind.Light, ResearchId.LightDamage),
-                Node(ResearchId.LightTower2, "Radiant Eye", "Light towers can be upgraded to level 2: a stronger ray that blinds for longer. Requires the second level of the Light Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 2, kind: ResearchNodeKind.Special),
-                Node(ResearchId.LightTower3, "Seraph Eye", "Light towers can be upgraded to level 3: a wide ray that blinds everyone it goes through for two seconds. Requires the third level of the Light Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 3, kind: ResearchNodeKind.Special)
-            }, 3),
+                Bonuses("Light Tower", ResearchLinkDirection.NorthWest, TowerKind.Light, ResearchId.LightDamage),
+                Branch("Light Tower II", ResearchLinkDirection.North,
+                    Node(ResearchId.LightTower2, "Radiant Eye", "Light towers can be upgraded to level 2: a stronger ray that blinds for longer. Requires the second level of the Light Tower.", 45, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 2, kind: ResearchNodeKind.Special),
+                    Node(ResearchId.LightTower3, "Seraph Eye", "Light towers can be upgraded to level 3: a wide ray that blinds everyone it goes through for two seconds. Requires the third level of the Light Tower.", 65, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.LightTower, 3, kind: ResearchNodeKind.Special))
+            }),
 
-            Branch("Defense", ResearchLinkDirection.South,
-                Node(ResearchId.Defense1, "Defense I", "Defenders gain 4 resistance.", 10, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
-                Node(ResearchId.Defense2, "Defense II", "Defenders gain 4 resistance.", 20, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
-                Node(ResearchId.Defense3, "Defense III", "Defenders gain 4 resistance.", 40, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
-                Node(ResearchId.Defense4, "Defense IV", "Defenders gain 4 resistance.", 80, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense),
-                Node(ResearchId.Defense5, "Defense V", "Defenders gain 4 resistance.", 160, new ResistanceResearchEffect { Value = 4 }, kind: ResearchNodeKind.Defense)),
+            Branch("Bonus Pig", ResearchLinkDirection.South,
+                Node(ResearchId.BonusPig1, "Bonus Pig", "Each level adds a 10% chance of an extra pig in each wave.", 10, new BonusPigResearchEffect { Value = 0.1f }, nextLevels: Costs(20, 40, 80, 160))),
 
-            // The mage tower is the church's second level. It sits three steps out, past the monks, so its five elements can fan around it;
+            // The mage tower is the church's second level. It sits five steps out, past the levels of the light and archer towers, so its five elements can fan around it;
             // the skills of an element go on along the element's own branch.
-            new ResearchBranchDefinition("Magic", ResearchLinkDirection.NorthWest, new ResearchBranchEntry[]
+            new ResearchBranchDefinition("Magic", ResearchLinkDirection.North, new ResearchBranchEntry[]
             {
                 Node(ResearchId.MageTower, "Mage Tower", "Opens magic research. Requires the Mage Tower, the second level of the Church.", 20, null, true, BuildingType.Church, 2, kind: ResearchNodeKind.Special),
-                Branch("Chaos Magic", ResearchLinkDirection.SouthWest,
+                Branch("Chaos Magic", ResearchLinkDirection.West,
                     Node(ResearchId.MagicDark, "Chaos Magic", "Opens chaos magic research.", 15, kind: ResearchNodeKind.Special),
                     Node(ResearchId.Polymorph1, "Polymorph I", "Unlocks the Polymorph spell: it turns one enemy into a harmless pig for 8 seconds. Does not work on bosses. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Polymorph }, kind: ResearchNodeKind.Attack)),
-                Branch("Lightning Magic", ResearchLinkDirection.West,
+                Branch("Lightning Magic", ResearchLinkDirection.NorthEast,
                     Node(ResearchId.MagicLightning, "Lightning Magic", "Opens lightning magic research.", 15, kind: ResearchNodeKind.Special),
                     Node(ResearchId.LightningStrike1, "Lightning Strike I", "Unlocks the Lightning Strike spell: it hits one enemy. Equip it in a magic slot.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Lightning }, kind: ResearchNodeKind.Attack),
                     Node(ResearchId.ChainLightning1, "Chain Lightning I", "Unlocks the Chain Lightning spell: it hits an enemy and jumps on to up to three more nearby, weaker each time. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.ChainLightning }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Attack)),
@@ -75,20 +59,15 @@ namespace Code.Game.StaticData.Configs
                     Node(ResearchId.IceWall1, "Ice Wall I", "Unlocks the Ice Wall spell: a line of ice crystals blocks the way. Each one breaks after two hits, the rest melt in 15 seconds. Equip it in a magic slot. Requires the Mage Tower II, the third level of the Church.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.IceWall }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Defense)),
                 Branch("Light Magic", ResearchLinkDirection.North,
                     Node(ResearchId.MagicLight, "Light Magic", "Opens light magic research.", 15, kind: ResearchNodeKind.Special)),
-                Branch("Fire Magic", ResearchLinkDirection.NorthEast,
+                Branch("Fire Magic", ResearchLinkDirection.East,
                     Node(ResearchId.MagicFire, "Fire Magic", "Opens fire magic research.", 15, kind: ResearchNodeKind.Special),
-                    Branch("Fire", ResearchLinkDirection.North,
-                        Node(ResearchId.Fire1, "Fire I", "Fire damage +1.", 10, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.Fire2, "Fire II", "Fire damage +1.", 20, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.Fire3, "Fire III", "Fire damage +1.", 40, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.Fire4, "Fire IV", "Fire damage +1.", 80, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.Fire5, "Fire V", "Fire damage +1.", 160, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack))),
+                    Branch("Fire", ResearchLinkDirection.NorthEast,
+                        Node(ResearchId.Fire1, "Fire", "Fire damage +1 per level.", 10, new FireDamageResearchEffect { Value = 1 }, kind: ResearchNodeKind.Attack, nextLevels: Costs(20, 40, 80, 160))),
+                    Node(ResearchId.Meteor1, "Meteor I", "Unlocks Meteor: it falls after a moment, hits every enemy in the area and sets them on fire.", 25, new AbilityUnlockResearchEffect { Kind = AbilityKind.Meteor }, kind: ResearchNodeKind.Attack),
+                    Node(ResearchId.Ignite1, "Ignite I", "Unlocks Ignite: burning enemies in the area take the rest of the burn at once, doubled. Requires the Mage Tower II.", 40, new AbilityUnlockResearchEffect { Kind = AbilityKind.Ignite }, true, BuildingType.Church, 3, kind: ResearchNodeKind.Attack)),
                 Branch("Mana", ResearchLinkDirection.WestNorthWest,
-                    Node(ResearchId.ManaFlow1, "Mana Flow I", "Brings 1 mana every 3 seconds while a wave is on.", 25, new ManaIncomeResearchEffect { Value = 1 }),
-                    Branch("Mana Flow", ResearchLinkDirection.West,
-                        Node(ResearchId.ManaFlow2, "Mana Flow II", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 40, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3),
-                        Node(ResearchId.ManaFlow3, "Mana Flow III", "Brings 1 more mana every 3 seconds while a wave is on. Requires the Mage Tower II, the third level of the Church.", 60, new ManaIncomeResearchEffect { Value = 1 }, true, BuildingType.Church, 3)))
-            }, 3),
+                    Node(ResearchId.ManaFlow1, "Mana Flow", "Brings 1 mana per level every 3 seconds of a wave. Levels 2 and 3 require the Mage Tower II.", 25, new ManaIncomeResearchEffect { Value = 1 }, nextLevels: new ResearchLevelDefinition[] { new(40, BuildingType.Church, 3), new(60, BuildingType.Church, 3) }))
+            }, 5),
 
             // One branch per tower: its root needs the town building, then come its upgrades and,
             // down the middle, the bonuses for that tower kind only.
@@ -99,21 +78,7 @@ namespace Code.Game.StaticData.Configs
                 Branch("Archer Tower II", ResearchLinkDirection.North,
                     Node(ResearchId.ArcherTower2, "Archer Tower II", "Archer towers can be upgraded to level 2: they shoot two arrows at two different enemies. Requires the second level of the Archer Tower.", 30, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ArcherTower, 2, kind: ResearchNodeKind.Special),
                     Branch("Micro Stun", ResearchLinkDirection.NorthEast,
-                        Node(ResearchId.MicroStun1, "Micro Stun I", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 10, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun2, "Micro Stun II", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 10, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun3, "Micro Stun III", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 15, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun4, "Micro Stun IV", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 15, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun5, "Micro Stun V", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 20, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun6, "Micro Stun VI", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 25, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun7, "Micro Stun VII", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 25, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun8, "Micro Stun VIII", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 30, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun9, "Micro Stun IX", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 35, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun10, "Micro Stun X", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 40, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun11, "Micro Stun XI", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 45, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun12, "Micro Stun XII", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 50, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun13, "Micro Stun XIII", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 55, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun14, "Micro Stun XIV", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 60, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.MicroStun15, "Micro Stun XV", "Arrows of level 2 and 3 archer towers get +5% chance to stun an enemy for 0.5 seconds.", 65, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack)),
+                        Node(ResearchId.MicroStun1, "Micro Stun", "Arrows of level 2 and 3 archer towers get +5% stun chance per level, for 0.5 seconds.", 10, Stat(TowerKind.Archer, TowerStat.StunChance, 0.05f), kind: ResearchNodeKind.Attack, nextLevels: Costs(10, 15, 15, 20, 25, 25, 30, 35, 40, 45, 50, 55, 60, 65))),
                     Node(ResearchId.ArcherTower3, "Archer Tower III", "Archer towers can be upgraded to level 3: volleys of three stronger arrows at three different enemies. Requires the third level of the Archer Tower.", 55, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.ArcherTower, 3, kind: ResearchNodeKind.Special))),
 
             TowerBranch("Ice Tower", ResearchLinkDirection.East, TowerKind.Ice,
@@ -122,9 +87,7 @@ namespace Code.Game.StaticData.Configs
                 Branch("Ice Tower II", ResearchLinkDirection.NorthEast,
                     Node(ResearchId.IceTower2, "Ice Tower II", "Ice towers can be upgraded to level 2: more damage and a longer reach. Requires the second level of the Ice Tower.", 40, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.IceTower, 2, kind: ResearchNodeKind.Special),
                     Branch("Ice Area", ResearchLinkDirection.East,
-                        Node(ResearchId.IceArea1, "Area Radius I", "Ice towers of every level freeze a 15% wider area.", 50, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.IceArea2, "Area Radius II", "Ice towers of every level freeze a 15% wider area.", 70, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
-                        Node(ResearchId.IceArea3, "Area Radius III", "Ice towers of every level freeze a 15% wider area.", 90, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack)),
+                        Node(ResearchId.IceArea1, "Area Radius", "Ice towers of every level freeze a 15% wider area per level.", 50, Stat(TowerKind.Ice, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack, nextLevels: Costs(70, 90))),
                     Node(ResearchId.IceTower3, "Ice Tower III", "Ice towers can be upgraded to level 3: a freezing beam that strongly slows the target and every enemy around it. Requires the third level of the Ice Tower.", 60, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.IceTower, 3, kind: ResearchNodeKind.Special))),
 
             // The fire tower grows in a line, each level needs the same level of the town building;
@@ -135,15 +98,11 @@ namespace Code.Game.StaticData.Configs
                 Bonuses("Fire Tower", ResearchLinkDirection.East, TowerKind.Fire, ResearchId.FireTowerDamage),
                 Node(ResearchId.FireTower2, "Combustion Tower", "Fire towers can be upgraded to level 2 and set enemies on fire. Requires the Combustion Tower, the second level of the Fire Tower.", 40, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.FireTower, 2, kind: ResearchNodeKind.Special),
                 Branch("Burn", ResearchLinkDirection.East,
-                    Node(ResearchId.FireBurnDamage1, "Burn Damage I", "Burns set by fire towers deal 25% more damage.", 30, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.FireBurnDamage2, "Burn Damage II", "Burns set by fire towers deal 25% more damage.", 45, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.FireBurnDuration1, "Burn Duration I", "Burns set by fire towers last 25% longer.", 55, Stat(TowerKind.Fire, TowerStat.BurnDuration, 0.25f), kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.FireBurnDuration2, "Burn Duration II", "Burns set by fire towers last 25% longer.", 70, Stat(TowerKind.Fire, TowerStat.BurnDuration, 0.25f), kind: ResearchNodeKind.Attack)),
+                    Node(ResearchId.FireBurnDamage1, "Burn Damage", "Burns set by fire towers deal 25% more damage per level.", 30, Stat(TowerKind.Fire, TowerStat.BurnDamage, 0.25f), kind: ResearchNodeKind.Attack, nextLevels: Costs(45)),
+                    Node(ResearchId.FireBurnDuration1, "Burn Duration", "Burns set by fire towers last 34% longer per level.", 55, Stat(TowerKind.Fire, TowerStat.BurnDuration, 0.34f), kind: ResearchNodeKind.Attack, nextLevels: Costs(70))),
                 Node(ResearchId.FireTower3, "Inferno Tower", "Fire towers can be upgraded to level 3: their fireballs explode and set every enemy around on fire. Requires the Inferno Tower, the third level of the Fire Tower.", 60, new TowerUpgradeUnlockResearchEffect(), true, BuildingType.FireTower, 3, kind: ResearchNodeKind.Special),
                 Branch("Area", ResearchLinkDirection.East,
-                    Node(ResearchId.FireArea1, "Area Radius I", "Fire tower explosions are 15% wider.", 50, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.FireArea2, "Area Radius II", "Fire tower explosions are 15% wider.", 70, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack),
-                    Node(ResearchId.FireArea3, "Area Radius III", "Fire tower explosions are 15% wider.", 90, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack))
+                    Node(ResearchId.FireArea1, "Area Radius", "Fire tower explosions are 15% wider per level.", 50, Stat(TowerKind.Fire, TowerStat.AreaRadius, 0.15f), kind: ResearchNodeKind.Attack, nextLevels: Costs(70, 90)))
             }),
 
             ChaosTowerBranch(),
@@ -205,6 +164,17 @@ namespace Code.Game.StaticData.Configs
                 Node(firstBonus + 3, title + " Cost", "These towers and their upgrades cost 10% less gold.", 30, Stat(kind, TowerStat.Discount, 0.1f)));
         }
 
+        // Prices of the levels from the second one.
+        private static ResearchLevelDefinition[] Costs(params int[] costs)
+        {
+            var levels = new ResearchLevelDefinition[costs.Length];
+
+            for (var i = 0; i < costs.Length; i++)
+                levels[i] = new ResearchLevelDefinition(costs[i]);
+
+            return levels;
+        }
+
         private static TowerStatResearchEffect Stat(TowerKind kind, TowerStat stat, float value) => new() { Kind = kind, Stat = stat, Value = value };
 
         private static ResearchBranchDefinition Branch(string name, ResearchLinkDirection direction, params ResearchBranchEntry[] entries) =>
@@ -220,7 +190,8 @@ namespace Code.Game.StaticData.Configs
             BuildingType building = BuildingType.Barracks,
             int buildingLevel = 1,
             int startingLevel = 0,
-            ResearchNodeKind kind = ResearchNodeKind.Normal) =>
+            ResearchNodeKind kind = ResearchNodeKind.Normal,
+            ResearchLevelDefinition[] nextLevels = null) =>
             new(
                 id,
                 title,
@@ -231,6 +202,7 @@ namespace Code.Game.StaticData.Configs
                 barracks,
                 building,
                 buildingLevel,
-                kind);
+                kind,
+                nextLevels);
     }
 }

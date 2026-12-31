@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
+  m_Name: MeteorFall
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
+  Properties:
+  - rid: 7470000000000000100
+  - rid: 7470000000000000101
+  - rid: 7470000000000000102
+  references:
+    version: 2
+    RefIds:
+    - rid: 7470000000000000100
+      type: {class: IdentifierProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+    - rid: 7470000000000000101
+      type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Prefab>k__BackingField: {fileID: 6500000000000000004, guid: 21bd7323ebb394817ac93ac24bcc854d, type: 3}
+    - rid: 7470000000000000102
+      type: {class: SpriteOnceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Frames>k__BackingField:
+        - {fileID: 599129591447446587, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 947911342988253449, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 884421442766959148, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 363885264942445844, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 232786962527971913, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 639237486090289890, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 124470146739155004, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 195958207052311353, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 62099806642415965, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 980457405006059227, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 652482369141588514, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 194200238853260251, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 509377003553188198, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 61423307815080801, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 199416700484791535, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 972830530919833279, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 719666737848235912, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        - {fileID: 400034711718414818, guid: 8627f0678af3f3ce24a2b198125abad7, type: 3}
+        <Fps>k__BackingField: 20

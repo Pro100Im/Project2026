@@ -71,7 +71,8 @@ namespace Code.Game.Features.Effect.Systems
                 {
                     var entity = CreateGameEntity.Empty();
 
-                    entity.AddOwnerId(effectEntity.ownerId.Value);
+                    // The burn of a spell has no tower behind it: its owner is the cast.
+                    entity.AddOwnerId(effectEntity.hasOwnerId ? effectEntity.ownerId.Value : effectEntity.id.Value);
                     entity.AddTargetId(targetEntity.id.Value);
                     entity.AddSpawnPosition(effectRequest.targetPoint.Value);
                     entity.isEffect = true;

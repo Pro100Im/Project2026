@@ -5,7 +5,8 @@ light from the top left and the two pixel outline of the pack.
     python Tools/Ability/generate_spell_icons.py [preview_dir]
 
 Writes to Assets/Sources/My/Abilities, each 64x64 and one sprite (+ .meta):
-    FreezeIcon.png, IceWallIcon.png, LightningIcon.png, ChainLightningIcon.png, PolymorphIcon.png
+    FreezeIcon.png, IceWallIcon.png, LightningIcon.png, ChainLightningIcon.png, PolymorphIcon.png,
+    MeteorIcon.png, IgniteIcon.png
 The sockets of the spells are round, so everything stays inside a circle of RADIUS pixels around the middle.
 With preview_dir also writes a contact sheet: the icons in the sockets, at the sizes of the game.
 """
@@ -17,7 +18,8 @@ import numpy as np
 from PIL import Image
 
 from generate_lightning import IS, ORANGE, OUTLINE, WHITE, YELLOW, cut, disc, move, shrink
-from generate_fire_bolt import ROOT, grow
+from generate_fire_bolt import RED, ROCK, ROCK_DARK, ROCK_LIGHT, ROOT, WHITE_HOT, grow
+from generate_fire_bolt import ORANGE as FLAME, YELLOW as HOT
 from generate_freeze import CYAN, MID, OUT_DIR, PALE, SHADE, write_icon_meta
 from generate_freeze import WHITE as ICE_WHITE
 from generate_polymorph import DARK, GREEN, LIME, swirl
@@ -132,8 +134,55 @@ def polymorph():
     return rgba
 
 
+def meteor():
+    rgba = blank()
+    x, y = 25, 39
+    tails = [[(x - 11, y - 8), (x + 1, y + 2), (46, 13)], [(x - 9, y - 9), (x + 4, y - 2), (35, 9)],
+             [(x + 2, y - 4), (x + 9, y + 9), (52, 25)], disc(x, y, 14)]
+    flame = cut(SIZE, tails)
+    solid(rgba, flame, FLAME, RED, HOT)
+    fill(rgba, shrink(flame, 4), HOT)
+    rock = cut(SIZE, [[(x + math.cos(a) * r, y + math.sin(a) * r)
+                       for a, r in zip(np.linspace(0, 2 * math.pi, 9)[:-1], (11, 10, 11.5, 9.5, 11, 10.5, 9.5, 11))]])
+    fill(rgba, grow(rock), OUTLINE)
+    fill(rgba, rock, ROCK)
+    fill(rgba, rock & ~move(rock, -3, -3), ROCK_DARK)
+    fill(rgba, rock & ~move(rock, 2, 2), ROCK_LIGHT)
+    fill(rgba, cut(SIZE, [bar(x - 5, y - 4, x + 1, y + 1, 1.5, 3), bar(x + 1, y + 1, x - 2, y + 7, 3, 1.5),
+                          bar(x + 1, y + 1, x + 7, y - 1, 3, 1.5)]) & rock, HOT)
+    return rgba
+
+
+def curve(*points, steps=10):
+    """Outline through quadratic curves: on, control, on, control, ..., on."""
+    out = []
+    for (ax, ay), (bx, by), (cx, cy) in zip(points[::2], points[1::2], points[2::2]):
+        for t in np.linspace(0, 1, steps, endpoint=False):
+            out.append(((1 - t) ** 2 * ax + 2 * t * (1 - t) * bx + t * t * cx, (1 - t) ** 2 * ay + 2 * t * (1 - t) * by + t * t * cy))
+    return out
+
+
+def ignite():
+    """One big fire with three tongues, flaring up in sparks."""
+    rgba = blank()
+    fire = cut(SIZE, [curve((31, 54), (14, 54), (13, 39), (12.5, 31), (17, 23), (19, 29), (23, 31), (22, 18), (34, 9),
+                            (33, 18), (39, 24), (42, 28), (42, 31), (45, 29), (46, 24), (51, 32), (50, 40), (48, 54), (31, 54))])
+    solid(rgba, fire, RED, (160, 35, 20), FLAME)
+    fill(rgba, cut(SIZE, [curve((31, 52), (18, 52), (18, 41), (18, 36), (20, 33), (23, 37), (26, 36), (26, 25), (32, 18),
+                                (32, 26), (37, 31), (40, 35), (41, 38), (44, 36), (45, 34), (47, 39), (45, 44), (42, 52), (31, 52))]), FLAME)
+    fill(rgba, cut(SIZE, [curve((31, 51), (22, 51), (22, 44), (22, 41), (24, 40), (28, 40), (31, 29),
+                                (32, 36), (36, 39), (41, 43), (39, 47), (37, 51), (31, 51))]), HOT)
+    fill(rgba, cut(SIZE, [curve((31, 50), (26, 50), (26, 46), (27, 43), (31, 38), (32, 42), (35, 45), (36, 50), (31, 50))]), WHITE_HOT)
+    ys, xs = np.mgrid[0:IS, 0:IS]
+    sparks = (abs(xs - 20) + abs(ys - 14) <= 2) | (abs(xs - 45) + abs(ys - 16) <= 2)
+    fill(rgba, grow(sparks), OUTLINE)
+    fill(rgba, sparks, HOT)
+    return rgba
+
+
 ICONS = {"FreezeIcon.png": freeze, "IceWallIcon.png": ice_wall, "LightningIcon.png": lightning,
-         "ChainLightningIcon.png": chain_lightning, "PolymorphIcon.png": polymorph}
+         "ChainLightningIcon.png": chain_lightning, "PolymorphIcon.png": polymorph,
+         "MeteorIcon.png": meteor, "IgniteIcon.png": ignite}
 
 
 def check(name, rgba):
@@ -148,7 +197,7 @@ def write_preview(preview_dir, icons):
     """Rows: sockets of the battle (icon 76) and of the equipment (78), the picker (66), the research tree (48), the pack."""
     paper = os.path.join(ROOT, "Assets", "Sources", "My", "UI", "Paper")
     pack = os.path.join(ROOT, "Assets", "Sources", "NotMy", *["Tiny Swords (Free Pack)"] * 2, "UI Elements", "UI Elements", "Icons")
-    contact = Image.new("RGBA", (1000, 620), (92, 152, 112, 255))
+    contact = Image.new("RGBA", (200 * len(icons), 620), (92, 152, 112, 255))
     for i, icon in enumerate(icons):
         for name, x, y, size in (("Sock116Purple.png", i * 200, 0, 76), ("SockBigPurple.png", i * 200 - 20, 170, 78)):
             socket = Image.open(os.path.join(paper, name)).convert("RGBA")
@@ -162,7 +211,7 @@ def write_preview(preview_dir, icons):
         contact.alpha_composite(icon.resize((48, 48), Image.BILINEAR), (i * 200 + 110, 426))
         contact.alpha_composite(icon, (i * 70 + 10, 520))
     for i, number in enumerate((3, 5, 6, 7, 9)):
-        contact.alpha_composite(Image.open(os.path.join(pack, f"Icon_{number:02}.png")).convert("RGBA"), (400 + i * 70, 520))
+        contact.alpha_composite(Image.open(os.path.join(pack, f"Icon_{number:02}.png")).convert("RGBA"), (70 * len(icons) + 50 + i * 70, 520))
     os.makedirs(preview_dir, exist_ok=True)
     contact.save(os.path.join(preview_dir, "spell_icons.png"))
     strip = Image.new("RGBA", (IS * len(icons), IS), (38, 43, 66, 255))

@@ -26,6 +26,7 @@
                 <ui:VisualElement name="TownResearchDetailFrame" picking-mode="Ignore" class="research-detail__frame">
                     <ui:VisualElement picking-mode="Ignore" class="chrome"/>
                     <ui:Image name="TownResearchDetailIcon" picking-mode="Ignore" class="research-detail__icon"/>
+                    <ui:Label text="" name="TownResearchDetailLevel" picking-mode="Ignore" class="commonText research-detail__level"/>
                 </ui:VisualElement>
                 <ui:Label text="" name="TownResearchDetailDescription" picking-mode="Ignore" class="paperText research-detail__description"/>
                 <ui:VisualElement picking-mode="Ignore" class="research-detail__price-row">
