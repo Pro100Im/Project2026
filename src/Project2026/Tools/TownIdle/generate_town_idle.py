@@ -9,7 +9,11 @@ Builds the rare idle animations of the town's buildings from their static sprite
 The pivot, scale and import settings are the source's. The game shows the static sprite between the plays, so the
 effects start and end near zero. Except for the arrows and the mage's crystals only opaque pixels change
 and alpha stays: the town's walk map is built from the sprites' outlines.
-With preview_dir also writes the enlarged frames of every building.
+With preview_dir also writes some frames of every building.
+
+Tools/Repaint makes the sprites larger and gives them other colours. Windows, runes and blades are still looked for in the
+first drawing of a building (kept in Tools/Repaint/source) and laid over the picture of today. All coordinates below are
+pixels of the first drawing.
 """
 import hashlib
 import json
@@ -17,10 +21,12 @@ import math
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
+sys.dont_write_bytecode = True
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MY = os.path.join(ROOT, "Assets", "Sources", "My")
 PACK = os.path.join(ROOT, "Assets", "Sources", "NotMy", "Tiny Swords (Free Pack)", "Tiny Swords (Free Pack)",
@@ -30,6 +36,10 @@ MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_idle_m
 
 FRAMES = 8
 COLS = 4
+
+sys.path.insert(0, os.path.join(ROOT, "Tools", "Repaint"))
+import repaint  # noqa: E402
+from unity_meta import SIZES  # noqa: E402
 
 WARM = (255, 196, 92)
 FIRE = (255, 142, 48)
@@ -44,10 +54,39 @@ def swell(i, start=0.0, end=1.0):
     return math.sin(math.pi * t) if 0 < t < 1 else 0.0
 
 
+class Building:
+    """The picture of today and the first drawing of a building."""
+
+    def __init__(self, name, source):
+        roots, sprites = repaint.manifest()
+        self.today = Image.open(source).convert("RGBA")
+        with Image.open(repaint.original(os.path.relpath(source, ROOT))) as first:
+            self.first = np.asarray(first.convert("RGBA")).astype(int)
+        self.k = self.today.width // self.first.shape[1]
+        self.still, self.masks = repaint.Still(name, sprites[name], roots), {}
+
+    def lay(self, key, find):
+        """A mask found in the first drawing, 0..1, as it lies on the picture of today: its lines wander, the mask with them."""
+        if key not in self.masks:
+            self.masks[key] = self.still.bend(find(self.first[..., :3]))
+        return self.masks[key]
+
+    def piece(self, x, y):
+        """What hangs together with this point of the picture: a crystal in the air with its whole outline."""
+        key = "piece", x, y
+        if key not in self.masks:
+            body = self.today.getchannel("A").point(lambda v: 255 * (v > 0))
+            ImageDraw.floodfill(body, (x * self.k, y * self.k), 128)
+            self.masks[key] = np.asarray(body) == 128
+        return self.masks[key]
+
+
 class Canvas:
-    def __init__(self, src):
-        self.a = np.asarray(src).astype(np.float32)
-        self.yy, self.xx = np.mgrid[0:src.height, 0:src.width]
+    def __init__(self, building):
+        self.building, self.k = building, building.k
+        self.a = np.asarray(building.today).astype(np.float32)
+        yy, xx = np.mgrid[0:self.a.shape[0], 0:self.a.shape[1]]
+        self.yy, self.xx = (yy + 0.5) / self.k - 0.5, (xx + 0.5) / self.k - 0.5
         self.solid = self.a[..., 3] > 200
 
     def image(self):
@@ -58,7 +97,7 @@ class Canvas:
         self.a[..., :3] = self.a[..., :3] * (1 - k) + np.array(color, np.float32) * k
 
     def box(self, x0, y0, x1, y1):
-        return (self.xx >= x0) & (self.xx <= x1) & (self.yy >= y0) & (self.yy <= y1)
+        return (self.xx > x0 - 0.5) & (self.xx < x1 + 0.5) & (self.yy > y0 - 0.5) & (self.yy < y1 + 0.5)
 
     def disc(self, x, y, r):
         return np.clip(1 - np.hypot(self.xx - x, self.yy - y) / r, 0, 1)
@@ -67,34 +106,35 @@ class Canvas:
         self.blend(self.disc(x, y, r) ** 1.5 * strength, color)
 
     def near(self, color, tolerance=30):
-        return np.abs(self.a[..., :3] - np.array(color)).max(-1) < tolerance
+        return self.building.lay(("near", color, tolerance), lambda rgb: np.abs(rgb - np.array(color)).max(-1) < tolerance)
 
     def saturated(self, least=60):
-        rgb = self.a[..., :3]
-        return rgb.max(-1) - rgb.min(-1) > least
+        return self.building.lay(("saturated", least), lambda rgb: rgb.max(-1) - rgb.min(-1) > least)
+
+    def brighter(self, channel, least):
+        return self.building.lay(("brighter", channel, least), lambda rgb: rgb[..., channel] > least)
 
     def star(self, x, y, k, color):
-        """A pixel glint: a white heart with four arms; k is its size, 0..1."""
-        arm = round(4 * k)
+        """A glint: four points and a white heart; k is its size, 0..1."""
         if k < 0.2:
             return
-        for d in range(1, arm + 1):
-            for dx, dy in ((d, 0), (-d, 0), (0, d), (0, -d)):
-                self._dot(x + dx, y + dy, color, 1 - 0.2 * d)
-        self._dot(x, y, WHITE, 1)
+        dx, dy = np.abs(self.xx - x), np.abs(self.yy - y)
+        far = np.maximum(dx, dy) + 2.6 * np.minimum(dx, dy)
+        for size, tone in ((1.4 + 4.6 * k, color), (0.8 + 2.6 * k, WHITE)):
+            self.blend(np.clip((size - far) * self.k * 0.6 + 0.5, 0, 1), tone)
 
-    def _dot(self, x, y, color, k):
-        if 0 <= y < self.a.shape[0] and 0 <= x < self.a.shape[1] and self.solid[y, x]:
-            self.a[y, x, :3] = self.a[y, x, :3] * (1 - k) + np.array(color, np.float32) * k
+    def shift(self, x0, y0, x1, y1, dx):
+        """Moves what is inside the box sideways; the column it leaves keeps its pixels, so no slit opens."""
+        x0, y0, x1, y1, dx = (v * self.k for v in (x0, y0, x1, y1, dx))
+        part = self.a[y0:y1, x0:x1]
+        w = part.shape[1]
+        part[:, max(0, dx):w + min(0, dx)] = part[:, max(0, -dx):w - max(0, dx)].copy()
 
-    def shift(self, x0, y0, x1, y1, dx=0, dy=0):
-        """Moves what is inside the box; what comes in from outside is transparent."""
-        part = self.a[y0:y1, x0:x1].copy()
-        moved = np.zeros_like(part)
-        h, w = part.shape[:2]
-        moved[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] = \
-            part[max(0, -dy):h - max(0, dy), max(0, -dx):w - max(0, dx)]
-        self.a[y0:y1, x0:x1] = moved
+    def lift(self, x, y, dy):
+        """Moves the separate piece that this point belongs to; nothing stays behind it."""
+        piece = self.building.piece(x, y)[..., None]
+        moved = np.roll(self.a * piece, dy * self.k, 0)
+        self.a = np.where(np.roll(piece, dy * self.k, 0), moved, self.a * ~piece)
 
 
 # ---------------------------------------------------------------- buildings
@@ -102,8 +142,9 @@ class Canvas:
 def house_door(c, i):
     k = swell(i)
     # Light through the gaps: strongest along the threshold and the frame, the door itself keeps its colour.
-    gap = np.maximum(np.abs(c.xx - 64) / 13, (c.yy - 126) / 34) ** 4
-    c.blend(c.box(51, 126, 77, 160) * np.clip(gap, 0, 1) * 0.7 * k, WARM)
+    side = np.hypot(c.xx - 64, np.minimum(c.yy - 139, 0))                               # the doorway ends in an arch
+    gap = np.maximum(side / 13, (c.yy - 126) / 34) ** 4
+    c.blend(np.clip((13.5 - side) * c.k, 0, 1) * (c.yy < 160.5) * np.clip(gap, 0, 1) * 0.7 * k, WARM)
     c.glow(64, 152, 26, WARM, 0.22 * k)
 
 
@@ -112,7 +153,7 @@ def house_windows(*windows):
         # The second window follows the first.
         for n, (x, y, r) in enumerate(windows):
             k = swell(i, 0.15 * n, 0.85 + 0.15 * n)
-            c.blend((c.disc(x, y, r) > 0) * (c.a[..., 0] > 170) * 0.8 * k, (255, 176, 56))
+            c.blend((c.disc(x, y, r) > 0) * c.brighter(0, 170) * 0.8 * k, (255, 176, 56))
             c.glow(x, y, r * 2.4, WARM, 0.5 * k)
     return paint
 
@@ -120,11 +161,11 @@ def house_windows(*windows):
 def barracks(c, i):
     flicker = (0.15, 0.45, 0.35, 0.65, 0.5, 0.6, 0.4, 0.15)[i]
     for x in (43, 148):
-        slit = c.box(x - 5, 180, x + 5, 208) & c.near((22, 28, 46), 14)
+        slit = c.box(x - 5, 180, x + 5, 208) * c.near((22, 28, 46), 14)
         c.blend(slit * np.clip((c.yy - 172) / 34, 0, 1) * flicker, FIRE)
     # The glint runs over the shield from left to right.
     edge = np.abs(c.xx - 96) * 1.05 + (c.yy - 170)
-    shield = (c.yy >= 164) & (edge <= 17) & ~c.near((22, 28, 46), 14)
+    shield = (c.yy >= 164) * (edge <= 17) * (1 - c.near((22, 28, 46), 14))
     line = c.xx + (c.yy - 164) * 0.6
     c.blend(shield * np.clip(1 - np.abs(line - (76 + i * 6.5)) / 5, 0, 1) * 0.75, WHITE)
 
@@ -140,7 +181,7 @@ def rosette(x, y, r):
         angle = np.arctan2(c.yy - y, c.xx - x)
         turn = -math.pi / 2 + 2 * math.pi * (i + 0.5) / FRAMES
         away = np.abs((angle - turn + math.pi) % (2 * math.pi) - math.pi)
-        glass = (np.hypot(c.xx - x, c.yy - y) < r) & (c.a[..., 2] > 90)
+        glass = (np.hypot(c.xx - x, c.yy - y) < r) * c.brighter(2, 90)
         c.blend(glass * np.clip(1 - away / 1.1, 0, 1) * 0.75, (226, 255, 250))
         c.glow(x, y, r * 1.5, (138, 220, 230), 0.25 * swell(i))
     return paint
@@ -171,13 +212,13 @@ def mage_tower_2(c, i):
     c.glow(64, 17, 16, (250, 226, 255), 0.6 * k)
     c.star(63, 14, swell(i, 0.2, 0.8), (255, 240, 255))
     bob = (0, 1, 1, 2, 2, 1, 1, 0)[i]
-    c.shift(25, 50, 40, 80, dy=-bob)
-    c.shift(91, 44, 106, 72, dy=bob)
+    c.lift(32, 65, dy=-bob)
+    c.lift(98, 58, dy=bob)
 
 
 def mine(color, spots):
     def paint(c, i):
-        breath = c.box(81, 73, 111, 101) & c.saturated()
+        breath = c.box(81, 73, 111, 101) * c.saturated()
         c.blend(breath * 0.3 * swell(i), WHITE)
         c.glow(96, 88, 34, color, 0.22 * swell(i))
         for n, (x, y) in enumerate(spots):
@@ -193,7 +234,7 @@ RUNES = ((49, 55), (63, 40), (81, 45), (115, 41), (139, 40), (111, 56), (129, 99
 
 
 def stone_mine(c, i):
-    lit = c.saturated(80) & (c.a[..., 2] > 130)
+    lit = c.saturated(80) * c.brighter(2, 130)
     bright = np.minimum(c.a[..., :3] * 1.35 + 30, 255)
     for n, (x, y) in enumerate(RUNES):
         start = 0.07 * n
@@ -280,9 +321,6 @@ def write_meta(source, path, names, size):
     text = cut(text, "  internalIDToNameTable:", "  externalObjects:", "  internalIDToNameTable:\n" + "".join(
         f"  - first:\n      213: {stable_id(n)}\n    second: {n}\n" for n in names))
     text = text.replace("  spriteMode: 1\n", "  spriteMode: 2\n")
-    if w % 4 or h % 4:
-        # Unity cannot compress such a source; its frames have to look the same.
-        text = re.sub(r"textureCompression: \d", "textureCompression: 0", text)
 
     sheet = "  spriteSheet:\n    serializedVersion: 2\n    sprites:\n"
     for index, n in enumerate(names):
@@ -302,24 +340,38 @@ def write_meta(source, path, names, size):
         + "".join(f"      {n}: {stable_id(n)}\n" for n in names))
     text = cut(text, "  spriteSheet:", "  mipmapLimitGroupName:", sheet)
 
+    needed = next(s for s in SIZES if s >= max(COLS * w, rows * h))
+    text = re.sub(r"(maxTextureSize: )(\d+)", lambda m: m[1] + str(max(int(m[2]), needed)), text)
+
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
 
 # ---------------------------------------------------------------- main
 
+def build(name):
+    """The static sprite, the frames of its animation and what they change."""
+    source, paint = BUILDINGS[name]
+    building, frames = Building(name, source), []
+    for i in range(FRAMES):
+        canvas = Canvas(building)
+        paint(canvas, i)
+        frames.append(canvas.image())
+    rest = np.asarray(building.today).astype(int)
+    changed = [int((np.abs(np.asarray(f).astype(int) - rest).max(-1) > 8).sum()) for f in frames]
+    alpha = [int((np.asarray(f)[..., 3] != rest[..., 3]).sum()) for f in frames]
+    return building.today, frames, f"{name}: changed px {changed}, alpha px {max(alpha)}"
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     manifest = {}
 
-    for name, (source, paint) in BUILDINGS.items():
-        src = Image.open(source).convert("RGBA")
-        frames = []
-        for i in range(FRAMES):
-            canvas = Canvas(src)
-            paint(canvas, i)
-            frames.append(canvas.image())
+    with ProcessPoolExecutor(min(6, max((os.cpu_count() or 2) - 2, 1))) as pool:
+        done = list(pool.map(build, BUILDINGS))
 
+    for (name, (source, _)), (src, frames, note) in zip(BUILDINGS.items(), done):
+        print(note)
         sheet = Image.new("RGBA", (COLS * src.width, math.ceil(FRAMES / COLS) * src.height))
         for i, frame in enumerate(frames):
             sheet.paste(frame, (i % COLS * src.width, i // COLS * src.height))
@@ -334,19 +386,13 @@ def main():
             "frames": [stable_id(n) for n in names],
         }
 
-        rest = np.asarray(src).astype(int)
-        changed = [int((np.abs(np.asarray(f).astype(int) - rest).max(-1) > 8).sum()) for f in frames]
-        alpha = [int((np.asarray(f)[..., 3] != rest[..., 3]).sum()) for f in frames]
-        print(f"{name}: changed px {changed}, alpha px {max(alpha)}")
-
         if len(sys.argv) > 1:
             show = [src, frames[1], frames[3], frames[5]]
             box = src.getbbox()
             strip = Image.new("RGBA", (len(show) * (box[2] - box[0]), box[3] - box[1]), (90, 140, 90, 255))
             for n, frame in enumerate(show):
                 strip.alpha_composite(frame.crop(box), (n * (box[2] - box[0]), 0))
-            strip.resize((strip.width * 2, strip.height * 2), Image.NEAREST).save(
-                os.path.join(sys.argv[1], name + ".png"))
+            strip.save(os.path.join(sys.argv[1], name + ".png"))
 
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)

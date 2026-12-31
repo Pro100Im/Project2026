@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color1_5
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 1375075132, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 1375075132, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 4567544869771657211, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 5652672559749173061, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 1437619799083572128, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -2083071821122018181, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -4619601990555478750, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -3568252544880631650, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 5553483933638710432, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 3839334355850556313, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -2431467554451946159, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 3978395086197571671, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -7072504931703538144, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -5462284485801137029, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -1852854176048503383, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -2975636768632861464, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -7368630468211579757, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  m_Columns: 4

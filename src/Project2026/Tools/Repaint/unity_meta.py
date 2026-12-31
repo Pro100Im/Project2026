@@ -2,6 +2,10 @@
 
 Works on the text and touches only the listed fields, so names, guids and sprite ids cannot change by accident.
 Always starts from the untouched .meta kept in Tools/Repaint/source, never from an already scaled one.
+
+No mipmaps: Unity compresses a picture with mipmaps only if its sides are powers of two, the others would take four times
+the memory. The camera never zooms out, a screen pixel covers at most about two pixels of a picture: bilinear is enough.
+Icons are the exception: a window shows them four or five times smaller, there thin lines would fall apart into dots.
 """
 import hashlib
 import re
@@ -19,12 +23,12 @@ def _number(value):
     return re.sub(r"\.?0+$", "", f"{value:.4f}") if value % 1 else str(int(value))
 
 
-def scale_png_meta(text, k, size, mipmaps, bilinear=True, rects=None):
+def scale_png_meta(text, k, size, rects=None):
     """size: (width, height) of the new picture. rects: {sprite name: (x, y, w, h)} when the sheet has a new layout."""
     ppu = float(re.search(r"^  spritePixelsToUnits: (.*)$", text, re.M).group(1))
     text = _set(text, "spritePixelsToUnits", _number(ppu * k))
-    text = _set(text, "enableMipMap", int(mipmaps))
-    text = _set(text, "filterMode", 2 if mipmaps else int(bilinear))          # 2 = trilinear: no jump between mip levels
+    text = _set(text, "enableMipMap", 0)
+    text = _set(text, "filterMode", 1)
     text = _set(text, "textureCompression", 2)
     needed = next(s for s in SIZES if s >= max(size))
     limit = max(needed, 2048)
@@ -41,6 +45,14 @@ def scale_png_meta(text, k, size, mipmaps, bilinear=True, rects=None):
 
     return re.sub(r"^      name: (.*)\n(      rect:\n        serializedVersion: 2\n)((?:        (?:x|y|width|height): .*\n){4})",
                   rect, text, flags=re.M)
+
+
+def icon_meta(text, in_world):
+    """For a picture that windows show much smaller. The bias of -1 keeps it as sharp in the world as the frames of its
+    animation, which have no mipmaps. Graphics settings that drop the biggest mipmap must not touch it."""
+    for field, value in (("enableMipMap", 1), ("ignoreMipmapLimit", 1), ("filterMode", 2), ("mipBias", -1 if in_world else -0.3)):
+        text = _set(text, field, value)
+    return text
 
 
 def add_sprites(text, sprites):
@@ -72,18 +84,28 @@ def sprite_ids(text):
                                             text, re.M)}
 
 
-def scale_aseprite_meta(text, k, atlas_size):
-    """atlas_size: side of the texture Unity packs the frames into; above 2048 it needs a platform override."""
+def scale_aseprite_meta(text, k, atlas_size, pivot=None):
+    """atlas_size: side of the texture Unity packs the frames into. The platform override is what gives it more than 2048
+    pixels and compresses it (BC7): without one the importer leaves it at 32 bits per pixel.
+    pivot: (x, y) as parts of the canvas, for a file whose pivots were moved by hand. The importer throws those away as
+    soon as a frame changes its size, so they become the file's own setting.
+    The list of cells is put in the order of the frames: that is how the new file holds them, and the importer hands the
+    old sprite ids to the new frames by their place in this list."""
     ppu = float(re.search(r"^    spritePixelsToUnits: (.*)$", text, re.M).group(1))
     text = _set(text, "spritePixelsToUnits", _number(ppu * k))
-    text = _set(text, "enableMipMap", 1)
-    text = _set(text, "filterMode", 2)
-    if atlas_size > 2048:
-        limit = next(s for s in SIZES if s >= atlas_size)
-        entry = "".join(f"""
+    text = _set(text, "enableMipMap", 0)
+    text = _set(text, "filterMode", 1)
+    if pivot:
+        text = _set(text, "defaultPivotAlignment", 9)
+        text = _set(text, "customPivotPosition", f"{{x: {pivot[0]}, y: {pivot[1]}}}")
+    (cells,) = re.finditer(r"^    cells:\n((?:    - .*\n(?:      .*\n)+)+)", text, re.M)
+    in_order = sorted(re.findall(r"    - .*\n(?:      .*\n)+", cells.group(1)),
+                      key=lambda cell: int(re.search(r"^      frameIndex: (\d+)$", cell, re.M).group(1)))
+    text = text[:cells.start(1)] + "".join(in_order) + text[cells.end(1):]
+    entry = "".join(f"""
   - serializedVersion: 4
     buildTarget: {target}
-    maxTextureSize: {limit}
+    maxTextureSize: {next(s for s in SIZES if s >= max(atlas_size, 2048))}
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -94,6 +116,6 @@ def scale_aseprite_meta(text, k, atlas_size):
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0""" for target in ("DefaultTexturePlatform", "Standalone"))
-        assert "  platformSettings: []" in text
-        text = text.replace("  platformSettings: []", "  platformSettings:" + entry)
+    text, n = re.subn(r"^  platformSettings:(?: \[\]|(?:\n  - .*|\n    .*)+)$", lambda _: "  platformSettings:" + entry, text, flags=re.M)
+    assert n == 1, "no platform settings"
     return text

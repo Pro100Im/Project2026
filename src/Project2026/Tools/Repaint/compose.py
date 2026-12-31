@@ -7,6 +7,7 @@ frames of an animation from flickering.
 import numpy as np
 from PIL import Image, ImageFilter
 
+import drawn
 import sheets as S
 
 SS = 4                                 # compose at 4x the pack size, then average down to the final size
@@ -78,12 +79,13 @@ def over(effect, pm):
     return pm if effect is None else effect + pm * (1 - effect[..., 3:])
 
 
-def compose(layers, painted, background, out_scale=2, lock=0.65, ink=0.55, detail=1.0, trust=1.0):
+def compose(layers, painted, background, out_scale=2, lock=0.65, ink=0.55, detail=1.0, trust=1.0, hand=None):
     """Final sprite, out_scale times the pack size, from the layers(SS) of a shape.
 
     painted: the painter's picture of the same area, background: the flat colour behind the sprite in that picture.
     lock: how strongly the local colour follows the menu palette, ink: how much of the outline is redrawn,
     detail: 1 keeps all brushwork, 0 leaves the flat colours, trust: 1 drops paint that contradicts the pack, 0 keeps it.
+    hand: arguments of drawn.finish() for the look drawn by hand (s, maps, ...), None for soft paint.
     """
     flat, solid, line, glass = (layers[n] for n in ("flat", "solid", "line", "glass"))
     h, w = solid.shape
@@ -115,6 +117,13 @@ def compose(layers, painted, background, out_scale=2, lock=0.65, ink=0.55, detai
     wrong = np.clip((blur(wrong, r) - 0.13) / 0.10, 0, 1)[..., None] * trust
     calm = 0.3 * flat + 0.7 * masked_blur(flat, body, 0.8 * SS)
     tone = tone * (1 - wrong) + calm * wrong
+
+    if hand is not None:
+        rgb, body = drawn.finish(tone, solid, line, SS, dots=layers.get("dots"), threads=layers.get("threads"), **hand)
+        s = body[..., None]
+        pm = np.concatenate([rgb, np.ones((h, w, 1), np.float32)], -1) * s + glass * (1 - s)
+        pm = over(layers.get("effect"), pm)
+        return S.unpremultiply(S.box_down(pm.astype(np.float32), SS // out_scale)), (dx, dy)
 
     # Outline: a dark shade of the paint beside it instead of the pack's navy.
     ink = ink + (1 - ink) * wrong                                                        # no painted line to lean on there

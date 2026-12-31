@@ -5,14 +5,16 @@ that hint at wings and a halo of sparks circling over the eye. A shot blows all 
 
     python Tools/TowerAnim/generate_light_tower_anim.py [preview_dir]
     python Tools/TowerAnim/generate_light_tower_anim.py --preview preview_dir    only the previews, no asset is written
+    python Tools/TowerAnim/generate_light_tower_anim.py --bodies                 only the first drawings of the bodies
 
-Writes to Assets/Sources/My/Towers/LightTower:
+Writes to Assets/Sources/My/Towers/LightTower, K times larger than the numbers here say:
     LightTowerLvl1..3.png        128x256, first idle frame (icons, build menu)
     LightTowerLvl1..3_Anim.png   8x4 grid of 160x288 frames, pivot on the static sprite centre
 with their .meta files, and Tools/TowerAnim/light_tower_anim_manifest.json (guids, sprite ids, pupil position).
 
 Frames, in sheet order: Idle x12, Windup x4, Shot x6 (at 15 fps as long as the ray: BeamAttackProperty.Duration), Recharge x8.
 The ray itself is a row of chaos_beam.png, see BEAM_STYLES in generate_chaos_tower_anim.py.
+How the painted bodies are made is told there too.
 """
 import json
 import math
@@ -25,9 +27,10 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import generate_chaos_tower_anim as chaos  # noqa: E402
-from generate_chaos_tower_anim import CX, FOOT, XX, YY, curve, flat, poly, write_texture_meta  # noqa: E402
+from generate_chaos_tower_anim import (CX, FOOT, INK, K, R, X1, XX, Y1, YY, around, body_name, finished, flat,  # noqa: E402
+                                       grown, scale_about, write_first, write_texture_meta)
 from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW, Painter, blur, dilate, over,  # noqa: E402
-                                      premul, scale_about, smooth, stable_guid, stable_id, to_image, write_meta)
+                                      premul, smooth, stable_guid, stable_id, write_meta)
 
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "LightTower")
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "light_tower_anim_manifest.json")
@@ -36,7 +39,6 @@ PHASES = (("Idle", 12), ("Windup", 4), ("Shot", 6), ("Recharge", 8))
 GOLD = [(0.0, (74, 48, 30)), (0.3, (176, 120, 44)), (0.55, (242, 196, 84)), (0.8, (255, 236, 160)), (1.0, (255, 253, 236))]
 STONE = [(0.0, (30, 28, 44)), (0.13, (58, 54, 74)), (0.3, (122, 114, 128)), (0.5, (186, 176, 172)), (0.72, (232, 222, 202)),
          (1.0, (255, 250, 236))]
-OUTLINE = (44, 32, 42)
 METAL = [(122, 76, 40), (186, 128, 50), (236, 188, 80), (255, 232, 146)]
 WING_LANES = 5                     # streams of sparks per wing
 HALO_SPARKS = 12
@@ -61,8 +63,8 @@ class Body(chaos.Body):
         tone = np.clip(lum / high, 0, 1.1) ** 0.95 * 0.84
         stone = ramp(tone, STONE)
         warm = self.rgb[..., 0] - self.rgb[..., 2]
-        wood = ((np.hypot((XX - CX) / 38, (YY - OY - 101) / 25) < 0.92) & (YY - OY < 118))
-        door = (np.abs(XX - CX) < 14) & (YY - OY > 198) & (YY - OY < 215) | (np.hypot(XX - CX, YY - OY - 198) < 14)
+        wood = ((np.hypot((X1 - CX) / 38, (Y1 - OY - 101) / 25) < 0.92) & (Y1 - OY < 118))
+        door = (np.abs(X1 - CX) < 14) & (Y1 - OY > 198) & (Y1 - OY < 215) | (np.hypot(X1 - CX, Y1 - OY - 198) < 14)
         oak = ramp(np.clip(tone * 1.05, 0, 1), [(0, (36, 26, 36)), (0.3, (96, 66, 54)), (0.6, (164, 118, 80)), (1, (226, 184, 128))])
         mix = np.clip(blur((wood | door).astype(np.float32), 1.0), 0, 1)[..., None] * 0.75
         stone = stone + (oak - stone) * mix
@@ -88,8 +90,8 @@ class Body(chaos.Body):
         return premul(np.clip(rgb, 0, 1), self.alpha)
 
 
-def outlined(out, mask, rgb, width=3):
-    out = over(flat(OUTLINE, dilate(mask, width)), out)
+def outlined(out, mask, rgb, width=1.4):
+    out = over(flat(INK, grown(mask, width)), out)
     return over(premul(rgb, mask.astype(np.float32)), out)
 
 
@@ -163,15 +165,17 @@ class LightTower:
         return out
 
     def draw_sparks(self, out, sparks, cy, behind, scale=1.0):
-        field = np.full((FH, FW), -1, dtype=np.float32)
+        field = np.full(XX.shape, -1, dtype=np.float32)
         for x, y, size, back in sparks:
             size *= scale
             if back != behind or size < 0.7:
                 continue
-            dx, dy = np.abs(XX - round(CX + x)), np.abs(YY - round(cy - y))
+            x, y = CX + x, cy - y
+            part = around(x - size, y - size, x + size, y + size)
+            dx, dy = np.abs(XX[part] - x), np.abs(YY[part] - y)
             # a four-pointed star, small ones are plain diamonds
             pinch = np.minimum(dx, dy) * (0.9 if size > 3 else 0.0)
-            field = np.maximum(field, 1 - (dx + dy + pinch) / size)
+            field[part] = np.maximum(field[part], 1 - (dx + dy + pinch) / size)
         return self.toon(out, field)
 
     def burst(self, q):
@@ -195,7 +199,7 @@ class LightTower:
         light = np.clip(0.50 - 0.030 * dy - 0.012 * dx, 0, 0.99)
         light = np.where(np.abs(dy) < 1.2, light * 0.8, light)
         out = outlined(out, frame, pick(METAL, light))
-        out = over(flat(OUTLINE, dilate(inside, 3)), out)
+        out = over(flat(INK, grown(inside, 1.2)), out)
 
         # white of the eye
         edge = self.almond(dx, dy, self.w - 6.5, self.h - 4.6)
@@ -215,7 +219,7 @@ class LightTower:
         core = (np.hypot((dx - look[0]) / 0.62, dy - look[1]) < 5.4 * pupil) & inside
         hot = np.clip((power - 1.12) * 2.5, 0, 1)
         dark = np.array([70, 34, 30]) / 255
-        out = over(premul(np.broadcast_to(dark + (np.array([1, 1, 0.94]) - dark) * hot, (FH, FW, 3)), core.astype(np.float32)), out)
+        out = over(premul(np.broadcast_to(dark + (np.array([1, 1, 0.94]) - dark) * hot, (*XX.shape, 3)), core.astype(np.float32)), out)
         spark = (np.abs(dx - look[0] + 4) < 1.1) & (np.abs(dy - look[1] + 4.2) < 1.1) & inside
         out = over(flat((255, 255, 255), spark * min(power, 1)), out)
 
@@ -226,8 +230,8 @@ class LightTower:
             cover = inside & ~open_
             tone = np.clip(np.where(dy < 0, 0.62 + 0.02 * dy, 0.36), 0, 0.99)
             out = over(premul(pick(METAL, tone), cover.astype(np.float32)), out)
-            line = cover & dilate(open_, 3) if gap > 1 else inside & (np.abs(dy - 1 + 0.004 * dx * dx) < 1.0)
-            out = over(flat(OUTLINE, line), out)
+            line = cover & grown(open_, 1.2) if gap > 1 else inside & (np.abs(dy - 1 + 0.004 * dx * dx) < 1.0)
+            out = over(flat(INK, line), out)
         if power > 1.1:                               # the pupil blazes over everything
             k = min(power - 1, 1)
             bloom = np.exp(-(np.hypot(dx - look[0], dy - look[1]) / (6 + 7 * k)) ** 2) * k
@@ -252,10 +256,10 @@ class LightTower:
         self.pupil = (CX, cy)
         out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
         if paint:
-            p = Painter()
+            p = Painter(R, 1)
             paint(p, CX, cy - (squash[1] - 1) * (OY + BASE_Y - cy))
             out = over(p.out, out)
-        return to_image(np.clip(out, 0, 1))
+        return finished(out)
 
     # ---- clips -----------------------------------------------------------------
 
@@ -303,21 +307,21 @@ class LightTower:
 
 
 def render(level):
-    tower = LightTower(Body(chaos.BODIES[level - 1]), level)
+    tower = LightTower(Body(chaos.BODIES[level - 1]).dress(body_name("LightTower", level)), level)
     return tower.frames(), tower.shot_pupil
 
 
 def sheet_of(frames):
-    sheet = Image.new("RGBA", (COLS * FW, math.ceil(len(frames) / COLS) * FH))
+    sheet = Image.new("RGBA", (COLS * FW * K, math.ceil(len(frames) / COLS) * FH * K))
     for index, (_, _, image) in enumerate(frames):
-        sheet.paste(image, (index % COLS * FW, index // COLS * FH))
+        sheet.paste(image, (index % COLS * FW * K, index // COLS * FH * K))
     return sheet
 
 
 def write(level, frames, pupil):
     name = f"LightTowerLvl{level}"
     static = os.path.join(OUT_DIR, name + ".png")
-    frames[0][2].crop((OX, OY, OX + SW, OY + SH)).save(static)
+    frames[0][2].crop((OX * K, OY * K, (OX + SW) * K, (OY + SH) * K)).save(static)
     write_texture_meta(static)
     # pupil: world units from the sprite pivot (100 px per unit)
     entry = {"guid": stable_guid(name + "_Anim.png"), "static": stable_guid(name + ".png"),
@@ -330,11 +334,15 @@ def write(level, frames, pupil):
     sheet = sheet_of(frames)
     path = os.path.join(OUT_DIR, name + "_Anim.png")
     sheet.save(path)
-    write_meta(static + ".meta", path, sprites, sheet.height)
+    write_meta(static + ".meta", path, sprites, sheet.height, K)
     return name, entry
 
 
 def main():
+    if "--bodies" in sys.argv:
+        for level in (1, 2, 3):
+            write_first(Body(chaos.BODIES[level - 1]), body_name("LightTower", level))
+        return
     dry = "--preview" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--preview"]
     preview_dir = args[0] if args else None

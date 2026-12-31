@@ -1,9 +1,10 @@
 """
-Builds the level 2 and 3 sprites of the town's mines and sawmill from their level 1 sprites.
+Builds the first drawings of the town's mines and sawmill of levels 2 and 3 from those of level 1.
 
     python Tools/TownMines/generate_mine_levels.py [preview_dir]
 
-For every source sprite writes next to it <name>_Lvl2.png and <name>_Lvl3.png with their .meta files.
+For every source sprite writes next to it <name>_Lvl2.png and <name>_Lvl3.png with their .meta.txt files. They all lie in
+Tools/Repaint/source; the game shows what Tools/Repaint paints from them (repaint.py key, compose, install).
 Canvas, foot line and import settings are the source's, so the building does not move when it is upgraded.
 Guids are derived from names, so a re-run keeps every reference valid.
 With preview_dir also writes an enlarged contact sheet.
@@ -17,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-MY = os.path.join(ROOT, "Assets", "Sources", "My")
+MY = os.path.join(ROOT, "Tools", "Repaint", "source", "My")
 
 GOLD = os.path.join(MY, "GoldMine", "GoldMine_Active.png")
 STONE = os.path.join(MY, "Town", "RuneStoneMine.png")
@@ -328,11 +329,11 @@ def save(img, source, level):
     img.save(path)
     old = os.path.basename(source)[:-len(".png")]
     new = os.path.basename(path)[:-len(".png")]
-    with open(source + ".meta", encoding="utf-8") as f:
+    with open(source + ".meta.txt", encoding="utf-8") as f:
         text = f.read()
     text = re.sub(r"^guid: \w+", "guid: " + stable_guid(new), text, count=1, flags=re.M)
     text = text.replace(old + "_0", new + "_0")
-    with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
+    with open(path + ".meta.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print(new, stable_guid(new))
 

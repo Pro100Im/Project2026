@@ -16,6 +16,9 @@ Frames, in sheet order: Idle x8, Windup x4, Shot x4, Recharge x8.
 IceTowerLvl3 has no drawn source: its sprite is composed from level 2 (compose_lvl3) and written too. It shoots
 a beam, so its Shot has 8 frames (at 8 fps they last as long as the beam: BeamAttackProperty.Duration) and the
 manifest also has "beam", the point the beam leaves from, in world units from the sprite pivot.
+
+A sprite may be drawn larger than 128x256 (Tools/Repaint), see Drawing in generate_fire_tower_anim.py. All numbers below
+are in the pixels of the 128x256 sprite.
 """
 import json
 import math
@@ -37,10 +40,10 @@ MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ice_tower_a
 PHASES = (("Idle", 8), ("Windup", 4), ("Shot", 4), ("Recharge", 8))
 BEAM_PHASES = (("Idle", 8), ("Windup", 4), ("Shot", 8), ("Recharge", 8))
 
-# crystal search box (x0, y0, x1, y1) in source px
+# crystal search box (x0, y0, x1, y1) in source px. inked: the painted crystal has an outline without gaps
 TOWERS = {
-    "IceTowerLvl1": dict(box=(42, 44, 86, 100)),
-    "IceTowerLvl2": dict(box=(38, 28, 90, 100)),
+    "IceTowerLvl1": dict(box=(42, 44, 86, 100), inked=True),
+    "IceTowerLvl2": dict(box=(38, 28, 90, 100), inked=True),
     "IceTowerLvl3": dict(box=(20, 4, 108, 108), beam=True),
 }
 
@@ -106,6 +109,8 @@ ICE_DARK, ICE_MID, ICE_LIGHT = (28, 74, 128), (52, 160, 222), (150, 232, 255)
 def compose_lvl3():
     """Level 2 with a cluster of crystals instead of one, frozen walls and more icicles."""
     low = IceTower("IceTowerLvl2", TOWERS["IceTowerLvl2"]["box"])
+    if low.k > 1:
+        return                                          # repainted: level 3 has a picture of its own
     rgb = low.rgb.copy()
 
     # the warm wall between the battlements and the foot freezes over
@@ -158,22 +163,19 @@ def write_static_meta(name):
 
 
 class IceTower:
-    def __init__(self, name, box, beam=False):
+    def __init__(self, name, box, inked=False, beam=False):
         self.name = name
         self.beam = beam
-        src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
-                         dtype=np.float32) / 255.0
-        assert src.shape[:2] == (SH, SW), src.shape
-        self.rgb = src[..., :3]
-        self.alpha = src[..., 3]
+        art = base.Drawing(os.path.join(SRC_DIR, name + ".png"))
+        k = self.k = art.k
+        rgb, alpha = art.first[..., :3], art.first[..., 3]
 
-        r, g, b = self.rgb[..., 0], self.rgb[..., 1], self.rgb[..., 2]
-        v = self.rgb.max(axis=2)
-        s = np.where(v > 0, (v - self.rgb.min(axis=2)) / np.maximum(v, 1e-5), 0)
-        self.lum = 0.3 * r + 0.59 * g + 0.11 * b
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        v = rgb.max(axis=2)
+        s = np.where(v > 0, (v - rgb.min(axis=2)) / np.maximum(v, 1e-5), 0)
         # crystal ice: clearly blue-cyan; the snow caps are nearly white and fall out on saturation
         ice = ((b >= g * 0.95) & (g > r * 1.12)) * smooth((s - 0.38) / 0.15) * smooth((v - 0.5) / 0.2) \
-            * (self.alpha > 0.6)
+            * (alpha > 0.6)
 
         x0, y0, x1, y1 = box
         in_box = np.zeros((SH, SW), dtype=bool)
@@ -181,17 +183,22 @@ class IceTower:
 
         labels, sizes = components(dilate((ice > 0.5) & in_box))
         crystal = fill_holes(labels == int(np.argmax(sizes[1:]) + 1))
-        self.crystal = dilate(crystal) & in_box & (self.alpha > 0.3)
+        crystal = dilate(crystal) & in_box & (alpha > 0.3)
 
-        ys, xs = np.nonzero(self.crystal)
+        ys, xs = np.nonzero(crystal)
         self.c_top, self.c_bottom = ys.min(), ys.max()
         self.c_cx, self.c_cy = float(xs.mean()), float(ys.mean())
         self.c_half_w = (xs.max() - xs.min()) / 2.0
 
-        yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
+        # from here on everything is as large as the picture of today
+        self.rgb, self.alpha = art.rgb, art.alpha
+        self.lum = self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        self.crystal = art.inside_ink(art.lay(crystal)) if inked else art.lay(crystal)
+        yy, xx = (np.mgrid[0:SH * k, 0:SW * k].astype(np.float32) + 0.5) / k - 0.5
         dist = np.hypot(xx - self.c_cx, (yy - self.c_cy) * 0.75)
         self.radial = dist / dist[self.crystal].max()                    # 0 centre .. 1 crystal edge
         self.crystal_w = self.crystal * smooth((self.lum - 0.15) / 0.2)  # keeps the dark outline dark
+        self.crystal = art.with_ink(self.crystal)
 
     # ---- one frame --------------------------------------------------------
 
@@ -202,38 +209,40 @@ class IceTower:
         front: 0..1, the crystal lights up from the centre outwards as it grows (overrides crystal when set).
         paint_back is drawn behind the crystal, paint_front over everything.
         """
+        k = self.k
+        inside = np.s_[OY * k:(OY + SH) * k, OX * k:(OX + SW) * k]
         if front is None:
-            level = np.full((SH, SW), crystal, dtype=np.float32)
+            level = np.full(self.lum.shape, crystal, dtype=np.float32)
         else:
             level = (0.04 + 0.96 * smooth((front * 1.35 - self.radial) / 0.35)).astype(np.float32)
 
         # the tower itself carries the crystal at its drawn size, never brighter than drawn
-        body = np.zeros((FH, FW, 4), dtype=np.float32)
-        body[OY:OY + SH, OX:OX + SW] = premul(self._light(np.minimum(level, 1.0)), self.alpha)
+        body = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
+        body[inside] = premul(self._light(np.minimum(level, 1.0)), self.alpha)
 
         cx, cy = OX + self.c_cx, OY + self.c_cy
 
         if halo > 0:
-            glow = np.zeros((FH, FW), dtype=np.float32)
-            glow[OY:OY + SH, OX:OX + SW] = self.crystal
-            glow = np.clip(blur(glow, 7) * 1.6, 0, 1) * halo
-            body = over(premul(np.broadcast_to(GLOW, (FH, FW, 3)), glow * 0.75), body)
+            glow = np.zeros(body.shape[:2], dtype=np.float32)
+            glow[inside] = self.crystal
+            glow = np.clip(blur(glow, 7 * k) * 1.6, 0, 1) * halo
+            body = over(premul(np.broadcast_to(GLOW, (*glow.shape, 3)), glow * 0.75), body)
 
         if paint_back:
-            p = SnowPainter()
+            p = SnowPainter(k)
             paint_back(p, cx, cy)
             body = over(p.out, body)
 
         # crystal layer, scaled around its lower tip so it always covers the drawn one
-        layer = np.zeros((FH, FW, 4), dtype=np.float32)
-        layer[OY:OY + SH, OX:OX + SW] = premul(self._light(level), self.alpha * self.crystal)
-        layer = scale_about(layer, crystal_scale[0], crystal_scale[1], cx, OY + self.c_bottom)
+        layer = np.zeros_like(body)
+        layer[inside] = premul(self._light(level), self.alpha * self.crystal)
+        layer = scale_about(layer, crystal_scale[0], crystal_scale[1], cx * k, (OY + self.c_bottom) * k)
         body = over(layer, body)
 
-        body = scale_about(body, body_scale[0], body_scale[1], OX + SW / 2, OY + BASE_Y)
+        body = scale_about(body, body_scale[0], body_scale[1], (OX + SW / 2) * k, (OY + BASE_Y) * k)
 
         if paint_front:
-            p = SnowPainter()
+            p = SnowPainter(k)
             paint_front(p, cx, cy - (body_scale[1] - 1) * (BASE_Y - self.c_cy))
             body = over(p.out, body)
 
@@ -394,8 +403,8 @@ def main():
     for name, params in TOWERS.items():
         tower = IceTower(name, **params)
         frames = tower.frames()
-        rows = math.ceil(len(frames) / COLS)
-        sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
+        fw, fh = FW * tower.k, FH * tower.k
+        sheet = Image.new("RGBA", (COLS * fw, math.ceil(len(frames) / COLS) * fh), (0, 0, 0, 0))
         sprites = []
         entry = {"guid": base.stable_guid(name + "_Anim.png")}
         if tower.beam:
@@ -405,14 +414,14 @@ def main():
 
         for index, (phase, i, image) in enumerate(frames):
             col, row = index % COLS, index // COLS
-            sheet.paste(image, (col * FW, row * FH))
+            sheet.paste(image, (col * fw, row * fh))
             sprite_name = f"{name}_{phase}_{i}"
             sprites.append((sprite_name, base.stable_id(sprite_name), (col, row)))
             entry.setdefault(phase, []).append(base.stable_id(sprite_name))
 
         sheet_path = os.path.join(SRC_DIR, name + "_Anim.png")
         sheet.save(sheet_path)
-        base.write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height)
+        base.write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height, tower.k)
         manifest[name] = entry
         print(f"{name}: {len(frames)} frames -> {sheet_path}")
 
@@ -431,14 +440,14 @@ def main():
             for phase, ms in timeline:
                 k = counters.get(phase, 0)
                 counters[phase] = k + 1
-                canvas = Image.new("RGBA", (FW, FH), (92, 122, 72, 255))
+                canvas = Image.new("RGBA", (fw, fh), (92, 122, 72, 255))
                 canvas.alpha_composite(by_phase[phase][k % len(by_phase[phase])])
                 gif.append(canvas.convert("RGB").resize((FW * 2, FH * 2), Image.NEAREST))
                 durations.append(ms)
             gif[0].save(os.path.join(preview_dir, name + ".gif"), save_all=True,
                         append_images=gif[1:], duration=durations, loop=0)
 
-            debug = np.zeros((SH, SW, 3), dtype=np.float32)
+            debug = np.zeros((*tower.lum.shape, 3), dtype=np.float32)
             debug[..., 1] = tower.crystal
             debug[..., 2] = tower.crystal_w
             debug[..., 0] = tower.lum * 0.5

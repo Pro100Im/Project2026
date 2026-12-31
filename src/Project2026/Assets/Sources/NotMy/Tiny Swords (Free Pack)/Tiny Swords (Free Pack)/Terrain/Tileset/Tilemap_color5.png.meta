@@ -671,8 +671,8 @@ TextureImporter:
       name: Tilemap_color5_25
       rect:
         serializedVersion: 2
-        x: 2246
-        y: 134
+        x: 1190
+        y: 2
         width: 128
         height: 128
       alignment: 0
@@ -693,7 +693,7 @@ TextureImporter:
       name: Tilemap_color5_26
       rect:
         serializedVersion: 2
-        x: 134
+        x: 1718
         y: 2
         width: 128
         height: 128
@@ -715,7 +715,7 @@ TextureImporter:
       name: Tilemap_color5_27
       rect:
         serializedVersion: 2
-        x: 662
+        x: 2246
         y: 2
         width: 128
         height: 128
@@ -847,7 +847,7 @@ TextureImporter:
       name: Tilemap_color5_33
       rect:
         serializedVersion: 2
-        x: 794
+        x: 2378
         y: 2
         width: 128
         height: 128
@@ -979,7 +979,7 @@ TextureImporter:
       name: Tilemap_color5_39
       rect:
         serializedVersion: 2
-        x: 926
+        x: 2510
         y: 2
         width: 128
         height: 128
@@ -8016,10 +8016,76 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tilemap_color5_24 1.0
+      name: Tilemap_color5_24 0.1
       rect:
         serializedVersion: 2
         x: 1850
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bf7f0e55d9bb0f0570f283e84485c94
+      internalID: -2596341792247140112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 0.2
+      rect:
+        serializedVersion: 2
+        x: 1982
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e1acae372a0e1e388d51e220a09babf
+      internalID: 2169269248761848291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 0.3
+      rect:
+        serializedVersion: 2
+        x: 2114
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bd6f569c4a0b2f03ca2d4a4a05e052
+      internalID: -8809762878286853329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 1.0
+      rect:
+        serializedVersion: 2
+        x: 2246
         y: 134
         width: 128
         height: 128
@@ -8038,11 +8104,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: Tilemap_color5_24 1.1
+      rect:
+        serializedVersion: 2
+        x: 2378
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da4a8432075ad60d9dbb88791133ffe
+      internalID: -7087354907313459872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 1.2
+      rect:
+        serializedVersion: 2
+        x: 2510
+        y: 134
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20f808d85a9b1bd9110303fe12f2323f
+      internalID: -6847713508090766375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 1.3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9c2d0bbddd4be7b85b3d5a67d7edeee
+      internalID: 8773804529370316411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: Tilemap_color5_24 2.0
       rect:
         serializedVersion: 2
-        x: 1982
-        y: 134
+        x: 134
+        y: 2
         width: 128
         height: 128
       alignment: 0
@@ -8060,11 +8192,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: Tilemap_color5_24 2.1
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffcee74810161926d12dce84f1ac2f45
+      internalID: 9209552584712788262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 2.2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f356186e33cb3be36e465c2ec1f11908
+      internalID: 8310857023953255395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 2.3
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e01ddb60192c511191722ac32fb5b35a
+      internalID: 6925933007751368977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: Tilemap_color5_24 3.0
       rect:
         serializedVersion: 2
-        x: 2114
-        y: 134
+        x: 662
+        y: 2
         width: 128
         height: 128
       alignment: 0
@@ -8082,11 +8280,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: Tilemap_color5_24 3.1
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6eee708bb06d22b435112316fe4c679
+      internalID: 5111276651795632683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 3.2
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 859f3ebc9ef1ac7bafee12ea5c781497
+      internalID: 405111471328046203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_color5_24 3.3
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 2
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34f5a35b012197ada40ce3b272978500
+      internalID: -5407236166332082259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: Tilemap_color5_25 1.0
       rect:
         serializedVersion: 2
-        x: 2378
-        y: 134
+        x: 1322
+        y: 2
         width: 128
         height: 128
       alignment: 0
@@ -8107,8 +8371,8 @@ TextureImporter:
       name: Tilemap_color5_25 2.0
       rect:
         serializedVersion: 2
-        x: 2510
-        y: 134
+        x: 1454
+        y: 2
         width: 128
         height: 128
       alignment: 0
@@ -8129,7 +8393,7 @@ TextureImporter:
       name: Tilemap_color5_25 3.0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 1586
         y: 2
         width: 128
         height: 128
@@ -8151,7 +8415,7 @@ TextureImporter:
       name: Tilemap_color5_26 1.0
       rect:
         serializedVersion: 2
-        x: 266
+        x: 1850
         y: 2
         width: 128
         height: 128
@@ -8173,7 +8437,7 @@ TextureImporter:
       name: Tilemap_color5_26 2.0
       rect:
         serializedVersion: 2
-        x: 398
+        x: 1982
         y: 2
         width: 128
         height: 128
@@ -8195,7 +8459,7 @@ TextureImporter:
       name: Tilemap_color5_26 3.0
       rect:
         serializedVersion: 2
-        x: 530
+        x: 2114
         y: 2
         width: 128
         height: 128
@@ -8544,9 +8808,21 @@ TextureImporter:
       Tilemap_color5_19 0.1: -4553725192177067969
       Tilemap_color5_19 0.2: 8854774163470337050
       Tilemap_color5_19 0.3: -68292747644598306
+      Tilemap_color5_24 0.1: -2596341792247140112
+      Tilemap_color5_24 0.2: 2169269248761848291
+      Tilemap_color5_24 0.3: -8809762878286853329
       Tilemap_color5_24 1.0: 5233082172410428019
+      Tilemap_color5_24 1.1: -7087354907313459872
+      Tilemap_color5_24 1.2: -6847713508090766375
+      Tilemap_color5_24 1.3: 8773804529370316411
       Tilemap_color5_24 2.0: -5676424253611703709
+      Tilemap_color5_24 2.1: 9209552584712788262
+      Tilemap_color5_24 2.2: 8310857023953255395
+      Tilemap_color5_24 2.3: 6925933007751368977
       Tilemap_color5_24 3.0: 5425692574688801260
+      Tilemap_color5_24 3.1: 5111276651795632683
+      Tilemap_color5_24 3.2: 405111471328046203
+      Tilemap_color5_24 3.3: -5407236166332082259
       Tilemap_color5_25 1.0: 1027480371210919336
       Tilemap_color5_25 2.0: -4248187246517110582
       Tilemap_color5_25 3.0: -1406991777739187415

@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 100
+    spritePixelsToUnits: 200
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -53,7 +53,7 @@ ScriptedImporter:
     flipbookColumns: 0
     ignorePngGamma: 0
     cookieMode: 0
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6545454}
+    pivot: {x: 0.50501674, y: -0.6486487}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,8 +137,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 147
-      height: 110
+      width: 299
+      height: 222
     spriteID: febbf1b1df9c324458a3289b378afbfc
     spriteBone: []
     spriteOutline: []
@@ -150,16 +150,16 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6545454}
+    pivot: {x: 0.50501674, y: -0.6486487}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 159
+      x: 311
       y: 4
-      width: 147
-      height: 110
+      width: 299
+      height: 222
     spriteID: f553134b6782a154b99bb082fcb6e1ab
     spriteBone: []
     spriteOutline: []
@@ -168,19 +168,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 159, y: 4}
+    uvTransform: {x: 311, y: 4}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6545454}
+    pivot: {x: 0.50501674, y: -0.6486487}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 314
+      x: 618
       y: 4
-      width: 147
-      height: 110
+      width: 299
+      height: 222
     spriteID: 77267183623607b4d8172b609681c5f0
     spriteBone: []
     spriteOutline: []
@@ -189,19 +189,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 314, y: 4}
+    uvTransform: {x: 618, y: 4}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6545454}
+    pivot: {x: 0.50501674, y: -0.6486487}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 122
-      width: 147
-      height: 110
+      y: 234
+      width: 299
+      height: 222
     spriteID: fc455a2690d706e4fb2033fdcf53157d
     spriteBone: []
     spriteOutline: []
@@ -210,19 +210,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 122}
+    uvTransform: {x: 4, y: 234}
   - name: Frame_4
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6545454}
+    pivot: {x: 0.50501674, y: -0.6486487}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 159
-      y: 122
-      width: 147
-      height: 110
+      x: 311
+      y: 234
+      width: 299
+      height: 222
     spriteID: cff44af349450d84da54777f30f37ceb
     spriteBone: []
     spriteOutline: []
@@ -231,19 +231,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 159, y: 122}
+    uvTransform: {x: 311, y: 234}
   - name: Frame_5
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6454545}
+    pivot: {x: 0.50501674, y: -0.6396397}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 314
-      y: 122
-      width: 147
-      height: 110
+      x: 618
+      y: 234
+      width: 299
+      height: 222
     spriteID: 6034fff7f1763074d89bf07ae0cfc5f8
     spriteBone: []
     spriteOutline: []
@@ -252,19 +252,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 314, y: 122}
+    uvTransform: {x: 618, y: 234}
   - name: Frame_6
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6454545}
+    pivot: {x: 0.50501674, y: -0.6396397}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 240
-      width: 147
-      height: 110
+      y: 464
+      width: 299
+      height: 222
     spriteID: 96b2848ae6f65744e873e08b2a4ddda0
     spriteBone: []
     spriteOutline: []
@@ -273,19 +273,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 240}
+    uvTransform: {x: 4, y: 464}
   - name: Frame_7
     originalName: 
-    pivot: {x: 0.50340134, y: -0.6454545}
+    pivot: {x: 0.50501674, y: -0.6396397}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 159
-      y: 240
-      width: 147
-      height: 110
+      x: 311
+      y: 464
+      width: 299
+      height: 222
     spriteID: 67dee9523e20fa041ab4cc1e59e48bd5
     spriteBone: []
     spriteOutline: []
@@ -294,7 +294,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 159, y: 240}
+    uvTransform: {x: 311, y: 464}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -314,81 +314,105 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 72
-        width: 147
-        height: 110
+        x: 105
+        y: 144
+        width: 299
+        height: 222
       spriteId: febbf1b1df9c324458a3289b378afbfc
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 72
-        width: 147
-        height: 110
+        x: 105
+        y: 144
+        width: 299
+        height: 222
       spriteId: f553134b6782a154b99bb082fcb6e1ab
     - name: Frame_2
       frameIndex: 2
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 72
-        width: 147
-        height: 110
+        x: 105
+        y: 144
+        width: 299
+        height: 222
       spriteId: 77267183623607b4d8172b609681c5f0
     - name: Frame_3
       frameIndex: 3
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 72
-        width: 147
-        height: 110
+        x: 105
+        y: 144
+        width: 299
+        height: 222
       spriteId: fc455a2690d706e4fb2033fdcf53157d
     - name: Frame_4
       frameIndex: 4
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 72
-        width: 147
-        height: 110
+        x: 105
+        y: 144
+        width: 299
+        height: 222
       spriteId: cff44af349450d84da54777f30f37ceb
     - name: Frame_5
       frameIndex: 5
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 71
-        width: 147
-        height: 110
+        x: 105
+        y: 142
+        width: 299
+        height: 222
       spriteId: 6034fff7f1763074d89bf07ae0cfc5f8
     - name: Frame_6
       frameIndex: 6
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 71
-        width: 147
-        height: 110
+        x: 105
+        y: 142
+        width: 299
+        height: 222
       spriteId: 96b2848ae6f65744e873e08b2a4ddda0
     - name: Frame_7
       frameIndex: 7
       additiveSortOrder: 0
       cellRect:
-        x: 54
-        y: 71
-        width: 147
-        height: 110
+        x: 105
+        y: 142
+        width: 299
+        height: 222
       spriteId: 67dee9523e20fa041ab4cc1e59e48bd5
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
     parentIndex: -1
   tileSets: []
-  platformSettings: []
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: DefaultTexturePlatform
+    overridden: 1
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 512, y: 512}
-  canvasSize: {x: 256, y: 256}
+  previousTextureSize: {x: 1024, y: 1024}
+  canvasSize: {x: 512, y: 512}

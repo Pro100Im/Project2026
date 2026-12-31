@@ -2,10 +2,13 @@
 // their tiles again. Only pictures change: the script stops when a cell would get another tile.
 //
 //   unity command script run --file Tools/Repaint/unity/LevelRefresh.cs --entry LevelRefresh.Prefab --args '["Assets/Prefabs/Level/lvl_01/lvl_01.prefab"]'
+//   ... --entry LevelRefresh.Scene --args '["Assets/Scenes/Town.unity"]'
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
 public static class LevelRefresh
@@ -23,6 +26,27 @@ public static class LevelRefresh
         finally
         {
             PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    public static string Scene(string path)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            return "STOP: the game is running";
+        if (SceneManager.GetSceneByPath(path).isLoaded)
+            return "STOP: the scene is open in the editor";
+
+        var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            var result = Refresh(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Tilemap>(true)).ToArray());
+            if (!result.StartsWith("STOP"))
+                EditorSceneManager.SaveScene(scene);
+            return result;
+        }
+        finally
+        {
+            EditorSceneManager.CloseScene(scene, true);
         }
     }
 

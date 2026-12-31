@@ -23,7 +23,8 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Projectiles", "Bolts")
-META_TEMPLATE = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "FireTower", "FireTowerLvl1_Anim.png.meta")
+# settings of the fire tower's sheet from before Tools/Repaint: 100 pixels per unit, no mipmaps
+META_TEMPLATE = os.path.join(ROOT, "Tools", "Repaint", "source", "My", "Towers", "FireTower", "FireTowerLvl1_Anim.png.meta.txt")
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fire_bolt_manifest.json")
 
 FW, FH = 48, 32              # bolt frame

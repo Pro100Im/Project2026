@@ -1,9 +1,10 @@
 """
-Builds the sprite of the second mage tower (the church's third level) from the first one.
+Builds the first drawing of the second mage tower (the church's third level) from that of the first one.
 
     python Tools/TownMage/generate_mage_tower_level.py [preview_dir]
 
-Writes MonasteryMageTower_Lvl2.png with its .meta next to the source.
+Writes MonasteryMageTower_Lvl2.png with its .meta.txt next to the source, in Tools/Repaint/source; the game shows what
+Tools/Repaint paints from it (repaint.py key, compose, install).
 Canvas, height and import settings are the source's: a taller tower would go under the town's resource bar,
 and the building does not move when it is upgraded.
 The guid is derived from the name, so a re-run keeps every reference valid.
@@ -18,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-SOURCE = os.path.join(ROOT, "Assets", "Sources", "My", "Town", "MonasteryMageTower.png")
+SOURCE = os.path.join(ROOT, "Tools", "Repaint", "source", "My", "Town", "MonasteryMageTower.png")
 NAME = "MonasteryMageTower_Lvl2"
 
 INK = (22, 28, 46, 255)
@@ -179,11 +180,11 @@ def save(img, src):
     path = os.path.join(os.path.dirname(SOURCE), NAME + ".png")
     img.save(path)
     guid = hashlib.md5(("Project2026/TownMage/" + NAME).encode()).hexdigest()
-    with open(SOURCE + ".meta", encoding="utf-8") as f:
+    with open(SOURCE + ".meta.txt", encoding="utf-8") as f:
         text = f.read()
     text = re.sub(r"^guid: \w+", "guid: " + guid, text, count=1, flags=re.M)
     text = text.replace("MonasteryMageTower_0", NAME + "_0")
-    with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
+    with open(path + ".meta.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print(NAME, img.size, guid)
 

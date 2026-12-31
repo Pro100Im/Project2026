@@ -11,6 +11,10 @@ With preview_dir also writes a contact sheet and a GIF per tower.
 
 Frames, in sheet order: Idle x6, Windup x4, Shot x3, Recharge x8.
 Ids and guids are derived from names, so a re-run keeps every reference valid.
+
+Tools/Repaint makes the sprites k times larger. Crystals, lava and windows are still looked for in the first drawing (kept
+in Tools/Repaint/source) and then laid over the picture of today, see Drawing. All numbers below are in the pixels of the
+128x256 sprite and the 160x288 frame.
 """
 import hashlib
 import json
@@ -34,10 +38,10 @@ BASE_Y = 228                 # squash / stretch anchor (tower foot), source px
 
 PHASES = (("Idle", 6), ("Windup", 4), ("Shot", 3), ("Recharge", 8))
 
-# crystal search box (x0, y0, x1, y1) in source px
+# crystal search box (x0, y0, x1, y1) in source px. inked: the painted crystal has an outline without gaps
 TOWERS = {
-    "FireTowerLvl1": dict(box=(40, 18, 86, 92)),
-    "FireTowerLvl2": dict(box=(40, 18, 86, 92)),
+    "FireTowerLvl1": dict(box=(40, 18, 86, 92), inked=True),
+    "FireTowerLvl2": dict(box=(40, 18, 86, 92), inked=True),
     "FireTowerLvl2.1": dict(box=(34, 12, 92, 92)),
 }
 
@@ -45,6 +49,9 @@ LAVA_COLD = np.array([0.50, 0.36, 0.38])
 CRYSTAL_COLD = np.array([0.56, 0.52, 0.66])
 WHITE_HOT = np.array([1.0, 0.97, 0.72])
 GLOW = np.array([1.0, 0.55, 0.12])
+
+
+REPAINT = os.path.join(ROOT, "Tools", "Repaint")
 
 
 # ---------------------------------------------------------------- helpers
@@ -124,12 +131,11 @@ def scale_about(pm, sx, sy, ax, ay):
 
 
 class Painter:
-    """Flat cartoon shapes, 4x supersampled, one colour per layer. Coordinates are those of a 160x288 frame;
-    k: how many times larger the frame really is."""
-    SS = 4
+    """Flat cartoon shapes, one colour per layer. Coordinates are those of a 160x288 frame; k: how many times larger the
+    frame really is, ss: supersampling."""
 
-    def __init__(self, k=1):
-        self.k = k
+    def __init__(self, k=1, ss=4):
+        self.k, self.SS = k, ss
         self.out = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
 
     def _layer(self, color, alpha, draw_fn):
@@ -156,37 +162,87 @@ class Painter:
         self._layer(color, alpha, lambda d, s: d.polygon([(px * s, py * s) for px, py in pts], fill=255))
 
 
-def as_drawn(path, k):
-    """RGBA 0..1 of the sprite as it was before Tools/Repaint, k times enlarged. Windows, crystals and flames are found
-    by their colours, and those are certain only in the first drawing."""
-    first = os.path.join(ROOT, "Tools", "Repaint", "source", os.path.relpath(path, os.path.join(ROOT, "Assets", "Sources")))
-    img = Image.open(first if k > 1 else path).convert("RGBA")
-    if k > 1:
-        img = img.resize((img.width * k, img.height * k), Image.BICUBIC)
-    return np.asarray(img, dtype=np.float32) / 255.0
+def rgba_of(path):
+    return np.asarray(Image.open(path).convert("RGBA"), dtype=np.float32) / 255.0
+
+
+def first_drawing(path):
+    """RGBA 0..1 of a sprite as it was before Tools/Repaint. Windows, crystals and flames are found by their colours, and
+    those are certain only there."""
+    path = os.path.relpath(path, ROOT)
+    kept = os.path.join(REPAINT, "source", os.path.relpath(path, os.path.join("Assets", "Sources")) if path.startswith("Assets") else path)
+    return rgba_of(kept if os.path.exists(kept) else os.path.join(ROOT, path))
+
+
+class Drawing:
+    """A tower sprite. first: RGBA of the first drawing, 128x256; rgb, alpha: the picture of today, k times larger.
+    today=False: work with the first drawing itself."""
+
+    def __init__(self, path, today=True):
+        self.first = first_drawing(path)
+        now = rgba_of(path) if today else self.first
+        k = self.k = now.shape[0] // SH
+        assert self.first.shape[:2] == (SH, SW) and now.shape[:2] == (SH * k, SW * k), now.shape
+        self.rgb, self.alpha, self.still = now[..., :3], now[..., 3], None
+        if k > 1:
+            if REPAINT not in sys.path:
+                sys.path.insert(0, REPAINT)
+            import repaint
+            roots, sprites = repaint.manifest()
+            name = os.path.splitext(os.path.basename(path))[0]
+            self.still = repaint.Still(name, sprites[name], roots)
+
+    def lay(self, mask, bent=True):
+        """A mask found in the first drawing as it lies on the picture of today. The lines of a painted sprite wander
+        (Tools/Repaint/drawn.py) and the mask wanders with them, except for sparks in the air: they are not bent."""
+        if self.k == 1:
+            return mask
+        out = self.still.bend(mask) if bent else np.repeat(np.repeat(mask, self.k, 0), self.k, 1)
+        return out > 0.5 if mask.dtype == bool else out.astype(np.float32)
+
+    # A mask from the first drawing takes one pixel of the ground around a thing along, and the outline of a painted sprite
+    # is thicker than that. The ink shows where the thing really ends.
+
+    def inside_ink(self, mask, reach=6):
+        """Without what can be reached from outside the mask without crossing ink, up to `reach` pixels deep."""
+        if self.k == 1:
+            return mask
+        free, out = ~self.ink(), ~mask
+        for _ in range(reach * self.k):
+            out |= dilate(out) & free
+        return mask & ~out
+
+    def with_ink(self, mask):
+        """With the outline around it."""
+        return mask if self.k == 1 else mask | dilate(mask, 4 * self.k + 1) & self.ink()
+
+    def ink(self):
+        return (self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32) < 0.2) & (self.alpha > 0.5)
+
+
+def rows(k):
+    """Column with the row of every pixel in first drawing pixels, for a picture k times larger."""
+    return ((np.arange(SH * k, dtype=np.float32) + 0.5) / k - 0.5)[:, None]
 
 
 # ---------------------------------------------------------------- tower analysis
 
 class Tower:
-    def __init__(self, name, box):
+    def __init__(self, name, box, inked=False, today=True):
         self.name = name
-        src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
-                         dtype=np.float32) / 255.0
-        assert src.shape[:2] == (SH, SW), src.shape
-        self.rgb = src[..., :3]
-        self.alpha = src[..., 3]
+        art = Drawing(os.path.join(SRC_DIR, name + ".png"), today)
+        self.k = art.k
+        rgb, alpha = art.first[..., :3], art.first[..., 3]
 
-        r, g, b = self.rgb[..., 0], self.rgb[..., 1], self.rgb[..., 2]
-        v = self.rgb.max(axis=2)
-        s = np.where(v > 0, (v - self.rgb.min(axis=2)) / np.maximum(v, 1e-5), 0)
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        v = rgb.max(axis=2)
+        s = np.where(v > 0, (v - rgb.min(axis=2)) / np.maximum(v, 1e-5), 0)
         # fire hues: red is the top channel, blue the bottom one, green anywhere between
         fire_hue = (r >= g) & (g >= b * 0.9)
-        self.lum = 0.3 * r + 0.59 * g + 0.11 * b
-        self.hot = (fire_hue * smooth((s - 0.5) / 0.2) * smooth((v - 0.5) / 0.25)
-                    * smooth((r - b - 0.25) / 0.2) * (self.alpha > 0.6)).astype(np.float32)
+        hot = (fire_hue * smooth((s - 0.5) / 0.2) * smooth((v - 0.5) / 0.25)
+               * smooth((r - b - 0.25) / 0.2) * (alpha > 0.6)).astype(np.float32)
 
-        hot_bin = self.hot > 0.5
+        hot_bin = hot > 0.5
         x0, y0, x1, y1 = box
         in_box = np.zeros_like(hot_bin)
         in_box[y0:y1, x0:x1] = True
@@ -194,16 +250,16 @@ class Tower:
         # crystal: biggest hot blob in the box, holes (dark facets) filled, plus its outline
         labels, sizes = components(dilate(hot_bin & in_box))
         crystal = fill_holes(labels == int(np.argmax(sizes[1:]) + 1))
-        self.crystal = dilate(crystal) & in_box & (self.alpha > 0.3)
+        crystal = dilate(crystal) & in_box & (alpha > 0.3)
         # a crystal that runs into the lava under it has no lower edge of its own: fade the layer out there
-        self.crystal_fade = np.clip((y1 - np.arange(SH, dtype=np.float32)) / 8.0, 0, 1)[:, None]
-        ys, xs = np.nonzero(self.crystal)
+        self.crystal_fade = np.clip((y1 - rows(self.k)) / 8.0, 0, 1)
+        ys, xs = np.nonzero(crystal)
         self.c_top, self.c_bottom = ys.min(), ys.max()
         self.c_cx = float(xs.mean())
         self.c_cy = float(ys.mean())
 
         # sparks hanging in the air: small hot blobs with mostly nothing around them
-        labels, sizes = components(hot_bin & ~self.crystal)
+        labels, sizes = components(hot_bin & ~crystal)
         self.sparks = []
         air = np.zeros_like(hot_bin)
         for label in range(1, len(sizes)):
@@ -211,16 +267,22 @@ class Tower:
                 continue
             blob = labels == label
             ring = dilate(blob, 7) & ~dilate(blob, 3)
-            if self.alpha[ring].mean() < 0.45:
+            if alpha[ring].mean() < 0.45:
                 air |= dilate(blob, 3)
-                self.sparks.append(dilate(blob, 3))
-        self.air = air
+                self.sparks.append(art.lay(dilate(blob, 3), bent=False))
 
-        self.lava = self.hot * ~self.crystal * ~air
-        ly = np.nonzero(self.lava.max(axis=1) > 0.3)[0]
+        lava = hot * ~crystal * ~air
+        ly = np.nonzero(lava.max(axis=1) > 0.3)[0]
         self.lava_top, self.lava_bottom = ly.min(), ly.max()
+
+        # from here on everything is as large as the picture of today
+        self.rgb, self.alpha = art.rgb, art.alpha
+        self.lum = self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        self.air, self.lava = art.lay(air, bent=False), art.lay(lava)
+        self.crystal = art.inside_ink(art.lay(crystal)) if inked else art.lay(crystal)
         self.crystal_w = self.crystal * smooth((self.lum - 0.12) / 0.2)   # keeps the dark outline dark
-        self.base_field = blur(np.maximum(self.lava, self.crystal_w), 5)
+        self.crystal = art.with_ink(self.crystal) & ~self.air
+        self.base_field = blur(np.maximum(self.lava, self.crystal_w), 5 * self.k)
 
     # ---- one frame --------------------------------------------------------
 
@@ -230,12 +292,13 @@ class Tower:
         lava / crystal: heat, 0 = cold stone, 1 = as drawn, up to 2 = white hot.
         front: 0..1, the lava heats up from the foot to the rim as it grows (overrides lava when set).
         """
-        height = np.clip((self.lava_bottom - np.arange(SH, dtype=np.float32))
-                         / max(self.lava_bottom - self.lava_top, 1), 0, 1)[:, None]
+        k = self.k
+        inside = np.s_[OY * k:(OY + SH) * k, OX * k:(OX + SW) * k]
+        height = np.clip((self.lava_bottom - rows(k)) / max(self.lava_bottom - self.lava_top, 1), 0, 1)
         if front is None:
-            lava_level = np.full((SH, SW), lava, dtype=np.float32)
+            lava_level = np.full(self.lum.shape, lava, dtype=np.float32)
         else:
-            lava_level = 0.08 + 0.92 * smooth((front * 1.3 - height) / 0.3) * np.ones((1, SW), dtype=np.float32)
+            lava_level = 0.08 + 0.92 * smooth((front * 1.3 - height) / 0.3) * np.ones((1, SW * k), dtype=np.float32)
 
         rgb = self.rgb.copy()
         rgb = self._heat(rgb, self.lava, lava_level, LAVA_COLD)
@@ -243,41 +306,41 @@ class Tower:
 
         # body without air sparks and without the crystal's own heat (the crystal is a separate layer)
         body_alpha = self.alpha * ~self.air
-        body = np.zeros((FH, FW, 4), dtype=np.float32)
-        crystal_rgb = self._heat(body_rgb.copy(), self.crystal_w, np.full((SH, SW), min(crystal, 1.0)), CRYSTAL_COLD)
-        body[OY:OY + SH, OX:OX + SW] = premul(crystal_rgb, body_alpha)
+        body = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
+        crystal_rgb = self._heat(body_rgb.copy(), self.crystal_w, np.full(self.lum.shape, min(crystal, 1.0)), CRYSTAL_COLD)
+        body[inside] = premul(crystal_rgb, body_alpha)
 
         # air sparks
         for i, blob in enumerate(self.sparks):
-            k = sparks * (twinkle(i) if twinkle else 1.0)
-            layer = np.zeros((FH, FW, 4), dtype=np.float32)
-            layer[OY:OY + SH, OX:OX + SW] = premul(self.rgb, self.alpha * blob * np.clip(k, 0, 1))
+            shine = sparks * (twinkle(i) if twinkle else 1.0)
+            layer = np.zeros_like(body)
+            layer[inside] = premul(self.rgb, self.alpha * blob * np.clip(shine, 0, 1))
             body = over(layer, body)
 
         cx, cy = OX + self.c_cx, OY + self.c_cy
 
         if halo > 0:
-            glow = np.zeros((FH, FW), dtype=np.float32)
-            glow[OY:OY + SH, OX:OX + SW] = self.crystal
-            glow = np.clip(blur(glow, 7) * 1.6, 0, 1) * halo
-            body = over(premul(np.broadcast_to(GLOW, (FH, FW, 3)), glow * 0.8), body)
+            glow = np.zeros(body.shape[:2], dtype=np.float32)
+            glow[inside] = self.crystal
+            glow = np.clip(blur(glow, 7 * k) * 1.6, 0, 1) * halo
+            body = over(premul(np.broadcast_to(GLOW, (*glow.shape, 3)), glow * 0.8), body)
 
         if paint_under:
-            p = Painter()
+            p = Painter(k)
             paint_under(p, cx, cy)
             body = over(p.out, body)
 
         # crystal layer, scaled around its lower tip so it always covers the drawn one
-        c_rgb = self._heat(body_rgb.copy(), self.crystal_w, np.full((SH, SW), crystal), CRYSTAL_COLD)
-        layer = np.zeros((FH, FW, 4), dtype=np.float32)
-        layer[OY:OY + SH, OX:OX + SW] = premul(c_rgb, self.alpha * self.crystal * self.crystal_fade)
-        layer = scale_about(layer, crystal_scale[0], crystal_scale[1], cx, OY + self.c_bottom)
+        c_rgb = self._heat(body_rgb.copy(), self.crystal_w, np.full(self.lum.shape, crystal), CRYSTAL_COLD)
+        layer = np.zeros_like(body)
+        layer[inside] = premul(c_rgb, self.alpha * self.crystal * self.crystal_fade)
+        layer = scale_about(layer, crystal_scale[0], crystal_scale[1], cx * k, (OY + self.c_bottom) * k)
         body = over(layer, body)
 
-        body = scale_about(body, body_scale[0], body_scale[1], OX + SW / 2, OY + BASE_Y)
+        body = scale_about(body, body_scale[0], body_scale[1], (OX + SW / 2) * k, (OY + BASE_Y) * k)
 
         if paint_over:
-            p = Painter()
+            p = Painter(k)
             paint_over(p, cx, cy - (body_scale[1] - 1) * (BASE_Y - self.c_cy))
             body = over(p.out, body)
 
@@ -296,7 +359,7 @@ class Tower:
 
     def _ambient(self, rgb, heat):
         """The stone around the lava is drawn warm; cool it or warm it with the heat."""
-        delta = np.clip(blur(heat / 2.0, 5) * 2.0 - self.base_field, -0.16, 0.6)[..., None]
+        delta = np.clip(blur(heat / 2.0, 5 * self.k) * 2.0 - self.base_field, -0.16, 0.6)[..., None]
         return np.clip(rgb + delta * np.array([0.60, 0.26, 0.02]) * 0.9, 0, 1)
 
     # ---- the clips --------------------------------------------------------
@@ -467,23 +530,23 @@ def main():
     manifest = {}
 
     for name, params in TOWERS.items():
-        tower = Tower(name, params["box"])
+        tower = Tower(name, **params)
         frames = tower.frames()
-        rows = math.ceil(len(frames) / COLS)
-        sheet = Image.new("RGBA", (COLS * FW, rows * FH), (0, 0, 0, 0))
+        fw, fh = FW * tower.k, FH * tower.k
+        sheet = Image.new("RGBA", (COLS * fw, math.ceil(len(frames) / COLS) * fh), (0, 0, 0, 0))
         sprites = []
         entry = {"guid": stable_guid(name + "_Anim.png")}
 
         for index, (phase, i, image) in enumerate(frames):
             col, row = index % COLS, index // COLS
-            sheet.paste(image, (col * FW, row * FH))
+            sheet.paste(image, (col * fw, row * fh))
             sprite_name = f"{name}_{phase}_{i}"
             sprites.append((sprite_name, stable_id(sprite_name), (col, row)))
             entry.setdefault(phase, []).append(stable_id(sprite_name))
 
         sheet_path = os.path.join(SRC_DIR, name + "_Anim.png")
         sheet.save(sheet_path)
-        write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height)
+        write_meta(os.path.join(SRC_DIR, name + ".png.meta"), sheet_path, sprites, sheet.height, tower.k)
         manifest[name] = entry
         print(f"{name}: {len(frames)} frames -> {sheet_path}")
 
@@ -502,14 +565,14 @@ def main():
             for phase, ms in timeline:
                 k = counters.get(phase, 0)
                 counters[phase] = k + 1
-                canvas = Image.new("RGBA", (FW, FH), (92, 122, 72, 255))
+                canvas = Image.new("RGBA", (fw, fh), (92, 122, 72, 255))
                 canvas.alpha_composite(by_phase[phase][k % len(by_phase[phase])])
                 gif.append(canvas.convert("RGB").resize((FW * 2, FH * 2), Image.NEAREST))
                 durations.append(ms)
             gif[0].save(os.path.join(preview_dir, name + ".gif"), save_all=True,
                         append_images=gif[1:], duration=durations, loop=0)
 
-            debug = np.zeros((SH, SW, 3), dtype=np.float32)
+            debug = np.zeros((*tower.lum.shape, 3), dtype=np.float32)
             debug[..., 0] = tower.lava
             debug[..., 1] = tower.crystal
             debug[..., 2] = tower.air

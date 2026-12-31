@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color1_8
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 648207782, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 648207782, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 217130496140806704, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 3949575848157627023, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 5119850925584617563, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -6634725897933655353, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -6527013530962160635, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -8766180295747845905, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -7427408407309355932, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -111583475616484402, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 3639281883946064154, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 1841619879608564186, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -8006432528695958564, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 3362142136121400159, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 62961492330170169, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 6802249217511791197, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 8003093652629382943, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  m_Columns: 4

@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -98,7 +98,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -111,7 +111,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -124,7 +124,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -139,10 +139,10 @@ TextureImporter:
       name: Bushe1_0
       rect:
         serializedVersion: 2
-        x: 31
-        y: 49
-        width: 67
-        height: 46
+        x: 62
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,10 +161,10 @@ TextureImporter:
       name: Bushe1_1
       rect:
         serializedVersion: 2
-        x: 159
-        y: 49
-        width: 67
-        height: 46
+        x: 318
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,10 +183,10 @@ TextureImporter:
       name: Bushe1_2
       rect:
         serializedVersion: 2
-        x: 287
-        y: 49
-        width: 67
-        height: 46
+        x: 574
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,10 +205,10 @@ TextureImporter:
       name: Bushe1_3
       rect:
         serializedVersion: 2
-        x: 414
-        y: 49
-        width: 67
-        height: 46
+        x: 828
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -227,10 +227,10 @@ TextureImporter:
       name: Bushe1_4
       rect:
         serializedVersion: 2
-        x: 543
-        y: 49
-        width: 67
-        height: 46
+        x: 1086
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -249,10 +249,10 @@ TextureImporter:
       name: Bushe1_5
       rect:
         serializedVersion: 2
-        x: 671
-        y: 49
-        width: 67
-        height: 46
+        x: 1342
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -271,10 +271,10 @@ TextureImporter:
       name: Bushe1_6
       rect:
         serializedVersion: 2
-        x: 799
-        y: 49
-        width: 67
-        height: 46
+        x: 1598
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -293,10 +293,10 @@ TextureImporter:
       name: Bushe1_7
       rect:
         serializedVersion: 2
-        x: 927
-        y: 49
-        width: 67
-        height: 46
+        x: 1854
+        y: 98
+        width: 134
+        height: 92
       alignment: 9
       pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}

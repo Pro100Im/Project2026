@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: dbef2c09a63d84d4685e11b192c0c5dd, type: 3}
   m_Name: Tilemap_color1_20
-  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Common.Render.PatternTile
   m_Sprite: {fileID: 1753145645, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
@@ -34,3 +34,21 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 1
   m_ColliderType: 1
+  m_Pattern:
+  - {fileID: 1753145645, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 8472121204718195691, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -5338030797239673517, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 1041896648577849440, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 8038818842224025492, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 1753230858386003393, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 7903670283236961635, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -8981370891276446195, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 2372315566366317543, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 5100649549971729112, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -2362407737936281311, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -6046059843457463289, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -6960172529532523004, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 2661517741475285785, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: 5019453153107876515, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  - {fileID: -1067468384984953724, guid: ae7b2b97be8e20244bcb1d3c838164b3, type: 3}
+  m_Columns: 4

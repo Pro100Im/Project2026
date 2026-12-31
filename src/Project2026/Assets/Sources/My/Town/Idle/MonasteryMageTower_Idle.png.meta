@@ -55,7 +55,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -93,10 +93,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,10 +106,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -119,10 +119,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Android
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -138,9 +138,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 416
-        width: 272
-        height: 416
+        y: 832
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +159,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_1
       rect:
         serializedVersion: 2
-        x: 272
-        y: 416
-        width: 272
-        height: 416
+        x: 544
+        y: 832
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +181,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_2
       rect:
         serializedVersion: 2
-        x: 544
-        y: 416
-        width: 272
-        height: 416
+        x: 1088
+        y: 832
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,10 +203,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_3
       rect:
         serializedVersion: 2
-        x: 816
-        y: 416
-        width: 272
-        height: 416
+        x: 1632
+        y: 832
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -227,8 +227,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 272
-        height: 416
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -247,10 +247,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_5
       rect:
         serializedVersion: 2
-        x: 272
+        x: 544
         y: 0
-        width: 272
-        height: 416
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -269,10 +269,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_6
       rect:
         serializedVersion: 2
-        x: 544
+        x: 1088
         y: 0
-        width: 272
-        height: 416
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -291,10 +291,10 @@ TextureImporter:
       name: MonasteryMageTower_Idle_7
       rect:
         serializedVersion: 2
-        x: 816
+        x: 1632
         y: 0
-        width: 272
-        height: 416
+        width: 544
+        height: 832
       alignment: 9
       pivot: {x: 0.647059, y: 0.342548}
       border: {x: 0, y: 0, z: 0, w: 0}

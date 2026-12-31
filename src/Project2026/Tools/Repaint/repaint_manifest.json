@@ -4,6 +4,32 @@
   "enemies": "Assets/Sources/NotMy/Tiny Swords (Enemy Pack)/Tiny Swords (Enemy Pack)/Enemy Pack/Enemies",
   "my": "Assets/Sources/My"
  },
+ "icons": {
+  "only in windows": [
+   "{my}/Towers/ArcherTower/ArcherTowerLvl1.png", "{my}/Towers/ArcherTower/ArcherTowerLvl2.png",
+   "{my}/Towers/ArcherTower/ArcherTowerLvl3.png", "{my}/Towers/ChaosTower/ChaosTowerLvl1.png",
+   "{my}/Towers/ChaosTower/ChaosTowerLvl2.png", "{my}/Towers/ChaosTower/ChaosTowerLvl3.png",
+   "{my}/Towers/FireTower/FireTowerLvl1.png", "{my}/Towers/FireTower/FireTowerLvl2.png",
+   "{my}/Towers/FireTower/FireTowerLvl2.1.png", "{my}/Towers/IceTower/IceTowerLvl1.png",
+   "{my}/Towers/IceTower/IceTowerLvl2.png", "{my}/Towers/IceTower/IceTowerLvl3.png",
+   "{my}/Towers/LightTower/LightTowerLvl1.png", "{my}/Towers/LightTower/LightTowerLvl2.png",
+   "{my}/Towers/LightTower/LightTowerLvl3.png", "{my}/Towers/LightningTower/LightningTowerLvl1.png",
+   "{my}/Towers/LightningTower/LightningTowerLvl2.png", "{my}/Towers/LightningTower/LightningTowerLvl3.png",
+   "{pack}/Buildings/Blue Buildings/House1.png", "{pack}/Buildings/Blue Buildings/House2.png",
+   "{pack}/Buildings/Blue Buildings/House3.png", "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_21.png",
+   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_23.png",
+   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_24.png"
+  ],
+  "in the world too": [
+   "{my}/GoldMine/GoldMine_Active.png", "{my}/GoldMine/GoldMine_Active_Lvl2.png",
+   "{my}/GoldMine/GoldMine_Active_Lvl3.png", "{my}/Town/CrystalMine.png", "{my}/Town/CrystalMine_Lvl2.png",
+   "{my}/Town/CrystalMine_Lvl3.png", "{my}/Town/RuneStoneMine.png", "{my}/Town/RuneStoneMine_Lvl2.png",
+   "{my}/Town/RuneStoneMine_Lvl3.png", "{my}/Town/Sawmill.png", "{my}/Town/Sawmill_Lvl2.png",
+   "{my}/Town/Sawmill_Lvl3.png", "{my}/Town/MonasteryMageTower.png", "{my}/Town/MonasteryMageTower_Lvl2.png",
+   "{pack}/Buildings/Black Buildings/Archery.png", "{pack}/Buildings/Black Buildings/Barracks.png",
+   "{pack}/Buildings/Black Buildings/Monastery.png"
+  ]
+ },
  "sprites": {
   "Castle": {
    "shape": "{pack}/Buildings/Blue Buildings/Castle.png",
@@ -21,7 +47,8 @@
    "look": [["houses", 3]],
    "seed": 1,
    "prompt": "A small house: blue slate shingle roof, brown wooden beams, cream plaster wall, a brown wooden door.",
-   "regions": [{"area": [[48, 124], [80, 124], [80, 180], [48, 180]], "palette": "DOOR"}]
+   "regions": [{"area": [[48, 124], [80, 124], [80, 180], [48, 180]], "palette": "DOOR"}],
+   "also": ["{pack}/Buildings/Blue Buildings/House1.png"]
   },
   "ArcherTowerLvl1": {
    "target": "{my}/Towers/ArcherTower/ArcherTowerLvl1.png",
@@ -43,7 +70,9 @@
      "palette": "TOWER_DOOR"
     }
    ],
-   "strength": 0.85
+   "strength": 0.85,
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
   },
   "Warrior": {
    "shape": "{pack}/Units/Blue Units/Warrior/Warrior_{clip}.png",
@@ -70,11 +99,12 @@
    "effect": {"colors": ["#cf8935", "#ffdc00", "#ffffff", "#955c3c"], "open": 0.0}
   },
   "Tree3": {
-   "shape": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
    "target": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
    "clips": ["Tree3"],
    "frame": [192, 192],
    "palette": "TREES",
+   "kind": "plant",
+   "tones": {"TRUNK": 5},
    "key": 0,
    "key_seed": 3,
    "look": [["trees", 3]],
@@ -83,17 +113,1273 @@
    "prompt": "A leafy tree: a rounded crown of fresh green leaves in soft clumps, sunlit yellow-green on top and dark green below, a short brown trunk."
   },
   "Tree4": {
-   "shape": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
-   "target": "{pack}/Terrain/Resources/Wood/Trees/{clip}.png",
+   "like": "Tree3",
    "clips": ["Tree4"],
-   "frame": [192, 192],
-   "palette": "TREES",
+   "key_seed": 2
+  },
+  "Bushe1": {
+   "target": "{pack}/Terrain/Decorations/Bushes/{clip}.png",
+   "clips": ["Bushe1"],
+   "frame": [128, 128],
+   "palette": "NATURE",
+   "kind": "plant",
    "key": 0,
    "key_seed": 2,
    "look": [["trees", 3]],
    "seeds": [],
    "compose": {"lock": 0.75},
-   "prompt": "A leafy tree: a rounded crown of fresh green leaves in soft clumps, sunlit yellow-green on top and dark green below, a short brown trunk."
+   "prompt": "A round leafy shrub: soft clumps of fresh green leaves, sunlit yellow-green on top and dark green below."
+  },
+  "Bushe2": {
+   "like": "Bushe1",
+   "clips": ["Bushe2"],
+   "key_seed": 3
+  },
+  "Bushe3": {
+   "like": "Bushe1",
+   "clips": ["Bushe3"],
+   "look": [["monument", 2]],
+   "prompt": "A wide shrub: many thin upright twigs with pairs of small pointed light green leaves, dark green gaps between the twigs.",
+   "key_seed": 3,
+   "palette": "NATURE+TWIGS",
+   "hand": {"out": 0.15, "inside": 0.3, "line": -0.2}
+  },
+  "Bushe4": {
+   "like": "Bushe3",
+   "clips": ["Bushe4"],
+   "prompt": "A small shrub: a few thin upright twigs with pairs of small pointed light green leaves, dark green gaps between the twigs.",
+   "seed": 2,
+   "key_seed": 1,
+   "palette": "NATURE+TWIGS",
+   "hand": {"out": 0.15, "inside": 0.3, "line": -0.2}
+  },
+  "Rock1": {
+   "target": "{pack}/Terrain/Decorations/Rocks/Rock1.png",
+   "palette": "NATURE",
+   "kind": "unit",
+   "look": [["cliff", 3]],
+   "seed": 2,
+   "prompt": "A grey-green boulder with broad flat facets: light top, mid grey sides, dark shaded side, dark cracks."
+  },
+  "Rock2": {
+   "like": "Rock1",
+   "target": "{pack}/Terrain/Decorations/Rocks/Rock2.png",
+   "seed": 2
+  },
+  "Rock3": {
+   "like": "Rock1",
+   "target": "{pack}/Terrain/Decorations/Rocks/Rock3.png",
+   "seed": 2
+  },
+  "Rock4": {
+   "like": "Rock1",
+   "target": "{pack}/Terrain/Decorations/Rocks/Rock4.png",
+   "seed": 3
+  },
+  "Water Rocks_01": {
+   "target": "{pack}/Terrain/Decorations/Rocks in the Water/{clip}.png",
+   "clips": ["Water Rocks_01"],
+   "frame": [64, 64],
+   "palette": "NATURE+FOAM",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["cliff", 3]],
+   "seeds": [],
+   "prompt": "A grey-green boulder with broad flat facets: light top, mid grey sides, dark shaded side, dark cracks.",
+   "effect": {"colors": ["#c6f0db", "#458597"], "open": 0.0}
+  },
+  "Water Rocks_02": {
+   "like": "Water Rocks_01",
+   "clips": ["Water Rocks_02"],
+   "key_seed": 2
+  },
+  "Water Rocks_03": {
+   "like": "Water Rocks_01",
+   "clips": ["Water Rocks_03"],
+   "key_seed": 1
+  },
+  "Water Rocks_04": {
+   "like": "Water Rocks_01",
+   "clips": ["Water Rocks_04"],
+   "key_seed": 2
+  },
+  "Cave": {
+   "aseprite": "{enemies}/Caveborn/Cave/Cave.aseprite",
+   "palette": "NATURE+WATERSIDE",
+   "kind": "still",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["cliff", 3]],
+   "seeds": [],
+   "prompt": "A cave entrance in a heap of grey-green boulders, a black hole in the middle, tufts of fresh green leaves on top and between the stones.",
+   "dots": ["#d9945f"],
+   "compose": {"lock": 0.9},
+   "pivot": [0.5, 0.16302083]
+  },
+  "Boat": {
+   "aseprite": "{enemies}/Pirate Fish/Boat/Boat.aseprite",
+   "palette": "WOOD+BUILDINGS+FOAM",
+   "kind": "still",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [],
+   "prompt": "An empty wooden rowing boat seen from above: brown planks inside, a light brown wooden rim, a small iron ring at the front and at the back.",
+   "effect": {"colors": ["#c6f0db", "#458597"], "open": 0.0}
+  },
+  "Bones_01": {
+   "target": "{enemies}/Root Troll/Bones_01.png",
+   "palette": "BONES",
+   "kind": "unit",
+   "look": [["tower", 4]],
+   "seed": 2,
+   "prompt": "One old cream-coloured bone with brown shading."
+  },
+  "Bones_02": {
+   "like": "Bones_01",
+   "target": "{enemies}/Root Troll/Bones_02.png",
+   "seed": 2
+  },
+  "Bones_03": {
+   "like": "Bones_01",
+   "target": "{enemies}/Root Troll/Bones_03.png",
+   "prompt": "An old cream-coloured skull without a lower jaw, brown shading, dark eye sockets.",
+   "seed": 3
+  },
+  "Skull Spike_01": {
+   "like": "Bones_01",
+   "target": "{enemies}/Root Troll/Skull Spike_01.png",
+   "prompt": "An old cream-coloured skull stuck on a crooked brown wooden stake, dark eye sockets.",
+   "seed": 2
+  },
+  "Skull Spike_02": {
+   "like": "Bones_01",
+   "target": "{enemies}/Root Troll/Skull Spike_02.png",
+   "prompt": "Two old cream-coloured skulls, one above the other, stuck on a crooked brown wooden stake, dark eye sockets.",
+   "seed": 2
+  },
+  "Rubber duck": {
+   "target": "{pack}/Terrain/Decorations/Rubber Duck/Rubber duck.png",
+   "palette": "WATERSIDE+UNITS",
+   "kind": "unit",
+   "look": [["shield", 3]],
+   "seed": 2,
+   "prompt": "Three small yellow rubber ducks with orange wings, a red beak and a round white eye.",
+   "effect": {"colors": ["#ffffff", "#3e5d6f", "#387f83", "#47aba9"], "open": 0.4},
+   "dots": ["#161c2e"]
+  },
+  "Clouds_08": {
+   "target": "{pack}/Terrain/Decorations/Clouds/Clouds_08.png",
+   "palette": "CLOUDS",
+   "plain": true,
+   "seed": 1
+  },
+  "Sheep": {
+   "aseprite": "{pack}/Terrain/Resources/Meat/Sheep/Sheep.aseprite",
+   "palette": "SHEEP",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["house_big", 4]],
+   "seeds": [11, 12],
+   "prompt": "A small fluffy sheep: a round body of cream white curly wool, a dark blue-grey head and thin dark legs.",
+   "hand": {"out": 0.1, "inside": 0.95}
+  },
+  "Mushroom1": {
+   "target": "{my}/Other/01.png",
+   "palette": "GARDEN",
+   "kind": "unit",
+   "look": [["shield", 3]],
+   "seed": 3,
+   "prompt": "A small mushroom: a red cap with cream spots and a short cream stem."
+  },
+  "Mushroom2": {
+   "like": "Mushroom1",
+   "target": "{my}/Other/02.png",
+   "seed": 1
+  },
+  "Mushroom3": {
+   "like": "Mushroom1",
+   "target": "{my}/Other/03.png",
+   "seed": 1
+  },
+  "Plant1": {
+   "like": "Mushroom1",
+   "target": "{my}/Other/10.png",
+   "look": [["monument", 2]],
+   "prompt": "A low garden plant: a rosette of broad pointed fresh green leaves, dark green gaps between them.",
+   "seed": 1
+  },
+  "Plant2": {
+   "like": "Plant1",
+   "target": "{my}/Other/11.png",
+   "seed": 3
+  },
+  "Pumpkin1": {
+   "like": "Mushroom1",
+   "target": "{my}/Other/12.png",
+   "prompt": "A ripe orange pumpkin with deep ribs, a green stem and curly green tendrils.",
+   "seed": 1
+  },
+  "Pumpkin2": {
+   "like": "Pumpkin1",
+   "target": "{my}/Other/13.png",
+   "seed": 3
+  },
+  "Scarecrow": {
+   "like": "Mushroom1",
+   "target": "{my}/Other/18.png",
+   "palette": "GARDEN+WOOD",
+   "look": [["house_big", 4]],
+   "prompt": "A scarecrow on a wooden pole: a wide blue hat with a red ribbon, straw sticking out, a yellow patched shirt with two red patches, straw hands.",
+   "seed": 1
+  },
+  "Tower_Construction": {
+   "target": "{my}/Other/Tower_Construction.png",
+   "palette": "WOOD",
+   "look": [["castle", 2]],
+   "seed": 3,
+   "prompt": "The unfinished round base of a wooden tower: a ring of upright brown planks, a plank floor, open at the front, one loose plank leaning on the rim."
+  },
+  "Bear": {
+   "aseprite": "{enemies}/Caveborn/Bear/Bear.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A big brown bear: dark brown shaggy fur, a lighter brown muzzle, ears and belly, a black nose, small pale claws.",
+   "effect": {"colors": ["#ffffff", "#9cbeaa", "#8c9e9c"], "open": 0.6},
+   "dots": ["#9cbeaa"],
+   "anchors": {"17": 2},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Lizard": {
+   "aseprite": "{enemies}/Caveborn/Lizard/Lizard.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 2,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A thin green lizard: a long neck, a round white eye, a yellow curled crest, a green frill with yellow ribs and white tips around the body like a skirt, a dark red belly, thin legs, a curled tail.",
+   "effect": {"colors": ["#ffed44"], "open": 0.8},
+   "anchors": {"19": 2},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4},
+   "compose": {"lock": 0.85}
+  },
+  "Snake": {
+   "aseprite": "{enemies}/Caveborn/Snake/Snake.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "An orange snake with dark purple stripes, a pale yellow belly and jaw, big teeth, a white rattle on the tail.",
+   "effect": {"colors": ["#ffffff", "#ffb13e", "#ffea94"], "open": 0.3},
+   "anchors": {"17": 1},
+   "hand": {"out": 0.2, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Spider": {
+   "aseprite": "{enemies}/Caveborn/Spider/Spider.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A big purple spider: a round violet body with lighter spots, thin black hairy legs, many yellow eyes, white fangs.",
+   "effect": {"colors": ["#ffffff", "#dde678"], "open": 0.35},
+   "hand": {"out": 0.1, "inside": 0.95, "line": 0.05}
+  },
+  "Turtle": {
+   "aseprite": "{enemies}/Caveborn/Turtle/Turtle.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A big turtle: a domed brown shell with carved round swirls, light green legs, a green pointed head with a yellow eye.",
+   "dots": ["#fff977"],
+   "hand": {"out": 0.25, "inside": 0.9, "line": 0.08, "tones": 22, "rare": 4},
+   "compose": {"lock": 0.95}
+  },
+  "Gnoll": {
+   "aseprite": "{enemies}/Gnoll/Gnoll.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A hyena man: yellow fur with violet spots, a dark brown mane, back and tail, a brown belly, white teeth, holding a big cream bone club.",
+   "effect": {"colors": ["#efe1ab", "#b1a174", "#b492a7", "#ffffff", "#efe054"], "open": 0.75},
+   "dots": ["#ffffff"],
+   "anchors": {"18": 2},
+   "hand": {"out": 0.2, "inside": 0.9, "line": 0.08, "tones": 18, "rare": 3}
+  },
+  "Gnome": {
+   "aseprite": "{enemies}/Gnome/Gnome.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 4,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A tiny gnome: a tall orange pointed hat, a long white moustache and beard, a red coat, a brown wooden mallet on the shoulder.",
+   "effect": {"colors": ["#a79158", "#6d5e51"], "open": 0.4},
+   "hand": {"out": 0.15, "inside": 0.85, "line": 0.05, "tones": 18, "rare": 3}
+  },
+  "Hex Shaman": {
+   "aseprite": "{enemies}/Goblin Raiders/Hex Shaman/Hex Shaman.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 4,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A goblin shaman under a tall cream skull mask, long green ears, a violet scarf, a cream bone necklace, a dark blue robe, a brown crooked root in one hand.",
+   "effect": {"colors": ["#fdb2fc", "#ffffff", "#a479cd", "#ced9e0", "#ebaaea", "#a7abb4"], "open": 0.3},
+   "hand": {"out": 0.2, "inside": 0.9, "line": 0.08, "tones": 20, "rare": 4}
+  },
+  "Pig Rider Spear Goblin": {
+   "aseprite": "{enemies}/Goblin Raiders/Pig Rider Spear Goblin/Pig Rider Spear Goblin.aseprite",
+   "palette": "CREATURES+UNITS+GOBLINS",
+   "key": 0,
+   "key_seed": 4,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A goblin rides a pink pig: a grey steel helmet, long light green ears, a dark green face with white teeth, a red shirt, a long spear with a steel blade.",
+   "effect": {"colors": ["#ffffff", "#9cbeaa", "#688c8a", "#d4edc2"], "open": 0.35, "tails": false},
+   "dots": ["#161c2e"],
+   "hand": {"out": 0.2, "inside": 0.9, "line": 0.08, "tones": 22, "rare": 4},
+   "compose": {"lock": 0.9}
+  },
+  "Pig": {
+   "aseprite": "{enemies}/Goblin Raiders/Pig/Pig.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A small round pink pig: a light pink snout, closed eyes, short legs, dark rose shading.",
+   "dots": ["#161c2e"],
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 18, "rare": 3}
+  },
+  "Spear Goblin": {
+   "aseprite": "{enemies}/Goblin Raiders/Spear Goblin/Spear Goblin.aseprite",
+   "palette": "CREATURES+UNITS+GOBLINS",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A small goblin: a grey steel helmet, long light green ears, a dark green face with white teeth, a red shirt, a long spear with a steel blade.",
+   "effect": {"colors": ["#ffffff", "#9cbeaa", "#688c8a", "#d4edc2"], "open": 0.3, "tails": false},
+   "dots": ["#161c2e"],
+   "hand": {"out": 0.2, "inside": 0.9, "line": 0.08, "tones": 20, "rare": 4},
+   "compose": {"lock": 0.9}
+  },
+  "Minotaur": {
+   "aseprite": "{enemies}/Minotaur/Minotaur.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A strong minotaur: blue shaggy fur, dark blue chest, cream horns, a pink snout with a golden ring, a huge pale stone hammer with a wooden handle on the shoulder.",
+   "effect": {"colors": ["#78a7ab", "#b8d2c3", "#667279", "#576064", "#789e9c", "#3e4151", "#ffffff"], "open": 0.35},
+   "scale": 3,
+   "dots": ["#e1cbd1"],
+   "anchors": {"32": 2, "40": 3, "28": 2},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4},
+   "atlas": 4096,
+   "compose": {"lock": 0.85},
+   "tones": {"#fff977": 1}
+  },
+  "Panda": {
+   "aseprite": "{enemies}/Panda/Panda.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A panda fighter: a wide straw cone hat, black and cream fur, dark blue-black arms and legs, two nunchucks with orange-brown sticks.",
+   "effect": {"colors": ["#b3845f", "#886664", "#dec48b"], "open": 0.3},
+   "dots": ["#9cbeaa"],
+   "anchors": {"23": 1},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Bomb Fish": {
+   "aseprite": "{enemies}/Pirate Fish/Bomb Fish/Bomb Fish.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A round puffer fish walking on its fins: an orange scaly back, a pale yellow belly, thick pink lips, round yellow eyes, dark red fins.",
+   "effect": {"colors": ["#ffffff", "#ced9e0"], "open": 0.4},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Bomb": {
+   "aseprite": "{enemies}/Pirate Fish/Bomb/Bomb.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A round dark blue iron bomb with a light glint and a short fuse.",
+   "effect": {"colors": ["#edab5d", "#f9ff74", "#ffffff", "#e0e07f", "#ced9e0"], "open": 0.3},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 18, "rare": 3}
+  },
+  "Harpoon Shark": {
+   "aseprite": "{enemies}/Pirate Fish/Harpoon Shark/Harpoon Shark.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A round teal blue shark standing on its tail: a pale belly, small sharp teeth, a yellow eye, dark blue fins, a steel harpoon.",
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4},
+   "compose": {"lock": 0.88}
+  },
+  "Paddle Shark": {
+   "aseprite": "{enemies}/Pirate Fish/Paddle Shark/Paddle Shark.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 6,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A hammerhead shark standing upright: grey-blue skin, a pale belly, its only two eyes are yellow and sit at the far left and right ends of the wide hammer head, a smooth forehead without eyes, bared teeth, a big brown wooden paddle.",
+   "effect": [{"colors": ["#a79158", "#c8b686", "#6d5e51"], "open": 0.6}, {"colors": ["#c6f0db", "#3a8588", "#ffffff"], "open": 0.2}],
+   "hand": {"out": 0.2, "inside": 0.85, "line": 0.06, "tones": 20, "rare": 4},
+   "compose": {"lock": 0.88},
+   "dots": ["#e0dbcf"],
+   "dot": 60
+  },
+  "Skull": {
+   "aseprite": "{enemies}/Skull/Skull.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A small skeleton warrior: a big cream skull with red eyes, cream ribs and bones, a steel sword, a round brown wooden shield with a steel boss.",
+   "effect": {"colors": ["#d4edc2", "#ffffff", "#f3fff8", "#9cbeaa"], "open": 0.5},
+   "dots": ["#ff4242"],
+   "hand": {"out": 0.15, "inside": 0.88, "line": 0.06, "tones": 20, "rare": 4},
+   "things": {
+    "25": "A small skeleton that hides behind a big round brown wooden shield with a steel rim and a steel boss; the shield covers half of its cream skull, one eye socket with a red eye is visible; a steel sword stands upright in its other hand; cream ribs and bones."
+   },
+   "anchors": {"25": 1}
+  },
+  "Thief": {
+   "aseprite": "{enemies}/Thief/Thief.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A small thief: a big dark blue wrinkled hood that hides the face, a dark violet robe, pale hands, a short steel dagger.",
+   "effect": {"colors": ["#ffffff", "#d4edc2", "#9cbeaa"], "open": 0.35},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Troll": {
+   "aseprite": "{enemies}/Troll/Troll.aseprite",
+   "palette": "CREATURES+UNITS",
+   "key": 1,
+   "key_seed": 3,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A huge fat green troll: a pointed bald head, a big jaw with tusks, a golden earring, a yellow bandage on the wrist, a yellow and brown loincloth, a heavy brown wooden club on the shoulder.",
+   "effect": {"colors": ["#845e54", "#b09377", "#574045", "#a6805b", "#ffffff", "#dab570", "#bbad7c"], "open": 0.5},
+   "scale": 3,
+   "dots": ["#ffffff"],
+   "anchors": {"51": 1, "26": 2, "54": 1, "61": 1, "64": 2, "70": 2},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4},
+   "atlas": 4096,
+   "compose": {"lock": 0.85},
+   "things": {
+    "54": "A broken piece of a big wooden club lying on the ground: a thick reddish brown log with a few dark cracks and flat patches of light on the wood.",
+    "61": "A broken piece of a big wooden club lying on the ground: a thick reddish brown log with a few dark cracks and flat patches of light on the wood.",
+    "64": "A broken handle of a wooden club lying on the ground: a long thin reddish brown stick with a few dark cracks and flat patches of light on the wood.",
+    "70": "A broken handle of a wooden club lying on the ground: a long thin reddish brown stick with a few dark cracks and flat patches of light on the wood."
+   }
+  },
+  "Archer": {
+   "shape": "{pack}/Units/Blue Units/Archer/Archer_{clip}.png",
+   "target": "{pack}/Units/Black Units/Archer/Archer_{clip}.png",
+   "clips": ["Idle", "Run", "Shoot"],
+   "frame": [192, 192],
+   "palette": "UNITS+ALLIES",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12, 21],
+   "prompt": "A small stout archer: a pale steel helmet with a nose guard and a blue feather, a cream face, a blue tunic and hood, a steel bow, white feathered arrows in a quiver.",
+   "effect": {"colors": ["#ffffff"], "open": 0.45},
+   "dots": ["#161c2e"],
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Arrow": {
+   "shape": "{pack}/Units/Blue Units/Archer/Arrow.png",
+   "target": "{pack}/Units/Black Units/Archer/Arrow.png",
+   "palette": "UNITS+ALLIES",
+   "kind": "unit",
+   "look": [["shield", 3]],
+   "seed": 2,
+   "prompt": "One arrow: a steel head, a brown wooden shaft, white feathers.",
+   "hand": {"out": 0.15, "inside": 0.85, "line": 0.05}
+  },
+  "Pawn": {
+   "shape": "{pack}/Units/Blue Units/Pawn/Pawn_{clip}.png",
+   "target": "{pack}/Units/Black Units/Pawn/Pawn_{clip}.png",
+   "clips": [
+    "Idle", "Idle Knife", "Interact Axe", "Interact Hammer", "Interact Knife", "Interact Pickaxe", "Run", "Run Axe",
+    "Run Gold", "Run Hammer", "Run Knife", "Run Pickaxe", "Run Wood", "{my}/Town/Workers/Pawn_Run Books.png",
+    "{my}/Town/Workers/Pawn_Run Crystal.png", "{my}/Town/Workers/Pawn_Run Stone.png"
+   ],
+   "frame": [192, 192],
+   "palette": "UNITS+ALLIES",
+   "key": 0,
+   "key_seed": 1,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A small stout worker: a big soft brown leather hood with stitches, a cream face, dark brown hair, a blue tunic.",
+   "effect": [
+    {
+     "colors": ["#daf3ee", "#ffffff"],
+     "open": 0.3
+    },
+    {
+     "colors": ["#daf3ee", "#ffffff", "#a0b3b6", "#69777f"],
+     "open": 0.0,
+     "frames": [18, 31]
+    },
+    {
+     "colors": ["#daf3ee", "#ffffff"],
+     "open": 0.0,
+     "frames": [32]
+    },
+    {
+     "colors": ["#daf3ee", "#ffffff", "#a0b3b6", "#69777f"],
+     "open": 0.15,
+     "frames": [26]
+    }
+   ],
+   "dots": ["#161c2e"],
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4},
+   "anchors": {"50": 1, "56": 2, "73": 2, "92": 1}
+  },
+  "Monk": {
+   "target": "{pack}/Units/Blue Units/Monk/{clip}.png",
+   "clips": ["Idle", "Run", "Heal"],
+   "frame": [192, 192],
+   "palette": "UNITS+ALLIES+HEALING",
+   "key": 0,
+   "key_seed": 2,
+   "look": [["shield", 3]],
+   "seeds": [11, 12, 21],
+   "prompt": "A small stout monk: a bald cream crown with a ring of curly brown hair, a tanned face, a blue robe with a light blue collar and a brown belt, tanned hands.",
+   "effect": {"colors": ["#b8ff00", "#385655", "#ffffff"], "open": 0.4},
+   "anchors": {"14": 1},
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
+  },
+  "Heal_Effect": {
+   "target": "{pack}/Units/Blue Units/Monk/Heal_Effect.png",
+   "palette": "HEALING+UNITS",
+   "plain": true,
+   "seed": 1,
+   "dots": ["#ffffff", "#b8ff00", "#82d259"]
+  },
+  "House2": {
+   "shape": "{pack}/Buildings/Blue Buildings/House2.png",
+   "target": "{pack}/Buildings/Black Buildings/House2.png",
+   "palette": "BUILDINGS",
+   "look": [["houses", 3]],
+   "seed": 3,
+   "prompt": "A small house seen from the corner: blue slate shingle roof, brown wooden beams, cream plaster walls, a small window, a brown wooden door.",
+   "also": ["{pack}/Buildings/Blue Buildings/House2.png"],
+   "regions": [{"area": [[22, 116], [40, 116], [40, 158], [22, 158]], "palette": "DOOR"}]
+  },
+  "House3": {
+   "shape": "{pack}/Buildings/Blue Buildings/House3.png",
+   "target": "{pack}/Buildings/Black Buildings/House3.png",
+   "palette": "BUILDINGS",
+   "look": [["house_big", 4]],
+   "seed": 1,
+   "prompt": "A small house seen from the side: blue slate shingle roof, thick brown wooden beams, a cream plaster wall with a small window.",
+   "also": ["{pack}/Buildings/Blue Buildings/House3.png"],
+   "strength": 0.85
+  },
+  "Archery": {
+   "shape": "{pack}/Buildings/Blue Buildings/Archery.png",
+   "target": "{pack}/Buildings/Black Buildings/Archery.png",
+   "palette": "BUILDINGS",
+   "look": [["house_big", 4]],
+   "seed": 3,
+   "prompt": "An archery range: blue slate shingle roofs, brown wooden beams, a cream plaster wall, a brown wooden door, two round straw targets with yellow and red rings, a low wooden fence.",
+   "regions": [{"area": [[122, 192], [156, 192], [156, 232], [122, 232]], "palette": "DOOR"}],
+   "hand": {"rare": 3}
+  },
+  "Barracks": {
+   "shape": "{pack}/Buildings/Blue Buildings/Barracks.png",
+   "target": "{pack}/Buildings/Black Buildings/Barracks.png",
+   "palette": "BUILDINGS",
+   "look": [["tower", 4]],
+   "seed": 2,
+   "prompt": "Stone barracks: blue stone battlements, an orange wooden plank floor on the roof, cream plaster walls with narrow windows, a coat of arms with crossed swords above a brown wooden gate, weathered grey-green stone base.",
+   "regions": [{"area": [[79, 191], [113, 191], [113, 230], [79, 230]], "palette": "DOOR"}]
+  },
+  "Monastery": {
+   "shape": "{pack}/Buildings/Blue Buildings/Monastery.png",
+   "target": "{pack}/Buildings/Black Buildings/Monastery.png",
+   "palette": "BUILDINGS",
+   "look": [["houses", 3]],
+   "seed": 2,
+   "prompt": "A chapel: blue slate shingle roofs, a small bell tower with a round window and a grey spire, brown wooden beams, cream plaster walls, a round stained glass window, a brown wooden door under a small blue porch roof.",
+   "regions": [{"area": [[97, 254], [113, 268], [118, 275], [118, 304], [73, 304], [73, 273], [81, 266]], "palette": "DOOR"}],
+   "hand": {"tones": 20, "rare": 4},
+   "compose": {"lock": 0.9}
+  },
+  "MonasteryMageTower": {
+   "target": "{my}/Town/MonasteryMageTower.png",
+   "palette": "BLACK",
+   "look": [["houses", 3]],
+   "seed": 2,
+   "base": "Monastery",
+   "at": [80, 96],
+   "prompt": "A tall thin mage tower beside a chapel. The tower: a blue slate cone roof, arched blue windows, a cream plaster wall, brown wooden stairs winding around it. The chapel: blue slate roofs, brown wooden beams, cream plaster walls, a round stained glass window, a brown door.",
+   "regions": [{"area": [[177, 350], [193, 364], [198, 371], [198, 400], [153, 400], [153, 369], [161, 362]], "palette": "BLACK_DOOR"}],
+   "hand": {"tones": 20, "rare": 4},
+   "compose": {"lock": 0.9},
+   "threads": [
+    {
+     "area": [[0, 196], [70, 196], [104, 172], [112, 172], [112, 312], [100, 330], [96, 345], [112, 354], [112, 400], [0, 400]],
+     "color": "#6e7675"
+    }
+   ]
+  },
+  "MonasteryMageTower_Lvl2": {
+   "like": "MonasteryMageTower",
+   "target": "{my}/Town/MonasteryMageTower_Lvl2.png",
+   "palette": "BLACK+VIOLET",
+   "base": "MonasteryMageTower",
+   "at": [0, 0],
+   "prompt": "A tall thin mage tower beside a chapel. The tower: a violet slate cone roof with golden trim, a violet crystal on top and two small ones beside it, arched pink windows, a cream plaster wall with violet runes, brown wooden stairs winding around it. The chapel: blue slate roofs, brown wooden beams, cream plaster walls, a round stained glass window, a brown door.",
+   "seed": 2
+  },
+  "CastleDamaged": {
+   "target": "{my}/Castle/CastleDamaged.png",
+   "palette": "SLATE+PLASTER+MOSSY",
+   "soft": true,
+   "look": [["castle", 2]],
+   "seed": 3,
+   "strength": 0.85,
+   "prompt": "A damaged castle: broken blue stone battlements, cracked cream plaster walls, torn brown wooden plank floors, a dark gateway without a gate, weathered grey-green stone base, fallen stones and planks.",
+   "regions": [
+    {
+     "area": [
+      [28, 98], [36, 78], [60, 67], [95, 69], [98, 84], [112, 90], [168, 84], [186, 80], [214, 86], [224, 71],
+      [262, 67], [290, 82], [297, 102], [276, 117], [240, 112], [228, 120], [222, 142], [98, 140], [94, 120],
+      [84, 117], [60, 117], [38, 112]
+     ],
+     "palette": "GREY_WOOD+SLATE"
+    },
+    {
+     "area": [[206, 224], [264, 224], [264, 250], [206, 250]],
+     "palette": "GREY_WOOD"
+    }
+   ],
+   "compose": {"lock": 0.9},
+   "hand": {"tones": 22, "rare": 4}
+  },
+  "CastleDestroyed": {
+   "like": "CastleDamaged",
+   "target": "{my}/Castle/CastleDestroyed.png",
+   "prompt": "A ruined castle: collapsed cream plaster walls, a heap of broken brown wooden beams and planks, fallen blue stones, weathered grey-green stone base.",
+   "regions": [
+    {
+     "area": [
+      [42, 82], [54, 80], [66, 104], [86, 98], [76, 70], [92, 88], [112, 96], [168, 84], [196, 74], [208, 76],
+      [214, 92], [232, 80], [242, 82], [238, 110], [226, 140], [214, 150], [196, 178], [176, 196], [165, 212],
+      [148, 196], [128, 214], [120, 246], [102, 244], [118, 208], [128, 180], [152, 168], [130, 160], [104, 160],
+      [80, 140], [60, 118], [42, 96]
+     ],
+     "palette": "GREY_WOOD+SLATE+PLASTER"
+    },
+    {
+     "area": [[206, 224], [264, 224], [264, 250], [206, 250]],
+     "palette": "GREY_WOOD"
+    },
+    {
+     "area": [[296, 134], [316, 134], [316, 152], [296, 152]],
+     "palette": "GREY_WOOD"
+    }
+   ],
+   "compose": {"lock": 0.9},
+   "seed": 3,
+   "hand": {"tones": 22, "rare": 4}
+  },
+  "GoldMine_Active": {
+   "target": "{my}/GoldMine/GoldMine_Active.png",
+   "palette": "MINES",
+   "kind": "unit",
+   "look": [["cliff", 3]],
+   "seed": 1,
+   "prompt": "A gold mine: a round heap of grey-green boulders with small yellow gold nuggets between the stones, an entrance framed with brown wooden beams, bright yellow light inside.",
+   "soft": true,
+   "strength": 0.85
+  },
+  "GoldMine_Active_Lvl2": {
+   "like": "GoldMine_Active",
+   "target": "{my}/GoldMine/GoldMine_Active_Lvl2.png",
+   "base": "GoldMine_Active",
+   "prompt": "A gold mine: a round heap of grey-green boulders with yellow gold nuggets and coins between the stones, an entrance framed with brown wooden beams, two lanterns, bright yellow light inside, a small pile of gold on the left, wooden crates with gold on the right."
+  },
+  "GoldMine_Active_Lvl3": {
+   "like": "GoldMine_Active_Lvl2",
+   "target": "{my}/GoldMine/GoldMine_Active_Lvl3.png",
+   "base": "GoldMine_Active_Lvl2"
+  },
+  "GoldMine_Destroyed": {
+   "like": "GoldMine_Active",
+   "target": "{my}/GoldMine/GoldMine_Destroyed.png",
+   "prompt": "A collapsed mine: a round heap of grey-green boulders, broken brown wooden beams in front."
+  },
+  "CrystalMine": {
+   "target": "{my}/Town/CrystalMine.png",
+   "palette": "MINES",
+   "soft": true,
+   "kind": "unit",
+   "look": [["cliff", 3]],
+   "seed": 1,
+   "strength": 0.85,
+   "prompt": "A crystal mine: a round heap of grey-green boulders with small bright blue crystals between the stones, an entrance framed with brown wooden beams, bright cyan light inside."
+  },
+  "CrystalMine_Lvl2": {
+   "like": "CrystalMine",
+   "target": "{my}/Town/CrystalMine_Lvl2.png",
+   "base": "CrystalMine",
+   "prompt": "A crystal mine: a round heap of grey-green boulders with bright blue crystals between the stones, an entrance framed with brown wooden beams, two lanterns, bright cyan light inside, tall blue crystals on the left, wooden crates with crystals on the right."
+  },
+  "CrystalMine_Lvl3": {
+   "like": "CrystalMine_Lvl2",
+   "target": "{my}/Town/CrystalMine_Lvl3.png",
+   "base": "CrystalMine_Lvl2",
+   "seed": 3
+  },
+  "RuneStoneMine": {
+   "like": "CrystalMine",
+   "target": "{my}/Town/RuneStoneMine.png",
+   "palette": "RUNES",
+   "prompt": "A rune stone mine: a round heap of dark blue-grey boulders with small glowing blue and violet runes on the stones, an entrance framed with brown wooden beams, violet light inside, cut stones on the left, wooden crates on the right.",
+   "seed": 2
+  },
+  "RuneStoneMine_Lvl2": {
+   "like": "RuneStoneMine",
+   "target": "{my}/Town/RuneStoneMine_Lvl2.png",
+   "base": "RuneStoneMine",
+   "seed": 2
+  },
+  "RuneStoneMine_Lvl3": {
+   "like": "RuneStoneMine",
+   "target": "{my}/Town/RuneStoneMine_Lvl3.png",
+   "base": "RuneStoneMine_Lvl2",
+   "prompt": "A rune stone mine: a round heap of dark blue-grey boulders with small glowing blue and violet runes on the stones, an entrance framed with brown wooden beams, a violet crystal above it, two tall rune pillars, violet light inside, cut stones on the left, wooden crates on the right.",
+   "seed": 2
+  },
+  "Sawmill": {
+   "target": "{my}/Town/Sawmill.png",
+   "palette": "TIMBER+GREY_WOOD+PLASTER",
+   "soft": true,
+   "kind": "unit",
+   "look": [["house_big", 4]],
+   "seed": 3,
+   "strength": 0.85,
+   "prompt": "A sawmill: a small house with a blue slate shingle roof over an open work place, brown wooden beams, cream plaster, a round steel saw blade, a stack of brown logs and a stack of light brown planks in front.",
+   "regions": [
+    {
+     "area": [[36, 47], [66, 35], [70, 38], [84, 48], [128, 66], [77, 93], [70, 92], [46, 66]],
+     "palette": "ROOF_SLATE"
+    },
+    {
+     "area": [[18, 84], [34, 84], [34, 114], [18, 114]],
+     "palette": "TOWER_DOOR"
+    },
+    {
+     "area": [[81, 110], [81, 98], [89, 93], [99, 93], [98, 100], [84, 110]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[56, 100], [62, 100], [64, 116], [58, 116]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[103, 99], [112, 99], [112, 109], [103, 109]],
+     "palette": "SPIRE"
+    }
+   ],
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "Sawmill_Lvl2": {
+   "like": "Sawmill",
+   "target": "{my}/Town/Sawmill_Lvl2.png",
+   "base": "Sawmill",
+   "seed": 1
+  },
+  "Sawmill_Lvl3": {
+   "like": "Sawmill",
+   "target": "{my}/Town/Sawmill_Lvl3.png",
+   "base": "Sawmill_Lvl2",
+   "prompt": "A sawmill: a small house with a red shingle roof over an open work place, brown wooden beams, cream plaster, three lanterns, a round steel saw blade, a stack of brown logs and a high stack of light brown planks in front.",
+   "regions": [
+    {
+     "area": [[18, 84], [34, 84], [34, 114], [18, 114]],
+     "palette": "TOWER_DOOR"
+    },
+    {
+     "area": [[81, 110], [81, 98], [89, 93], [99, 93], [98, 100], [84, 110]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[56, 100], [62, 100], [64, 116], [58, 116]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[103, 99], [112, 99], [112, 109], [103, 109]],
+     "palette": "SPIRE"
+    }
+   ],
+   "seed": 3
+  },
+  "PreArchery": {
+   "like": "Sawmill",
+   "target": "{my}/Town/PreArchery.png",
+   "palette": "TIMBER+PLASTER+SLATE",
+   "regions": [],
+   "prompt": "The building site of an archery range: a bare frame of brown wooden beams without a roof, a small unfinished hut with cream plaster, heaps of straw, planks, logs, a wheelbarrow, crates, a ladder, grey stones.",
+   "seed": 1
+  },
+  "PreBarracks": {
+   "like": "Sawmill",
+   "target": "{my}/Town/PreBarracks.png",
+   "palette": "TIMBER+PLASTER+SLATE+MOSSY",
+   "regions": [],
+   "look": [["castle", 2]],
+   "prompt": "The building site of stone barracks: blue stone battlements, no roof, brown wooden stairs, ladders and planks inside, cream plaster walls with scaffolds, an arched stone gateway without a gate, stones, barrels and crates in front.",
+   "seed": 1
+  },
+  "PreHome1": {
+   "like": "Sawmill",
+   "target": "{my}/Town/PreHome1.png",
+   "kind": "still",
+   "palette": "GREY_WOOD+PLASTER",
+   "regions": [],
+   "look": [["houses", 3]],
+   "prompt": "An unfinished small house: a bare roof frame of thick brown wooden beams without shingles, darkness between them, a cream plaster wall with an arched doorway without a door.",
+   "seed": 1
+  },
+  "PreHome2": {
+   "like": "PreHome1",
+   "target": "{my}/Town/PreHome2.png",
+   "prompt": "An unfinished small house seen from the corner: a bare roof frame of thick brown wooden beams without shingles, darkness between them, cream plaster walls, an arched doorway without a door.",
+   "seed": 1
+  },
+  "PreHome3": {
+   "like": "PreHome1",
+   "target": "{my}/Town/PreHome3.png",
+   "prompt": "An unfinished small house seen from the side: a bare roof frame of thick brown wooden beams without shingles, darkness between them, a cream plaster wall with an empty window.",
+   "seed": 1
+  },
+  "PreMonastery": {
+   "like": "PreHome1",
+   "target": "{my}/Town/PreMonastery.png",
+   "prompt": "An unfinished chapel: bare roof frames of thick brown wooden beams without shingles, darkness between them, a small bell tower with a grey spire, cream plaster walls, an empty round window, a doorway without a door.",
+   "regions": [
+    {
+     "area": [[86, 40], [106, 40], [106, 75], [86, 75]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[79, 121], [112, 121], [112, 149], [79, 149]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[49, 280], [64, 280], [64, 294], [49, 294]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[73, 280], [83, 280], [83, 294], [73, 294]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[109, 280], [119, 280], [119, 294], [109, 294]],
+     "palette": "SPIRE"
+    },
+    {
+     "area": [[128, 280], [143, 280], [143, 294], [128, 294]],
+     "palette": "SPIRE"
+    }
+   ],
+   "seed": 2
+  },
+  "PreSawmill": {
+   "like": "Sawmill",
+   "target": "{my}/Town/PreSawmill.png",
+   "palette": "TIMBER+PLASTER",
+   "regions": [],
+   "prompt": "The building site of a sawmill: a bare frame of brown wooden beams without a roof, cream plaster, a workbench, a ladder, a stack of logs, a stack of planks, a wheelbarrow, a barrel, a crate.",
+   "seed": 1
+  },
+  "ArcherTowerLvl2": {
+   "like": "ArcherTowerLvl1",
+   "target": "{my}/Towers/ArcherTower/ArcherTowerLvl2.png",
+   "seed": 2,
+   "base": "ArcherTowerLvl1",
+   "prompt": "A round archer tower: a brown wooden plank cone roof with grey iron bands, a grey flag on top, blue stone battlements with iron spikes, a small iron shield, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "ink": 42
+  },
+  "ArcherTowerLvl3": {
+   "like": "ArcherTowerLvl1",
+   "target": "{my}/Towers/ArcherTower/ArcherTowerLvl3.png",
+   "seed": 2,
+   "base": "ArcherTowerLvl2",
+   "palette": "TOWERS+ROOF_RED",
+   "regions": [
+    {
+     "area": [
+      [64, 8], [72, 38], [90, 48], [108, 59], [114, 66], [114, 76], [111, 86], [109, 98], [104, 112], [98, 122],
+      [30, 122], [24, 112], [19, 98], [17, 86], [14, 76], [14, 66], [20, 59], [38, 48], [56, 38]
+     ],
+     "palette": "ROOF_WOOD+ROOF_RED"
+    },
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "prompt": "A round archer tower: a red plank cone roof with golden bands, a red flag on top, blue stone battlements with iron spikes, golden shields, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "ink": 36
+  },
+  "IceTowerLvl1": {
+   "target": "{my}/Towers/IceTower/IceTowerLvl1.png",
+   "palette": "SLATE+PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 1,
+   "strength": 0.85,
+   "prompt": "A small light blue ice crystal floats above the roof. A round stone tower: snow on dark blue stone battlements, a brown wooden plank floor, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[25, 104], [29, 86], [44, 77], [84, 77], [99, 87], [103, 104], [92, 119], [80, 119], [48, 119], [36, 113]],
+     "palette": "GREY_WOOD"
+    },
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "rims": [
+
+    [[63, 51], [60, 53], [57, 57], [55, 61], [52, 64], [51, 66], [49, 69], [48, 73], [49, 76], [51, 80], [53, 84], [53, 89], [57, 90], [60, 93], [63, 96], [66, 93], [69, 90], [73, 89], [74, 85], [77, 82], [78, 78], [77, 74], [76, 71], [76, 67], [74, 65], [73, 61], [71, 60], [69, 56], [66, 52]]
+   ],
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "IceTowerLvl2": {
+   "target": "{my}/Towers/IceTower/IceTowerLvl2.png",
+   "palette": "SLATE+PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 3,
+   "strength": 0.85,
+   "prompt": "A big light blue ice crystal floats above the roof, long icicles hang down. A round stone tower: snow on dark blue stone battlements, a brown wooden plank floor, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[25, 104], [29, 86], [44, 77], [84, 77], [99, 87], [103, 104], [92, 119], [80, 119], [48, 119], [36, 113]],
+     "palette": "GREY_WOOD"
+    },
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "base": "IceTowerLvl1",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "rims": [
+
+    [[63, 33], [60, 36], [57, 39], [55, 43], [52, 47], [49, 50], [48, 55], [45, 59], [44, 63], [46, 68], [49, 73], [52, 78], [52, 86], [57, 87], [60, 92], [64, 96], [68, 93], [72, 87], [76, 87], [76, 81], [79, 78], [83, 73], [83, 68], [81, 65], [80, 56], [77, 53], [75, 48], [72, 44], [70, 40], [66, 35]]
+   ]
+  },
+  "IceTowerLvl3": {
+   "target": "{my}/Towers/IceTower/IceTowerLvl3.png",
+   "palette": "SLATE+PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A huge light blue ice crystal with four small ones stands on the roof, long icicles hang down. A round stone tower: snow on dark blue stone battlements, a brown wooden plank floor, cream plaster wall, weathered grey-green stone base, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[25, 104], [29, 86], [44, 77], [84, 77], [99, 87], [103, 104], [92, 119], [80, 119], [48, 119], [36, 113]],
+     "palette": "GREY_WOOD"
+    },
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "base": "IceTowerLvl2",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "FireTowerLvl1": {
+   "target": "{my}/Towers/FireTower/FireTowerLvl1.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 1,
+   "strength": 0.85,
+   "prompt": "A glowing orange-red fire crystal floats above the roof. A round tower of dark brown stone with glowing orange lava cracks in the battlements, a scorched wooden floor, a grey-green stone doorway, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "ink": 36,
+   "pebbles": true,
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "rims": [
+
+    [[63, 23], [60, 25], [57, 28], [55, 31], [54, 34], [51, 38], [49, 41], [47, 45], [45, 49], [44, 53], [45, 58], [46, 61], [48, 64], [50, 68], [50, 75], [52, 77], [56, 78], [59, 82], [63, 86], [66, 84], [70, 80], [74, 77], [76, 75], [76, 71], [79, 68], [82, 64], [82, 59], [80, 57], [79, 49], [78, 45], [76, 43], [76, 39], [72, 35], [71, 32], [68, 29], [66, 25]]
+   ]
+  },
+  "FireTowerLvl2": {
+   "target": "{my}/Towers/FireTower/FireTowerLvl2.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 1,
+   "strength": 0.85,
+   "prompt": "A glowing orange-red fire crystal floats above the roof. A round tower of dark brown stone with glowing orange lava cracks in the battlements, a scorched wooden floor, a grey-green stone doorway, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "base": "FireTowerLvl1",
+   "ink": 34,
+   "pebbles": true,
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "rims": [
+
+    [[63, 23], [60, 25], [57, 28], [55, 31], [54, 34], [51, 38], [49, 41], [47, 45], [45, 49], [44, 53], [45, 58], [46, 61], [48, 64], [50, 68], [50, 75], [52, 77], [56, 78], [59, 82], [63, 86], [66, 84], [70, 80], [74, 77], [76, 75], [76, 71], [79, 68], [82, 64], [82, 59], [80, 57], [79, 49], [78, 45], [76, 43], [76, 39], [72, 35], [71, 32], [68, 29], [66, 25]]
+   ]
+  },
+  "FireTowerLvl2.1": {
+   "target": "{my}/Towers/FireTower/FireTowerLvl2.1.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A black crystal with glowing lava cracks stands on the roof. A round tower of dark brown stone with glowing orange lava cracks in the battlements, a scorched wooden floor, a grey-green stone doorway, a brown wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "base": "FireTowerLvl2",
+   "ink": 31,
+   "pebbles": true,
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "ChaosTowerLvl1_Body": {
+   "target": "Tools/TowerAnim/bodies/ChaosTowerLvl1_Body.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof: very dark brown stone battlements with glowing bright green cracks, a dark brown wooden plank floor, a cream plaster wall, a weathered grey-green stone base, a wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "TOWER_DOOR"
+    }
+   ],
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "ink": 36
+  },
+  "ChaosTowerLvl2_Body": {
+   "target": "Tools/TowerAnim/bodies/ChaosTowerLvl2_Body.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 3,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof: very dark brown stone battlements with glowing bright green cracks, a dark brown wooden plank floor, a dark olive stone wall with bright green cracks, a brown stone base, a wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "BURNT_DOOR"
+    }
+   ],
+   "base": "ChaosTowerLvl1_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "ink": 36
+  },
+  "ChaosTowerLvl3_Body": {
+   "target": "Tools/TowerAnim/bodies/ChaosTowerLvl3_Body.png",
+   "palette": "PLASTER+MOSSY",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 3,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof: very dark brown stone battlements with glowing bright green cracks and green drips, a dark brown wooden plank floor, a dark olive stone wall with bright green cracks, a brown stone base, a wooden door.",
+   "regions": [
+    {
+     "area": [[51, 226], [51, 197], [54, 190], [59, 186], [64, 185], [69, 186], [74, 190], [77, 197], [77, 226]],
+     "palette": "BURNT_DOOR"
+    }
+   ],
+   "base": "ChaosTowerLvl2_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4},
+   "ink": 36
+  },
+  "LightTowerLvl1_Body": {
+   "target": "Tools/TowerAnim/bodies/LightTowerLvl1_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of white and pale grey-violet stone with glowing golden cracks in the battlements, a light brown wooden plank floor, a cream white wall and base, a light brown wooden door.",
+   "regions": [],
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "LightTowerLvl2_Body": {
+   "target": "Tools/TowerAnim/bodies/LightTowerLvl2_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of white and pale grey-violet stone with glowing golden cracks in the battlements, a light brown wooden plank floor, a cream white wall and base, a light brown wooden door.",
+   "regions": [],
+   "base": "LightTowerLvl1_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "LightTowerLvl3_Body": {
+   "target": "Tools/TowerAnim/bodies/LightTowerLvl3_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of white and pale grey-violet stone with glowing golden cracks in the battlements, a light brown wooden plank floor, a cream white wall and base, a light brown wooden door.",
+   "regions": [],
+   "base": "LightTowerLvl2_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "LightningTowerLvl1_Body": {
+   "target": "Tools/TowerAnim/bodies/LightningTowerLvl1_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of deep indigo blue stone with glowing yellow cracks in the battlements, a light brown wooden plank floor, a blue stone wall and base, a light brown wooden door.",
+   "regions": [],
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "LightningTowerLvl2_Body": {
+   "target": "Tools/TowerAnim/bodies/LightningTowerLvl2_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of deep indigo blue stone with glowing yellow cracks in the battlements, a light brown wooden plank floor, a blue stone wall and base, a light brown wooden door.",
+   "regions": [],
+   "base": "LightningTowerLvl1_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "LightningTowerLvl3_Body": {
+   "target": "Tools/TowerAnim/bodies/LightningTowerLvl3_Body.png",
+   "palette": "PLASTER",
+   "soft": true,
+   "look": [["tower", 4]],
+   "seed": 2,
+   "strength": 0.85,
+   "prompt": "A round tower with an empty flat roof, all of deep indigo blue stone with glowing yellow cracks in the battlements, a light brown wooden plank floor, a blue stone wall and base, a light brown wooden door.",
+   "regions": [],
+   "base": "LightningTowerLvl2_Body",
+   "compose": {"lock": 0.9},
+   "hand": {"rare": 4}
+  },
+  "Avatars_21": {
+   "target": "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_21.png",
+   "palette": "UNITS+ALLIES+PORTRAITS",
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "The portrait of a knight: a closed cream metal helmet with a dark cross slit, a big curly blue plume behind it, on a slanted steel-blue plate with notched corners.",
+   "hand": {"rare": 4}
+  },
+  "Avatars_23": {
+   "target": "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_23.png",
+   "palette": "UNITS+ALLIES+PORTRAITS",
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "The portrait of an archer: a pointed grey steel helmet with a nose guard and a small blue feather, a cream face with two black dot eyes, a blue hood, on a steel-blue plate with notched corners.",
+   "hand": {"rare": 4}
+  },
+  "Avatars_24": {
+   "target": "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_24.png",
+   "palette": "UNITS+ALLIES+PORTRAITS",
+   "look": [["shield", 3]],
+   "seed": 1,
+   "prompt": "The portrait of a monk: a bald cream crown with a ring of curly brown hair, a tanned face, an ear, a small whistling mouth, on a slanted steel-blue plate with notched corners.",
+   "hand": {"rare": 4}
+  },
+  "Fallen": {
+   "clips": ["Assets/Sources/NotMy/Dead/Dead.png"],
+   "frame": [128, 128],
+   "palette": "FALLEN",
+   "key": 6,
+   "look": [["shield", 3]],
+   "seeds": [11, 12],
+   "prompt": "A round cream white skull with two big dark empty eye sockets, a small dark nose and a few teeth, warm tan shadows on its left side.",
+   "effect": [
+    {
+     "colors": ["#ffffff"],
+     "open": 0.0,
+     "frames": [0]
+    },
+    {
+     "colors": ["#d5b583"],
+     "open": 0.9,
+     "frames": [1]
+    },
+    {
+     "colors": ["#977b6b"],
+     "open": 0.3,
+     "frames": [2]
+    }
+   ],
+   "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 14, "rare": 2},
+   "key_seed": 4,
+   "compose": {"lock": 0.85}
   }
  }
 }

@@ -4,9 +4,10 @@
     python Tools/Repaint/check.py --snapshots before.tsv after.tsv    what Unity made of them (unity/SpriteSnapshot.cs)
 
 For every sprite: same name and id, rect and pixels per unit exactly twice, same pivot, the silhouette of the pack, no
-rubbish in empty places, the same shade of every colour in neighbouring frames. For .aseprite also frames, durations
-and tags. For tile assets: only the script and the pattern may differ. In Unity: the same sprites, world sizes, pivots
-and clips, no new broken reference, no picture cut by the size limit.
+rubbish in empty places, the same shade of every colour in neighbouring frames, no ink line that jumps from place to
+place. For .aseprite also frames, durations and tags. For tile assets: only the script and the pattern may differ. In Unity: the same sprites, world sizes, pivots
+and clips, no new broken reference, no picture cut by the size limit. The kept first drawings (source/) are the files of the
+base commit.
 """
 import argparse
 import io
@@ -15,22 +16,26 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import aseprite_io as A                                                                 # noqa: E402
 import repaint as R                                                                     # noqa: E402
-from shapes import effect_mask                                                          # noqa: E402
+from compose import blur                                                                # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 SPRITE = re.compile(r"^      name: (.*)\n      rect:\n        serializedVersion: 2\n        x: (.*)\n        y: (.*)\n"
                     r"        width: (.*)\n        height: (.*)\n((?:      .*\n)*?)      internalID: (-?\d+)$", re.M)
-FLICKER = 0.12                                                                          # looks steady; of the full range
+# Limits for standing clips and for QUICK ones: in those the pack itself redraws hands, faces and tools.
+FLICKER = 0.12, 0.2                                                                     # looks steady; of the full range
+JUMP = 9, 100                                                                           # pixels; cracks drawn anew in each frame gave 10 and 16
+QUICK = re.compile("run|walk|attack|interact|shoot|throw|heal|wind-up|recovery|dead|cl[iu]b", re.I)
 HALO = (198, 240, 219)                                                                  # foam line at the pack's cliffs
 
 
@@ -87,46 +92,82 @@ def effect_masks(path, frames):
     for entry in entries.values():
         if "effect" not in entry:
             continue
-        file = R.expand(entry.get("aseprite", entry["target"] if "target" in entry else ""), roots)
-        if "aseprite" in entry and file == path:
+        first, files = 0, R.clip_files(entry, roots)
+        if R.expand(entry.get("aseprite", ""), roots) == path:
             pictures = frames
         else:
-            clip = next((c for c in entry.get("clips", ()) if file.replace("{clip}", c) == path), None)
+            clip = next((i for i, (_, target) in enumerate(files) if target == path), None)
             if clip is None:
                 continue
-            strip = R.S.load(R.original(R.expand(entry["shape"], roots).replace("{clip}", clip)))
-            w = entry["frame"][0]
-            pictures = [strip[:, i * w:(i + 1) * w] for i in range(strip.shape[1] // w)]
-        return [effect_mask(f, entry["effect"]["colors"], entry["effect"]["open"]) for f in pictures]
+            sheets = [R.cells(R.S.load(R.original(shape)), *entry["frame"]) for shape, _ in files[:clip + 1]]
+            pictures, first = sheets[-1], sum(len(s) for s in sheets[:-1])               # frames count through all clips
+        return [R.effect_of(entry, f, first + i) for i, f in enumerate(pictures)]
     return None
 
 
-def flicker(old, new, before, effect=None):
-    """Largest change of the shade of one pack colour against the frame before."""
-    shades = {}
+def flicker(old, new, last, effect=None):
+    """Largest change of the mean shade of one pack colour against the frame before, and this frame for the next call. Not
+    the median: with flat tones it jumps from one tone to the next while the patch looks the same. A building stands still
+    and only its windows light up: there only pixels that the pack shows alike in both frames count."""
+    def shades(rgba, key, mask):
+        values, counts = np.unique(key[mask], return_counts=True)
+        return {int(v): np.mean(rgba[mask & (key == v)][:, :3], 0) for v in values[counts >= 40]}
+
     key = old.astype(np.uint32)
     key = key[..., 0] << 16 | key[..., 1] << 8 | key[..., 2]
     deep = around(old[..., 3] == 255)
     if effect is not None:
         deep &= ~effect
-    values, counts = np.unique(key[deep], return_counts=True)
-    for v in values[counts >= 40]:
-        shades[int(v)] = np.median(new[deep & (key == v)][:, :3], 0)
-    common = [float(np.abs(shades[v] - before[v]).max()) for v in shades if v in before]
-    return max(common, default=0.0), shades
+    now, before = shades(new, key, deep), {}
+    if last is not None:
+        old0, new0, key0, deep0, before = last
+        same = deep & deep0 & (old == old0).all(-1) if old.shape == old0.shape else np.zeros(1, bool)
+        if same.sum() > 0.9 * deep.sum():
+            both = shades(new, key, same), shades(new0, key0, same)
+            return max((float(np.abs(both[0][v] - both[1][v]).max()) for v in both[0]), default=0.0), (old, new, key, deep, now)
+    common = [float(np.abs(now[v] - before[v]).max()) for v in now if v in before]
+    return max(common, default=0.0), (old, new, key, deep, now)
+
+
+def grow(mask, r):
+    return np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * r + 1))) > 0
+
+
+def own_ink(old, new, effect):
+    """Thin dark lines of the new picture (at its full size) that the pack has not got: cracks, strokes, folds."""
+    solid = old[..., 3] == 255
+    pack = grow(~solid, 1) | grow(solid & (old[..., :3].max(-1) < 80), 1)
+    if effect is not None:
+        pack |= grow(effect, 2)
+    light = new[..., :3].astype(np.float32).mean(-1)
+    body = (new[..., 3] > 230).astype(np.float32)
+    mean = blur(light * body, 5) / np.maximum(blur(body, 5), 1e-3)
+    return (body > 0) & (light < 0.68 * mean) & ~pack.repeat(2, 0).repeat(2, 1)
+
+
+def jump(old, ink, before):
+    """Pixels of ink with none near them in the frame before, after both bodies are laid on each other. Only where the
+    pack shows the same in both frames: a bent arm brings folds of its own."""
+    if before is None or not ink.any() or before[0].shape != old.shape:                  # other size: not one animation
+        return 0
+    a, b = (np.fft.rfft2((f[..., 3] == 255) * (1 + f[..., 1] / 255.0)) for f in (old, before[0]))
+    m = np.fft.irfft2(a * np.conj(b), s=old.shape[:2])
+    dy, dx = np.unravel_index(np.argmax(m), m.shape)
+    moved = grow((old != np.roll(before[0], (dy, dx), (0, 1))).any(-1), 1).repeat(2, 0).repeat(2, 1)
+    return int((ink & ~moved & ~grow(np.roll(before[1], (2 * dy, 2 * dx), (0, 1)), 7)).sum())
 
 
 def check_frames(old, new, effects):
     """old, new: lists of frames of one clip or one picture each."""
-    lost = extra = 0
-    worst, before = 0.0, {}
+    lost = extra = jumps = 0
+    worst, before, last = 0.0, None, None
     for o, n, effect in zip(old, new, effects or [None] * len(old)):
-        n = half(n)
+        ink, n = own_ink(o, n, effect), half(n)
         a, b = silhouette(o, n)
         lost, extra = lost + a, extra + b
         change, before = flicker(o, n, before, effect)
-        worst = max(worst, change)
-    return lost, extra, worst
+        worst, jumps, last = max(worst, change), max(jumps, jump(o, ink, last)), (o, ink)
+    return lost, extra, worst, jumps
 
 
 def check_meta(old, new, size):
@@ -190,6 +231,7 @@ def check_picture(job):
         clips = [(first, end + 1) for _, first, end in old.tags] or [(0, len(old.frames))]
         effects = effect_masks(path, old.frames)
         groups = [(old.frames[a:b], new.frames[a:b], effects and effects[a:b]) for a, b in clips]
+        names = [tag[0] for tag in old.tags] or [""]
         note = f"{len(old.frames)} frames, {len(old.tags)} tags"
     else:
         old, new = (np.asarray(Image.open(p).convert("RGBA")) for p in (io.BytesIO(data), os.path.join(ROOT, path)))
@@ -200,15 +242,22 @@ def check_picture(job):
             old = np.where((old[..., :3] == HALO).all(-1)[..., None], 0, old).astype(np.uint8)
         rects = list(pairs.values()) or [((0, 0, old.shape[1], old.shape[0]), (0, 0, new.shape[1], new.shape[0]))]
         groups = [([cut(old, a) for a, _ in rects], [cut(new, b) for _, b in rects], effect_masks(path, None))]
+        names = [os.path.basename(path)] * len(groups)
         note = f"{len(rects)} sprites" + (f", {added} new" if added else "")
         if added:                                                                        # tiles are no animation
             groups = [([a], [b], None) for a, b in zip(*groups[0][:2])]
-    lost, extra, worst = (f(v) for f, v in zip((sum, sum, max), zip(*(check_frames(*g) for g in groups))))
+            names *= len(groups)
+    results = [check_frames(*g) for g in groups]
+    lost, extra, worst, jumps = (f(v) for f, v in zip((sum, sum, max, max), zip(*results)))
     if lost or extra:
         note += f", silhouette: {lost} pixels lost, {extra} extra"
-    if worst > FLICKER:
-        bad.append(f"flicker {worst:.2f}")
-    return path, bad, f"{note}, flicker {worst:.3f}"
+    for clip, (_, _, change, moved) in zip(names, results):
+        quick = QUICK.search(clip) is not None
+        if change > FLICKER[quick]:
+            bad.append(f"{clip}: flicker {change:.2f}")
+        if moved > JUMP[quick]:
+            bad.append(f"{clip}: a line jumps, {moved} pixels")
+    return path, bad, f"{note}, flicker {worst:.3f}, jump {jumps}"
 
 
 def check_tile(base, path):
@@ -218,34 +267,58 @@ def check_tile(base, path):
         f"{len(re.findall('^  - ', new, re.M))} pieces"
 
 
+def check_kept(base):
+    """First drawings that differ from the files of the base commit. Those of Tools never were in it."""
+    top = os.path.join(HERE, "source")
+    files = [os.path.relpath(os.path.join(folder, f), top).replace("\\", "/") for folder, _, names in os.walk(top) for f in names]
+    files = [f for f in files if not f.startswith("Tools/")]
+    ask = "".join(f"{base}:./Assets/Sources/{f[:-4] if f.endswith('.meta.txt') else f}\n" for f in files)
+    data = io.BytesIO(subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input=ask.encode(), capture_output=True, check=True).stdout)
+    bad = []
+    for f in files:
+        head = data.readline().split()
+        if head[-1] == b"missing":
+            bad.append(f + " (not in the base commit)")
+            continue
+        old, _ = data.read(int(head[-1])), data.read(1)
+        new = open(os.path.join(top, f), "rb").read()
+        if f.endswith(".txt"):
+            old, new = old.replace(b"\r\n", b"\n"), new.replace(b"\r\n", b"\n")
+        if old != new:
+            bad.append(f)
+    return len(files), bad
+
+
 def compare_snapshots(before, after):
     def load(path):
         rows = [line.rstrip("\n").split("\t") for line in open(path, encoding="utf-8")]
         # A texture has one row per path, a sprite or a clip one per id.
         return {(r[0], r[1], "" if r[0] == "texture" else r[2] if r[0] == "broken" else r[3]): r for r in rows}
 
-    old, new, bad, moved = load(before), load(after), [], 0
+    old, new, bad, moved = load(before), load(after), defaultdict(list), 0
     for key, a in old.items():
-        b = new.get(key)
-        kind, name = key[0], f"{os.path.basename(key[1])} {a[2]}"
+        b, kind = new.get(key), key[0]
         if b is None:
-            bad += [] if kind == "broken" else [f"{name}: the {kind} is gone"]
+            if kind != "broken":
+                bad[key[1]].append(f"{kind} {a[2]} is gone")
         elif kind == "sprite":
-            shift = max(abs(float(u) - float(v)) for u, v in zip(a[4:], b[4:]))
+            shift = max(round(abs(float(u) - float(v)), 4) for u, v in zip(a[4:], b[4:]))
             moved += shift > 0
             if a[2] != b[2] or shift > 0.03:                                             # world units; a pixel is 0.01
-                bad.append(f"{name}: {a[4:]} -> {b[4:]}")
+                bad[key[1]].append(f"sprite {a[2]}: {a[4:]} -> {b[2]} {b[4:]}")
         elif kind == "clip" and a != b:
-            bad.append(f"{name}: another clip")
+            bad[key[1]].append(f"clip {a[2]}: {a[4:]} -> {b[4:]}")
     for key, b in new.items():
         if key[0] == "broken" and key not in old:
-            bad.append(f"new broken reference {key[1]} {b[2]}")
+            bad[key[1]].append(f"new broken reference {b[2]}")
         if key[0] == "texture" and b[6] and f"{b[4]}x{b[5]}" != b[6] and old.get(key, b)[4:7] != b[4:7]:
-            bad.append(f"{os.path.basename(key[1])}: picture {b[6]} is cut to {b[4]}x{b[5]}")
+            bad[key[1]].append(f"picture {b[6]} is cut to {b[4]}x{b[5]}")
     added = sum(k[0] == "sprite" and k not in old for k in new)
     counts = {kind: sum(k[0] == kind for k in new) for kind in ("sprite", "clip", "texture", "broken")}
     print(f"{counts}, new sprites: {added}, sprites with another outline of at most 0.03 units: {moved}")
-    print(*bad[:20], "FAILED" if bad else "all good", sep="\n")
+    for path, notes in bad.items():
+        print(f"{path}: {len(notes)}", *notes[:3], sep="\n    ")
+    print("FAILED" if bad else "all good")
 
 
 def main():
@@ -258,7 +331,8 @@ def main():
     base = args.base
     changed = [p for p in git("diff", "--name-only", "--relative", "--diff-filter=M", base, "--", "Assets").decode().splitlines()]
     pictures = [p for p in changed if p.endswith((".png", ".aseprite"))]
-    tiles = [p for p in changed if p.endswith(".asset")]
+    tiles = [p for p in changed if p.endswith(".asset") and "m_ColliderType:" in open(os.path.join(ROOT, p), encoding="utf-8",
+                                                                                      errors="replace").read()]
     metas = {p[:-5] for p in changed if p.endswith(".meta")} - set(pictures)
     with ProcessPoolExecutor(6) as pool:
         results = list(pool.map(check_picture, [(base, p) for p in pictures]))
@@ -271,9 +345,11 @@ def main():
     print(f"tile assets: {len(tile_results)}, wrong: {len(wrong)}", *[os.path.basename(p) + " " + b[0] for p, b, _ in wrong[:5]])
     if metas:
         print("only the .meta changed:", *sorted(metas))
-    others = [p for p in changed if not p.endswith((".png", ".aseprite", ".asset", ".meta"))]
+    others = [p for p in changed if not p.endswith((".png", ".aseprite", ".meta")) and p not in tiles]
     print(f"other changed files: {len(others)}", *others[:10])
-    print("FAILED" if failed or wrong or metas else "all good")
+    count, replaced = check_kept(base)
+    print(f"first drawings: {count}, not the pack's: {len(replaced)}", *replaced[:10])
+    print("FAILED" if failed or wrong or metas or replaced else "all good")
 
 
 if __name__ == "__main__":

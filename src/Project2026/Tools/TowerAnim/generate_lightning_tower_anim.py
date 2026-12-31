@@ -5,14 +5,16 @@ a ring of lightning circling the cloud.
 
     python Tools/TowerAnim/generate_lightning_tower_anim.py [preview_dir]
     python Tools/TowerAnim/generate_lightning_tower_anim.py --preview preview_dir    only the previews, no asset is written
+    python Tools/TowerAnim/generate_lightning_tower_anim.py --bodies                 only the first drawings of the bodies
 
-Writes to Assets/Sources/My/Towers/LightningTower:
+Writes to Assets/Sources/My/Towers/LightningTower, K times larger than the numbers here say:
     LightningTowerLvl1..3.png        128x256, first idle frame (icons, build menu)
     LightningTowerLvl1..3_Anim.png   8x4 grid of 160x288 frames, pivot on the static sprite centre
 with their .meta files, and Tools/TowerAnim/lightning_tower_anim_manifest.json (guids, sprite ids, cloud position).
 
 Frames, in sheet order: Idle x12, Windup x4, Shot x6, Recharge x8.
 The bolt to the enemies is drawn by ChainArcRenderSystem from ChainLightningArc.png.
+How the painted bodies are made is told in generate_chaos_tower_anim.py.
 """
 import json
 import math
@@ -25,9 +27,10 @@ import numpy as np
 sys.dont_write_bytecode = True
 import generate_chaos_tower_anim as chaos  # noqa: E402
 import generate_light_tower_anim as light  # noqa: E402
-from generate_chaos_tower_anim import CX, FOOT, XX, YY, flat, poly, write_texture_meta  # noqa: E402
-from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW, Painter, blur, dilate, over, premul,  # noqa: E402
-                                      scale_about, smooth, stable_guid, stable_id, to_image, write_meta)
+from generate_chaos_tower_anim import (CX, FOOT, INK, K, R, X1, XX, Y1, YY, body_name, finished, flat, grown,  # noqa: E402
+                                       poly, scale_about, write_first, write_texture_meta)
+from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW, Painter, dilate, over, premul,  # noqa: E402
+                                      smooth, stable_guid, stable_id, write_meta)
 from generate_light_tower_anim import PHASES, sheet_of  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -39,7 +42,6 @@ light.STONE = [(0.0, (16, 18, 38)), (0.13, (28, 32, 60)), (0.3, (42, 50, 88)), (
                (0.72, (90, 110, 160)), (1.0, (146, 170, 210))]
 light.GOLD = [(0.0, (92, 48, 24)), (0.3, (206, 118, 26)), (0.55, (250, 190, 40)), (0.8, (255, 230, 96)), (1.0, (255, 253, 226))]
 
-OUTLINE = (20, 22, 44)
 BOLT = ((110, 58, 30), (250, 190, 40), (255, 253, 226))      # edge, body, core
 CLOUDS = [
     [(58, 66, 100), (88, 98, 138), (126, 138, 178), (170, 182, 214), (214, 222, 242)],
@@ -80,15 +82,15 @@ class Body(light.Body):
         drip = dilate(hot & box, 3) & (box | ~hot)
         # what hung over the edge, and the crumbs beside the foot, which become a part of the shadow
         outside = ~dilate(kind >= 0, 3)
-        crumbs = outside & (YY >= OY + 150) & (self.rgb.max(axis=2) > 0.2)
-        self.alpha = np.where(outside & (YY < OY + 150), 0, np.where(crumbs, np.minimum(self.alpha, 0.2), self.alpha))
+        crumbs = outside & (Y1 >= OY + 150) & (self.rgb.max(axis=2) > 0.2)
+        self.alpha = np.where(outside & (Y1 < OY + 150), 0, np.where(crumbs, np.minimum(self.alpha, 0.2), self.alpha))
         self.rgb[crumbs] = 0
         # the facets and outlines under a drop come from the plain tower, in the colours its flat areas have right there
         hole = drip & (self.alpha > 0.6)
         clean = ~dilate(hot, 3) & (self.alpha > 0.9)
         for x0, y0, x1, y1 in DRIPS:
-            spot = (XX > OX + x0 - 2) & (XX < OX + x1 + 2) & (YY > OY + y0 - 2) & (YY < OY + y1 + 2)
-            around = (XX > OX + x0 - 9) & (XX < OX + x1 + 9) & (YY > OY + y0 - 6) & (YY < OY + y1 + 6)
+            spot = (X1 > OX + x0 - 2) & (X1 < OX + x1 + 2) & (Y1 > OY + y0 - 2) & (Y1 < OY + y1 + 2)
+            around = (X1 > OX + x0 - 9) & (X1 < OX + x1 + 9) & (Y1 > OY + y0 - 6) & (Y1 < OY + y1 + 6)
             for k in range(kind.max() + 1):
                 sample = (kind == k) & around & clean
                 here = (kind == k) & spot & hole
@@ -97,7 +99,6 @@ class Body(light.Body):
                     hole &= ~here
         self.fill(hole)
         self.hot = np.where(drip, 0, self.hot)
-        self.glow = blur(self.hot, 4)
 
     def fill(self, hole):
         """Grows the colours around into the hole, pixel by pixel."""
@@ -134,7 +135,7 @@ def bolt(out, points, width):
     half = (width / 2 * np.linspace(1, 0.25, len(p)))[:, None]
     body = poly(np.vstack([p + n * half, (p - n * half)[::-1]]))
     core = poly(np.vstack([p + n * half * 0.4, (p - n * half * 0.4)[::-1]]))
-    out = over(flat(BOLT[0], dilate(body, 3)), out)
+    out = over(flat(BOLT[0], grown(body, 1.2)), out)
     out = over(flat(BOLT[1], body), out)
     return over(flat(BOLT[2], core & body), out)
 
@@ -181,7 +182,7 @@ class LightningTower:
             heat = power * 1.25 - np.hypot((XX - CX) / (self.wide * 0.95), (YY - cy + 1) / 19)
             for limit, color, mix in ((0.0, BOLT[1], 0.35), (0.25, BOLT[1], 0.8), (0.55, (255, 230, 96), 0.95), (0.85, BOLT[2], 1)):
                 rgb = np.where((heat > limit)[..., None], rgb + (np.array(color) / 255 - rgb) * mix, rgb)
-        out = over(flat(OUTLINE, dilate(mask, 3)), out)
+        out = over(flat(INK, grown(mask, 1.4)), out)
         return over(premul(rgb, mask.astype(np.float32)), out)
 
     def ring(self, out, cy, turn, front, grow):
@@ -226,10 +227,10 @@ class LightningTower:
         self.centre = (CX, cy)
         out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
         if paint:
-            p = Painter()
+            p = Painter(R, 1)
             paint(p, CX, cy - (squash[1] - 1) * (OY + BASE_Y - cy))
             out = over(p.out, out)
-        return to_image(np.clip(out, 0, 1))
+        return finished(out)
 
     def idle(self, i, n):
         t = 2 * math.pi * i / n
@@ -273,14 +274,14 @@ class LightningTower:
 
 
 def render(level):
-    tower = LightningTower(Body(level), level)
+    tower = LightningTower(Body(level).dress(body_name("LightningTower", level)), level)
     return tower.frames(), tower.shot_centre
 
 
 def write(level, frames, centre):
     name = f"LightningTowerLvl{level}"
     static = os.path.join(OUT_DIR, name + ".png")
-    frames[0][2].crop((OX, OY, OX + SW, OY + SH)).save(static)
+    frames[0][2].crop((OX * K, OY * K, (OX + SW) * K, (OY + SH) * K)).save(static)
     write_texture_meta(static)
     # cloud: world units from the sprite pivot (100 px per unit)
     entry = {"guid": stable_guid(name + "_Anim.png"), "static": stable_guid(name + ".png"),
@@ -293,11 +294,15 @@ def write(level, frames, centre):
     sheet = sheet_of(frames)
     path = os.path.join(OUT_DIR, name + "_Anim.png")
     sheet.save(path)
-    write_meta(static + ".meta", path, sprites, sheet.height)
+    write_meta(static + ".meta", path, sprites, sheet.height, K)
     return name, entry
 
 
 def main():
+    if "--bodies" in sys.argv:
+        for level in (1, 2, 3):
+            write_first(Body(level), body_name("LightningTower", level))
+        return
     dry = "--preview" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--preview"]
 

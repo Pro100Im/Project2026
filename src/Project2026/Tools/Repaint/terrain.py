@@ -19,12 +19,13 @@ from PIL import Image, ImageDraw
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import drawn as D                                                                       # noqa: E402
 import paint as P                                                                       # noqa: E402
 import palette as C                                                                     # noqa: E402
 import sheets as S                                                                      # noqa: E402
 import unity_meta as U                                                                  # noqa: E402
 from compose import SS, blur, compose, grow                                             # noqa: E402
-from repaint import RAW, ROOT, original, style                                          # noqa: E402
+from repaint import HAND, RAW, ROOT, original, style                                    # noqa: E402
 from shapes import FlatShape                                                            # noqa: E402
 
 TILE = 64
@@ -72,7 +73,7 @@ FIELDS = {
                        "soft horizontal brush strokes, calm and even, few tiny pebbles. No grass, no plants."},
 }
 # Every sheet: the field inside and the sheet whose border colours it has. ("dirt", 2) makes a road like in the menu.
-GROUND = {1: ("grass", 1), 2: ("grass", 2), 5: ("grass", 5)}
+GROUND = {1: ("grass", 1), 2: ("grass", 2), 5: ("dirt", 2)}
 CHOSEN = {"flat": 5, "cliff": 5, "strips": 5, "flat_strips": 5, "grass": 10, "water": 10, "dirt": 10}        # best seeds
 FIELD_PIXELS, OVERLAP = 1024, 192                                                       # the field repeats every 832
 
@@ -128,12 +129,12 @@ def paint(seeds, what):
 
 
 # ------------------------------------------------------------------ fields ---
-def patches(f):
-    """Map of soft patches and strokes in exact colours that repeats every FIELD_PIXELS - OVERLAP."""
-    n = FIELD_PIXELS - OVERLAP
+def patches(f, times=1):
+    """Map of soft patches and strokes in exact colours that repeats every (FIELD_PIXELS - OVERLAP) * times."""
+    n = (FIELD_PIXELS - OVERLAP) * times
     rng = np.random.default_rng(7)
     fy, fx = np.fft.fftfreq(n)[:, None] * n, np.fft.rfftfreq(n)[None] * n
-    wide, high = f["size"] * f["stretch"] ** 0.5, f["size"] / f["stretch"] ** 0.5
+    wide, high = (f["size"] / times * f["stretch"] ** p for p in (0.5, -0.5))
     v = np.fft.irfft2(np.fft.rfft2(rng.standard_normal((n, n))) *
                       np.exp(-2 * np.pi ** 2 * ((fx * wide) ** 2 + (fy * high) ** 2)), s=(n, n))
     v = (v / v.std())[..., None]
@@ -143,7 +144,7 @@ def patches(f):
     im = Image.fromarray(out.round().astype(np.uint8))
     draw = ImageDraw.Draw(im)
     for color, count, length, thick in f["strokes"]:
-        for _ in range(count):
+        for _ in range(count * times * times):
             x, y = rng.integers(0, n, 2)
             for _ in range(rng.integers(1, 4)):                                          # strokes come in small stacks
                 half = length * rng.uniform(0.35, 1.0) / 2
@@ -204,13 +205,44 @@ def field(name, size, color, wide_patches=0.8, detail=1.0):
     return np.clip(target * (wide / mean) ** wide_patches * (1 + (a / wide - 1) * detail), 0, 1)
 
 
+def drawn_field(name, size, color, level):
+    """field() in flat tones with the short strokes of the interface. The water is drawn without the painter: its field
+    is twice as wide, so that nobody sees it repeat."""
+    s = D.settings(level, **HAND_FIELD[name])
+    if name == "water":
+        a = np.asarray(patches(FIELDS[name], 2)).astype(np.float32)[:-OVERLAP, :-OVERLAP] / 255
+        a = np.asarray(Image.fromarray((a * 255 + 0.5).astype(np.uint8)).resize((size, size), Image.LANCZOS)) / np.float32(255)
+        a = np.clip(a * np.array(C.rgb(color), np.float32) / 255 / a.mean((0, 1)), 0, 1)
+    else:
+        a = field(name, size, color, 1.15)
+    n, rng = 32, np.random.default_rng(11)
+    if s["tones"]:
+        a = np.pad(a, ((n, n), (n, n), (0, 0)), mode="wrap")
+        a = D.flatten(a, D.tones_of(a, np.ones(a.shape[:2], bool), s["tones"]), s["smooth"])[n:-n, n:-n]
+        a = wrap_blur(a, 0.5)                                                            # no stairs between the tones
+    marks = D.stroke_map(size, size, SCALE, s, rng, wrap=True)[..., None]
+    return np.clip(np.where(marks > 0, a + (1 - a) * marks * s["power"], a * (1 + marks * s["power"])), 0, 1)
+
+
+def ground_field(name, size, color):
+    return drawn_field(name, size, color, HAND) if HAND else field(name, size, color)
+
+
+# Fields drawn by hand: number of flat tones, size of the details that disappear (final pixels), strokes as in drawn.py.
+HAND_FIELD = {"grass": {"tones": 9, "smooth": 3, "strokes": 4, "length": 9, "width": 1.5, "power": 0.10},
+              "dirt": {"tones": 7, "smooth": 3, "strokes": 4, "length": 10, "width": 1.5, "power": 0.12},
+              "water": {"tones": 6, "smooth": 3, "strokes": 1.5, "length": 13, "width": 1.6, "power": 0.10}}
+# Borders and cliffs: no ink outside the tile, nothing that would break at a joint.
+HAND_PAGE = {"out": 0.2, "cracks": 0}
+
+
 # ------------------------------------------------------------------- tiles ---
 SCALE = 2
 T = TILE * SCALE                                                                         # side of a finished tile
 GUTTER = 2                                                                               # repeated pixels around it
 SEAM = 6                                                                                 # width of the joint at a seam
 FIELD = 4                                                                                # the lawn repeats every 4 tiles
-WATER_FIELD = 8                                                                          # the water every 8
+WATER_FIELD = 16                                                                         # the water every 16
 
 # Which place of which page a tile is cut from. A list of columns or rows: any of them will do, neighbours take turns.
 # "x", "y": the column / row line of the page whose joint all tiles of the block share, so that any of them fit together.
@@ -229,6 +261,9 @@ BLOCKS = [
     {"page": "flat_strips", "tiles": [[27]], "cols": [2], "rows": [2]},
     {"page": "flat_strips", "tiles": [[33], [39]], "cols": [4], "rows": [2, 3], "under": 1},
 ]
+# A strip follows the lawn only along its own line. These strips also end in a wide lawn on the maps: they get a picture
+# for every place of the field. Twelve more pictures a tile; the sheets have just that many places left.
+IN_LAWN = {24}
 
 
 def lawn_mask(shape, number):
@@ -240,14 +275,18 @@ def lawn_mask(shape, number):
     return t * t * (3 - 2 * t)
 
 
-def finished_page(number, name, seed):
+def finished_page(number, name, seed, level=HAND):
     """Painted page in the colours of a sheet: premultiplied RGBA and the lawn mask, H x W x 5."""
     shape = page_shape(number, name)
     painted = np.asarray(Image.open(os.path.join(RAW_DIR, f"{name}_{seed}.png")).convert("RGB"))
     if number != 2:                                                                      # painted in the colours of sheet 2
         swap = {C.GRASS[2][role]: C.GRASS[number][role] for role in C.GRASS[2]}
         painted = C.recolor_soft(painted.astype(np.float32), swap, 26.0).astype(np.uint8)
-    rgba, shift = compose(shape.layers((0, 0, *shape.size), SS), painted, C.rgb(C.WATER), SCALE, lock=0.8, ink=0.6)
+    layers, hand = shape.layers((0, 0, *shape.size), SS), None
+    if level:
+        s = D.settings(level, **HAND_PAGE)
+        hand = {"s": s, "maps": D.make_maps(*layers["solid"].shape, SS, s, pinned=TILE)}
+    rgba, shift = compose(layers, painted, C.rgb(C.WATER), SCALE, lock=0.8, ink=0.6, hand=hand)
     if max(map(abs, shift)) > 1:
         print(f"{name}: the painting is moved by {shift}")
     return np.concatenate([S.premultiply(rgba), lawn_mask(shape, number)[..., None]], -1)
@@ -275,7 +314,7 @@ def tiles_of(pages, lawn):
         for v, line in enumerate(b["tiles"]):
             for u, n in enumerate(line):
                 for i in range(FIELD if "x" in b else 1):
-                    for j in range(FIELD if "y" in b and v < under else 1):
+                    for j in range(FIELD if n in IN_LAWN or "y" in b and v < under else 1):
                         col, row = (c if isinstance(c, int) else c[k % len(c)]
                                     for c, k in ((b["cols"][u], i), (b["rows"][v], j)))
                         y, x = row * T, col * T
@@ -306,7 +345,7 @@ def finished_sheet(number, ground=None):
         jobs = {name: pool.submit(finished_page, border, name, CHOSEN[name]) for name in PAGES}
         pages = {name: job.result() for name, job in jobs.items()}
     color = C.GRASS[number]["light"] if inside == "grass" else FIELDS[inside]["base"]
-    return tiles_of(pages, field(inside, FIELD * T, color))
+    return tiles_of(pages, ground_field(inside, FIELD * T, color))
 
 
 def mock(tiles, water, rows):
@@ -356,7 +395,7 @@ def write_sheet(file, base_name, pictures):
     rect = {key: (x, height - y - T, T, T) for key, (x, y) in at.items()}
     name = lambda n: f"{base_name}_{n}"                                                  # noqa: E731
     meta = open(original(path) + ".meta.txt", encoding="utf-8").read()
-    meta = U.scale_png_meta(meta, SCALE, (sheet.shape[1], height), mipmaps=False,
+    meta = U.scale_png_meta(meta, SCALE, (sheet.shape[1], height),
                             rects={name(n): r for (n, i, j), r in rect.items() if i == j == 0})
     meta = re.sub(r"^  spriteMeshType: 1$", "  spriteMeshType: 0", meta, flags=re.M)     # plain squares: no cracks
     pieces = [(f"{name(n)} {i}.{j}", rect[n, i, j], name(n)) for n, i, j in pictures if i or j]
@@ -400,7 +439,7 @@ def install(number):
 
 
 def install_water():
-    water = (field("water", WATER_FIELD * T, C.WATER) * 255 + 0.5).astype(np.uint8)
+    water = (ground_field("water", WATER_FIELD * T, C.WATER) * 255 + 0.5).astype(np.uint8)
     water = np.concatenate([water, np.full((*water.shape[:2], 1), 255, np.uint8)], -1)
     pictures = {(0, i, j): water[j * T:(j + 1) * T, i * T:(i + 1) * T] for j in range(WATER_FIELD) for i in range(WATER_FIELD)}
     texture, tiles = write_sheet("Water Background color.png", "Water Background color", pictures)
@@ -417,13 +456,13 @@ def install_foam():
         print("foam: colours without a menu version:", shape.missing)
     frame, strips = first.shape[0], []
     for x in range(0, first.shape[1], frame):
-        layer = shape.effect_layer((x, 0, x + frame, frame), SS)
+        layer = shape.effect_layer((x, 0, x + frame, frame), SS, crisp=bool(HAND))
         strips.append(S.unpremultiply(S.box_down(layer, SS // SCALE)))
     foam = np.concatenate(strips, 1)
     Image.fromarray(foam).save(os.path.join(ROOT, path))
     meta = open(original(path) + ".meta.txt", encoding="utf-8").read()
     with open(os.path.join(ROOT, path) + ".meta", "w", encoding="utf-8", newline="\n") as f:
-        f.write(U.scale_png_meta(meta, SCALE, (foam.shape[1], foam.shape[0]), mipmaps=False))
+        f.write(U.scale_png_meta(meta, SCALE, (foam.shape[1], foam.shape[0])))
     return f"foam: {len(strips)} frames"
 
 

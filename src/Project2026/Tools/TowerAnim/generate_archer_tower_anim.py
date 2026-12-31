@@ -47,6 +47,9 @@ ROOF_EDGE = ((13, 64), (15, 77), (19, 87), (26, 93), (40, 99), (64, 103), (88, 9
 ROOF_PIVOT = (64, 100)
 # window search boxes (x0, y0, x1, y1): left, middle slit, right
 WINDOWS = ((23, 94, 38, 111), (58, 103, 70, 120), (90, 94, 105, 111))
+# the same windows in a painted sprite: the opening inside its frame
+OPENINGS = (((28.5, 98), (35, 100.5), (35, 111), (28.5, 107)), ((61.5, 105), (67, 105), (67.5, 116), (61, 116)),
+            ((99.5, 98), (93, 100.5), (93, 111), (99.5, 107)))
 
 TOWERS = {
     "ArcherTowerLvl1": dict(flag=None),
@@ -169,28 +172,29 @@ class ArcherTower:
         self.name = name
         self.slits = SLITS if volley else SLITS[:1]
         self.flag = flag
-        src = np.asarray(Image.open(os.path.join(SRC_DIR, name + ".png")).convert("RGBA"),
-                         dtype=np.float32) / 255.0
-        k = self.k = src.shape[0] // SH
-        assert src.shape[:2] == (SH * k, SW * k), src.shape
-        self.rgb = src[..., :3]
-        self.alpha = src[..., 3]
-        self.lum = self.rgb @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        art = base.Drawing(os.path.join(SRC_DIR, name + ".png"))
+        self.k, self.rgb, self.alpha = art.k, art.rgb, art.alpha
+        gray = np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        self.lum = self.rgb @ gray
 
-        xs = (np.arange(SW * k, dtype=np.float32) + 0.5) / k - 0.5
+        # the parts are found in the first drawing
+        yy, xs = np.arange(SH, dtype=np.float32)[:, None], np.arange(SW, dtype=np.float32)
         edge = np.interp(xs, [p[0] for p in ROOF_EDGE], [p[1] for p in ROOF_EDGE], left=-1, right=-1)
-        yy = ((np.arange(SH * k, dtype=np.float32) + 0.5) / k - 0.5)[:, None]
-        self.roof = (yy < edge[None, :]) & (self.alpha > 0.02)
+        self.roof = art.lay(yy < edge[None, :]) & (self.alpha > 0.02)
         # what shows when the roof lifts: the dark inside of the tower right under the rim
-        self.gap = self.roof & (yy >= edge[None, :] - 9) & (xs[None, :] > 21) & (xs[None, :] < 107)
+        self.gap = self.roof & art.lay((yy >= edge[None, :] - 9) & (xs[None, :] > 21) & (xs[None, :] < 107))
 
-        dark = base.as_drawn(os.path.join(SRC_DIR, name + ".png"), k)[..., :3] @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        dark = art.first[..., :3] @ gray < 0.2
         self.windows = []
-        for x0, y0, x1, y1 in WINDOWS:
-            mask = np.zeros((SH * k, SW * k), dtype=bool)
-            mask[y0 * k:y1 * k, x0 * k:x1 * k] = True
-            mask &= (dark < 0.2) & (self.alpha > 0.6) & ~self.roof
-            self.windows.append(mask)
+        for (x0, y0, x1, y1), points in zip(WINDOWS, OPENINGS):
+            if self.k > 1:
+                img = Image.new("L", (SW * 8, SH * 8))
+                ImageDraw.Draw(img).polygon([(x * 8, y * 8) for x, y in points], fill=255)
+                mask = np.asarray(img.resize((SW, SH), Image.BOX), dtype=np.float32) / 255
+            else:
+                mask = np.zeros((SH, SW), dtype=bool)
+                mask[y0:y1, x0:x1] = dark[y0:y1, x0:x1]
+            self.windows.append(art.lay(mask) * ((self.alpha > 0.6) & ~self.roof))
 
     # ---- one frame --------------------------------------------------------
 
