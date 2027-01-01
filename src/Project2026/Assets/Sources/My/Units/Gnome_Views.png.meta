@@ -1,0 +1,1227 @@
+fileFormatVersion: 2
+guid: eaedc7bc4541c21e0478794ef3853856
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8233484844216214426
+    second: Gnome_IdleDown_0
+  - first:
+      213: -8374097773362705489
+    second: Gnome_IdleDown_1
+  - first:
+      213: -1014314460276336528
+    second: Gnome_IdleDown_2
+  - first:
+      213: 4826724294698703688
+    second: Gnome_IdleDown_3
+  - first:
+      213: 8427363032513020458
+    second: Gnome_IdleDown_4
+  - first:
+      213: -3947213614481779597
+    second: Gnome_IdleDown_5
+  - first:
+      213: -1280600615759177572
+    second: Gnome_IdleDown_6
+  - first:
+      213: 7595779160833525066
+    second: Gnome_IdleDown_7
+  - first:
+      213: 1708579238084706982
+    second: Gnome_RunDown_0
+  - first:
+      213: -1239921906804941238
+    second: Gnome_RunDown_1
+  - first:
+      213: -7111619966482645035
+    second: Gnome_RunDown_2
+  - first:
+      213: -4347890621416879203
+    second: Gnome_RunDown_3
+  - first:
+      213: -6758838673032303982
+    second: Gnome_RunDown_4
+  - first:
+      213: 7038878887441004282
+    second: Gnome_RunDown_5
+  - first:
+      213: -2585574827241006908
+    second: Gnome_AttackDown_0
+  - first:
+      213: -1257986768360995093
+    second: Gnome_AttackDown_1
+  - first:
+      213: 8024722048038618621
+    second: Gnome_AttackDown_2
+  - first:
+      213: 3691734602650663694
+    second: Gnome_AttackDown_3
+  - first:
+      213: -1180721153138209336
+    second: Gnome_AttackDown_4
+  - first:
+      213: -2856965520492742038
+    second: Gnome_AttackDown_5
+  - first:
+      213: 369818139049580199
+    second: Gnome_AttackDown_6
+  - first:
+      213: 7868514834928316614
+    second: Gnome_IdleUp_0
+  - first:
+      213: -785805436693974554
+    second: Gnome_IdleUp_1
+  - first:
+      213: 8878093659916192406
+    second: Gnome_IdleUp_2
+  - first:
+      213: 3126379880725464988
+    second: Gnome_IdleUp_3
+  - first:
+      213: -8215399124595571556
+    second: Gnome_IdleUp_4
+  - first:
+      213: -4806239798792207663
+    second: Gnome_IdleUp_5
+  - first:
+      213: -2832421843788109878
+    second: Gnome_IdleUp_6
+  - first:
+      213: 5812851811267366927
+    second: Gnome_IdleUp_7
+  - first:
+      213: -7364780915182909100
+    second: Gnome_RunUp_0
+  - first:
+      213: 7167976335607048215
+    second: Gnome_RunUp_1
+  - first:
+      213: -7174055543036667958
+    second: Gnome_RunUp_2
+  - first:
+      213: -6271239843584597640
+    second: Gnome_RunUp_3
+  - first:
+      213: -6392795171793572345
+    second: Gnome_RunUp_4
+  - first:
+      213: 772044042384855430
+    second: Gnome_RunUp_5
+  - first:
+      213: 6369877031895987125
+    second: Gnome_AttackUp_0
+  - first:
+      213: -1301819495193014233
+    second: Gnome_AttackUp_1
+  - first:
+      213: -3900317202102542628
+    second: Gnome_AttackUp_2
+  - first:
+      213: 1438588295440893517
+    second: Gnome_AttackUp_3
+  - first:
+      213: -5394671480787987623
+    second: Gnome_AttackUp_4
+  - first:
+      213: 4763431951000485315
+    second: Gnome_AttackUp_5
+  - first:
+      213: 133858258801827163
+    second: Gnome_AttackUp_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gnome_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 434
+        width: 154
+        height: 142
+      alignment: 9
+      pivot: {x: 0.56493506, y: 0.43661972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24336d7cb11e39a3cd926c05bb280c9
+      internalID: 8233484844216214426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 289
+        width: 156
+        height: 140
+      alignment: 9
+      pivot: {x: 0.55769231, y: 0.44285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc93a7168538bafc248c8968d8817d8
+      internalID: -8374097773362705489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 146
+        width: 157
+        height: 138
+      alignment: 9
+      pivot: {x: 0.55414013, y: 0.44927536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ec6e5f58afd870625d1d9f544d5118
+      internalID: -1014314460276336528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 146
+        width: 157
+        height: 138
+      alignment: 9
+      pivot: {x: 0.55414013, y: 0.44927536}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fbf82c46439b480f41772918004c5d
+      internalID: 4826724294698703688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 289
+        width: 156
+        height: 140
+      alignment: 9
+      pivot: {x: 0.55769231, y: 0.44285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f402072a32822afae43b823ea70f16
+      internalID: 8427363032513020458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 289
+        width: 156
+        height: 140
+      alignment: 9
+      pivot: {x: 0.55769231, y: 0.44285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4938ae21803a54732e89d9f45f224795
+      internalID: -3947213614481779597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 435
+        width: 154
+        height: 141
+      alignment: 9
+      pivot: {x: 0.56493506, y: 0.43971631}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3a64865e87189c6eb5eb0c0257dfb6
+      internalID: -1280600615759177572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 288
+        width: 154
+        height: 141
+      alignment: 9
+      pivot: {x: 0.56493506, y: 0.43971631}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e969a0e711cc054a423b4334d4a5b70f
+      internalID: 7595779160833525066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 583
+        width: 158
+        height: 149
+      alignment: 9
+      pivot: {x: 0.56962025, y: 0.41610738}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b617c3bca582a6c3944d7d6d29a516
+      internalID: 1708579238084706982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 434
+        width: 156
+        height: 142
+      alignment: 9
+      pivot: {x: 0.55769231, y: 0.43661972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecae9985baa9e4a72cd8c58663d61a6
+      internalID: -1239921906804941238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 7
+        width: 156
+        height: 134
+      alignment: 9
+      pivot: {x: 0.54487179, y: 0.46268657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4e7351c839ffd57fc72ab78293f54c
+      internalID: -7111619966482645035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 584
+        width: 153
+        height: 148
+      alignment: 9
+      pivot: {x: 0.58823529, y: 0.41891892}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43a930841431cb9da2bcac5fcc14d166
+      internalID: -4347890621416879203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 433
+        width: 153
+        height: 143
+      alignment: 9
+      pivot: {x: 0.56862745, y: 0.43356643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2233c80967bcaa920fee1409d39257f9
+      internalID: -6758838673032303982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 7
+        width: 156
+        height: 134
+      alignment: 9
+      pivot: {x: 0.54487179, y: 0.46268657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1af1f0df6eaf6fa3609b678a348d71a
+      internalID: 7038878887441004282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 147
+        width: 159
+        height: 137
+      alignment: 9
+      pivot: {x: 0.56603774, y: 0.45255474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1e3164c21b98c422d172d5e158e0b2
+      internalID: -2585574827241006908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 583
+        width: 163
+        height: 149
+      alignment: 9
+      pivot: {x: 0.62576687, y: 0.41610738}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8abbb303b386eb9ce06309f797f89a
+      internalID: -1257986768360995093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 583
+        width: 165
+        height: 149
+      alignment: 9
+      pivot: {x: 0.63030303, y: 0.41610738}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5d8a2f969645fdf1578cf4495bfd4a
+      internalID: 8024722048038618621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 736
+        width: 164
+        height: 224
+      alignment: 9
+      pivot: {x: 0.42682927, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33bad0fbc02bb0ece997f59fe1263dc
+      internalID: 3691734602650663694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 771
+        width: 164
+        height: 189
+      alignment: 9
+      pivot: {x: 0.42682927, y: 0.66666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9d3c5df0684dc80f3d7f5f7c21a277
+      internalID: -1180721153138209336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 779
+        width: 136
+        height: 181
+      alignment: 9
+      pivot: {x: 0.49264706, y: 0.62983425}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585a04fef77dba6abac226fe49d5f682
+      internalID: -2856965520492742038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 288
+        width: 152
+        height: 141
+      alignment: 9
+      pivot: {x: 0.55921053, y: 0.43971631}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8521dba3598bd6a77727e2c707cb6045
+      internalID: 369818139049580199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 434
+        width: 153
+        height: 142
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.43661972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed32948d9dcb30c6e9ff6e81c5600112
+      internalID: 7868514834928316614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 145
+        width: 153
+        height: 139
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.44604317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7518421e6348f1e65523a0a9dc15bf7d
+      internalID: -785805436693974554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 147
+        width: 155
+        height: 137
+      alignment: 9
+      pivot: {x: 0.43225806, y: 0.45255474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb35532541f3ca96da4166652b2dadda
+      internalID: 8878093659916192406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 147
+        width: 155
+        height: 137
+      alignment: 9
+      pivot: {x: 0.43225806, y: 0.45255474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6321efef91c79cc544ced5137ac0cf
+      internalID: 3126379880725464988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 145
+        width: 153
+        height: 139
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.44604317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfd0a05f26d049c7d2c4d45c86d99d7
+      internalID: -8215399124595571556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 289
+        width: 153
+        height: 140
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.44285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4cce5e17a542d1e61f89d190a13325
+      internalID: -4806239798792207663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 434
+        width: 153
+        height: 142
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.43661972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b1375702f3e7ca823dcd01fdffe401
+      internalID: -2832421843788109878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 434
+        width: 153
+        height: 142
+      alignment: 9
+      pivot: {x: 0.4248366, y: 0.43661972}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ab65ecae93d00f850a0395210f1a88
+      internalID: 5812851811267366927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 808
+        width: 152
+        height: 152
+      alignment: 9
+      pivot: {x: 0.40131579, y: 0.40789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cb0ac725f249549ee8cb73fce696e3
+      internalID: -7364780915182909100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 588
+        width: 151
+        height: 144
+      alignment: 9
+      pivot: {x: 0.41721854, y: 0.43055556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e379c47fea43a817cd19b5aa108dfd9c
+      internalID: 7167976335607048215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 8
+        width: 155
+        height: 133
+      alignment: 9
+      pivot: {x: 0.44516129, y: 0.46616541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c70a27e4e6097ca9e2b4a549f47ae62
+      internalID: -7174055543036667958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 580
+        width: 156
+        height: 152
+      alignment: 9
+      pivot: {x: 0.41666667, y: 0.40789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f81496b5dd21789c6db12c6cc91090
+      internalID: -6271239843584597640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 588
+        width: 155
+        height: 144
+      alignment: 9
+      pivot: {x: 0.43225806, y: 0.43055556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27483aa967696e078b1d16c873fd9458
+      internalID: -6392795171793572345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 8
+        width: 155
+        height: 133
+      alignment: 9
+      pivot: {x: 0.44516129, y: 0.46616541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab6d9f7514e51867fb427cfa8c3bebf
+      internalID: 772044042384855430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 158
+        height: 137
+      alignment: 9
+      pivot: {x: 0.42405063, y: 0.45255474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8665969551473b51266657c0878a0ba
+      internalID: 6369877031895987125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 5
+        width: 167
+        height: 136
+      alignment: 9
+      pivot: {x: 0.37724551, y: 0.45588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6def021103579027251246a5cfff6df2
+      internalID: -1301819495193014233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 5
+        width: 171
+        height: 136
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0.45588235}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49df4a2b61551edc60241e4f8b210d4d
+      internalID: -3900317202102542628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 738
+        width: 158
+        height: 222
+      alignment: 9
+      pivot: {x: 0.40506329, y: 0.3963964}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f6e46ec7ca064d538d5b207c3382b2
+      internalID: 1438588295440893517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 764
+        width: 157
+        height: 196
+      alignment: 9
+      pivot: {x: 0.40127389, y: 0.31632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352246ded3b393595f90575b280fe074
+      internalID: -5394671480787987623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 787
+        width: 130
+        height: 173
+      alignment: 9
+      pivot: {x: 0.48461538, y: 0.3583815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21b1c1f27213dc32fd463095bffe9b9
+      internalID: 4763431951000485315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnome_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 288
+        width: 150
+        height: 141
+      alignment: 9
+      pivot: {x: 0.43333333, y: 0.43971631}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81db8f608e229d5b3ce1bea93a4f417a
+      internalID: 133858258801827163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Gnome_IdleDown_0: 8233484844216214426
+      Gnome_IdleDown_1: -8374097773362705489
+      Gnome_IdleDown_2: -1014314460276336528
+      Gnome_IdleDown_3: 4826724294698703688
+      Gnome_IdleDown_4: 8427363032513020458
+      Gnome_IdleDown_5: -3947213614481779597
+      Gnome_IdleDown_6: -1280600615759177572
+      Gnome_IdleDown_7: 7595779160833525066
+      Gnome_RunDown_0: 1708579238084706982
+      Gnome_RunDown_1: -1239921906804941238
+      Gnome_RunDown_2: -7111619966482645035
+      Gnome_RunDown_3: -4347890621416879203
+      Gnome_RunDown_4: -6758838673032303982
+      Gnome_RunDown_5: 7038878887441004282
+      Gnome_AttackDown_0: -2585574827241006908
+      Gnome_AttackDown_1: -1257986768360995093
+      Gnome_AttackDown_2: 8024722048038618621
+      Gnome_AttackDown_3: 3691734602650663694
+      Gnome_AttackDown_4: -1180721153138209336
+      Gnome_AttackDown_5: -2856965520492742038
+      Gnome_AttackDown_6: 369818139049580199
+      Gnome_IdleUp_0: 7868514834928316614
+      Gnome_IdleUp_1: -785805436693974554
+      Gnome_IdleUp_2: 8878093659916192406
+      Gnome_IdleUp_3: 3126379880725464988
+      Gnome_IdleUp_4: -8215399124595571556
+      Gnome_IdleUp_5: -4806239798792207663
+      Gnome_IdleUp_6: -2832421843788109878
+      Gnome_IdleUp_7: 5812851811267366927
+      Gnome_RunUp_0: -7364780915182909100
+      Gnome_RunUp_1: 7167976335607048215
+      Gnome_RunUp_2: -7174055543036667958
+      Gnome_RunUp_3: -6271239843584597640
+      Gnome_RunUp_4: -6392795171793572345
+      Gnome_RunUp_5: 772044042384855430
+      Gnome_AttackUp_0: 6369877031895987125
+      Gnome_AttackUp_1: -1301819495193014233
+      Gnome_AttackUp_2: -3900317202102542628
+      Gnome_AttackUp_3: 1438588295440893517
+      Gnome_AttackUp_4: -5394671480787987623
+      Gnome_AttackUp_5: 4763431951000485315
+      Gnome_AttackUp_6: 133858258801827163
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

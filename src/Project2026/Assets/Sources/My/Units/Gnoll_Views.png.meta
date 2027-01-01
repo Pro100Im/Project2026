@@ -1,0 +1,1279 @@
+fileFormatVersion: 2
+guid: 0613c5c61a3af26a48043b8133aeea02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3752594486327554723
+    second: Gnoll_IdleDown_0
+  - first:
+      213: 8325486806068706138
+    second: Gnoll_IdleDown_1
+  - first:
+      213: 675386863388469302
+    second: Gnoll_IdleDown_2
+  - first:
+      213: -8446336348763345645
+    second: Gnoll_IdleDown_3
+  - first:
+      213: 1040096303226009689
+    second: Gnoll_IdleDown_4
+  - first:
+      213: -4938490712770797508
+    second: Gnoll_IdleDown_5
+  - first:
+      213: -8031406823851077148
+    second: Gnoll_RunDown_0
+  - first:
+      213: -310611472725662203
+    second: Gnoll_RunDown_1
+  - first:
+      213: -8226577222480301583
+    second: Gnoll_RunDown_2
+  - first:
+      213: 2375345586045454949
+    second: Gnoll_RunDown_3
+  - first:
+      213: 4151777109337605366
+    second: Gnoll_RunDown_4
+  - first:
+      213: 7745691552648943526
+    second: Gnoll_RunDown_5
+  - first:
+      213: 5355622285719857190
+    second: Gnoll_RunDown_6
+  - first:
+      213: 3730317446195673253
+    second: Gnoll_RunDown_7
+  - first:
+      213: 3971724626165055034
+    second: Gnoll_AttackDown_0
+  - first:
+      213: -3890169944550941484
+    second: Gnoll_AttackDown_1
+  - first:
+      213: -4503583967910987543
+    second: Gnoll_AttackDown_2
+  - first:
+      213: -5395599767104959893
+    second: Gnoll_AttackDown_3
+  - first:
+      213: 7616960085787662743
+    second: Gnoll_AttackDown_4
+  - first:
+      213: 2343980111448741294
+    second: Gnoll_AttackDown_5
+  - first:
+      213: -5481640442544100368
+    second: Gnoll_AttackDown_6
+  - first:
+      213: -8423454060487782964
+    second: Gnoll_AttackDown_7
+  - first:
+      213: -4495997262674899092
+    second: Gnoll_IdleUp_0
+  - first:
+      213: 7141461291254209018
+    second: Gnoll_IdleUp_1
+  - first:
+      213: 1493363686369703600
+    second: Gnoll_IdleUp_2
+  - first:
+      213: 9103132047690962377
+    second: Gnoll_IdleUp_3
+  - first:
+      213: 6766355486829695423
+    second: Gnoll_IdleUp_4
+  - first:
+      213: -4488271470660967030
+    second: Gnoll_IdleUp_5
+  - first:
+      213: 5170242227414036756
+    second: Gnoll_RunUp_0
+  - first:
+      213: -2984763596807672043
+    second: Gnoll_RunUp_1
+  - first:
+      213: -3997225317831774024
+    second: Gnoll_RunUp_2
+  - first:
+      213: -1078111340295335603
+    second: Gnoll_RunUp_3
+  - first:
+      213: -1746769523534790606
+    second: Gnoll_RunUp_4
+  - first:
+      213: -8456935323564771358
+    second: Gnoll_RunUp_5
+  - first:
+      213: -6490006981513616631
+    second: Gnoll_RunUp_6
+  - first:
+      213: -8433630909464417039
+    second: Gnoll_RunUp_7
+  - first:
+      213: 5750355767894594743
+    second: Gnoll_AttackUp_0
+  - first:
+      213: 4575269901599290033
+    second: Gnoll_AttackUp_1
+  - first:
+      213: -6154030137934591882
+    second: Gnoll_AttackUp_2
+  - first:
+      213: -7303139608435655172
+    second: Gnoll_AttackUp_3
+  - first:
+      213: 9010325241811755403
+    second: Gnoll_AttackUp_4
+  - first:
+      213: 5468514282541046836
+    second: Gnoll_AttackUp_5
+  - first:
+      213: 1822422009671132912
+    second: Gnoll_AttackUp_6
+  - first:
+      213: 6464958764236406281
+    second: Gnoll_AttackUp_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 319
+        width: 141
+        height: 159
+      alignment: 9
+      pivot: {x: 0.66666667, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b413e4cd9fa4b2a35bde015f5ec80fb2
+      internalID: 3752594486327554723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 319
+        width: 145
+        height: 159
+      alignment: 9
+      pivot: {x: 0.67586207, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38a1223c9ed3b5a9109e7dfae63aa9a
+      internalID: 8325486806068706138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 323
+        width: 151
+        height: 155
+      alignment: 9
+      pivot: {x: 0.68874172, y: 0.51612903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895f74c61e3c2836e58cc21c8cb43423
+      internalID: 675386863388469302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 159
+        width: 154
+        height: 154
+      alignment: 9
+      pivot: {x: 0.69480519, y: 0.51948052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac895d7667dad13044bf6926f716e01
+      internalID: -8446336348763345645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 158
+        width: 150
+        height: 155
+      alignment: 9
+      pivot: {x: 0.68666667, y: 0.51612903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6f2a13bdfbb85983fde156727ae8ec
+      internalID: 1040096303226009689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 321
+        width: 143
+        height: 157
+      alignment: 9
+      pivot: {x: 0.67132867, y: 0.50955414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b76f4dcaabb203c90e7f5161cb34126
+      internalID: -4938490712770797508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 721
+        width: 143
+        height: 171
+      alignment: 9
+      pivot: {x: 0.67132867, y: 0.46783626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108ab60bc1b551e4784f17213acd40a4
+      internalID: -8031406823851077148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 492
+        width: 148
+        height: 161
+      alignment: 9
+      pivot: {x: 0.69594595, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb07c82e106a605be1f45165f28c2d7
+      internalID: -310611472725662203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 160
+        width: 150
+        height: 153
+      alignment: 9
+      pivot: {x: 0.71333333, y: 0.52287582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd5539a38bdf1f11ca92c8f157bb5bc
+      internalID: -8226577222480301583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 492
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.72789116, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f6ec39b3080a658eb6281ebde7530b
+      internalID: 2375345586045454949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 482
+        width: 145
+        height: 171
+      alignment: 9
+      pivot: {x: 0.72413793, y: 0.46783626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99e1348acaa84f66fc9086c04b2aa21
+      internalID: 4151777109337605366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 492
+        width: 141
+        height: 161
+      alignment: 9
+      pivot: {x: 0.71631206, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7e396dbf6257a6267a56b908e91da4
+      internalID: 7745691552648943526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_6
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 160
+        width: 139
+        height: 153
+      alignment: 9
+      pivot: {x: 0.69064748, y: 0.52287582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca52fe17f37f6826ecffffc06ada18e7
+      internalID: 5355622285719857190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunDown_7
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 492
+        width: 139
+        height: 161
+      alignment: 9
+      pivot: {x: 0.67625899, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c4bff407ef78a5b9dd547e409d1426
+      internalID: 3730317446195673253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 9
+        width: 148
+        height: 145
+      alignment: 9
+      pivot: {x: 0.66216216, y: 0.55172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71e6681203d3e3a9f112f7276be2f3e
+      internalID: 3971724626165055034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 713
+        width: 135
+        height: 179
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.44692737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a03570be323dcd49907048c5056f15c
+      internalID: -3890169944550941484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 661
+        width: 155
+        height: 231
+      alignment: 9
+      pivot: {x: 0.69032258, y: 0.34632035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41800e3e008578e964f8d06419fb3e00
+      internalID: -4503583967910987543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 658
+        width: 146
+        height: 234
+      alignment: 9
+      pivot: {x: 0.7260274, y: 0.34188034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351efa9953874a6b15ec6258740db921
+      internalID: -5395599767104959893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 662
+        width: 147
+        height: 230
+      alignment: 9
+      pivot: {x: 0.72789116, y: 0.34782609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b4e0d775b3d997caa249a5dc4ced8a
+      internalID: 7616960085787662743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 27
+        width: 139
+        height: 127
+      alignment: 9
+      pivot: {x: 0.64748201, y: 0.62992126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0877d7e0f7b95ae6a9dd6dcba92268a
+      internalID: 2343980111448741294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 22
+        width: 124
+        height: 132
+      alignment: 9
+      pivot: {x: 0.58870968, y: 0.60606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ed4d0f7bbe6bf0daaebc666e37bb97
+      internalID: -5481640442544100368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 132
+        height: 149
+      alignment: 9
+      pivot: {x: 0.67424242, y: 0.53691275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b19e1294ecdcdccf813479c5534aca2
+      internalID: -8423454060487782964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 319
+        width: 113
+        height: 159
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419b024f77224f6c78a999e03758d126
+      internalID: -4495997262674899092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 319
+        width: 113
+        height: 159
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31b91351268d9fa737853d39e682dca
+      internalID: 7141461291254209018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 158
+        width: 113
+        height: 155
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.51612903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b97e5c4e88b6b0570590089fd9f999
+      internalID: 1493363686369703600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 160
+        width: 113
+        height: 153
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.52287582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe54d25dee1815c960a727af625501bc
+      internalID: 9103132047690962377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 158
+        width: 113
+        height: 155
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.51612903}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde6ec77307fd1bf290ac64fab6b07cd
+      internalID: 6766355486829695423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 321
+        width: 113
+        height: 157
+      alignment: 9
+      pivot: {x: 0.6460177, y: 0.50955414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b674e097bba58abd16d5ee566dc310
+      internalID: -4488271470660967030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 482
+        width: 114
+        height: 171
+      alignment: 9
+      pivot: {x: 0.64035088, y: 0.46783626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c063e9a7bcf114acd85c10abfd2f90
+      internalID: 5170242227414036756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 492
+        width: 113
+        height: 161
+      alignment: 9
+      pivot: {x: 0.63716814, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5693fd5299c2ef152b7d4f0ce29a2daf
+      internalID: -2984763596807672043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 160
+        width: 107
+        height: 153
+      alignment: 9
+      pivot: {x: 0.62616822, y: 0.52287582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488700c06b7070b857ea16bbecf7ef90
+      internalID: -3997225317831774024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 492
+        width: 106
+        height: 161
+      alignment: 9
+      pivot: {x: 0.62264151, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7109c772b560514d27ea535a2b0ceac8
+      internalID: -1078111340295335603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 482
+        width: 107
+        height: 171
+      alignment: 9
+      pivot: {x: 0.62616822, y: 0.46783626}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c23a5f853b00322caa850ff71abcce
+      internalID: -1746769523534790606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 317
+        width: 107
+        height: 161
+      alignment: 9
+      pivot: {x: 0.62616822, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa2ee214677f7e2320c700a33dbc322
+      internalID: -8456935323564771358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_6
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 160
+        width: 106
+        height: 153
+      alignment: 9
+      pivot: {x: 0.62264151, y: 0.52287582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25eedd092d1363096c40467f716c7f2f
+      internalID: -6490006981513616631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_RunUp_7
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 317
+        width: 113
+        height: 161
+      alignment: 9
+      pivot: {x: 0.63716814, y: 0.49689441}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af5b95f029e6cf1d9e703a167df138b
+      internalID: -8433630909464417039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 9
+        width: 120
+        height: 145
+      alignment: 9
+      pivot: {x: 0.63333333, y: 0.55172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcd5e1aad79d4b7b8a70947eb6773b9
+      internalID: 5750355767894594743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 713
+        width: 106
+        height: 179
+      alignment: 9
+      pivot: {x: 0.62264151, y: 0.44692737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7e9fbc145cb2b19a1c726d03ad7307
+      internalID: 4575269901599290033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 661
+        width: 114
+        height: 231
+      alignment: 9
+      pivot: {x: 0.64912281, y: 0.34632035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a987e31eb5c4876f6a2a099ce375371
+      internalID: -6154030137934591882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 657
+        width: 109
+        height: 235
+      alignment: 9
+      pivot: {x: 0.60550459, y: 0.34042553}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa60938461b7dfc340676def9c19f5a
+      internalID: -7303139608435655172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 663
+        width: 116
+        height: 229
+      alignment: 9
+      pivot: {x: 0.56896552, y: 0.34934498}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0b1b1194ece18b113ee7eecd668d79
+      internalID: 9010325241811755403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 19
+        width: 108
+        height: 135
+      alignment: 9
+      pivot: {x: 0.62962963, y: 0.59259259}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe410c43c025c340981bba3dd44aa24
+      internalID: 5468514282541046836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 15
+        width: 109
+        height: 139
+      alignment: 9
+      pivot: {x: 0.63302752, y: 0.57553957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 994a8b29854d26f03a32b797d6fe724f
+      internalID: 1822422009671132912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gnoll_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 5
+        width: 106
+        height: 149
+      alignment: 9
+      pivot: {x: 0.62264151, y: 0.53691275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b825be45dbfe099585eb59c67a1896
+      internalID: 6464958764236406281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Gnoll_IdleDown_0: 3752594486327554723
+      Gnoll_IdleDown_1: 8325486806068706138
+      Gnoll_IdleDown_2: 675386863388469302
+      Gnoll_IdleDown_3: -8446336348763345645
+      Gnoll_IdleDown_4: 1040096303226009689
+      Gnoll_IdleDown_5: -4938490712770797508
+      Gnoll_RunDown_0: -8031406823851077148
+      Gnoll_RunDown_1: -310611472725662203
+      Gnoll_RunDown_2: -8226577222480301583
+      Gnoll_RunDown_3: 2375345586045454949
+      Gnoll_RunDown_4: 4151777109337605366
+      Gnoll_RunDown_5: 7745691552648943526
+      Gnoll_RunDown_6: 5355622285719857190
+      Gnoll_RunDown_7: 3730317446195673253
+      Gnoll_AttackDown_0: 3971724626165055034
+      Gnoll_AttackDown_1: -3890169944550941484
+      Gnoll_AttackDown_2: -4503583967910987543
+      Gnoll_AttackDown_3: -5395599767104959893
+      Gnoll_AttackDown_4: 7616960085787662743
+      Gnoll_AttackDown_5: 2343980111448741294
+      Gnoll_AttackDown_6: -5481640442544100368
+      Gnoll_AttackDown_7: -8423454060487782964
+      Gnoll_IdleUp_0: -4495997262674899092
+      Gnoll_IdleUp_1: 7141461291254209018
+      Gnoll_IdleUp_2: 1493363686369703600
+      Gnoll_IdleUp_3: 9103132047690962377
+      Gnoll_IdleUp_4: 6766355486829695423
+      Gnoll_IdleUp_5: -4488271470660967030
+      Gnoll_RunUp_0: 5170242227414036756
+      Gnoll_RunUp_1: -2984763596807672043
+      Gnoll_RunUp_2: -3997225317831774024
+      Gnoll_RunUp_3: -1078111340295335603
+      Gnoll_RunUp_4: -1746769523534790606
+      Gnoll_RunUp_5: -8456935323564771358
+      Gnoll_RunUp_6: -6490006981513616631
+      Gnoll_RunUp_7: -8433630909464417039
+      Gnoll_AttackUp_0: 5750355767894594743
+      Gnoll_AttackUp_1: 4575269901599290033
+      Gnoll_AttackUp_2: -6154030137934591882
+      Gnoll_AttackUp_3: -7303139608435655172
+      Gnoll_AttackUp_4: 9010325241811755403
+      Gnoll_AttackUp_5: 5468514282541046836
+      Gnoll_AttackUp_6: 1822422009671132912
+      Gnoll_AttackUp_7: 6464958764236406281
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

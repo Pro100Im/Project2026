@@ -1,0 +1,1227 @@
+fileFormatVersion: 2
+guid: 5764d46fc8a07801a56552bdc0f3de5c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2228886523419527589
+    second: Monk_IdleDown_0
+  - first:
+      213: 6929952460263085693
+    second: Monk_IdleDown_1
+  - first:
+      213: -544003399193965260
+    second: Monk_IdleDown_2
+  - first:
+      213: -507406038940413503
+    second: Monk_IdleDown_3
+  - first:
+      213: -5889307019836926425
+    second: Monk_IdleDown_4
+  - first:
+      213: 6070477447049027111
+    second: Monk_IdleDown_5
+  - first:
+      213: 5786089170538447935
+    second: Monk_RunDown_0
+  - first:
+      213: -1548393807228986450
+    second: Monk_RunDown_1
+  - first:
+      213: -6934084144366849862
+    second: Monk_RunDown_2
+  - first:
+      213: -627942267687665034
+    second: Monk_RunDown_3
+  - first:
+      213: -320320269962655322
+    second: Monk_HealDown_0
+  - first:
+      213: -2061223054690865586
+    second: Monk_HealDown_1
+  - first:
+      213: -5345967483133728745
+    second: Monk_HealDown_2
+  - first:
+      213: 3728677531736991066
+    second: Monk_HealDown_3
+  - first:
+      213: 8208030583491068822
+    second: Monk_HealDown_4
+  - first:
+      213: 5176049608977165273
+    second: Monk_HealDown_5
+  - first:
+      213: -4196910747738767113
+    second: Monk_HealDown_6
+  - first:
+      213: 3522727934009929230
+    second: Monk_HealDown_7
+  - first:
+      213: -2334355517073898336
+    second: Monk_HealDown_8
+  - first:
+      213: -1474668880012012909
+    second: Monk_HealDown_9
+  - first:
+      213: -1943717783954686102
+    second: Monk_HealDown_10
+  - first:
+      213: 5400628196269686786
+    second: Monk_IdleUp_0
+  - first:
+      213: 1303225375672895695
+    second: Monk_IdleUp_1
+  - first:
+      213: 4485631643333684656
+    second: Monk_IdleUp_2
+  - first:
+      213: -5072187612460044231
+    second: Monk_IdleUp_3
+  - first:
+      213: -2717131514933863708
+    second: Monk_IdleUp_4
+  - first:
+      213: 194795059081830885
+    second: Monk_IdleUp_5
+  - first:
+      213: 3638992636578972697
+    second: Monk_RunUp_0
+  - first:
+      213: 8822524459061650949
+    second: Monk_RunUp_1
+  - first:
+      213: 278829427175744506
+    second: Monk_RunUp_2
+  - first:
+      213: -4120872892566901191
+    second: Monk_RunUp_3
+  - first:
+      213: -7094575534957984242
+    second: Monk_HealUp_0
+  - first:
+      213: 81011697780071857
+    second: Monk_HealUp_1
+  - first:
+      213: 4457816506873499874
+    second: Monk_HealUp_2
+  - first:
+      213: 677996348279671679
+    second: Monk_HealUp_3
+  - first:
+      213: -447330745896270544
+    second: Monk_HealUp_4
+  - first:
+      213: 602965116212336025
+    second: Monk_HealUp_5
+  - first:
+      213: 5232407565971064812
+    second: Monk_HealUp_6
+  - first:
+      213: -8857445165282075522
+    second: Monk_HealUp_7
+  - first:
+      213: 3649401605703286980
+    second: Monk_HealUp_8
+  - first:
+      213: -7799129219332628472
+    second: Monk_HealUp_9
+  - first:
+      213: 6406809342681255952
+    second: Monk_HealUp_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Monk_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611167841eec765b442afa5d7a7ef6f9
+      internalID: -2228886523419527589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02c230bd053567d97935fa99a2c4eec
+      internalID: 6929952460263085693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78734fca6a704d3410fd7274d1fa9c6f
+      internalID: -544003399193965260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f554e55c1191c1be9dbb1387b129bc
+      internalID: -507406038940413503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e44fa77e567d627a626250e0efa36ef
+      internalID: -5889307019836926425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43eab1348609e27b9c8934534185739
+      internalID: 6070477447049027111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 166
+        width: 170
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04c5171d0adc43f5e474762d145fab5
+      internalID: 5786089170538447935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 168
+        width: 170
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8300093bb39baeac1ee24c5c8bcbec
+      internalID: -1548393807228986450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 164
+        width: 170
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc52f35845870bae4be283ef9e8ecf1
+      internalID: -6934084144366849862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 168
+        width: 174
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774919d5a306027663feefae9ac3c7c4
+      internalID: -627942267687665034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_0
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 168
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8dfe695e84c9a607d53284e9f9eb98
+      internalID: -320320269962655322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_1
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 168
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6365108d764e2e4ea0ec5de396bd83d6
+      internalID: -2061223054690865586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_2
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 168
+        width: 208
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cf4ee5f306681762b1a32767ae43f7
+      internalID: -5345967483133728745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_3
+      rect:
+        serializedVersion: 2
+        x: 2282
+        y: 168
+        width: 224
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3beec75b129e55a74d3115051f065ef
+      internalID: 3728677531736991066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_4
+      rect:
+        serializedVersion: 2
+        x: 2510
+        y: 168
+        width: 240
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e8c853e2870396de0a29280734146d
+      internalID: 8208030583491068822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_5
+      rect:
+        serializedVersion: 2
+        x: 2754
+        y: 168
+        width: 248
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d505b20ae22bd9b4cb725bb1d32f90
+      internalID: 5176049608977165273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_6
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 168
+        width: 224
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c193e93f0300f715b81368506ba694
+      internalID: -4196910747738767113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_7
+      rect:
+        serializedVersion: 2
+        x: 3234
+        y: 168
+        width: 192
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e33e644b01ee0ea37d6beb20807839
+      internalID: 3522727934009929230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_8
+      rect:
+        serializedVersion: 2
+        x: 3430
+        y: 168
+        width: 196
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9ab406715644a020ae1db7bcbe8ac2
+      internalID: -2334355517073898336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_9
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 196
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b88ec777d8f9293207718046d382124
+      internalID: -1474668880012012909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealDown_10
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650686f947c57f6ac1d38f172aa2abff
+      internalID: -1943717783954686102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf2e2bb129d0002beefe73eea8fa1eb
+      internalID: 5400628196269686786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9215fc930b4208cf825eab3a2c78a5dc
+      internalID: 1303225375672895695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be402a36b627edb08ded5132eeeac1c4
+      internalID: 4485631643333684656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399bf83d752eb0390ed1382d6d2e4d7d
+      internalID: -5072187612460044231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4acf487c591ae43f79de759c31b53a
+      internalID: -2717131514933863708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b40d12fc92e1e50967b49de588bd73
+      internalID: 194795059081830885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 164
+        width: 170
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2804c85d38d44194b9e562afb4b4e8d
+      internalID: 3638992636578972697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 4
+        width: 174
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6fe7407490a605c965ab92051cae6c
+      internalID: 8822524459061650949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 164
+        width: 170
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83de99e2ffbc63fa28cc6beed7fc2eba
+      internalID: 278829427175744506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 4
+        width: 170
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cfb7f002036e392a7116bb0908eff3
+      internalID: -4120872892566901191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_0
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8b0123bea7060ec35822e7ab1d3729
+      internalID: -7094575534957984242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_1
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 4
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811fcfb5bcd51db1c7fb4489d07c46ca
+      internalID: 81011697780071857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_2
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 4
+        width: 208
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddd587e961150e2de1a1db7ac0dbaf3
+      internalID: 4457816506873499874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_3
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 4
+        width: 224
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8968ba162a38cb7fb811a11945fd72a7
+      internalID: 677996348279671679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_4
+      rect:
+        serializedVersion: 2
+        x: 2138
+        y: 4
+        width: 240
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79cac30e81be05306be243925ecf36db
+      internalID: -447330745896270544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_5
+      rect:
+        serializedVersion: 2
+        x: 2382
+        y: 4
+        width: 248
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885e29941bc9d5993390a88060f67705
+      internalID: 602965116212336025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_6
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 4
+        width: 224
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89d3ef571c587ecf162f9b4ca447892
+      internalID: 5232407565971064812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_7
+      rect:
+        serializedVersion: 2
+        x: 2862
+        y: 4
+        width: 192
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0514088d09dc5c7e5eed6f37c8a987de
+      internalID: -8857445165282075522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_8
+      rect:
+        serializedVersion: 2
+        x: 3058
+        y: 4
+        width: 196
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a5476cceaf40c439afe873d58573bd
+      internalID: 3649401605703286980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_9
+      rect:
+        serializedVersion: 2
+        x: 3258
+        y: 4
+        width: 196
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c3ed4bec4f200874bd9474cf51db92
+      internalID: -7799129219332628472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Monk_HealUp_10
+      rect:
+        serializedVersion: 2
+        x: 3458
+        y: 4
+        width: 120
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e98f27062b9010258571289ee9b64f
+      internalID: 6406809342681255952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Monk_IdleDown_0: -2228886523419527589
+      Monk_IdleDown_1: 6929952460263085693
+      Monk_IdleDown_2: -544003399193965260
+      Monk_IdleDown_3: -507406038940413503
+      Monk_IdleDown_4: -5889307019836926425
+      Monk_IdleDown_5: 6070477447049027111
+      Monk_RunDown_0: 5786089170538447935
+      Monk_RunDown_1: -1548393807228986450
+      Monk_RunDown_2: -6934084144366849862
+      Monk_RunDown_3: -627942267687665034
+      Monk_HealDown_0: -320320269962655322
+      Monk_HealDown_1: -2061223054690865586
+      Monk_HealDown_2: -5345967483133728745
+      Monk_HealDown_3: 3728677531736991066
+      Monk_HealDown_4: 8208030583491068822
+      Monk_HealDown_5: 5176049608977165273
+      Monk_HealDown_6: -4196910747738767113
+      Monk_HealDown_7: 3522727934009929230
+      Monk_HealDown_8: -2334355517073898336
+      Monk_HealDown_9: -1474668880012012909
+      Monk_HealDown_10: -1943717783954686102
+      Monk_IdleUp_0: 5400628196269686786
+      Monk_IdleUp_1: 1303225375672895695
+      Monk_IdleUp_2: 4485631643333684656
+      Monk_IdleUp_3: -5072187612460044231
+      Monk_IdleUp_4: -2717131514933863708
+      Monk_IdleUp_5: 194795059081830885
+      Monk_RunUp_0: 3638992636578972697
+      Monk_RunUp_1: 8822524459061650949
+      Monk_RunUp_2: 278829427175744506
+      Monk_RunUp_3: -4120872892566901191
+      Monk_HealUp_0: -7094575534957984242
+      Monk_HealUp_1: 81011697780071857
+      Monk_HealUp_2: 4457816506873499874
+      Monk_HealUp_3: 677996348279671679
+      Monk_HealUp_4: -447330745896270544
+      Monk_HealUp_5: 602965116212336025
+      Monk_HealUp_6: 5232407565971064812
+      Monk_HealUp_7: -8857445165282075522
+      Monk_HealUp_8: 3649401605703286980
+      Monk_HealUp_9: -7799129219332628472
+      Monk_HealUp_10: 6406809342681255952
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

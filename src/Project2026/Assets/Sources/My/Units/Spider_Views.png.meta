@@ -1,0 +1,1149 @@
+fileFormatVersion: 2
+guid: 9c22e4e60fadfbfed7671b4b47dadf9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5115329380571875336
+    second: Spider_IdleDown_0
+  - first:
+      213: -5190999068411121871
+    second: Spider_IdleDown_1
+  - first:
+      213: -380327071353724943
+    second: Spider_IdleDown_2
+  - first:
+      213: -752409348463941507
+    second: Spider_IdleDown_3
+  - first:
+      213: -7013610578311509319
+    second: Spider_IdleDown_4
+  - first:
+      213: 7444941621910325124
+    second: Spider_IdleDown_5
+  - first:
+      213: 4653897810729510916
+    second: Spider_IdleDown_6
+  - first:
+      213: -2114059631149934126
+    second: Spider_IdleDown_7
+  - first:
+      213: 9159324309094292916
+    second: Spider_RunDown_0
+  - first:
+      213: -5982353166320443606
+    second: Spider_RunDown_1
+  - first:
+      213: 7416979128860002057
+    second: Spider_RunDown_2
+  - first:
+      213: 83135481840774142
+    second: Spider_RunDown_3
+  - first:
+      213: -121957250666367330
+    second: Spider_RunDown_4
+  - first:
+      213: -7378679100780749035
+    second: Spider_AttackDown_1
+  - first:
+      213: 6497283297099883898
+    second: Spider_AttackDown_2
+  - first:
+      213: -1039112734816043303
+    second: Spider_AttackDown_3
+  - first:
+      213: 2378480739912464294
+    second: Spider_AttackDown_4
+  - first:
+      213: -6499392604138222138
+    second: Spider_AttackDown_5
+  - first:
+      213: 6979685604749006614
+    second: Spider_AttackDown_6
+  - first:
+      213: 8105855710616809750
+    second: Spider_AttackDown_7
+  - first:
+      213: 7625586079678174429
+    second: Spider_IdleUp_0
+  - first:
+      213: -2893413171887665890
+    second: Spider_IdleUp_1
+  - first:
+      213: 5128334110965906686
+    second: Spider_IdleUp_2
+  - first:
+      213: -6357085612404671941
+    second: Spider_IdleUp_3
+  - first:
+      213: 5236529495612043890
+    second: Spider_IdleUp_4
+  - first:
+      213: -826524595035397071
+    second: Spider_IdleUp_5
+  - first:
+      213: 5526665753436756821
+    second: Spider_IdleUp_7
+  - first:
+      213: 8288887106230467501
+    second: Spider_RunUp_0
+  - first:
+      213: -5676060553821515459
+    second: Spider_RunUp_1
+  - first:
+      213: 8231259748286838986
+    second: Spider_RunUp_2
+  - first:
+      213: -167208595160219340
+    second: Spider_RunUp_3
+  - first:
+      213: 2534271990492557190
+    second: Spider_RunUp_4
+  - first:
+      213: -7761141576075815368
+    second: Spider_AttackUp_1
+  - first:
+      213: 3772562546137848262
+    second: Spider_AttackUp_2
+  - first:
+      213: -3450200899292825044
+    second: Spider_AttackUp_3
+  - first:
+      213: -8444908487059056898
+    second: Spider_AttackUp_4
+  - first:
+      213: 3061521595597374391
+    second: Spider_AttackUp_5
+  - first:
+      213: -3712627847543528370
+    second: Spider_AttackUp_6
+  - first:
+      213: 4545290942791987081
+    second: Spider_AttackUp_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Spider_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 342
+        width: 230
+        height: 177
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.4519774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3902b307d1e4f7f852b8a0a029e57b9f
+      internalID: -5115329380571875336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 344
+        width: 230
+        height: 175
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.45714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f5ddd9b1f8af3135b12bd9467d26ba
+      internalID: -5190999068411121871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 171
+        width: 230
+        height: 167
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.47904192}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab8ce8b2d7f1ff11cfc1c89f8ef686b
+      internalID: -380327071353724943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 169
+        width: 230
+        height: 169
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.47337278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758ee7af1b1fa87d55dce3ea7f34141b
+      internalID: -752409348463941507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 533
+        width: 230
+        height: 179
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.44692737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eaaa656b6d20ab906f69f90ffa8f27a
+      internalID: -7013610578311509319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 346
+        width: 230
+        height: 173
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.46242775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e751bef5cb7c478409b1ee6041c0d663
+      internalID: 7444941621910325124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 344
+        width: 230
+        height: 175
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.45714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c095f766c58028047776942c206ca579
+      internalID: 4653897810729510916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 344
+        width: 230
+        height: 175
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.45714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a959f75b5099d2b3b8d3fd1bed3bf0
+      internalID: -2114059631149934126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 529
+        width: 231
+        height: 183
+      alignment: 9
+      pivot: {x: 0.51082251, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1c74ee522a5db4a748c3ae40491056
+      internalID: 9159324309094292916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 170
+        width: 230
+        height: 168
+      alignment: 9
+      pivot: {x: 0.50869565, y: 0.48214286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfa697db8895f2ab630fdbaf7b5de5d
+      internalID: -5982353166320443606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 342
+        width: 229
+        height: 177
+      alignment: 9
+      pivot: {x: 0.51091703, y: 0.42937853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6ee67388a2fc70989fd5e677ce8e1c8
+      internalID: 7416979128860002057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 531
+        width: 228
+        height: 181
+      alignment: 9
+      pivot: {x: 0.50877193, y: 0.4640884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81275b47bf59abfe242f715628fcd562
+      internalID: 83135481840774142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 534
+        width: 228
+        height: 178
+      alignment: 9
+      pivot: {x: 0.50877193, y: 0.43820225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4eb886d43f769ecac756fd63fc2dbe
+      internalID: -121957250666367330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 523
+        width: 230
+        height: 189
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.37037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1999aa73a65d5f15cd318b0544a8afac
+      internalID: -7378679100780749035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 765
+        width: 230
+        height: 191
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.36649215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2afcbc10b7a57afc8633bc3f051d16
+      internalID: 6497283297099883898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 765
+        width: 230
+        height: 191
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.36649215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719454791fb47ed9d199a5a5ad642b67
+      internalID: -1039112734816043303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 745
+        width: 230
+        height: 211
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.64454976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1020fa1979737a6e8a8d782cad7723c
+      internalID: 2378480739912464294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 719
+        width: 230
+        height: 237
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.58227848}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25cd84dc9e8a4dc6f7b406c8fdbeed95
+      internalID: -6499392604138222138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 725
+        width: 230
+        height: 231
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.58874459}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dcd313daf8d7162b42e0bb209be450
+      internalID: 6979685604749006614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 530
+        width: 230
+        height: 182
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.46703297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07dc8d277e2f116d0b12c4e0a6d5131
+      internalID: 8105855710616809750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 176
+        width: 230
+        height: 162
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.49382716}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d386232b6194dd18d0addd57ca22b0
+      internalID: 7625586079678174429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 5
+        width: 230
+        height: 160
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d8880cd5330d1e70fbd1ce55311c83
+      internalID: -2893413171887665890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 6
+        width: 230
+        height: 159
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72b80b3eda43cfed6d13101ab8f0b10
+      internalID: 5128334110965906686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 6
+        width: 230
+        height: 159
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c7185119df7a3b1f52e32940b82df4
+      internalID: -6357085612404671941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 175
+        width: 230
+        height: 163
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.49079755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8abe3d4f9cfb2728916026ee39e3273
+      internalID: 5236529495612043890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 6
+        width: 230
+        height: 159
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.50314465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748798428acaa431571f4d5beb5db64f
+      internalID: -826524595035397071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 5
+        width: 230
+        height: 160
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb2a938a1ea1b55a521d7496f70a1f0
+      internalID: 5526665753436756821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 170
+        width: 229
+        height: 168
+      alignment: 9
+      pivot: {x: 0.51091703, y: 0.52380952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3080ae81e2ebbad74623cee6475a476
+      internalID: 8288887106230467501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 231
+        height: 161
+      alignment: 9
+      pivot: {x: 0.51082251, y: 0.48447205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313a94ffd5dc913de545f04717f2d94d
+      internalID: -5676060553821515459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 349
+        width: 230
+        height: 170
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.49411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23b4f21469bb8ca7de8ca73487d450c
+      internalID: 8231259748286838986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 7
+        width: 230
+        height: 158
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.48101266}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dadf4ab2a15413485aab62783456a30
+      internalID: -167208595160219340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 172
+        width: 228
+        height: 166
+      alignment: 9
+      pivot: {x: 0.50877193, y: 0.48795181}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32b8af2bd87ef86a8c1f85ebac555da
+      internalID: 2534271990492557190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 342
+        width: 229
+        height: 177
+      alignment: 9
+      pivot: {x: 0.50655022, y: 0.4180791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144ae2db5a7c5638bdbf2bfd36ccb83d
+      internalID: -7761141576075815368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 533
+        width: 229
+        height: 179
+      alignment: 9
+      pivot: {x: 0.50655022, y: 0.41340782}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45ad5a5d77d59c67c494224532ef470
+      internalID: 3772562546137848262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 533
+        width: 229
+        height: 179
+      alignment: 9
+      pivot: {x: 0.50655022, y: 0.41340782}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501e6c8fe1eafa2cdd4a6ca1c35b9eef
+      internalID: -3450200899292825044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 716
+        width: 230
+        height: 240
+      alignment: 9
+      pivot: {x: 0.50869565, y: 0.36666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acda8795c29d6fe6fde28487aeadc66
+      internalID: -8444908487059056898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 716
+        width: 230
+        height: 240
+      alignment: 9
+      pivot: {x: 0.50869565, y: 0.35833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7cb5aba9c4c3b7e9cadfe061d35b94
+      internalID: 3061521595597374391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 718
+        width: 230
+        height: 238
+      alignment: 9
+      pivot: {x: 0.50869565, y: 0.36134454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7a18a49bf1e44ea06b4c618b86cfa7
+      internalID: -3712627847543528370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spider_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 169
+        width: 230
+        height: 169
+      alignment: 9
+      pivot: {x: 0.51304348, y: 0.4852071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf141e07cdeaaf89dfe5df4d56ec10ee
+      internalID: 4545290942791987081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Spider_IdleDown_0: -5115329380571875336
+      Spider_IdleDown_1: -5190999068411121871
+      Spider_IdleDown_2: -380327071353724943
+      Spider_IdleDown_3: -752409348463941507
+      Spider_IdleDown_4: -7013610578311509319
+      Spider_IdleDown_5: 7444941621910325124
+      Spider_IdleDown_6: 4653897810729510916
+      Spider_IdleDown_7: -2114059631149934126
+      Spider_RunDown_0: 9159324309094292916
+      Spider_RunDown_1: -5982353166320443606
+      Spider_RunDown_2: 7416979128860002057
+      Spider_RunDown_3: 83135481840774142
+      Spider_RunDown_4: -121957250666367330
+      Spider_AttackDown_1: -7378679100780749035
+      Spider_AttackDown_2: 6497283297099883898
+      Spider_AttackDown_3: -1039112734816043303
+      Spider_AttackDown_4: 2378480739912464294
+      Spider_AttackDown_5: -6499392604138222138
+      Spider_AttackDown_6: 6979685604749006614
+      Spider_AttackDown_7: 8105855710616809750
+      Spider_IdleUp_0: 7625586079678174429
+      Spider_IdleUp_1: -2893413171887665890
+      Spider_IdleUp_2: 5128334110965906686
+      Spider_IdleUp_3: -6357085612404671941
+      Spider_IdleUp_4: 5236529495612043890
+      Spider_IdleUp_5: -826524595035397071
+      Spider_IdleUp_7: 5526665753436756821
+      Spider_RunUp_0: 8288887106230467501
+      Spider_RunUp_1: -5676060553821515459
+      Spider_RunUp_2: 8231259748286838986
+      Spider_RunUp_3: -167208595160219340
+      Spider_RunUp_4: 2534271990492557190
+      Spider_AttackUp_1: -7761141576075815368
+      Spider_AttackUp_2: 3772562546137848262
+      Spider_AttackUp_3: -3450200899292825044
+      Spider_AttackUp_4: -8444908487059056898
+      Spider_AttackUp_5: 3061521595597374391
+      Spider_AttackUp_6: -3712627847543528370
+      Spider_AttackUp_7: 4545290942791987081
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

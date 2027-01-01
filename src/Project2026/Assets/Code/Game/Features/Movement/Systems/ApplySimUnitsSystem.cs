@@ -15,7 +15,13 @@ namespace Code.Game.Features.Movement.Systems
     {
         private const float FlipSpeedRatio = 0.35f;
         private const float FlipInterval = 0.25f;
-        private const float LookInterval = 0.5f; // a crowd pushes its units around: a turn to the face or the back stays longer
+
+        // A crowd pushes its units around: a turn to the face or the back takes a real step that way and stays longer.
+        private const float LookInterval = 0.5f;
+        private const float LookDistance = 0.12f;
+
+        // Nor is a step to the next place around the same target worth a turn.
+        private const float LookGoalCells = 1.5f;
 
         private readonly ITimeService _timeService;
         private readonly IGroup<GameEntity> _maps;
@@ -105,34 +111,58 @@ namespace Code.Game.Features.Movement.Systems
             if (arena.UnitFlipTimer[slot] > 0f)
                 arena.UnitFlipTimer[slot] -= deltaTime;
 
+            if (!moving)
+                arena.UnitTurnWalk[slot] = 0f;
+
             if (!moving || !unit.hasSpriteRenderer || arena.UnitFlipTimer[slot] > 0f)
                 return;
 
             // Facing follows the velocity, with a dead zone and a minimum time between turns.
             var velocity = arena.UnitVel[slot];
             var deadZone = arena.UnitSpeed[slot] * FlipSpeedRatio;
-            var turned = unit.hasUnitLook && Turn(unit, velocity, deadZone);
+
+            if (velocity.sqrMagnitude < deadZone * deadZone)
+                return;
+
+            var look = LookDirection.Side;
+
+            if (unit.hasUnitLook)
+            {
+                look = IsNearGoal(arena, slot) ? unit.unitLook.Value : LookRule.Resolve(unit.unitLook.Value, velocity);
+
+                if (!Turn(arena, unit, slot, look, velocity.magnitude * deltaTime))
+                    return;
+            }
 
             // The front and the back are never mirrored, or the weapon would jump from hand to hand.
-            var mirrored = (!unit.hasUnitLook || unit.unitLook.Value == LookDirection.Side)
-                && Mirror(unit.spriteRenderer.Value, velocity.x, deadZone);
-
-            if (turned)
-                arena.UnitFlipTimer[slot] = LookInterval;
-            else if (mirrored)
-                arena.UnitFlipTimer[slot] = FlipInterval;
+            if (look == LookDirection.Side && Mirror(unit.spriteRenderer.Value, velocity.x, deadZone))
+                arena.UnitFlipTimer[slot] = Mathf.Max(arena.UnitFlipTimer[slot], FlipInterval);
         }
 
-        private static bool Turn(GameEntity unit, Vector2 velocity, float deadZone)
+        private static bool IsNearGoal(LevelArena arena, int slot)
         {
-            if (velocity.sqrMagnitude < deadZone * deadZone)
-                return false;
+            var distance = arena.CellSize * LookGoalCells;
 
-            var look = LookRule.Resolve(unit.unitLook.Value, velocity);
+            return arena.UnitMode[slot] == UnitModes.Point
+                && (arena.UnitGoal[slot] - arena.UnitPos[slot]).sqrMagnitude < distance * distance;
+        }
 
+        /// <summary>False while the unit has not walked far enough to turn to the new look.</summary>
+        private static bool Turn(LevelArena arena, GameEntity unit, int slot, LookDirection look, float step)
+        {
             if (look == unit.unitLook.Value)
+            {
+                arena.UnitTurnWalk[slot] = 0f;
+                return true;
+            }
+
+            arena.UnitTurnWalk[slot] += step;
+
+            if (arena.UnitTurnWalk[slot] < LookDistance)
                 return false;
 
+            arena.UnitTurnWalk[slot] = 0f;
+            arena.UnitFlipTimer[slot] = LookInterval;
             unit.ReplaceUnitLook(look);
 
             return true;

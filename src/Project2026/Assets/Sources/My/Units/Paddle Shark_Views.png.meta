@@ -1,0 +1,1149 @@
+fileFormatVersion: 2
+guid: 38c0cfd7041d9941b913bbc476655782
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4650059141999086683
+    second: Paddle Shark_IdleDown_0
+  - first:
+      213: -4324930013860995297
+    second: Paddle Shark_IdleDown_1
+  - first:
+      213: -2662654806098441631
+    second: Paddle Shark_IdleDown_2
+  - first:
+      213: 55900355695442606
+    second: Paddle Shark_IdleDown_3
+  - first:
+      213: -5224946597419872763
+    second: Paddle Shark_IdleDown_4
+  - first:
+      213: -1093544929997274949
+    second: Paddle Shark_IdleDown_5
+  - first:
+      213: -2571808365913133683
+    second: Paddle Shark_IdleDown_6
+  - first:
+      213: 5987723002210407673
+    second: Paddle Shark_RunDown_0
+  - first:
+      213: -4401151343345768726
+    second: Paddle Shark_RunDown_1
+  - first:
+      213: 3394113549445728763
+    second: Paddle Shark_RunDown_2
+  - first:
+      213: -715121260157346046
+    second: Paddle Shark_RunDown_3
+  - first:
+      213: 6916616839415745950
+    second: Paddle Shark_RunDown_4
+  - first:
+      213: -6675043417273918783
+    second: Paddle Shark_RunDown_5
+  - first:
+      213: 8544255240972567866
+    second: Paddle Shark_AttackDown_0
+  - first:
+      213: -1486566356706921719
+    second: Paddle Shark_AttackDown_1
+  - first:
+      213: -5759488032645401473
+    second: Paddle Shark_AttackDown_2
+  - first:
+      213: 449406579066497134
+    second: Paddle Shark_AttackDown_3
+  - first:
+      213: -9177136024301985874
+    second: Paddle Shark_AttackDown_4
+  - first:
+      213: 7139276204848417697
+    second: Paddle Shark_AttackDown_5
+  - first:
+      213: 401126809062550151
+    second: Paddle Shark_IdleUp_0
+  - first:
+      213: 6356642838145949602
+    second: Paddle Shark_IdleUp_1
+  - first:
+      213: 1810038447250905855
+    second: Paddle Shark_IdleUp_2
+  - first:
+      213: -6335265728013545397
+    second: Paddle Shark_IdleUp_3
+  - first:
+      213: -2298869027073812448
+    second: Paddle Shark_IdleUp_4
+  - first:
+      213: -2651772564146652931
+    second: Paddle Shark_IdleUp_5
+  - first:
+      213: -7816848458181878135
+    second: Paddle Shark_IdleUp_6
+  - first:
+      213: -1934760550518596317
+    second: Paddle Shark_IdleUp_7
+  - first:
+      213: -3867407940975003523
+    second: Paddle Shark_RunUp_0
+  - first:
+      213: -6139390233559359814
+    second: Paddle Shark_RunUp_1
+  - first:
+      213: 4382229022719000821
+    second: Paddle Shark_RunUp_2
+  - first:
+      213: -1285436624209849467
+    second: Paddle Shark_RunUp_3
+  - first:
+      213: 3878583865366383284
+    second: Paddle Shark_RunUp_4
+  - first:
+      213: -3564658861842739824
+    second: Paddle Shark_RunUp_5
+  - first:
+      213: 5020910773541678291
+    second: Paddle Shark_AttackUp_0
+  - first:
+      213: -7666368951618780939
+    second: Paddle Shark_AttackUp_1
+  - first:
+      213: -2760556773047613471
+    second: Paddle Shark_AttackUp_2
+  - first:
+      213: -1627204098100925788
+    second: Paddle Shark_AttackUp_3
+  - first:
+      213: -1206878640656348393
+    second: Paddle Shark_AttackUp_4
+  - first:
+      213: -5079129414380954029
+    second: Paddle Shark_AttackUp_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 320
+        width: 212
+        height: 150
+      alignment: 9
+      pivot: {x: 0.36320755, y: 0.52666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f77abd8f09633a557a7daeb51db3ebf
+      internalID: -4650059141999086683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 320
+        width: 214
+        height: 150
+      alignment: 9
+      pivot: {x: 0.36915888, y: 0.54}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fac3111d63df1f7c8172f9078e7c0a
+      internalID: -4324930013860995297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 160
+        width: 214
+        height: 148
+      alignment: 9
+      pivot: {x: 0.36915888, y: 0.5472973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0c598fab040a612d523ba62b84bde9
+      internalID: -2662654806098441631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 160
+        width: 214
+        height: 148
+      alignment: 9
+      pivot: {x: 0.36915888, y: 0.56081081}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c69913cc0b7aae246d067c8f4334c6
+      internalID: 55900355695442606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 8
+        width: 215
+        height: 146
+      alignment: 9
+      pivot: {x: 0.37209302, y: 0.56849315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377d42c0aa670e055c2f9ad058370d89
+      internalID: -5224946597419872763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 160
+        width: 214
+        height: 148
+      alignment: 9
+      pivot: {x: 0.36915888, y: 0.5472973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d2f2ae159540bb01ca22c3c0ac8068
+      internalID: -1093544929997274949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 158
+        width: 214
+        height: 150
+      alignment: 9
+      pivot: {x: 0.36915888, y: 0.54}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4f19eacf5ead8d9ba9f7305b0234b1
+      internalID: -2571808365913133683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 9
+        width: 210
+        height: 145
+      alignment: 9
+      pivot: {x: 0.35714286, y: 0.55862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d318aa58a02fd4f946ffe465807bfc14
+      internalID: 5987723002210407673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 314
+        width: 206
+        height: 156
+      alignment: 9
+      pivot: {x: 0.35436893, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ebf82be92466ea578d6021a774bc6d
+      internalID: -4401151343345768726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 312
+        width: 208
+        height: 158
+      alignment: 9
+      pivot: {x: 0.36057692, y: 0.48101266}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1a504a5a0d89fb5a06b9e50e099f9d
+      internalID: 3394113549445728763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 10
+        width: 216
+        height: 144
+      alignment: 9
+      pivot: {x: 0.375, y: 0.55555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76136100b4fddf0299dc79edb50f868f
+      internalID: -715121260157346046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 314
+        width: 218
+        height: 156
+      alignment: 9
+      pivot: {x: 0.37155963, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffcc25ea0dc4d9ef64814f69e59d354
+      internalID: 6916616839415745950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 317
+        width: 216
+        height: 153
+      alignment: 9
+      pivot: {x: 0.375, y: 0.49673203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235d7b60bd141ac195c87e8464096d1c
+      internalID: -6675043417273918783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 536
+        width: 158
+        height: 200
+      alignment: 9
+      pivot: {x: 0.51265823, y: 0.465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6934adf4c70853aad590be777aa932a
+      internalID: 8544255240972567866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 532
+        width: 216
+        height: 204
+      alignment: 9
+      pivot: {x: 0.66203704, y: 0.37254902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5ea7c6556ff309350cc7b6e199917f
+      internalID: -1486566356706921719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 540
+        width: 216
+        height: 196
+      alignment: 9
+      pivot: {x: 0.6712963, y: 0.3877551}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 301230263e0eb47ff89043b7a4013970
+      internalID: -5759488032645401473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 480
+        width: 254
+        height: 256
+      alignment: 9
+      pivot: {x: 0.29527559, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863c9ce710fb686e63ff8d9e6f257602
+      internalID: 449406579066497134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 474
+        width: 229
+        height: 262
+      alignment: 9
+      pivot: {x: 0.32751092, y: 0.72519084}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a44368900a1fae6e30e55c755abcf7
+      internalID: -9177136024301985874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 10
+        width: 220
+        height: 144
+      alignment: 9
+      pivot: {x: 0.35454545, y: 0.54861111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e313cde1ff638ba17befc9c217462a2f
+      internalID: 7139276204848417697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 159
+        width: 211
+        height: 149
+      alignment: 9
+      pivot: {x: 0.63981043, y: 0.52348993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859116b5240f2a87ab7b069345194218
+      internalID: 401126809062550151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 159
+        width: 213
+        height: 149
+      alignment: 9
+      pivot: {x: 0.63380282, y: 0.53691275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d83754fb7bb85fa2f64aa8d1e4a494db
+      internalID: 6356642838145949602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 161
+        width: 214
+        height: 147
+      alignment: 9
+      pivot: {x: 0.63084112, y: 0.54421769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991e8c60b6309affa0667ecf5dea8921
+      internalID: 1810038447250905855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 1958
+        y: 161
+        width: 215
+        height: 147
+      alignment: 9
+      pivot: {x: 0.62790698, y: 0.55782313}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28149d62d40bd04bb602661d03dcfad0
+      internalID: -6335265728013545397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 9
+        width: 216
+        height: 145
+      alignment: 9
+      pivot: {x: 0.625, y: 0.56551724}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6018c6ccc01e1820ab439279c5e3b317
+      internalID: -2298869027073812448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 7
+        width: 214
+        height: 147
+      alignment: 9
+      pivot: {x: 0.63084112, y: 0.54421769}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3302e710e978fde6b6ef58cb1bf1db
+      internalID: -2651772564146652931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 159
+        width: 213
+        height: 149
+      alignment: 9
+      pivot: {x: 0.63380282, y: 0.53691275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1384f9be23025e890b26c08ba4dfc25a
+      internalID: -7816848458181878135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 159
+        width: 211
+        height: 149
+      alignment: 9
+      pivot: {x: 0.63981043, y: 0.52348993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65265987b4e65d23b3d8f0ecd72af463
+      internalID: -1934760550518596317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 10
+        width: 218
+        height: 144
+      alignment: 9
+      pivot: {x: 0.61926606, y: 0.55555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5434f7d4a8f87de3e23a1371328df5
+      internalID: -3867407940975003523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 314
+        width: 213
+        height: 156
+      alignment: 9
+      pivot: {x: 0.62441315, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2acc811c47311eba45031f53a05b99ba
+      internalID: -6139390233559359814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 312
+        width: 211
+        height: 158
+      alignment: 9
+      pivot: {x: 0.63033175, y: 0.48101266}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd0ce13ff92c0f582bc17b7d49afeec
+      internalID: 4382229022719000821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 11
+        width: 213
+        height: 143
+      alignment: 9
+      pivot: {x: 0.63380282, y: 0.55244755}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e29363368b1d385abae20e33bbae8ba
+      internalID: -1285436624209849467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 314
+        width: 209
+        height: 156
+      alignment: 9
+      pivot: {x: 0.65550239, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d37f79d6b98ab4088453ec4c19ae6c
+      internalID: 3878583865366383284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 317
+        width: 209
+        height: 153
+      alignment: 9
+      pivot: {x: 0.64593301, y: 0.49673203}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e87c9a6ca6a4d90aea4b5769c954f5d
+      internalID: -3564658861842739824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 536
+        width: 158
+        height: 200
+      alignment: 9
+      pivot: {x: 0.48734177, y: 0.465}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5addbbf21e22cd3f8a8646346c44632
+      internalID: 5020910773541678291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 532
+        width: 219
+        height: 204
+      alignment: 9
+      pivot: {x: 0.34246575, y: 0.37254902}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159b960e81adc0f58a9d288e44e657d1
+      internalID: -7666368951618780939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 540
+        width: 217
+        height: 196
+      alignment: 9
+      pivot: {x: 0.32718894, y: 0.3877551}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b0883db032c7e158aaf58f6c482316
+      internalID: -2760556773047613471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 484
+        width: 251
+        height: 252
+      alignment: 9
+      pivot: {x: 0.70517928, y: 0.3015873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696b027e7ba26aa4c0f0fb048c16e8d8
+      internalID: -1627204098100925788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 490
+        width: 226
+        height: 246
+      alignment: 9
+      pivot: {x: 0.67256637, y: 0.30894309}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f404e4548ac0b17d1f31c9ebb9eef45
+      internalID: -1206878640656348393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Paddle Shark_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 11
+        width: 222
+        height: 143
+      alignment: 9
+      pivot: {x: 0.63963964, y: 0.54545455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39834eb53f95de531a9f273dac16007f
+      internalID: -5079129414380954029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Paddle Shark_IdleDown_0: -4650059141999086683
+      Paddle Shark_IdleDown_1: -4324930013860995297
+      Paddle Shark_IdleDown_2: -2662654806098441631
+      Paddle Shark_IdleDown_3: 55900355695442606
+      Paddle Shark_IdleDown_4: -5224946597419872763
+      Paddle Shark_IdleDown_5: -1093544929997274949
+      Paddle Shark_IdleDown_6: -2571808365913133683
+      Paddle Shark_RunDown_0: 5987723002210407673
+      Paddle Shark_RunDown_1: -4401151343345768726
+      Paddle Shark_RunDown_2: 3394113549445728763
+      Paddle Shark_RunDown_3: -715121260157346046
+      Paddle Shark_RunDown_4: 6916616839415745950
+      Paddle Shark_RunDown_5: -6675043417273918783
+      Paddle Shark_AttackDown_0: 8544255240972567866
+      Paddle Shark_AttackDown_1: -1486566356706921719
+      Paddle Shark_AttackDown_2: -5759488032645401473
+      Paddle Shark_AttackDown_3: 449406579066497134
+      Paddle Shark_AttackDown_4: -9177136024301985874
+      Paddle Shark_AttackDown_5: 7139276204848417697
+      Paddle Shark_IdleUp_0: 401126809062550151
+      Paddle Shark_IdleUp_1: 6356642838145949602
+      Paddle Shark_IdleUp_2: 1810038447250905855
+      Paddle Shark_IdleUp_3: -6335265728013545397
+      Paddle Shark_IdleUp_4: -2298869027073812448
+      Paddle Shark_IdleUp_5: -2651772564146652931
+      Paddle Shark_IdleUp_6: -7816848458181878135
+      Paddle Shark_IdleUp_7: -1934760550518596317
+      Paddle Shark_RunUp_0: -3867407940975003523
+      Paddle Shark_RunUp_1: -6139390233559359814
+      Paddle Shark_RunUp_2: 4382229022719000821
+      Paddle Shark_RunUp_3: -1285436624209849467
+      Paddle Shark_RunUp_4: 3878583865366383284
+      Paddle Shark_RunUp_5: -3564658861842739824
+      Paddle Shark_AttackUp_0: 5020910773541678291
+      Paddle Shark_AttackUp_1: -7666368951618780939
+      Paddle Shark_AttackUp_2: -2760556773047613471
+      Paddle Shark_AttackUp_3: -1627204098100925788
+      Paddle Shark_AttackUp_4: -1206878640656348393
+      Paddle Shark_AttackUp_5: -5079129414380954029
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

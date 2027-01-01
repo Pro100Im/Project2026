@@ -1,0 +1,733 @@
+fileFormatVersion: 2
+guid: 11b4260647d30caa65c0f516ff0cdd28
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9208617587245578546
+    second: Pig_IdleDown_0
+  - first:
+      213: -2564397431436906753
+    second: Pig_IdleDown_2
+  - first:
+      213: 3167971249980312818
+    second: Pig_IdleDown_3
+  - first:
+      213: 46321803890629872
+    second: Pig_IdleDown_4
+  - first:
+      213: 3121127183916811046
+    second: Pig_IdleDown_5
+  - first:
+      213: -7902070517829867740
+    second: Pig_IdleDown_6
+  - first:
+      213: 3844745721339965503
+    second: Pig_IdleDown_7
+  - first:
+      213: -8512228560039210265
+    second: Pig_RunDown_0
+  - first:
+      213: 87436382300709521
+    second: Pig_RunDown_1
+  - first:
+      213: -5413661168127939536
+    second: Pig_RunDown_2
+  - first:
+      213: -3830772559625590228
+    second: Pig_RunDown_3
+  - first:
+      213: 2427502391740581290
+    second: Pig_IdleUp_0
+  - first:
+      213: -3009016997048734819
+    second: Pig_IdleUp_1
+  - first:
+      213: -1690836036201800722
+    second: Pig_IdleUp_2
+  - first:
+      213: -4071741977089150926
+    second: Pig_IdleUp_3
+  - first:
+      213: -2803750408214851611
+    second: Pig_IdleUp_4
+  - first:
+      213: -2063140796855479920
+    second: Pig_IdleUp_5
+  - first:
+      213: 6286706676697132739
+    second: Pig_IdleUp_6
+  - first:
+      213: 5268939026162207186
+    second: Pig_IdleUp_7
+  - first:
+      213: -742255684827050590
+    second: Pig_RunUp_0
+  - first:
+      213: -2202833194150743059
+    second: Pig_RunUp_1
+  - first:
+      213: -681487923259114173
+    second: Pig_RunUp_2
+  - first:
+      213: -2935591493824420231
+    second: Pig_RunUp_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pig_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 121
+        width: 117
+        height: 107
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.72897196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffcb94e8002ff932aff046abd25e5ecb
+      internalID: 9208617587245578546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 123
+        width: 118
+        height: 105
+      alignment: 9
+      pivot: {x: 0.51694915, y: 0.74285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c696e1f74476eff7560630f33bee54a
+      internalID: -2564397431436906753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 125
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf6e51135ba0cf2c2a84737a050be90
+      internalID: 3167971249980312818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a4916f6a419cf070ee1d1f0d2dc63c
+      internalID: 46321803890629872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5078a3282d432605c05a2aaf455600
+      internalID: 3121127183916811046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125634bb22a9e724d2b08f8a2816b205
+      internalID: -7902070517829867740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 123
+        width: 118
+        height: 105
+      alignment: 9
+      pivot: {x: 0.51694915, y: 0.74285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55b47dcfc2bf03f12746ebc6ab15328
+      internalID: 3844745721339965503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 113
+        width: 117
+        height: 115
+      alignment: 9
+      pivot: {x: 0.4957265, y: 0.67826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09de7d396fed92e7d2635d35fc634917
+      internalID: -8512228560039210265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 114
+        width: 117
+        height: 114
+      alignment: 9
+      pivot: {x: 0.5042735, y: 0.68421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8136a2ed2b7aa291aecb7c8c3876027c
+      internalID: 87436382300709521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 8
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.77227723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34decfd9b3686c307bf6974f1ed4c499
+      internalID: -5413661168127939536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 14
+        width: 127
+        height: 95
+      alignment: 9
+      pivot: {x: 0.51968504, y: 0.82105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad65ca74033ea2c1bdd81a5dbcf9b2e
+      internalID: -3830772559625590228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 121
+        width: 117
+        height: 107
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.72897196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b03890571bc5aace0c2a5ae763d5f7
+      internalID: 2427502391740581290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 121
+        width: 117
+        height: 107
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.72897196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563dd2fbcfcc2b9dc6d29665a7694475
+      internalID: -3009016997048734819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 123
+        width: 118
+        height: 105
+      alignment: 9
+      pivot: {x: 0.51694915, y: 0.74285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6888f19560c31beeb7cef21be70c5e72
+      internalID: -1690836036201800722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477e443eae8df0321dbe60ea09ac3288
+      internalID: -4071741977089150926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591713dbcf7f4fe5f89e744136b1aa26
+      internalID: -2803750408214851611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635e406051d011907579aad075035f8b
+      internalID: -2063140796855479920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 6
+        width: 121
+        height: 103
+      alignment: 9
+      pivot: {x: 0.51239669, y: 0.75728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73ede69ff9beec3cae2590a7bed6887
+      internalID: 6286706676697132739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 123
+        width: 118
+        height: 105
+      alignment: 9
+      pivot: {x: 0.51694915, y: 0.74285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91f0820d59749d2aee55ae2c8adae05
+      internalID: 5268939026162207186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 113
+        width: 117
+        height: 115
+      alignment: 9
+      pivot: {x: 0.4957265, y: 0.67826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b2fa63255e8da2a0b26223a0738880
+      internalID: -742255684827050590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 114
+        width: 117
+        height: 114
+      alignment: 9
+      pivot: {x: 0.5042735, y: 0.68421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616df6e18b34b3ed371a467a5a5de977
+      internalID: -2202833194150743059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 8
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.77227723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768ade582f6bfd43120cf94f1dbfbc56
+      internalID: -681487923259114173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pig_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 14
+        width: 127
+        height: 95
+      alignment: 9
+      pivot: {x: 0.51968504, y: 0.82105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5742af16fcefe679f2d6eebfa9f237d2
+      internalID: -2935591493824420231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pig_IdleDown_0: 9208617587245578546
+      Pig_IdleDown_2: -2564397431436906753
+      Pig_IdleDown_3: 3167971249980312818
+      Pig_IdleDown_4: 46321803890629872
+      Pig_IdleDown_5: 3121127183916811046
+      Pig_IdleDown_6: -7902070517829867740
+      Pig_IdleDown_7: 3844745721339965503
+      Pig_RunDown_0: -8512228560039210265
+      Pig_RunDown_1: 87436382300709521
+      Pig_RunDown_2: -5413661168127939536
+      Pig_RunDown_3: -3830772559625590228
+      Pig_IdleUp_0: 2427502391740581290
+      Pig_IdleUp_1: -3009016997048734819
+      Pig_IdleUp_2: -1690836036201800722
+      Pig_IdleUp_3: -4071741977089150926
+      Pig_IdleUp_4: -2803750408214851611
+      Pig_IdleUp_5: -2063140796855479920
+      Pig_IdleUp_6: 6286706676697132739
+      Pig_IdleUp_7: 5268939026162207186
+      Pig_RunUp_0: -742255684827050590
+      Pig_RunUp_1: -2202833194150743059
+      Pig_RunUp_2: -681487923259114173
+      Pig_RunUp_3: -2935591493824420231
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

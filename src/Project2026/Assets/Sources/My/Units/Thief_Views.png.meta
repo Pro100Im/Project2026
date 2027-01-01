@@ -1,0 +1,1071 @@
+fileFormatVersion: 2
+guid: f877af5f4318b2334b3495e370fa1f18
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3852167040631411258
+    second: Thief_IdleDown_0
+  - first:
+      213: 4569509599157265203
+    second: Thief_IdleDown_1
+  - first:
+      213: -5230950437575384517
+    second: Thief_IdleDown_2
+  - first:
+      213: 5820062656383478581
+    second: Thief_IdleDown_3
+  - first:
+      213: 4977816069258481507
+    second: Thief_IdleDown_4
+  - first:
+      213: -5191140735627298920
+    second: Thief_IdleDown_5
+  - first:
+      213: 4313064584661173840
+    second: Thief_RunDown_0
+  - first:
+      213: 7390414539097886351
+    second: Thief_RunDown_1
+  - first:
+      213: 7222888477546395586
+    second: Thief_RunDown_2
+  - first:
+      213: -5060405117722792678
+    second: Thief_RunDown_3
+  - first:
+      213: 2858843373658041980
+    second: Thief_RunDown_4
+  - first:
+      213: 5313958461689948052
+    second: Thief_RunDown_5
+  - first:
+      213: 7801213872204654493
+    second: Thief_AttackDown_0
+  - first:
+      213: -5255580515210719337
+    second: Thief_AttackDown_1
+  - first:
+      213: -3111724593805538241
+    second: Thief_AttackDown_2
+  - first:
+      213: 1215295891307717368
+    second: Thief_AttackDown_3
+  - first:
+      213: 9098817219755953730
+    second: Thief_AttackDown_4
+  - first:
+      213: -1265321627441696608
+    second: Thief_AttackDown_5
+  - first:
+      213: -7167187703691077015
+    second: Thief_IdleUp_0
+  - first:
+      213: 7807551805618794346
+    second: Thief_IdleUp_1
+  - first:
+      213: -5557880398189061
+    second: Thief_IdleUp_2
+  - first:
+      213: -8388157838286299947
+    second: Thief_IdleUp_3
+  - first:
+      213: 6528970327677034433
+    second: Thief_IdleUp_4
+  - first:
+      213: -1564935442752320874
+    second: Thief_IdleUp_5
+  - first:
+      213: -4184890932068708468
+    second: Thief_RunUp_0
+  - first:
+      213: -9166950714289294847
+    second: Thief_RunUp_1
+  - first:
+      213: 6894890758638413180
+    second: Thief_RunUp_2
+  - first:
+      213: 1838067755398574923
+    second: Thief_RunUp_3
+  - first:
+      213: 3387418744024513401
+    second: Thief_RunUp_4
+  - first:
+      213: -3459099743297117657
+    second: Thief_RunUp_5
+  - first:
+      213: 601495345517699769
+    second: Thief_AttackUp_0
+  - first:
+      213: -6141942715054465551
+    second: Thief_AttackUp_1
+  - first:
+      213: 8657319686172714661
+    second: Thief_AttackUp_2
+  - first:
+      213: 239304019819699561
+    second: Thief_AttackUp_3
+  - first:
+      213: -5065365598120483276
+    second: Thief_AttackUp_4
+  - first:
+      213: 4398001614660402423
+    second: Thief_AttackUp_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Thief_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 155
+        width: 154
+        height: 152
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b575a583884d923acc18aa7f5bf679e8
+      internalID: 3852167040631411258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 311
+        width: 154
+        height: 156
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6a28c52781a333b350a575076a44b9
+      internalID: 4569509599157265203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 311
+        width: 154
+        height: 156
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3767ee4ab2a5223bd9575f3c795cb73b
+      internalID: -5230950437575384517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 311
+        width: 154
+        height: 156
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c504266440eb354ee02c7f0707d4d3
+      internalID: 5820062656383478581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 155
+        width: 154
+        height: 152
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c514c15765620f635fd8149c508cb19a
+      internalID: 4977816069258481507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 157
+        width: 156
+        height: 150
+      alignment: 9
+      pivot: {x: 0.54487179, y: 0.50666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f55d0139dff7988eff58a50afabbd2
+      internalID: -5191140735627298920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 155
+        height: 147
+      alignment: 9
+      pivot: {x: 0.55483871, y: 0.5170068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdb15635e0c0650828a84eb4a5cf852
+      internalID: 4313064584661173840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 473
+        width: 145
+        height: 165
+      alignment: 9
+      pivot: {x: 0.56551724, y: 0.46060606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69006de01cfce8f7c6ac94af19cbb94
+      internalID: 7390414539097886351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 654
+        width: 152
+        height: 167
+      alignment: 9
+      pivot: {x: 0.55921053, y: 0.45508982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43cdacd446a37c21badcc9050f59a09
+      internalID: 7222888477546395586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 4
+        width: 162
+        height: 147
+      alignment: 9
+      pivot: {x: 0.53703704, y: 0.5170068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c5d45b4a906d1a1b15bcd8b781f6d9
+      internalID: -5060405117722792678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 472
+        width: 158
+        height: 166
+      alignment: 9
+      pivot: {x: 0.55063291, y: 0.45783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7aca6e6cb5dee7c4ac57bbb3255d7dd
+      internalID: 2858843373658041980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 654
+        width: 154
+        height: 167
+      alignment: 9
+      pivot: {x: 0.55194805, y: 0.45508982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bef910fc35e794a908f25176746f35
+      internalID: 5313958461689948052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 643
+        width: 209
+        height: 178
+      alignment: 9
+      pivot: {x: 0.6507177, y: 0.42696629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec437aaf259ba79d888949db6896fcc1
+      internalID: 7801213872204654493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 642
+        width: 210
+        height: 179
+      alignment: 9
+      pivot: {x: 0.66190476, y: 0.42458101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37106d5dde668f973575d784af236163
+      internalID: -5255580515210719337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 825
+        width: 161
+        height: 287
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.63414634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d0eef7f35fcc3f56647645b27bec1a
+      internalID: -3111724593805538241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 856
+        width: 166
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4939759, y: 0.7109375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90dd992c9a6362f82b5fef356afbbce0
+      internalID: 1215295891307717368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 866
+        width: 165
+        height: 246
+      alignment: 9
+      pivot: {x: 0.49090909, y: 0.7398374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe457e0dc3c2ce42af4515f83a87e545
+      internalID: 9098817219755953730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 653
+        width: 149
+        height: 168
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.51785714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e70acaf0db7f0a0cf1327036d3f85f5
+      internalID: -1265321627441696608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 155
+        width: 156
+        height: 152
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8908c1c2f21a6971e573b1bc23914d
+      internalID: -7167187703691077015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 311
+        width: 156
+        height: 156
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec59ff00435e2f6a94d11ffc8e67656a
+      internalID: 7807551805618794346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 311
+        width: 156
+        height: 156
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fec412321296dfbdabb9251fcfabc61
+      internalID: -5557880398189061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 311
+        width: 156
+        height: 156
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.48717949}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9746e371095cd5c8993ec0257efb82
+      internalID: -8388157838286299947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 155
+        width: 156
+        height: 152
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9b8febca415fc1ecc0ed6864ea4a6e
+      internalID: 6528970327677034433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 157
+        width: 158
+        height: 150
+      alignment: 9
+      pivot: {x: 0.46835443, y: 0.50666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a483b8196544a96a42b6e5cfb3b898e
+      internalID: -1564935442752320874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 4
+        width: 154
+        height: 147
+      alignment: 9
+      pivot: {x: 0.46753247, y: 0.5170068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ec47deaa4a8f8cd9eba0d7df32de65
+      internalID: -4184890932068708468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 472
+        width: 145
+        height: 166
+      alignment: 9
+      pivot: {x: 0.44137931, y: 0.45783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c872e4d945f2019a170c089980f2a0
+      internalID: -9166950714289294847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 654
+        width: 152
+        height: 167
+      alignment: 9
+      pivot: {x: 0.44736842, y: 0.45508982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfaf929d41c4257c69c252aa746ff46a
+      internalID: 6894890758638413180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 4
+        width: 164
+        height: 147
+      alignment: 9
+      pivot: {x: 0.47560976, y: 0.5170068}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998220e291a1b34bd1e3d47220cb61dd
+      internalID: 1838067755398574923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 472
+        width: 161
+        height: 166
+      alignment: 9
+      pivot: {x: 0.47204969, y: 0.45783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0287667f14bb79428446698cfc7d11
+      internalID: 3387418744024513401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 471
+        width: 157
+        height: 167
+      alignment: 9
+      pivot: {x: 0.47133758, y: 0.45508982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffecf1c4e216227236bdbb303e87c8b
+      internalID: -3459099743297117657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 4
+        width: 195
+        height: 147
+      alignment: 9
+      pivot: {x: 0.41538462, y: 0.55102041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8858f0d473a222b970b5df85a8a7d1a3
+      internalID: 601495345517699769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 10
+        width: 202
+        height: 141
+      alignment: 9
+      pivot: {x: 0.4009901, y: 0.54609929}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac36fa45e615df1371f6d22f4837b88
+      internalID: -6141942715054465551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 825
+        width: 137
+        height: 287
+      alignment: 9
+      pivot: {x: 0.54744526, y: 0.38675958}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f824fa62d95226a544c145dd8a48c614
+      internalID: 8657319686172714661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 856
+        width: 133
+        height: 256
+      alignment: 9
+      pivot: {x: 0.56390977, y: 0.3125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83522dbcf6ad1d69ae6a43ddd0f4ee82
+      internalID: 239304019819699561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 860
+        width: 125
+        height: 252
+      alignment: 9
+      pivot: {x: 0.6, y: 0.3015873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b434d3728b6634fe5eccac6d5f832b
+      internalID: -5065365598120483276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thief_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 477
+        width: 171
+        height: 161
+      alignment: 9
+      pivot: {x: 0.42105263, y: 0.47204969}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd08d72abb6d7cf760281dbc03f71363
+      internalID: 4398001614660402423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Thief_IdleDown_0: 3852167040631411258
+      Thief_IdleDown_1: 4569509599157265203
+      Thief_IdleDown_2: -5230950437575384517
+      Thief_IdleDown_3: 5820062656383478581
+      Thief_IdleDown_4: 4977816069258481507
+      Thief_IdleDown_5: -5191140735627298920
+      Thief_RunDown_0: 4313064584661173840
+      Thief_RunDown_1: 7390414539097886351
+      Thief_RunDown_2: 7222888477546395586
+      Thief_RunDown_3: -5060405117722792678
+      Thief_RunDown_4: 2858843373658041980
+      Thief_RunDown_5: 5313958461689948052
+      Thief_AttackDown_0: 7801213872204654493
+      Thief_AttackDown_1: -5255580515210719337
+      Thief_AttackDown_2: -3111724593805538241
+      Thief_AttackDown_3: 1215295891307717368
+      Thief_AttackDown_4: 9098817219755953730
+      Thief_AttackDown_5: -1265321627441696608
+      Thief_IdleUp_0: -7167187703691077015
+      Thief_IdleUp_1: 7807551805618794346
+      Thief_IdleUp_2: -5557880398189061
+      Thief_IdleUp_3: -8388157838286299947
+      Thief_IdleUp_4: 6528970327677034433
+      Thief_IdleUp_5: -1564935442752320874
+      Thief_RunUp_0: -4184890932068708468
+      Thief_RunUp_1: -9166950714289294847
+      Thief_RunUp_2: 6894890758638413180
+      Thief_RunUp_3: 1838067755398574923
+      Thief_RunUp_4: 3387418744024513401
+      Thief_RunUp_5: -3459099743297117657
+      Thief_AttackUp_0: 601495345517699769
+      Thief_AttackUp_1: -6141942715054465551
+      Thief_AttackUp_2: 8657319686172714661
+      Thief_AttackUp_3: 239304019819699561
+      Thief_AttackUp_4: -5065365598120483276
+      Thief_AttackUp_5: 4398001614660402423
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

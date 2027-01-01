@@ -166,6 +166,7 @@ def serve():
                 f.write(traceback.format_exc())
             os.remove(path)
             note = "FAILED"
+        torch.cuda.empty_cache()                                                         # torch keeps 3 GB more than it needs, other programs want them
         print(f"{os.path.basename(path)} {note} {time.time() - start:.1f} s, "
               f"peak {torch.cuda.max_memory_allocated() / 1e9:.1f} GB", flush=True)
         last = time.time()

@@ -1,0 +1,1201 @@
+fileFormatVersion: 2
+guid: 2324b8f6d2052ed4e65f20c62c7695a7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7964425212529458478
+    second: Harpoon Shark_IdleDown_0
+  - first:
+      213: -5485045547968852853
+    second: Harpoon Shark_IdleDown_1
+  - first:
+      213: 4176675310150687068
+    second: Harpoon Shark_IdleDown_2
+  - first:
+      213: 4511066210505088391
+    second: Harpoon Shark_IdleDown_3
+  - first:
+      213: 3972410182835034375
+    second: Harpoon Shark_IdleDown_4
+  - first:
+      213: -8809759363622913236
+    second: Harpoon Shark_IdleDown_5
+  - first:
+      213: -6261895709969818780
+    second: Harpoon Shark_IdleDown_6
+  - first:
+      213: 6116000932692190877
+    second: Harpoon Shark_RunDown_0
+  - first:
+      213: -3235639984900959490
+    second: Harpoon Shark_RunDown_1
+  - first:
+      213: 9001974916073827299
+    second: Harpoon Shark_RunDown_2
+  - first:
+      213: -574128624398662487
+    second: Harpoon Shark_RunDown_3
+  - first:
+      213: -6417468302661239093
+    second: Harpoon Shark_RunDown_4
+  - first:
+      213: 7993655458689480424
+    second: Harpoon Shark_RunDown_5
+  - first:
+      213: 8356281428303978358
+    second: Harpoon Shark_AttackDown_0
+  - first:
+      213: 2414720568880247552
+    second: Harpoon Shark_AttackDown_1
+  - first:
+      213: -7982816794546552194
+    second: Harpoon Shark_AttackDown_2
+  - first:
+      213: -320896779476588042
+    second: Harpoon Shark_AttackDown_3
+  - first:
+      213: 7638490389865977108
+    second: Harpoon Shark_AttackDown_4
+  - first:
+      213: 3145726067477415779
+    second: Harpoon Shark_AttackDown_5
+  - first:
+      213: -8727515617171112782
+    second: Harpoon Shark_AttackDown_6
+  - first:
+      213: 696430553871947019
+    second: Harpoon Shark_IdleUp_0
+  - first:
+      213: -329288911244523520
+    second: Harpoon Shark_IdleUp_1
+  - first:
+      213: 2637478482060805047
+    second: Harpoon Shark_IdleUp_2
+  - first:
+      213: -5006990034034266221
+    second: Harpoon Shark_IdleUp_3
+  - first:
+      213: 6607574593158832899
+    second: Harpoon Shark_IdleUp_4
+  - first:
+      213: -3795580213884667540
+    second: Harpoon Shark_IdleUp_5
+  - first:
+      213: 8659789847972352833
+    second: Harpoon Shark_IdleUp_6
+  - first:
+      213: 6437585649748587604
+    second: Harpoon Shark_IdleUp_7
+  - first:
+      213: -6257720689997994708
+    second: Harpoon Shark_RunUp_0
+  - first:
+      213: -8104866285738386457
+    second: Harpoon Shark_RunUp_1
+  - first:
+      213: 5200475644750693581
+    second: Harpoon Shark_RunUp_2
+  - first:
+      213: 5804643322006508060
+    second: Harpoon Shark_RunUp_3
+  - first:
+      213: 4908380711739445598
+    second: Harpoon Shark_RunUp_4
+  - first:
+      213: 4383307389352624865
+    second: Harpoon Shark_RunUp_5
+  - first:
+      213: -410767307476152206
+    second: Harpoon Shark_AttackUp_0
+  - first:
+      213: -506155329698883508
+    second: Harpoon Shark_AttackUp_1
+  - first:
+      213: -1225504941362355819
+    second: Harpoon Shark_AttackUp_2
+  - first:
+      213: 2324599428337765704
+    second: Harpoon Shark_AttackUp_3
+  - first:
+      213: -7196117511518058797
+    second: Harpoon Shark_AttackUp_4
+  - first:
+      213: 5678890320325620533
+    second: Harpoon Shark_AttackUp_5
+  - first:
+      213: 560737240661428008
+    second: Harpoon Shark_AttackUp_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 174
+        width: 116
+        height: 160
+      alignment: 9
+      pivot: {x: 0.56034483, y: 0.5125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1178ad776f0442d24f8147ea36dc38af
+      internalID: -7964425212529458478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 176
+        width: 117
+        height: 158
+      alignment: 9
+      pivot: {x: 0.55555556, y: 0.51898734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e13422987a8c8b42443b0cd799c6d7
+      internalID: -5485045547968852853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 176
+        width: 117
+        height: 158
+      alignment: 9
+      pivot: {x: 0.55555556, y: 0.51898734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f68810cbad195c396e357892fc0f1b
+      internalID: 4176675310150687068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 8
+        width: 121
+        height: 156
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.52564103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9a86d15b6c5d87cbc7c42514b1b85c
+      internalID: 4511066210505088391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 10
+        width: 121
+        height: 154
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.53246753}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b720d603ba06d907ff8d71dca7cca2c6
+      internalID: 3972410182835034375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 8
+        width: 121
+        height: 156
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.52564103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bd7288ee95bb2c14b11525e8053039
+      internalID: -8809759363622913236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 176
+        width: 117
+        height: 158
+      alignment: 9
+      pivot: {x: 0.55555556, y: 0.51898734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291947075ab4db644af171267ea7805f
+      internalID: -6261895709969818780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 9
+        width: 140
+        height: 155
+      alignment: 9
+      pivot: {x: 0.53571429, y: 0.52903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e06671bf13669d2e0e251f3836d456
+      internalID: 6116000932692190877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 168
+        width: 162
+        height: 166
+      alignment: 9
+      pivot: {x: 0.51851852, y: 0.4939759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5318b293aeed92feee0e64efca403ec0
+      internalID: -3235639984900959490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 356
+        width: 145
+        height: 168
+      alignment: 9
+      pivot: {x: 0.53103448, y: 0.48809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fced707ddd8eabe3cbc637bc61ab5ade
+      internalID: 9001974916073827299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 9
+        width: 121
+        height: 155
+      alignment: 9
+      pivot: {x: 0.57024793, y: 0.52903226}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7808490ed75584a92c744ed958fda4e9
+      internalID: -574128624398662487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 168
+        width: 116
+        height: 166
+      alignment: 9
+      pivot: {x: 0.5862069, y: 0.4939759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f09294768c3ecb8f11ded364dd8633
+      internalID: -6417468302661239093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 1758
+        y: 356
+        width: 115
+        height: 168
+      alignment: 9
+      pivot: {x: 0.5826087, y: 0.48809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeef2b49980c76e8b73cfbea3f7839bc
+      internalID: 7993655458689480424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 355
+        width: 159
+        height: 169
+      alignment: 9
+      pivot: {x: 0.68553459, y: 0.4852071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f779af81409f7645707e34cc0918ec
+      internalID: 8356281428303978358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 345
+        width: 133
+        height: 179
+      alignment: 9
+      pivot: {x: 0.57142857, y: 0.45810056}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a182cf904befb300b0384cd58e73e188
+      internalID: 2414720568880247552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 11
+        width: 150
+        height: 153
+      alignment: 9
+      pivot: {x: 0.52, y: 0.53594771}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1137566b8e07c27eaad8f65b524a72dc
+      internalID: -7982816794546552194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 12
+        width: 153
+        height: 152
+      alignment: 9
+      pivot: {x: 0.51633987, y: 0.55263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8bf21449bb29f600c10ad0dbb793f1
+      internalID: -320896779476588042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 22
+        width: 151
+        height: 142
+      alignment: 9
+      pivot: {x: 0.45033113, y: 0.57746479}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea015e8a0432551489ad3de01fe9f1a5
+      internalID: 7638490389865977108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 12
+        width: 127
+        height: 152
+      alignment: 9
+      pivot: {x: 0.51968504, y: 0.53947368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba7dd310cad8763199b559877835c8b
+      internalID: 3145726067477415779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 176
+        width: 118
+        height: 158
+      alignment: 9
+      pivot: {x: 0.55932203, y: 0.51898734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e1a2c95ad77cb2a6b62c20fcbb3bf9
+      internalID: -8727515617171112782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 171
+        width: 117
+        height: 163
+      alignment: 9
+      pivot: {x: 0.55555556, y: 0.50306748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89aa37e61e44150b4ef7f07576d966b3
+      internalID: 696430553871947019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 173
+        width: 122
+        height: 161
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.50931677}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6e217ad8cb8800666b51da52523ca4
+      internalID: -329288911244523520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 173
+        width: 122
+        height: 161
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.50931677}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49a34b499f883b7fc68a7393144c43e
+      internalID: 2637478482060805047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 175
+        width: 121
+        height: 159
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.51572327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8399179b776f93782391112141ae27
+      internalID: -5006990034034266221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 7
+        width: 124
+        height: 157
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.52229299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb2d2158420e30388da5fec6cbc4ac3
+      internalID: 6607574593158832899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 175
+        width: 121
+        height: 159
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.51572327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5363e7c2e7396cc6206ee387c9a1a5
+      internalID: -3795580213884667540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 173
+        width: 122
+        height: 161
+      alignment: 9
+      pivot: {x: 0.54918033, y: 0.50931677}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82dc0fc35ed13419dfe97b0b0a53468
+      internalID: 8659789847972352833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 171
+        width: 117
+        height: 163
+      alignment: 9
+      pivot: {x: 0.55555556, y: 0.50306748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d956e60a686ab45426d1b5bbaa9f964f
+      internalID: 6437585649748587604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 8
+        width: 140
+        height: 156
+      alignment: 9
+      pivot: {x: 0.53571429, y: 0.52564103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29281c2ff10ea52c51bf5fb58939b3f3
+      internalID: -6257720689997994708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 355
+        width: 162
+        height: 169
+      alignment: 9
+      pivot: {x: 0.51851852, y: 0.4852071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f85bb0df6861be739dc061ee6207808
+      internalID: -8104866285738386457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 354
+        width: 145
+        height: 170
+      alignment: 9
+      pivot: {x: 0.53103448, y: 0.48235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82bcd0bac6f84cdafaf1cc2c61c7578
+      internalID: 5200475644750693581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 8
+        width: 123
+        height: 156
+      alignment: 9
+      pivot: {x: 0.56097561, y: 0.52564103}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08e3c58d80a921cae916691e582c134
+      internalID: 5804643322006508060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 355
+        width: 118
+        height: 169
+      alignment: 9
+      pivot: {x: 0.57627119, y: 0.4852071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41e1240699bd15e559cb1e4b4f85662
+      internalID: 4908380711739445598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 354
+        width: 117
+        height: 170
+      alignment: 9
+      pivot: {x: 0.57264957, y: 0.48235294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd4a2d8cbb542e1cbb2d98b36f6168b
+      internalID: 4383307389352624865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 355
+        width: 160
+        height: 169
+      alignment: 9
+      pivot: {x: 0.39375, y: 0.4852071}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4ca94f688a5072ce3af73184feaca4
+      internalID: -410767307476152206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 341
+        width: 132
+        height: 183
+      alignment: 9
+      pivot: {x: 0.52272727, y: 0.44808743}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f9c668cc20984cfc887233ad616cb4
+      internalID: -506155329698883508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 338
+        width: 148
+        height: 186
+      alignment: 9
+      pivot: {x: 0.56756757, y: 0.44086022}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efe21bfb39c6195ddf1fb00f9c5eee4
+      internalID: -1225504941362355819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 338
+        width: 151
+        height: 186
+      alignment: 9
+      pivot: {x: 0.56953642, y: 0.44086022}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a042a2dd23260d484749668f38ec0321
+      internalID: 2324599428337765704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 350
+        width: 136
+        height: 174
+      alignment: 9
+      pivot: {x: 0.63235294, y: 0.47126437}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c22413ffbff86d30970b9ce52b7ddd8
+      internalID: -7196117511518058797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 7
+        width: 127
+        height: 157
+      alignment: 9
+      pivot: {x: 0.57480315, y: 0.52229299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecf78a88569b3359ef1463fb36d57c1
+      internalID: 5678890320325620533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon Shark_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 175
+        width: 121
+        height: 159
+      alignment: 9
+      pivot: {x: 0.55371901, y: 0.51572327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c8238ca9f50728b546749d08fb74e2
+      internalID: 560737240661428008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Harpoon Shark_IdleDown_0: -7964425212529458478
+      Harpoon Shark_IdleDown_1: -5485045547968852853
+      Harpoon Shark_IdleDown_2: 4176675310150687068
+      Harpoon Shark_IdleDown_3: 4511066210505088391
+      Harpoon Shark_IdleDown_4: 3972410182835034375
+      Harpoon Shark_IdleDown_5: -8809759363622913236
+      Harpoon Shark_IdleDown_6: -6261895709969818780
+      Harpoon Shark_RunDown_0: 6116000932692190877
+      Harpoon Shark_RunDown_1: -3235639984900959490
+      Harpoon Shark_RunDown_2: 9001974916073827299
+      Harpoon Shark_RunDown_3: -574128624398662487
+      Harpoon Shark_RunDown_4: -6417468302661239093
+      Harpoon Shark_RunDown_5: 7993655458689480424
+      Harpoon Shark_AttackDown_0: 8356281428303978358
+      Harpoon Shark_AttackDown_1: 2414720568880247552
+      Harpoon Shark_AttackDown_2: -7982816794546552194
+      Harpoon Shark_AttackDown_3: -320896779476588042
+      Harpoon Shark_AttackDown_4: 7638490389865977108
+      Harpoon Shark_AttackDown_5: 3145726067477415779
+      Harpoon Shark_AttackDown_6: -8727515617171112782
+      Harpoon Shark_IdleUp_0: 696430553871947019
+      Harpoon Shark_IdleUp_1: -329288911244523520
+      Harpoon Shark_IdleUp_2: 2637478482060805047
+      Harpoon Shark_IdleUp_3: -5006990034034266221
+      Harpoon Shark_IdleUp_4: 6607574593158832899
+      Harpoon Shark_IdleUp_5: -3795580213884667540
+      Harpoon Shark_IdleUp_6: 8659789847972352833
+      Harpoon Shark_IdleUp_7: 6437585649748587604
+      Harpoon Shark_RunUp_0: -6257720689997994708
+      Harpoon Shark_RunUp_1: -8104866285738386457
+      Harpoon Shark_RunUp_2: 5200475644750693581
+      Harpoon Shark_RunUp_3: 5804643322006508060
+      Harpoon Shark_RunUp_4: 4908380711739445598
+      Harpoon Shark_RunUp_5: 4383307389352624865
+      Harpoon Shark_AttackUp_0: -410767307476152206
+      Harpoon Shark_AttackUp_1: -506155329698883508
+      Harpoon Shark_AttackUp_2: -1225504941362355819
+      Harpoon Shark_AttackUp_3: 2324599428337765704
+      Harpoon Shark_AttackUp_4: -7196117511518058797
+      Harpoon Shark_AttackUp_5: 5678890320325620533
+      Harpoon Shark_AttackUp_6: 560737240661428008
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

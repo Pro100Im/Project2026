@@ -2,8 +2,8 @@
 // Every new clip is a copy of the side clip with other pictures, so its length, loop and events are the same.
 //
 //   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.States
-//   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Unit
-//       --args '["Warrior", "Assets/Prefabs/.../DefaultKnight.overrideController", "Assets/Prefabs/.../DefaultKnight.prefab"]'
+//   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Units                 all of the table, or some:
+//   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Unit --args '["Warrior"]'
 //   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Town
 using System;
 using System.Collections.Generic;
@@ -52,7 +52,29 @@ public static class ViewClips
         return "added: " + string.Join(", ", log);
     }
 
-    public static string Unit(string look, string overridePath, string prefabPath)
+    // Look, its controller and prefab.
+    private static readonly (string look, string path)[] Prefabs =
+    {
+        ("Warrior", "Defenders/Knights/DefaultKnight/DefaultKnight"), ("Archer", "Defenders/Atchers/DefaultArcher/DefaultArcher"),
+        ("Monk", "Defenders/Monks/DefaultMonk/DefaultMonk"), ("Pawn Knife", "Defenders/Pawns/DefaultPawn/DefaultPawn"),
+        ("Torch Goblin", "Enemies/Goblins/Torch/TorchGoblin"), ("Bear", "Enemies/Bear/Bear"), ("Skull", "Enemies/Skull/Skull"),
+        ("Thief", "Enemies/Thief/Thief"), ("Gnome", "Enemies/Gnome/Gnome"), ("Spear Goblin", "Enemies/SpearGoblin/SpearGoblin"),
+        ("Gnoll", "Enemies/Gnoll/Gnoll"), ("Hex Shaman", "Enemies/HexShaman/HexShaman"), ("Minotaur", "Enemies/Minotaur/Minotaur"),
+        ("Panda", "Enemies/Panda/Panda"), ("Troll", "Enemies/Troll/Troll"), ("Harpoon Shark", "Enemies/HarpoonShark/HarpoonShark"),
+        ("Paddle Shark", "Enemies/PaddleShark/PaddleShark"), ("Bomb Fish", "Enemies/BombFish/BombFish"), ("Pig", "Enemies/Pig/Pig"),
+        ("Pig Rider Spear Goblin", "Enemies/PigRider/PigRider"), ("Turtle", "Enemies/Turtle/Turtle"), ("Snake", "Enemies/Snake/Snake"),
+        ("Lizard", "Enemies/Lizard/Lizard"), ("Spider", "Enemies/Spider/Spider")
+    };
+
+    public static string Units() => string.Join("\n", Prefabs.Select(p => Unit(p.look)));
+
+    public static string Unit(string look)
+    {
+        var path = "Assets/Prefabs/" + Prefabs.Single(p => p.look == look).path;
+        return $"{look}: {Clips(look, path + ".overrideController")}; {Registrar(path + ".prefab")}";
+    }
+
+    private static string Clips(string look, string overridePath)
     {
         var art = Load(look);
         var sprites = Sprites(art);
@@ -69,29 +91,31 @@ public static class ViewClips
 
         var log = new List<string>();
         foreach (var view in Views)
-        foreach (var action in Actions.Append("Attack"))
         {
-            var side = Shown(action == "Attack" ? "AttackRight" : action);
-            var clip = art.clips.FirstOrDefault(c => c.state == action + view);
-            var key = (AnimationClip)Find(machine, action + view).motion;
-            if (clip == null)                                           // the unit never does this: the side as before
+            var made = new Dictionary<AnimationClip, AnimationClip>();
+            var actions = Actions.Append("Attack").ToDictionary(a => a, a => Shown(a == "Attack" ? "AttackRight" : a));
+            foreach (var (action, side) in actions)
             {
-                map[key] = side;
-                continue;
+                var clip = art.clips.FirstOrDefault(c => c.state == action + view);
+                if (clip == null)
+                    continue;
+                var path = $"{Path.GetDirectoryName(overridePath)}/{Path.GetFileNameWithoutExtension(overridePath)}{action}{view}.anim".Replace('\\', '/');
+                made[side] = Copy(side, clip.sprites.Select(s => sprites[s]).ToArray(), path);
+                log.Add($"{action}{view} {made[side].length:0.###}/{side.length:0.###}");
             }
 
-            var path = $"{Path.GetDirectoryName(overridePath)}/{Path.GetFileNameWithoutExtension(overridePath)}{action}{view}.anim".Replace('\\', '/');
-            map[key] = Copy(side, clip.sprites.Select(s => sprites[s]).ToArray(), path);
-            log.Add($"{action}{view} {map[key].length:0.###}/{side.length:0.###}");
+            // An action without pictures of its own shows at the side what another one does (a monk strikes as he heals), or stays sideways.
+            foreach (var (action, side) in actions)
+                map[(AnimationClip)Find(machine, action + view).motion] = made.TryGetValue(side, out var clip) ? clip : side;
         }
 
         controller.ApplyOverrides(map.Select(p => new KeyValuePair<AnimationClip, AnimationClip>(p.Key, p.Value)).ToList());
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
-        return string.Join(", ", log) + "; " + Registrar(prefabPath);
+        return string.Join(", ", log);
     }
 
-    /// <summary>Lets a prefab turn. It needs a controller that went through Unit().</summary>
+    /// <summary>Lets a prefab turn. It needs a controller that went through Clips().</summary>
     public static string Registrar(string prefabPath)
     {
         var root = PrefabUtility.LoadPrefabContents(prefabPath);
@@ -109,24 +133,41 @@ public static class ViewClips
         }
     }
 
+    // Config, its animation, clip of the worker. At work they stand beside the place and look at it from the side.
+    private static readonly (string config, string field, string action)[] Walks =
+    {
+        ("TownCitizensConfig", "Idle", "Idle"), ("TownCitizensConfig", "Walk", "Run"), ("TownCitizensConfig", "WalkToRepair", "RunHammer"),
+        ("GoldWorkerConfig", "Carry", "RunGold"), ("GoldWorkerConfig", "Return", "RunPickaxe"),
+        ("CrystalWorkerConfig", "Carry", "RunCrystal"), ("CrystalWorkerConfig", "Return", "RunPickaxe"),
+        ("StoneWorkerConfig", "Carry", "RunStone"), ("StoneWorkerConfig", "Return", "RunPickaxe"),
+        ("WoodWorkerConfig", "Carry", "RunWood"), ("WoodWorkerConfig", "Return", "RunAxe"),
+        ("ChurchWorkerConfig", "Carry", "RunBooks"), ("ChurchWorkerConfig", "Return", "Run")
+    };
+
     public static string Town()
     {
         var art = Load("Pawn");
         var sprites = Sprites(art);
-        var config = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/Configs/Town/TownCitizensConfig.asset"));
-        foreach (var (field, action) in new[] { ("Idle", "Idle"), ("Walk", "Run") })
-        foreach (var view in Views)
+        foreach (var walk in Walks)
         {
-            var frames = config.FindProperty($"<{field}>k__BackingField").FindPropertyRelative($"<Frames{view}>k__BackingField");
-            var names = art.clips.Single(c => c.state == action + view).sprites;
-            frames.arraySize = names.Length;
-            for (var i = 0; i < names.Length; i++)
-                frames.GetArrayElementAtIndex(i).objectReferenceValue = sprites[names[i]];
+            var config = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>($"Assets/Configs/Town/{walk.config}.asset"));
+            var animation = config.FindProperty($"<{walk.field}>k__BackingField");
+            foreach (var view in Views)
+            {
+                var frames = animation.FindPropertyRelative($"<Frames{view}>k__BackingField");
+                var names = art.clips.Single(c => c.state == walk.action + view).sprites;
+                if (names.Length != animation.FindPropertyRelative("<Frames>k__BackingField").arraySize)
+                    throw new InvalidOperationException($"{walk.config}.{walk.field}: other number of frames at the side");
+                frames.arraySize = names.Length;
+                for (var i = 0; i < names.Length; i++)
+                    frames.GetArrayElementAtIndex(i).objectReferenceValue = sprites[names[i]];
+            }
+
+            config.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        config.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
-        return "town citizens turn";
+        return $"{Walks.Length} walks turn";
     }
 
     private static AnimationClip Copy(AnimationClip side, Sprite[] frames, string path)
@@ -137,10 +178,11 @@ public static class ViewClips
         var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single(b => b.propertyName == "m_Sprite");
         var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
         var known = keys.Select(k => k.value).Distinct().ToList();
-        if (known.Count != frames.Length)
-            throw new InvalidOperationException($"{path}: the side shows {known.Count} pictures, the view has {frames.Length}");
+        var oneEach = keys.Length == frames.Length || keys.Length == frames.Length + 1;     // the importer merges equal pictures of the side
+        if (known.Count != frames.Length && !oneEach)
+            throw new InvalidOperationException($"{path}: the side shows {known.Count} pictures in {keys.Length} keys, the view has {frames.Length}");
         for (var i = 0; i < keys.Length; i++)
-            keys[i].value = frames[known.IndexOf(keys[i].value)];
+            keys[i].value = frames[known.Count == frames.Length ? known.IndexOf(keys[i].value) : Math.Min(i, frames.Length - 1)];
         AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
 
         var old = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);

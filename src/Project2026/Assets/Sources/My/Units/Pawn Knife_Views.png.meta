@@ -1,0 +1,1019 @@
+fileFormatVersion: 2
+guid: 7cb2e900410944c3e1c9b6e59354f3e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2360080000644855799
+    second: Pawn Knife_IdleDown_0
+  - first:
+      213: -1473412404395322965
+    second: Pawn Knife_IdleDown_1
+  - first:
+      213: 4162032675819211187
+    second: Pawn Knife_IdleDown_2
+  - first:
+      213: -1243263389128364671
+    second: Pawn Knife_IdleDown_3
+  - first:
+      213: 5135408214787930640
+    second: Pawn Knife_IdleDown_4
+  - first:
+      213: 1445195113946667019
+    second: Pawn Knife_IdleDown_5
+  - first:
+      213: 8216286705614319886
+    second: Pawn Knife_IdleDown_6
+  - first:
+      213: 7137760714939061114
+    second: Pawn Knife_RunDown_0
+  - first:
+      213: -6312589801974029596
+    second: Pawn Knife_RunDown_1
+  - first:
+      213: -4712234404314478121
+    second: Pawn Knife_RunDown_2
+  - first:
+      213: 7461098262708826059
+    second: Pawn Knife_RunDown_3
+  - first:
+      213: 552176149830758642
+    second: Pawn Knife_RunDown_4
+  - first:
+      213: -4957164740785560726
+    second: Pawn Knife_RunDown_5
+  - first:
+      213: -8945038894408397163
+    second: Pawn Knife_AttackDown_0
+  - first:
+      213: -8874690701096679779
+    second: Pawn Knife_AttackDown_1
+  - first:
+      213: -6520425782574452697
+    second: Pawn Knife_AttackDown_2
+  - first:
+      213: 3189907376467622932
+    second: Pawn Knife_AttackDown_3
+  - first:
+      213: 2770838954294863731
+    second: Pawn Knife_IdleUp_0
+  - first:
+      213: -8358224203818921740
+    second: Pawn Knife_IdleUp_1
+  - first:
+      213: 8669882775815823534
+    second: Pawn Knife_IdleUp_2
+  - first:
+      213: 1186175784497434196
+    second: Pawn Knife_IdleUp_3
+  - first:
+      213: 6787961766201958619
+    second: Pawn Knife_IdleUp_4
+  - first:
+      213: 7701236513950962892
+    second: Pawn Knife_IdleUp_5
+  - first:
+      213: -1755482196516172463
+    second: Pawn Knife_IdleUp_6
+  - first:
+      213: -3496981351613102876
+    second: Pawn Knife_RunUp_0
+  - first:
+      213: -6503538739878684115
+    second: Pawn Knife_RunUp_1
+  - first:
+      213: 5703860765577878185
+    second: Pawn Knife_RunUp_2
+  - first:
+      213: -7100942026315863026
+    second: Pawn Knife_RunUp_3
+  - first:
+      213: 4848467748783307186
+    second: Pawn Knife_RunUp_4
+  - first:
+      213: 2310626134162176957
+    second: Pawn Knife_RunUp_5
+  - first:
+      213: 3483972851664005529
+    second: Pawn Knife_AttackUp_0
+  - first:
+      213: 1382145268720052590
+    second: Pawn Knife_AttackUp_1
+  - first:
+      213: 682201184734929188
+    second: Pawn Knife_AttackUp_2
+  - first:
+      213: 2597742883613394549
+    second: Pawn Knife_AttackUp_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3f4fbe600f4809fcd36f8b7b30ee12
+      internalID: -2360080000644855799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8d6339845cd1ab47d8486399a0f9a5
+      internalID: -1473412404395322965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c282aad1c5c9b34469452ab33f45ec
+      internalID: 4162032675819211187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebf0a88e0c16d8128f4ae070a17361c
+      internalID: -1243263389128364671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c744a290130eba10919ba4ee409d4f1f
+      internalID: 5135408214787930640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940e5d4c95ebd80bd7654bfd2b7c151d
+      internalID: 1445195113946667019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2061d3a1ce7f10ebfca33505d48d111
+      internalID: 8216286705614319886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30e6b8d81ae537aa02891f5c5cdcb03
+      internalID: 7137760714939061114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 368
+        width: 150
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28652d054895a2e4d422fb94b213c325
+      internalID: -6312589801974029596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 368
+        width: 154
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9ac7c6987609d7690802ff0fb5bcb9
+      internalID: -4712234404314478121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78b2556df0b2fcbdc2f9932b3df3672
+      internalID: 7461098262708826059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 370
+        width: 178
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a9b948601af0f274742544e9c665e6
+      internalID: 552176149830758642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 370
+        width: 168
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b349ceeb462a36aaeb3576733e3f36f
+      internalID: -4957164740785560726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 166
+        width: 168
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03dcd684b4bc0e95f07ac08b445c6a8e
+      internalID: -8945038894408397163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 346
+        width: 146
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d6c3d3d5ab869dff5f4c0243f890d2
+      internalID: -8874690701096679779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 352
+        width: 132
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2582cb4c2559f0273065f713fad3197e
+      internalID: -6520425782574452697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 168
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac44d3dba8c03c14bb2d9c30bd7ec02d
+      internalID: 3189907376467622932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a673ff59308f6773c0161f40cf434011
+      internalID: 2770838954294863731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c019f5ed24d10f464af53d457e9cafb
+      internalID: -8358224203818921740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8519c7318c7a0ae0bf956543bb7aee0
+      internalID: 8669882775815823534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907624976423ce542bab8dcfe2fca5ee
+      internalID: 1186175784497434196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de33af431f66a0db683c18c8592ac9cc
+      internalID: 6787961766201958619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae049ce795094cc465022630dd7ebf1
+      internalID: 7701236513950962892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a3463e43218d51782d15ab7df0a6c3
+      internalID: -1755482196516172463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7839fd0eef84e4a029fedeb665805e
+      internalID: -3496981351613102876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 366
+        width: 164
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bec9f92a8a1a2d6f36e077b9fc5eb0
+      internalID: -6503538739878684115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 370
+        width: 158
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf282f255c8e9aa95185c3a175b52a93
+      internalID: 5703860765577878185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 6
+        width: 158
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7462d976ccec0ebc1349972127f161
+      internalID: -7100942026315863026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 366
+        width: 154
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34937baaf2ab9b2358bf5db72bf0a24
+      internalID: 4848467748783307186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 366
+        width: 156
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a010fe3a0f787bbd91e7125cde890efb
+      internalID: 2310626134162176957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 6
+        width: 162
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0598ed98689a999423e07ee980a4c52
+      internalID: 3483972851664005529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 328
+        width: 114
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932e5dcc8a0ba96ebe69a75c5bbecc47
+      internalID: 1382145268720052590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 328
+        width: 116
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8977aa5cf179e124b0ee06e117423743
+      internalID: 682201184734929188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn Knife_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1628
+        y: 6
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40d0963a39346755c816ec7388614e7
+      internalID: 2597742883613394549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pawn Knife_IdleDown_0: -2360080000644855799
+      Pawn Knife_IdleDown_1: -1473412404395322965
+      Pawn Knife_IdleDown_2: 4162032675819211187
+      Pawn Knife_IdleDown_3: -1243263389128364671
+      Pawn Knife_IdleDown_4: 5135408214787930640
+      Pawn Knife_IdleDown_5: 1445195113946667019
+      Pawn Knife_IdleDown_6: 8216286705614319886
+      Pawn Knife_RunDown_0: 7137760714939061114
+      Pawn Knife_RunDown_1: -6312589801974029596
+      Pawn Knife_RunDown_2: -4712234404314478121
+      Pawn Knife_RunDown_3: 7461098262708826059
+      Pawn Knife_RunDown_4: 552176149830758642
+      Pawn Knife_RunDown_5: -4957164740785560726
+      Pawn Knife_AttackDown_0: -8945038894408397163
+      Pawn Knife_AttackDown_1: -8874690701096679779
+      Pawn Knife_AttackDown_2: -6520425782574452697
+      Pawn Knife_AttackDown_3: 3189907376467622932
+      Pawn Knife_IdleUp_0: 2770838954294863731
+      Pawn Knife_IdleUp_1: -8358224203818921740
+      Pawn Knife_IdleUp_2: 8669882775815823534
+      Pawn Knife_IdleUp_3: 1186175784497434196
+      Pawn Knife_IdleUp_4: 6787961766201958619
+      Pawn Knife_IdleUp_5: 7701236513950962892
+      Pawn Knife_IdleUp_6: -1755482196516172463
+      Pawn Knife_RunUp_0: -3496981351613102876
+      Pawn Knife_RunUp_1: -6503538739878684115
+      Pawn Knife_RunUp_2: 5703860765577878185
+      Pawn Knife_RunUp_3: -7100942026315863026
+      Pawn Knife_RunUp_4: 4848467748783307186
+      Pawn Knife_RunUp_5: 2310626134162176957
+      Pawn Knife_AttackUp_0: 3483972851664005529
+      Pawn Knife_AttackUp_1: 1382145268720052590
+      Pawn Knife_AttackUp_2: 682201184734929188
+      Pawn Knife_AttackUp_3: 2597742883613394549
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,0 +1,1227 @@
+fileFormatVersion: 2
+guid: aeedd992e3372ee84c5af7dae1e5101e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3005183184947387091
+    second: Spear Goblin_IdleDown_0
+  - first:
+      213: -2318687684715944602
+    second: Spear Goblin_IdleDown_1
+  - first:
+      213: -7626730568993143581
+    second: Spear Goblin_IdleDown_2
+  - first:
+      213: -2363152377976828342
+    second: Spear Goblin_IdleDown_3
+  - first:
+      213: -7240823963352256894
+    second: Spear Goblin_IdleDown_4
+  - first:
+      213: -4601415677957024846
+    second: Spear Goblin_IdleDown_5
+  - first:
+      213: -9052534973906858686
+    second: Spear Goblin_IdleDown_6
+  - first:
+      213: 4754130807923878574
+    second: Spear Goblin_IdleDown_7
+  - first:
+      213: 7880652864078281098
+    second: Spear Goblin_RunDown_0
+  - first:
+      213: 9073533279182487161
+    second: Spear Goblin_RunDown_1
+  - first:
+      213: 5878856560935090371
+    second: Spear Goblin_RunDown_2
+  - first:
+      213: 2207243239766858956
+    second: Spear Goblin_RunDown_3
+  - first:
+      213: -2899726768730733407
+    second: Spear Goblin_RunDown_4
+  - first:
+      213: -550296516321865698
+    second: Spear Goblin_RunDown_5
+  - first:
+      213: -6458996632634673943
+    second: Spear Goblin_AttackDown_0
+  - first:
+      213: -2007276716512008185
+    second: Spear Goblin_AttackDown_1
+  - first:
+      213: -6368949920477910184
+    second: Spear Goblin_AttackDown_2
+  - first:
+      213: -3849720142170056084
+    second: Spear Goblin_AttackDown_3
+  - first:
+      213: 8557630178524384313
+    second: Spear Goblin_AttackDown_4
+  - first:
+      213: -8907879726987849196
+    second: Spear Goblin_AttackDown_5
+  - first:
+      213: -7835425219533397699
+    second: Spear Goblin_AttackDown_6
+  - first:
+      213: -241186191955926284
+    second: Spear Goblin_IdleUp_0
+  - first:
+      213: -1772989847771810633
+    second: Spear Goblin_IdleUp_1
+  - first:
+      213: -479294529426695760
+    second: Spear Goblin_IdleUp_2
+  - first:
+      213: 6734696472417881103
+    second: Spear Goblin_IdleUp_3
+  - first:
+      213: 3442808448281615806
+    second: Spear Goblin_IdleUp_4
+  - first:
+      213: -8570866897469907480
+    second: Spear Goblin_IdleUp_5
+  - first:
+      213: -6775337578453805015
+    second: Spear Goblin_IdleUp_6
+  - first:
+      213: 4750785112595782905
+    second: Spear Goblin_IdleUp_7
+  - first:
+      213: 7451208208913619971
+    second: Spear Goblin_RunUp_0
+  - first:
+      213: 1283994911033929899
+    second: Spear Goblin_RunUp_1
+  - first:
+      213: 639175463922487061
+    second: Spear Goblin_RunUp_2
+  - first:
+      213: 5714256029603797844
+    second: Spear Goblin_RunUp_3
+  - first:
+      213: 6948671022846450995
+    second: Spear Goblin_RunUp_4
+  - first:
+      213: -8989844866608109176
+    second: Spear Goblin_RunUp_5
+  - first:
+      213: 837014158054940173
+    second: Spear Goblin_AttackUp_0
+  - first:
+      213: 7380978889258663460
+    second: Spear Goblin_AttackUp_1
+  - first:
+      213: 8513577928862792050
+    second: Spear Goblin_AttackUp_2
+  - first:
+      213: 573097821059008717
+    second: Spear Goblin_AttackUp_3
+  - first:
+      213: 8913133539356749462
+    second: Spear Goblin_AttackUp_4
+  - first:
+      213: -3857786614288634834
+    second: Spear Goblin_AttackUp_5
+  - first:
+      213: -5557971516056429490
+    second: Spear Goblin_AttackUp_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 498
+        width: 197
+        height: 249
+      alignment: 9
+      pivot: {x: 0.53807107, y: 0.37751004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564b71d0c03be52da04ff0fbe9bb7e52
+      internalID: -3005183184947387091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 248
+        width: 199
+        height: 242
+      alignment: 9
+      pivot: {x: 0.53768844, y: 0.38842975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd25dd5ef6ee566673e359278fb1081
+      internalID: -2318687684715944602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 2398
+        y: 502
+        width: 198
+        height: 245
+      alignment: 9
+      pivot: {x: 0.54040404, y: 0.38367347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162868f4a58d04e3035203445ec3c4ab
+      internalID: -7626730568993143581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 501
+        width: 197
+        height: 246
+      alignment: 9
+      pivot: {x: 0.53807107, y: 0.37804878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f34656ec8924e4afe94008a81fbeeb9
+      internalID: -2363152377976828342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 499
+        width: 195
+        height: 248
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b836cf80740ae829d94587653016bca
+      internalID: -7240823963352256894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 495
+        width: 194
+        height: 252
+      alignment: 9
+      pivot: {x: 0.53608247, y: 0.37301587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40247cd1fb7553b26c8b0cce1f35b468
+      internalID: -4601415677957024846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 495
+        width: 195
+        height: 252
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.37301587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025eef67537b4d420ec62df2e784a763
+      internalID: -9052534973906858686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 495
+        width: 195
+        height: 252
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.37301587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1fa10c8060b2aaeb1d25f5c5cb8e557
+      internalID: 4754130807923878574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 248
+        width: 223
+        height: 242
+      alignment: 9
+      pivot: {x: 0.58295964, y: 0.37190083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5db406c18cf98a0555f64c4d59142b
+      internalID: 7880652864078281098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 252
+        width: 224
+        height: 238
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.37815126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdebaa719b5b7e7933e916fed3339e79
+      internalID: 9073533279182487161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 220
+        height: 235
+      alignment: 9
+      pivot: {x: 0.57272727, y: 0.39574468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d195e4e50802b8c3cc1b9ab425a89084
+      internalID: 5878856560935090371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 248
+        width: 219
+        height: 242
+      alignment: 9
+      pivot: {x: 0.60730594, y: 0.37190083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea1b408372f9ccc6e2dacd43e991620
+      internalID: 2207243239766858956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 1968
+        y: 254
+        width: 222
+        height: 236
+      alignment: 9
+      pivot: {x: 0.60810811, y: 0.38135593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c219de041d04a12ad680ce0b556998
+      internalID: -2899726768730733407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 7
+        width: 223
+        height: 234
+      alignment: 9
+      pivot: {x: 0.57847534, y: 0.39316239}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785cf43be780101e0dbf74af0bafdc63
+      internalID: -550296516321865698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 7
+        width: 222
+        height: 234
+      alignment: 9
+      pivot: {x: 0.62612613, y: 0.38461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265d08c8aa5db4e9cc6affbacbb43173
+      internalID: -6458996632634673943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 2062
+        y: 31
+        width: 269
+        height: 210
+      alignment: 9
+      pivot: {x: 0.71003717, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6424b8761a63a807b5510d83cc2549ad
+      internalID: -2007276716512008185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 758
+        width: 388
+        height: 270
+      alignment: 9
+      pivot: {x: 0.52061856, y: 0.51851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279cf1ca9da96b580e3fd164d6840856
+      internalID: -6368949920477910184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 2076
+        y: 771
+        width: 376
+        height: 257
+      alignment: 9
+      pivot: {x: 0.5106383, y: 0.51361868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a930bed69499a6c89b6bc009c669cc2
+      internalID: -3849720142170056084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 751
+        width: 338
+        height: 277
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.48375451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c2cf4e9e1bcc3922eb4866fa54578a
+      internalID: 8557630178524384313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 766
+        width: 220
+        height: 262
+      alignment: 9
+      pivot: {x: 0.58181818, y: 0.8129771}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0460da9592fc5214905f5d0c2c080266
+      internalID: -8907879726987849196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 22
+        width: 242
+        height: 219
+      alignment: 9
+      pivot: {x: 0.6446281, y: 0.4109589}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1342fa46d593213d2aa3444b2a08ee69
+      internalID: -7835425219533397699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 496
+        width: 197
+        height: 251
+      alignment: 9
+      pivot: {x: 0.53807107, y: 0.37450199}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca7226fafbce2f4b02be932c3b66949
+      internalID: -241186191955926284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 248
+        width: 200
+        height: 242
+      alignment: 9
+      pivot: {x: 0.535, y: 0.38842975}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676513208d2ff4b76f06461a3e949765
+      internalID: -1772989847771810633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 245
+        width: 200
+        height: 245
+      alignment: 9
+      pivot: {x: 0.535, y: 0.38367347}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7959342a36bbd9b0600b4d3d41d313ff
+      internalID: -479294529426695760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 2197
+        y: 501
+        width: 197
+        height: 246
+      alignment: 9
+      pivot: {x: 0.53807107, y: 0.37804878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7672c27c8b4c0f2b8b6143774d94be
+      internalID: 6734696472417881103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 497
+        width: 195
+        height: 250
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc7500afd8a1dbe7b741ef9fc2a12dd
+      internalID: 3442808448281615806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 494
+        width: 194
+        height: 253
+      alignment: 9
+      pivot: {x: 0.53608247, y: 0.3715415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090e29f79726dde805e8827ba47f9894
+      internalID: -8570866897469907480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 494
+        width: 195
+        height: 253
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.3715415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f92a5ea2e7d8299ac36f659ffd4c88
+      internalID: -6775337578453805015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 495
+        width: 195
+        height: 252
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.37301587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ee2de3a07c5cf98fb42ec50a2db8fd
+      internalID: 4750785112595782905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 248
+        width: 217
+        height: 242
+      alignment: 9
+      pivot: {x: 0.46543779, y: 0.37190083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e768026347c55c03c4ec9b8ee45cfe0b
+      internalID: 7451208208913619971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 252
+        width: 220
+        height: 238
+      alignment: 9
+      pivot: {x: 0.45909091, y: 0.37815126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d1aa91959630abd960320ee3cac9a9
+      internalID: 1283994911033929899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 7
+        width: 221
+        height: 234
+      alignment: 9
+      pivot: {x: 0.49321267, y: 0.39316239}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88deceb2ac3ecf150e9c8c2a1f529999
+      internalID: 639175463922487061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 248
+        width: 226
+        height: 242
+      alignment: 9
+      pivot: {x: 0.47345133, y: 0.37190083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4d1d95602b1b54c5362f5ab8f2a7af
+      internalID: 5714256029603797844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 2194
+        y: 254
+        width: 227
+        height: 236
+      alignment: 9
+      pivot: {x: 0.46696035, y: 0.38135593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06ea37ac9d01d33d5ada7e062cca827
+      internalID: 6948671022846450995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 7
+        width: 224
+        height: 234
+      alignment: 9
+      pivot: {x: 0.48660714, y: 0.39316239}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033da7b95bf469888c8c6635654b5856
+      internalID: -8989844866608109176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 7
+        width: 223
+        height: 234
+      alignment: 9
+      pivot: {x: 0.43946188, y: 0.38461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9dabf12ad65e0d57c96db49b97a3e9
+      internalID: 837014158054940173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 2335
+        y: 31
+        width: 270
+        height: 210
+      alignment: 9
+      pivot: {x: 0.34444444, y: 0.42857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66e813194eb7e24a7e0814abb42e2c3
+      internalID: 7380978889258663460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 758
+        width: 388
+        height: 270
+      alignment: 9
+      pivot: {x: 0.51546392, y: 0.51851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6264e04f978f9728d29d57b03927ea8
+      internalID: 8513577928862792050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 770
+        width: 376
+        height: 258
+      alignment: 9
+      pivot: {x: 0.52659574, y: 0.51162791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f40d6e8dc5c8cd94b74e82e91ba2bb
+      internalID: 573097821059008717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 751
+        width: 338
+        height: 277
+      alignment: 9
+      pivot: {x: 0.57988166, y: 0.48375451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb1cfbaf0faae960df2b9e8598d79f2
+      internalID: 8913133539356749462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 10
+        width: 203
+        height: 231
+      alignment: 9
+      pivot: {x: 0.56157635, y: 0.38961039}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7663838411ac2ee9e9b5c250b8f840
+      internalID: -3857786614288634834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spear Goblin_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 22
+        width: 244
+        height: 219
+      alignment: 9
+      pivot: {x: 0.41803279, y: 0.4109589}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32de1e5a81b79c4e800ff5829185b4da
+      internalID: -5557971516056429490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Spear Goblin_IdleDown_0: -3005183184947387091
+      Spear Goblin_IdleDown_1: -2318687684715944602
+      Spear Goblin_IdleDown_2: -7626730568993143581
+      Spear Goblin_IdleDown_3: -2363152377976828342
+      Spear Goblin_IdleDown_4: -7240823963352256894
+      Spear Goblin_IdleDown_5: -4601415677957024846
+      Spear Goblin_IdleDown_6: -9052534973906858686
+      Spear Goblin_IdleDown_7: 4754130807923878574
+      Spear Goblin_RunDown_0: 7880652864078281098
+      Spear Goblin_RunDown_1: 9073533279182487161
+      Spear Goblin_RunDown_2: 5878856560935090371
+      Spear Goblin_RunDown_3: 2207243239766858956
+      Spear Goblin_RunDown_4: -2899726768730733407
+      Spear Goblin_RunDown_5: -550296516321865698
+      Spear Goblin_AttackDown_0: -6458996632634673943
+      Spear Goblin_AttackDown_1: -2007276716512008185
+      Spear Goblin_AttackDown_2: -6368949920477910184
+      Spear Goblin_AttackDown_3: -3849720142170056084
+      Spear Goblin_AttackDown_4: 8557630178524384313
+      Spear Goblin_AttackDown_5: -8907879726987849196
+      Spear Goblin_AttackDown_6: -7835425219533397699
+      Spear Goblin_IdleUp_0: -241186191955926284
+      Spear Goblin_IdleUp_1: -1772989847771810633
+      Spear Goblin_IdleUp_2: -479294529426695760
+      Spear Goblin_IdleUp_3: 6734696472417881103
+      Spear Goblin_IdleUp_4: 3442808448281615806
+      Spear Goblin_IdleUp_5: -8570866897469907480
+      Spear Goblin_IdleUp_6: -6775337578453805015
+      Spear Goblin_IdleUp_7: 4750785112595782905
+      Spear Goblin_RunUp_0: 7451208208913619971
+      Spear Goblin_RunUp_1: 1283994911033929899
+      Spear Goblin_RunUp_2: 639175463922487061
+      Spear Goblin_RunUp_3: 5714256029603797844
+      Spear Goblin_RunUp_4: 6948671022846450995
+      Spear Goblin_RunUp_5: -8989844866608109176
+      Spear Goblin_AttackUp_0: 837014158054940173
+      Spear Goblin_AttackUp_1: 7380978889258663460
+      Spear Goblin_AttackUp_2: 8513577928862792050
+      Spear Goblin_AttackUp_3: 573097821059008717
+      Spear Goblin_AttackUp_4: 8913133539356749462
+      Spear Goblin_AttackUp_5: -3857786614288634834
+      Spear Goblin_AttackUp_6: -5557971516056429490
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

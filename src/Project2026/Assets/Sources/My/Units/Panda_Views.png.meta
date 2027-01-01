@@ -1,0 +1,1955 @@
+fileFormatVersion: 2
+guid: 608f2410791d51a193e62dfb5aacc4ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8528388074534487263
+    second: Panda_IdleDown_0
+  - first:
+      213: 8923914884864160572
+    second: Panda_IdleDown_1
+  - first:
+      213: 6436633522804714255
+    second: Panda_IdleDown_2
+  - first:
+      213: -2126211538130903072
+    second: Panda_IdleDown_3
+  - first:
+      213: -2568792622321313038
+    second: Panda_IdleDown_4
+  - first:
+      213: 218823928701523907
+    second: Panda_IdleDown_5
+  - first:
+      213: -4715837827781864757
+    second: Panda_IdleDown_6
+  - first:
+      213: -5116819284441470655
+    second: Panda_IdleDown_7
+  - first:
+      213: 7236053939950129979
+    second: Panda_IdleDown_8
+  - first:
+      213: -5279664598711534450
+    second: Panda_IdleDown_9
+  - first:
+      213: 8005078281873500199
+    second: Panda_RunDown_0
+  - first:
+      213: -5568247201781695451
+    second: Panda_RunDown_1
+  - first:
+      213: 1532086131248677519
+    second: Panda_RunDown_2
+  - first:
+      213: 4846546323223518734
+    second: Panda_RunDown_3
+  - first:
+      213: 7300862330852153428
+    second: Panda_RunDown_4
+  - first:
+      213: -8533963292979741243
+    second: Panda_RunDown_5
+  - first:
+      213: -5544977018250502383
+    second: Panda_AttackDown_0
+  - first:
+      213: 4461862727557426904
+    second: Panda_AttackDown_1
+  - first:
+      213: -2681159874211183298
+    second: Panda_AttackDown_2
+  - first:
+      213: 6283271454562777343
+    second: Panda_AttackDown_3
+  - first:
+      213: -6072392100245805060
+    second: Panda_AttackDown_4
+  - first:
+      213: 4245301880652591308
+    second: Panda_AttackDown_5
+  - first:
+      213: 1169712851344752079
+    second: Panda_AttackDown_6
+  - first:
+      213: -1172379740959330481
+    second: Panda_AttackDown_7
+  - first:
+      213: 3729448001054438861
+    second: Panda_AttackDown_8
+  - first:
+      213: 2671106757837048143
+    second: Panda_AttackDown_9
+  - first:
+      213: 3765589100789124881
+    second: Panda_AttackDown_10
+  - first:
+      213: -7919509006682638078
+    second: Panda_AttackDown_11
+  - first:
+      213: -5734255080746255136
+    second: Panda_AttackDown_12
+  - first:
+      213: 3728306504846517028
+    second: Panda_BlockDown_0
+  - first:
+      213: -5968026235458651415
+    second: Panda_BlockDown_1
+  - first:
+      213: 1546185957016421266
+    second: Panda_BlockDown_2
+  - first:
+      213: -4856031595363179650
+    second: Panda_BlockDown_5
+  - first:
+      213: 5519217728471555832
+    second: Panda_BlockDown_6
+  - first:
+      213: -5461438319510511383
+    second: Panda_BlockDown_7
+  - first:
+      213: -1697840816964303996
+    second: Panda_IdleUp_0
+  - first:
+      213: 933665089875594867
+    second: Panda_IdleUp_1
+  - first:
+      213: 3691255658230850002
+    second: Panda_IdleUp_2
+  - first:
+      213: 8473534016410302699
+    second: Panda_IdleUp_3
+  - first:
+      213: -8226676831787287182
+    second: Panda_IdleUp_4
+  - first:
+      213: -3842507821735002470
+    second: Panda_IdleUp_5
+  - first:
+      213: -1024253551121734165
+    second: Panda_IdleUp_6
+  - first:
+      213: -5487492891230697516
+    second: Panda_IdleUp_7
+  - first:
+      213: -1973256088917867642
+    second: Panda_IdleUp_8
+  - first:
+      213: 5804498277879802327
+    second: Panda_IdleUp_9
+  - first:
+      213: 1710588533638402568
+    second: Panda_RunUp_0
+  - first:
+      213: 2191792008696853806
+    second: Panda_RunUp_1
+  - first:
+      213: 3569806604155823921
+    second: Panda_RunUp_2
+  - first:
+      213: -954594692186624975
+    second: Panda_RunUp_3
+  - first:
+      213: 4510457829465769360
+    second: Panda_RunUp_4
+  - first:
+      213: 8065877085716668782
+    second: Panda_RunUp_5
+  - first:
+      213: 3858406036839275924
+    second: Panda_AttackUp_0
+  - first:
+      213: 2306639669895939404
+    second: Panda_AttackUp_1
+  - first:
+      213: -3487619075935811831
+    second: Panda_AttackUp_2
+  - first:
+      213: -8695397774299801979
+    second: Panda_AttackUp_3
+  - first:
+      213: -7051737043001399448
+    second: Panda_AttackUp_4
+  - first:
+      213: 8785263577297619809
+    second: Panda_AttackUp_5
+  - first:
+      213: -8438274160844505834
+    second: Panda_AttackUp_6
+  - first:
+      213: 6352425917782383208
+    second: Panda_AttackUp_7
+  - first:
+      213: 2853123688737436580
+    second: Panda_AttackUp_8
+  - first:
+      213: 6519893358917003448
+    second: Panda_AttackUp_9
+  - first:
+      213: -5226371699920051348
+    second: Panda_AttackUp_10
+  - first:
+      213: 6061979982769414969
+    second: Panda_AttackUp_11
+  - first:
+      213: -8866251300385186507
+    second: Panda_AttackUp_12
+  - first:
+      213: -4129144368824708973
+    second: Panda_BlockUp_0
+  - first:
+      213: 4617814763407727182
+    second: Panda_BlockUp_1
+  - first:
+      213: 8843858646092414942
+    second: Panda_BlockUp_2
+  - first:
+      213: 6536800397170617747
+    second: Panda_BlockUp_5
+  - first:
+      213: 3738800259906422403
+    second: Panda_BlockUp_6
+  - first:
+      213: 5309443177345760753
+    second: Panda_BlockUp_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Panda_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 385
+        width: 225
+        height: 189
+      alignment: 9
+      pivot: {x: 0.52, y: 0.46560847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a5143b46b1bb217fe5a6236b091483
+      internalID: -8528388074534487263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 387
+        width: 227
+        height: 187
+      alignment: 9
+      pivot: {x: 0.52422907, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd81d4e8e26333cd79323e86b501610
+      internalID: 8923914884864160572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 387
+        width: 227
+        height: 187
+      alignment: 9
+      pivot: {x: 0.52422907, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d953841614256b0fec064a2ed968bfd0
+      internalID: 6436633522804714255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 2512
+        y: 389
+        width: 229
+        height: 185
+      alignment: 9
+      pivot: {x: 0.51965066, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627e2ddf085edfe002857de7a72c3d04
+      internalID: -2126211538130903072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 2745
+        y: 389
+        width: 233
+        height: 185
+      alignment: 9
+      pivot: {x: 0.5193133, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c59d0b854e4daf2d67db9631ea211c4
+      internalID: -2568792622321313038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 190
+        width: 233
+        height: 185
+      alignment: 9
+      pivot: {x: 0.5193133, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83096b342a9c17c339dc5ffbe3394460
+      internalID: 218823928701523907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 387
+        width: 229
+        height: 187
+      alignment: 9
+      pivot: {x: 0.51965066, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8dfa7b30b652cbc273428a7c8d2e7c
+      internalID: -4715837827781864757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 387
+        width: 228
+        height: 187
+      alignment: 9
+      pivot: {x: 0.52192982, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38fd67f88aff69415fb2fe348fdcba23
+      internalID: -5116819284441470655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_8
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 385
+        width: 228
+        height: 189
+      alignment: 9
+      pivot: {x: 0.52192982, y: 0.46560847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46ba0b85a4b133b9da0d69f67d90410
+      internalID: 7236053939950129979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleDown_9
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 385
+        width: 227
+        height: 189
+      alignment: 9
+      pivot: {x: 0.51982379, y: 0.46560847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36badd053497fc8e8714207e6c1f512f
+      internalID: -5279664598711534450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 586
+        width: 182
+        height: 199
+      alignment: 9
+      pivot: {x: 0.48351648, y: 0.44221106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef17c048de43a8274b5f867a2dc33060
+      internalID: 8005078281873500199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 582
+        width: 182
+        height: 203
+      alignment: 9
+      pivot: {x: 0.49450549, y: 0.43349754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b99cabfc3d3c256dccb9c0dbb738cf
+      internalID: -5568247201781695451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 192
+        width: 182
+        height: 183
+      alignment: 9
+      pivot: {x: 0.51648352, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954310381261428f3064fa9bb748bbe0
+      internalID: 1532086131248677519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 586
+        width: 182
+        height: 199
+      alignment: 9
+      pivot: {x: 0.52747253, y: 0.44221106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3426433ef369e0e4293f8c0f683090c
+      internalID: 4846546323223518734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 582
+        width: 182
+        height: 203
+      alignment: 9
+      pivot: {x: 0.51648352, y: 0.43349754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e551df9bb879185442cd1583bd6de269
+      internalID: 7300862330852153428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 192
+        width: 182
+        height: 183
+      alignment: 9
+      pivot: {x: 0.49450549, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0991459993b83dc598d8e05040cd76af
+      internalID: -8533963292979741243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 2281
+        y: 387
+        width: 227
+        height: 187
+      alignment: 9
+      pivot: {x: 0.50660793, y: 0.47058824}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330c48c7cb795f1180bacf922c8f7df7
+      internalID: -5544977018250502383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 583
+        width: 223
+        height: 202
+      alignment: 9
+      pivot: {x: 0.50224215, y: 0.43564356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdebb882c09daed846d71cd58616b39e
+      internalID: 4461862727557426904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 582
+        width: 216
+        height: 203
+      alignment: 9
+      pivot: {x: 0.56944444, y: 0.43349754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aca9b4cbf9c853e34156fe2c94de06f
+      internalID: -2681159874211183298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 582
+        width: 230
+        height: 203
+      alignment: 9
+      pivot: {x: 0.63043478, y: 0.43349754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d732aa190490f8ff9cac3e9da673456c
+      internalID: 6283271454562777343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 2591
+        y: 949
+        width: 276
+        height: 207
+      alignment: 9
+      pivot: {x: 0.67028986, y: 0.42512077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bba878ec7f5e7fc71159f47ba28d3e7
+      internalID: -6072392100245805060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 789
+        width: 224
+        height: 367
+      alignment: 9
+      pivot: {x: 0.38392857, y: 0.69209809}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baea5791609870cc5feab8d9c5c03eb5
+      internalID: 4245301880652591308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 844
+        width: 247
+        height: 312
+      alignment: 9
+      pivot: {x: 0.42105263, y: 0.82051282}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903ba7a4119cfdcfc08e2ec1a311c5c9
+      internalID: 1169712851344752079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 848
+        width: 214
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5046729, y: 0.81818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbaded64e412f4f57fdf457401f5287
+      internalID: -1172379740959330481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_8
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 848
+        width: 212
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5, y: 0.81818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c1a9328f23f5cd8664143e67d47854
+      internalID: 3729448001054438861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_9
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 850
+        width: 206
+        height: 306
+      alignment: 9
+      pivot: {x: 0.48543689, y: 0.81699346}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a511ad71b205c94fcae47c023a2e9e6d
+      internalID: 2671106757837048143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_10
+      rect:
+        serializedVersion: 2
+        x: 2425
+        y: 878
+        width: 162
+        height: 278
+      alignment: 9
+      pivot: {x: 0.45679012, y: 0.79856115}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4420f56129e4f112f38d6c57da9f4d4
+      internalID: 3765589100789124881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_11
+      rect:
+        serializedVersion: 2
+        x: 2456
+        y: 194
+        width: 271
+        height: 181
+      alignment: 9
+      pivot: {x: 0.51660517, y: 0.48618785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121840848d2cb9022549e0dfe5e961a9
+      internalID: -7919509006682638078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackDown_12
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 382
+        width: 233
+        height: 192
+      alignment: 9
+      pivot: {x: 0.472103, y: 0.484375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306bd562aca3fce00f3bbde9fca8c4e3
+      internalID: -5734255080746255136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_0
+      rect:
+        serializedVersion: 2
+        x: 2026
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bd9b034327a324930f198009a6e78b
+      internalID: 3728306504846517028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_1
+      rect:
+        serializedVersion: 2
+        x: 2177
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2d4fc241467ae90aa828ab0d62e9b1
+      internalID: -5968026235458651415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_2
+      rect:
+        serializedVersion: 2
+        x: 2328
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957527ef94a94392b0e1fdc347df6935
+      internalID: 1546185957016421266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_5
+      rect:
+        serializedVersion: 2
+        x: 2479
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9be8fe0c4de37ec3347a93940b43b4
+      internalID: -4856031595363179650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_6
+      rect:
+        serializedVersion: 2
+        x: 2630
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9833482f95def8aca5559f500d32c8
+      internalID: 5519217728471555832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockDown_7
+      rect:
+        serializedVersion: 2
+        x: 2781
+        y: 34
+        width: 147
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343512c8cadea0e98cef9c3032d23887
+      internalID: -5461438319510511383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 190
+        width: 224
+        height: 185
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68700ec5c3af0384c08629b4e8fa1849
+      internalID: -1697840816964303996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 192
+        width: 225
+        height: 183
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf50b73d537ce738e9c091896434269
+      internalID: 933665089875594867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 192
+        width: 226
+        height: 183
+      alignment: 9
+      pivot: {x: 0.46460177, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b339f976cc0021d2d6aaf836f2c9e88d
+      internalID: 3691255658230850002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 2731
+        y: 194
+        width: 228
+        height: 181
+      alignment: 9
+      pivot: {x: 0.46929825, y: 0.48618785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5980a4b105338ebe98cedd0967ffbb1
+      internalID: 8473534016410302699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 230
+        height: 181
+      alignment: 9
+      pivot: {x: 0.46956522, y: 0.48618785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd4f9021f61fd723216c30aa0158dd7
+      internalID: -8226676831787287182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 5
+        width: 231
+        height: 181
+      alignment: 9
+      pivot: {x: 0.47186147, y: 0.48618785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aacab7e9ed33e9a608baf70d7b2ca2f
+      internalID: -3842507821735002470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 192
+        width: 227
+        height: 183
+      alignment: 9
+      pivot: {x: 0.47136564, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c91ed26d74e5eb45660abd664457b8
+      internalID: -1024253551121734165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 192
+        width: 228
+        height: 183
+      alignment: 9
+      pivot: {x: 0.46929825, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d8824a16b687d4c24c3e2a2f64e3b0
+      internalID: -5487492891230697516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_8
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 190
+        width: 228
+        height: 185
+      alignment: 9
+      pivot: {x: 0.46929825, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649d960ab92c83864433daeb6732dc9c
+      internalID: -1973256088917867642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_IdleUp_9
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 190
+        width: 228
+        height: 185
+      alignment: 9
+      pivot: {x: 0.46929825, y: 0.47567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08db86e206469d7d2bc47624a8261cc
+      internalID: 5804498277879802327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 2761
+        y: 590
+        width: 182
+        height: 195
+      alignment: 9
+      pivot: {x: 0.48351648, y: 0.45128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bd3b35505f920865b6617c4c727756
+      internalID: 1710588533638402568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 2162
+        y: 586
+        width: 182
+        height: 199
+      alignment: 9
+      pivot: {x: 0.49450549, y: 0.44221106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6acf3823ea752eafb38aecd8bb69aa
+      internalID: 2191792008696853806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 7
+        width: 182
+        height: 179
+      alignment: 9
+      pivot: {x: 0.51648352, y: 0.49162011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18a80315d8d273152b7105dc1eb53c0
+      internalID: 3569806604155823921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 379
+        width: 182
+        height: 195
+      alignment: 9
+      pivot: {x: 0.52747253, y: 0.45128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c0992f63be2c312980b427dfd49f10
+      internalID: -954594692186624975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 2348
+        y: 586
+        width: 182
+        height: 199
+      alignment: 9
+      pivot: {x: 0.51648352, y: 0.44221106}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be985d7f9bafc5901f25afd0b13e2514
+      internalID: 4510457829465769360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 7
+        width: 182
+        height: 179
+      alignment: 9
+      pivot: {x: 0.49450549, y: 0.49162011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efefc079801ae16e66444e11515d6b34
+      internalID: 8065877085716668782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 2227
+        y: 192
+        width: 225
+        height: 183
+      alignment: 9
+      pivot: {x: 0.48, y: 0.48087432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58bcfd909071d949315c894e82f3b03
+      internalID: 3858406036839275924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 2534
+        y: 588
+        width: 223
+        height: 197
+      alignment: 9
+      pivot: {x: 0.48878924, y: 0.44670051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a002d48f04f8c54c79054cc713b8f639
+      internalID: 2306639669895939404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 583
+        width: 216
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4212963, y: 0.43564356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f997cedbaf84709706669d170fbcaa7
+      internalID: -3487619075935811831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 583
+        width: 228
+        height: 202
+      alignment: 9
+      pivot: {x: 0.35964912, y: 0.43564356}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0753bdcb62235685b75e55038346efe4
+      internalID: -8695397774299801979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 578
+        width: 277
+        height: 207
+      alignment: 9
+      pivot: {x: 0.32490975, y: 0.42512077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e23328566702768e3c4c2bf8b32b18b
+      internalID: -7051737043001399448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 789
+        width: 224
+        height: 367
+      alignment: 9
+      pivot: {x: 0.60714286, y: 0.34604905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9eb86ad5f008b61c23f32e7a341ebf7
+      internalID: 8785263577297619809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 816
+        width: 247
+        height: 340
+      alignment: 9
+      pivot: {x: 0.5708502, y: 0.25882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae53a5bcd817d16f8209c2223323b47
+      internalID: -8438274160844505834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 822
+        width: 214
+        height: 334
+      alignment: 9
+      pivot: {x: 0.48598131, y: 0.26347305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82859b733675a6858e62c75af6f175a
+      internalID: 6352425917782383208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_8
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 822
+        width: 212
+        height: 334
+      alignment: 9
+      pivot: {x: 0.49056604, y: 0.26347305}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79854e0df7273a405946d0f6ee451b4
+      internalID: 2853123688737436580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_9
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 824
+        width: 206
+        height: 332
+      alignment: 9
+      pivot: {x: 0.50485437, y: 0.26506024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7b50774fad28b8adcb2fb892f4888b
+      internalID: 6519893358917003448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_10
+      rect:
+        serializedVersion: 2
+        x: 2250
+        y: 860
+        width: 171
+        height: 296
+      alignment: 9
+      pivot: {x: 0.50292398, y: 0.2972973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377832a1221c636ca7968d505994c4c1
+      internalID: -5226371699920051348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_11
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 9
+        width: 271
+        height: 177
+      alignment: 9
+      pivot: {x: 0.47601476, y: 0.49717514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4207aad347fe3392ad116a61c9e9e20
+      internalID: 6061979982769414969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_AttackUp_12
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 386
+        width: 231
+        height: 188
+      alignment: 9
+      pivot: {x: 0.52380952, y: 0.49468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f4bf6aef321d35214143d829c297d1
+      internalID: -8866251300385186507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_0
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 25
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.54658385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b25512dde61093a4031e54023272af
+      internalID: -4129144368824708973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_1
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 25
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.54658385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c015c60fa378da4ecab6e3ff9b1dc8e4
+      internalID: 4617814763407727182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_2
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 27
+        width: 147
+        height: 159
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.55345912}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabbb294f41affdeda6267af1f5a1f6d
+      internalID: 8843858646092414942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_5
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 25
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.54658385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab76153e8fcad935c57e36a742de829
+      internalID: 6536800397170617747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_6
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 25
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.54658385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e2e30701dc46830627b46e018f16c0
+      internalID: 3738800259906422403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panda_BlockUp_7
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 25
+        width: 147
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.54658385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9aeee706cd0bdf1737ef6e23a507e54
+      internalID: 5309443177345760753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Panda_IdleDown_0: -8528388074534487263
+      Panda_IdleDown_1: 8923914884864160572
+      Panda_IdleDown_2: 6436633522804714255
+      Panda_IdleDown_3: -2126211538130903072
+      Panda_IdleDown_4: -2568792622321313038
+      Panda_IdleDown_5: 218823928701523907
+      Panda_IdleDown_6: -4715837827781864757
+      Panda_IdleDown_7: -5116819284441470655
+      Panda_IdleDown_8: 7236053939950129979
+      Panda_IdleDown_9: -5279664598711534450
+      Panda_RunDown_0: 8005078281873500199
+      Panda_RunDown_1: -5568247201781695451
+      Panda_RunDown_2: 1532086131248677519
+      Panda_RunDown_3: 4846546323223518734
+      Panda_RunDown_4: 7300862330852153428
+      Panda_RunDown_5: -8533963292979741243
+      Panda_AttackDown_0: -5544977018250502383
+      Panda_AttackDown_1: 4461862727557426904
+      Panda_AttackDown_2: -2681159874211183298
+      Panda_AttackDown_3: 6283271454562777343
+      Panda_AttackDown_4: -6072392100245805060
+      Panda_AttackDown_5: 4245301880652591308
+      Panda_AttackDown_6: 1169712851344752079
+      Panda_AttackDown_7: -1172379740959330481
+      Panda_AttackDown_8: 3729448001054438861
+      Panda_AttackDown_9: 2671106757837048143
+      Panda_AttackDown_10: 3765589100789124881
+      Panda_AttackDown_11: -7919509006682638078
+      Panda_AttackDown_12: -5734255080746255136
+      Panda_BlockDown_0: 3728306504846517028
+      Panda_BlockDown_1: -5968026235458651415
+      Panda_BlockDown_2: 1546185957016421266
+      Panda_BlockDown_5: -4856031595363179650
+      Panda_BlockDown_6: 5519217728471555832
+      Panda_BlockDown_7: -5461438319510511383
+      Panda_IdleUp_0: -1697840816964303996
+      Panda_IdleUp_1: 933665089875594867
+      Panda_IdleUp_2: 3691255658230850002
+      Panda_IdleUp_3: 8473534016410302699
+      Panda_IdleUp_4: -8226676831787287182
+      Panda_IdleUp_5: -3842507821735002470
+      Panda_IdleUp_6: -1024253551121734165
+      Panda_IdleUp_7: -5487492891230697516
+      Panda_IdleUp_8: -1973256088917867642
+      Panda_IdleUp_9: 5804498277879802327
+      Panda_RunUp_0: 1710588533638402568
+      Panda_RunUp_1: 2191792008696853806
+      Panda_RunUp_2: 3569806604155823921
+      Panda_RunUp_3: -954594692186624975
+      Panda_RunUp_4: 4510457829465769360
+      Panda_RunUp_5: 8065877085716668782
+      Panda_AttackUp_0: 3858406036839275924
+      Panda_AttackUp_1: 2306639669895939404
+      Panda_AttackUp_2: -3487619075935811831
+      Panda_AttackUp_3: -8695397774299801979
+      Panda_AttackUp_4: -7051737043001399448
+      Panda_AttackUp_5: 8785263577297619809
+      Panda_AttackUp_6: -8438274160844505834
+      Panda_AttackUp_7: 6352425917782383208
+      Panda_AttackUp_8: 2853123688737436580
+      Panda_AttackUp_9: 6519893358917003448
+      Panda_AttackUp_10: -5226371699920051348
+      Panda_AttackUp_11: 6061979982769414969
+      Panda_AttackUp_12: -8866251300385186507
+      Panda_BlockUp_0: -4129144368824708973
+      Panda_BlockUp_1: 4617814763407727182
+      Panda_BlockUp_2: 8843858646092414942
+      Panda_BlockUp_5: 6536800397170617747
+      Panda_BlockUp_6: 3738800259906422403
+      Panda_BlockUp_7: 5309443177345760753
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

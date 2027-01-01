@@ -1,0 +1,1279 @@
+fileFormatVersion: 2
+guid: 2baf6850d9c5d14bdc71d93d080c0a23
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1006944466912698636
+    second: Lizard_IdleDown_0
+  - first:
+      213: 4221959170113328590
+    second: Lizard_IdleDown_1
+  - first:
+      213: -5031775995466224223
+    second: Lizard_IdleDown_2
+  - first:
+      213: 6320786914277669580
+    second: Lizard_IdleDown_3
+  - first:
+      213: -8017016591697347480
+    second: Lizard_IdleDown_4
+  - first:
+      213: -1079524632659445465
+    second: Lizard_IdleDown_5
+  - first:
+      213: 6749849812206557227
+    second: Lizard_IdleDown_6
+  - first:
+      213: -344352235644865200
+    second: Lizard_RunDown_0
+  - first:
+      213: -1496756575053396945
+    second: Lizard_RunDown_1
+  - first:
+      213: -5388131030503914106
+    second: Lizard_RunDown_2
+  - first:
+      213: 6542118805897065282
+    second: Lizard_RunDown_3
+  - first:
+      213: -7410248765213964369
+    second: Lizard_RunDown_4
+  - first:
+      213: 3160519598893319217
+    second: Lizard_RunDown_5
+  - first:
+      213: -5378758775876536430
+    second: Lizard_AttackDown_0
+  - first:
+      213: 172334435487863298
+    second: Lizard_AttackDown_1
+  - first:
+      213: 2414784299339033313
+    second: Lizard_AttackDown_2
+  - first:
+      213: 7520363808731285225
+    second: Lizard_AttackDown_3
+  - first:
+      213: 1784226651662505608
+    second: Lizard_AttackDown_4
+  - first:
+      213: -1006628335859828393
+    second: Lizard_AttackDown_5
+  - first:
+      213: -8217942806512838739
+    second: Lizard_AttackDown_6
+  - first:
+      213: -1118599970841761995
+    second: Lizard_AttackDown_7
+  - first:
+      213: -3321819538859769537
+    second: Lizard_AttackDown_8
+  - first:
+      213: -6990049831584882491
+    second: Lizard_IdleUp_0
+  - first:
+      213: 8766499574032126545
+    second: Lizard_IdleUp_1
+  - first:
+      213: 3057869641408903120
+    second: Lizard_IdleUp_2
+  - first:
+      213: -6250976791272487827
+    second: Lizard_IdleUp_3
+  - first:
+      213: 2720891133838637963
+    second: Lizard_IdleUp_4
+  - first:
+      213: -6653986659066021068
+    second: Lizard_IdleUp_5
+  - first:
+      213: 8098878419102724773
+    second: Lizard_IdleUp_6
+  - first:
+      213: 6573434524801528369
+    second: Lizard_RunUp_0
+  - first:
+      213: 6220281330100447062
+    second: Lizard_RunUp_1
+  - first:
+      213: -3025848360520141883
+    second: Lizard_RunUp_2
+  - first:
+      213: 93685674302570872
+    second: Lizard_RunUp_3
+  - first:
+      213: 469361289104355385
+    second: Lizard_RunUp_4
+  - first:
+      213: -7338185141440873284
+    second: Lizard_RunUp_5
+  - first:
+      213: -3014437938075735162
+    second: Lizard_AttackUp_0
+  - first:
+      213: 2403997108529370275
+    second: Lizard_AttackUp_1
+  - first:
+      213: 9005586400644808639
+    second: Lizard_AttackUp_2
+  - first:
+      213: -5593085518517358030
+    second: Lizard_AttackUp_3
+  - first:
+      213: 1876941511333074467
+    second: Lizard_AttackUp_4
+  - first:
+      213: -347761759635993116
+    second: Lizard_AttackUp_5
+  - first:
+      213: 1220618524191540572
+    second: Lizard_AttackUp_6
+  - first:
+      213: 1863546162919035043
+    second: Lizard_AttackUp_7
+  - first:
+      213: 6904597463994825114
+    second: Lizard_AttackUp_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lizard_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 275
+        width: 154
+        height: 257
+      alignment: 9
+      pivot: {x: 0.58441558, y: 0.44357977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72069d57a51f9ef466d829e2facccf11
+      internalID: -1006944466912698636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 3017
+        y: 281
+        width: 161
+        height: 251
+      alignment: 9
+      pivot: {x: 0.60248447, y: 0.45418327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba97697f0eced5ced5872ea8020cca6a
+      internalID: 4221959170113328590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 3343
+        y: 283
+        width: 165
+        height: 249
+      alignment: 9
+      pivot: {x: 0.61212121, y: 0.45783133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2b8a6440e5eda1688de5158531a762
+      internalID: -5031775995466224223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 3675
+        y: 289
+        width: 167
+        height: 243
+      alignment: 9
+      pivot: {x: 0.61676647, y: 0.4691358}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b7f235a6753acc8c1ed6e1405f5b06
+      internalID: 6320786914277669580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 161
+        height: 241
+      alignment: 9
+      pivot: {x: 0.60248447, y: 0.47302905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bdd5e2c5777c687c163b17549b4482
+      internalID: -8017016591697347480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 277
+        width: 157
+        height: 255
+      alignment: 9
+      pivot: {x: 0.59235669, y: 0.44705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7104c210f00cb927baa10d37c24f791c
+      internalID: -1079524632659445465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 273
+        width: 150
+        height: 259
+      alignment: 9
+      pivot: {x: 0.57333333, y: 0.44015444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddac48a457cf182bc497e1b7c7575680
+      internalID: 6749849812206557227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 280
+        width: 141
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5035461, y: 0.45238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b389d7754c6b5501be9accb4c173c48
+      internalID: -344352235644865200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1983
+        y: 277
+        width: 136
+        height: 255
+      alignment: 9
+      pivot: {x: 0.49264706, y: 0.44705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3a73d33cb6442fd5a8c0e63fd3e2da
+      internalID: -1496756575053396945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 14
+        width: 139
+        height: 231
+      alignment: 9
+      pivot: {x: 0.55395683, y: 0.49350649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35398360138e058628798ad8a37b7b79
+      internalID: -5388131030503914106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 2416
+        y: 279
+        width: 135
+        height: 253
+      alignment: 9
+      pivot: {x: 0.52592593, y: 0.45059289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daca46646fe5b3426ff1e5ce2dd43be0
+      internalID: 6542118805897065282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 277
+        width: 133
+        height: 255
+      alignment: 9
+      pivot: {x: 0.51879699, y: 0.44705882}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 192982025c2507afb965333bc20ef8b9
+      internalID: -7410248765213964369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 2289
+        y: 14
+        width: 143
+        height: 231
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.49350649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abdc6bd47db24431e619817560be6620
+      internalID: 3160519598893319217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 249
+        width: 141
+        height: 283
+      alignment: 9
+      pivot: {x: 0.53191489, y: 0.40282686}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355acf64275d3792efaad25be3d9b181
+      internalID: -5378758775876536430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 275
+        width: 170
+        height: 257
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44357977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8264414189d252026d09cb73c8ec121f
+      internalID: 172334435487863298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 4
+        width: 287
+        height: 241
+      alignment: 9
+      pivot: {x: 0.50522648, y: 0.54771784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1830986b34b2ae1ff2c8ac0c320842f
+      internalID: 2414784299339033313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 3536
+        y: 34
+        width: 259
+        height: 211
+      alignment: 9
+      pivot: {x: 0.50579151, y: 0.52132701}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85db30a1921c6e9b480e7d94b72962f
+      internalID: 7520363808731285225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 22
+        width: 271
+        height: 223
+      alignment: 9
+      pivot: {x: 0.50553506, y: 0.52914798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c2d8afbb20d6883915fdb490fdae44
+      internalID: 1784226651662505608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 2711
+        y: 22
+        width: 271
+        height: 223
+      alignment: 9
+      pivot: {x: 0.50553506, y: 0.52914798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7207bcdca43b7957e5bb0f20cc0a7925
+      internalID: -1006628335859828393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 4
+        width: 287
+        height: 241
+      alignment: 9
+      pivot: {x: 0.50522648, y: 0.54771784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df4008ed95357ada01738605da80d8a
+      internalID: -8217942806512838739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 5
+        width: 178
+        height: 240
+      alignment: 9
+      pivot: {x: 0.52247191, y: 0.475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7079ef40cc36e7350f323da1f59b6bbb
+      internalID: -1118599970841761995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackDown_8
+      rect:
+        serializedVersion: 2
+        x: 2555
+        y: 279
+        width: 157
+        height: 253
+      alignment: 9
+      pivot: {x: 0.59235669, y: 0.45059289}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e686baaa4fc13f7c88b91186685263
+      internalID: -3321819538859769537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 276
+        width: 150
+        height: 256
+      alignment: 9
+      pivot: {x: 0.42666667, y: 0.4453125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1efe5ab68a1aa0c5289a1c1710c145b5
+      internalID: -6990049831584882491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 3182
+        y: 282
+        width: 157
+        height: 250
+      alignment: 9
+      pivot: {x: 0.40764331, y: 0.456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a8dcea69cc5251f0b2c5177ff54ebd
+      internalID: 8766499574032126545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 3512
+        y: 284
+        width: 159
+        height: 248
+      alignment: 9
+      pivot: {x: 0.40251572, y: 0.45967742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6fbc3cd1a0f7d07711eeadcfa2e5ee
+      internalID: 3057869641408903120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 3846
+        y: 290
+        width: 161
+        height: 242
+      alignment: 9
+      pivot: {x: 0.39751553, y: 0.47107438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294011ba38fe046da1579e0117c65a21
+      internalID: -6250976791272487827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 4
+        width: 157
+        height: 241
+      alignment: 9
+      pivot: {x: 0.40764331, y: 0.47302905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c28c1200f63b8b44af124d08b4db89
+      internalID: 2720891133838637963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 2260
+        y: 278
+        width: 152
+        height: 254
+      alignment: 9
+      pivot: {x: 0.42105263, y: 0.4488189}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a84a634e2e7b348af37a8b01358569
+      internalID: -6653986659066021068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 274
+        width: 148
+        height: 258
+      alignment: 9
+      pivot: {x: 0.43243243, y: 0.44186047}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f064ff0331b1f2a5429a5df1f9a5d3ff
+      internalID: 8098878419102724773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 270
+        width: 136
+        height: 262
+      alignment: 9
+      pivot: {x: 0.47794118, y: 0.4351145}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3987df6d1572316d61329aea74e431
+      internalID: 6573434524801528369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 268
+        width: 132
+        height: 264
+      alignment: 9
+      pivot: {x: 0.48484848, y: 0.43181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d652e0e9cba1a75698ae31c52e91f88f
+      internalID: 6220281330100447062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 4
+        width: 143
+        height: 241
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.47302905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560206f29effb3c599b9b799d3517652
+      internalID: -3025848360520141883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 271
+        width: 142
+        height: 261
+      alignment: 9
+      pivot: {x: 0.5, y: 0.43678161}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814cd69fd9590178d19fb017d3c47ddc
+      internalID: 93685674302570872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 268
+        width: 136
+        height: 264
+      alignment: 9
+      pivot: {x: 0.50735294, y: 0.43181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8683819b0c62703927625cc38cfff22b
+      internalID: 469361289104355385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 4
+        width: 139
+        height: 241
+      alignment: 9
+      pivot: {x: 0.44604317, y: 0.47302905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a29877e445dfcbc80b91e4bdd7a7a05
+      internalID: -7338185141440873284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 251
+        width: 141
+        height: 281
+      alignment: 9
+      pivot: {x: 0.46808511, y: 0.40569395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562a90aa9f88eb86ae6f92c49cb00752
+      internalID: -3014437938075735162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 275
+        width: 170
+        height: 257
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44357977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15cb6a21ef594a3b0805f45d0d0df75
+      internalID: 2403997108529370275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 4
+        width: 287
+        height: 241
+      alignment: 9
+      pivot: {x: 0.50522648, y: 0.54771784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfa451e2485bfbff6099d713df5a946
+      internalID: 9005586400644808639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 3799
+        y: 34
+        width: 259
+        height: 211
+      alignment: 9
+      pivot: {x: 0.50579151, y: 0.52132701}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32615e5ab6643232fefc808d4ec506d1
+      internalID: -5593085518517358030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 2986
+        y: 22
+        width: 271
+        height: 223
+      alignment: 9
+      pivot: {x: 0.50553506, y: 0.52914798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0c3c5c2f31562396109db9e974ae3e
+      internalID: 1876941511333074467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 3261
+        y: 22
+        width: 271
+        height: 223
+      alignment: 9
+      pivot: {x: 0.50553506, y: 0.52914798}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2c8085aa6e8de4538a08b6740f7714
+      internalID: -347761759635993116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 4
+        width: 287
+        height: 241
+      alignment: 9
+      pivot: {x: 0.50522648, y: 0.54771784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f08214a4b2c55c8fe9790d924e2c5c
+      internalID: 1220618524191540572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 1966
+        y: 7
+        width: 176
+        height: 238
+      alignment: 9
+      pivot: {x: 0.48295455, y: 0.4789916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99dca55c9754d0a3a15ef3cd89799842
+      internalID: 1863546162919035043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lizard_AttackUp_8
+      rect:
+        serializedVersion: 2
+        x: 2861
+        y: 280
+        width: 152
+        height: 252
+      alignment: 9
+      pivot: {x: 0.42105263, y: 0.45238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd20ecfb679799ab453f8c72962bb2c
+      internalID: 6904597463994825114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Lizard_IdleDown_0: -1006944466912698636
+      Lizard_IdleDown_1: 4221959170113328590
+      Lizard_IdleDown_2: -5031775995466224223
+      Lizard_IdleDown_3: 6320786914277669580
+      Lizard_IdleDown_4: -8017016591697347480
+      Lizard_IdleDown_5: -1079524632659445465
+      Lizard_IdleDown_6: 6749849812206557227
+      Lizard_RunDown_0: -344352235644865200
+      Lizard_RunDown_1: -1496756575053396945
+      Lizard_RunDown_2: -5388131030503914106
+      Lizard_RunDown_3: 6542118805897065282
+      Lizard_RunDown_4: -7410248765213964369
+      Lizard_RunDown_5: 3160519598893319217
+      Lizard_AttackDown_0: -5378758775876536430
+      Lizard_AttackDown_1: 172334435487863298
+      Lizard_AttackDown_2: 2414784299339033313
+      Lizard_AttackDown_3: 7520363808731285225
+      Lizard_AttackDown_4: 1784226651662505608
+      Lizard_AttackDown_5: -1006628335859828393
+      Lizard_AttackDown_6: -8217942806512838739
+      Lizard_AttackDown_7: -1118599970841761995
+      Lizard_AttackDown_8: -3321819538859769537
+      Lizard_IdleUp_0: -6990049831584882491
+      Lizard_IdleUp_1: 8766499574032126545
+      Lizard_IdleUp_2: 3057869641408903120
+      Lizard_IdleUp_3: -6250976791272487827
+      Lizard_IdleUp_4: 2720891133838637963
+      Lizard_IdleUp_5: -6653986659066021068
+      Lizard_IdleUp_6: 8098878419102724773
+      Lizard_RunUp_0: 6573434524801528369
+      Lizard_RunUp_1: 6220281330100447062
+      Lizard_RunUp_2: -3025848360520141883
+      Lizard_RunUp_3: 93685674302570872
+      Lizard_RunUp_4: 469361289104355385
+      Lizard_RunUp_5: -7338185141440873284
+      Lizard_AttackUp_0: -3014437938075735162
+      Lizard_AttackUp_1: 2403997108529370275
+      Lizard_AttackUp_2: 9005586400644808639
+      Lizard_AttackUp_3: -5593085518517358030
+      Lizard_AttackUp_4: 1876941511333074467
+      Lizard_AttackUp_5: -347761759635993116
+      Lizard_AttackUp_6: 1220618524191540572
+      Lizard_AttackUp_7: 1863546162919035043
+      Lizard_AttackUp_8: 6904597463994825114
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

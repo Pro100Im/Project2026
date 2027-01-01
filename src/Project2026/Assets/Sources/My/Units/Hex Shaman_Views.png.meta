@@ -1,0 +1,1279 @@
+fileFormatVersion: 2
+guid: d4d813e18827c7379055b4d520068fa5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3745464098049580664
+    second: Hex Shaman_IdleDown_0
+  - first:
+      213: 4023108344223108626
+    second: Hex Shaman_IdleDown_1
+  - first:
+      213: -2370990405335461129
+    second: Hex Shaman_IdleDown_2
+  - first:
+      213: 6331285676926291102
+    second: Hex Shaman_IdleDown_3
+  - first:
+      213: -9060525670404069068
+    second: Hex Shaman_IdleDown_4
+  - first:
+      213: -24177555739154386
+    second: Hex Shaman_IdleDown_5
+  - first:
+      213: 7681126958343156402
+    second: Hex Shaman_IdleDown_6
+  - first:
+      213: -4276269798658099363
+    second: Hex Shaman_IdleDown_7
+  - first:
+      213: -6631667208246333468
+    second: Hex Shaman_RunDown_0
+  - first:
+      213: -1001213450156019569
+    second: Hex Shaman_RunDown_1
+  - first:
+      213: -1109831594869604624
+    second: Hex Shaman_RunDown_2
+  - first:
+      213: -7779463332053821091
+    second: Hex Shaman_RunDown_3
+  - first:
+      213: -6271793469791927746
+    second: Hex Shaman_AttackDown_0
+  - first:
+      213: -5522034665092109618
+    second: Hex Shaman_AttackDown_1
+  - first:
+      213: -1704542452757120145
+    second: Hex Shaman_AttackDown_2
+  - first:
+      213: 1142000136704660061
+    second: Hex Shaman_AttackDown_3
+  - first:
+      213: 5893153126810367972
+    second: Hex Shaman_AttackDown_4
+  - first:
+      213: -551113509383169370
+    second: Hex Shaman_AttackDown_5
+  - first:
+      213: -7357012636344267375
+    second: Hex Shaman_AttackDown_6
+  - first:
+      213: -8585991901132207678
+    second: Hex Shaman_AttackDown_7
+  - first:
+      213: 2145938420019189787
+    second: Hex Shaman_AttackDown_8
+  - first:
+      213: 7466547243948495791
+    second: Hex Shaman_AttackDown_9
+  - first:
+      213: 5317190873963476570
+    second: Hex Shaman_IdleUp_0
+  - first:
+      213: 2422815647139098585
+    second: Hex Shaman_IdleUp_1
+  - first:
+      213: 1744499849045747967
+    second: Hex Shaman_IdleUp_2
+  - first:
+      213: -7142533043412932008
+    second: Hex Shaman_IdleUp_3
+  - first:
+      213: -5686870644779019048
+    second: Hex Shaman_IdleUp_4
+  - first:
+      213: 3944763125460198721
+    second: Hex Shaman_IdleUp_5
+  - first:
+      213: -3621390691632767966
+    second: Hex Shaman_IdleUp_6
+  - first:
+      213: -2857967490210788175
+    second: Hex Shaman_IdleUp_7
+  - first:
+      213: -6773881451960128841
+    second: Hex Shaman_RunUp_0
+  - first:
+      213: 8750986481660566247
+    second: Hex Shaman_RunUp_1
+  - first:
+      213: -7728571570117158737
+    second: Hex Shaman_RunUp_2
+  - first:
+      213: -6543162959407324041
+    second: Hex Shaman_RunUp_3
+  - first:
+      213: 3135025930421586428
+    second: Hex Shaman_AttackUp_0
+  - first:
+      213: -3589748255306339435
+    second: Hex Shaman_AttackUp_1
+  - first:
+      213: 6091626807505115569
+    second: Hex Shaman_AttackUp_2
+  - first:
+      213: -4343659360387217292
+    second: Hex Shaman_AttackUp_3
+  - first:
+      213: 3381993720621335917
+    second: Hex Shaman_AttackUp_4
+  - first:
+      213: 1233190064649833088
+    second: Hex Shaman_AttackUp_5
+  - first:
+      213: 2862570602678733534
+    second: Hex Shaman_AttackUp_6
+  - first:
+      213: 4547529732240470994
+    second: Hex Shaman_AttackUp_7
+  - first:
+      213: -8068923352405597548
+    second: Hex Shaman_AttackUp_8
+  - first:
+      213: -5085366349871922229
+    second: Hex Shaman_AttackUp_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 174
+        width: 194
+        height: 168
+      alignment: 9
+      pivot: {x: 0.54639175, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fa8fc0bb395e78eb18db11f798423c
+      internalID: 3745464098049580664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 2683
+        y: 417
+        width: 198
+        height: 171
+      alignment: 9
+      pivot: {x: 0.54545455, y: 0.49122807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d4f3b946540e12ce7e7397f2fc1cfd
+      internalID: 4023108344223108626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 2233
+        y: 179
+        width: 202
+        height: 163
+      alignment: 9
+      pivot: {x: 0.53465347, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f188cc9d41ed2f7fa8899e8ea181ba0
+      internalID: -2370990405335461129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 2439
+        y: 179
+        width: 204
+        height: 163
+      alignment: 9
+      pivot: {x: 0.52941176, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7dd3ec750b5cc9e0614125edbbb6ec5
+      internalID: 6331285676926291102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 2647
+        y: 179
+        width: 209
+        height: 163
+      alignment: 9
+      pivot: {x: 0.52631579, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02428be85141e9346c0fbc973a7118ee
+      internalID: -9060525670404069068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 179
+        width: 204
+        height: 163
+      alignment: 9
+      pivot: {x: 0.53921569, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7faa1aa422a1682ec3e921514b1c01c5
+      internalID: -24177555739154386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 200
+        height: 163
+      alignment: 9
+      pivot: {x: 0.55, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea98d845b2b872b228c5d2d8ffd04fdb
+      internalID: 7681126958343156402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 5
+        width: 189
+        height: 163
+      alignment: 9
+      pivot: {x: 0.55026455, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a7a3465740b75d62506c0861d48645
+      internalID: -4276269798658099363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 403
+        width: 202
+        height: 185
+      alignment: 9
+      pivot: {x: 0.59405941, y: 0.45405405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f795cf67deefe4e1e82870f59c5ead
+      internalID: -6631667208246333468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 174
+        width: 214
+        height: 168
+      alignment: 9
+      pivot: {x: 0.58878505, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721af9abf71b708fe92669576cd7465d
+      internalID: -1001213450156019569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 2452
+        y: 13
+        width: 218
+        height: 155
+      alignment: 9
+      pivot: {x: 0.57798165, y: 0.50322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7099160b6b4abef041a7fdf541d8b6e1
+      internalID: -1109831594869604624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 172
+        width: 229
+        height: 170
+      alignment: 9
+      pivot: {x: 0.50655022, y: 0.49411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1409cb511dc1595d4941be635c3498e4
+      internalID: -7779463332053821091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 2031
+        y: 7
+        width: 206
+        height: 161
+      alignment: 9
+      pivot: {x: 0.54368932, y: 0.48447205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f61d119070023ed4ba40e6d8a1ed34
+      internalID: -6271793469791927746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1791
+        y: 177
+        width: 217
+        height: 165
+      alignment: 9
+      pivot: {x: 0.52534562, y: 0.47272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335dcabaa5caaacee64c9641ae8b42e0
+      internalID: -5522034665092109618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 174
+        width: 240
+        height: 168
+      alignment: 9
+      pivot: {x: 0.49166667, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68583fab96d6bb6f6f7065267677539e
+      internalID: -1704542452757120145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 2179
+        y: 410
+        width: 248
+        height: 178
+      alignment: 9
+      pivot: {x: 0.50806452, y: 0.43820225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd93312e1ba925d4ed90195f726e162
+      internalID: 1142000136704660061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 398
+        width: 252
+        height: 190
+      alignment: 9
+      pivot: {x: 0.51587302, y: 0.41052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c8af8baa83b7e459ee30c1b2710db9
+      internalID: 5893153126810367972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 2896
+        y: 16
+        width: 177
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50282486, y: 0.67105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785a0d2ee24c1aa6ca47069b3fe8496e
+      internalID: -551113509383169370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 388
+        width: 158
+        height: 200
+      alignment: 9
+      pivot: {x: 0.46835443, y: 0.57}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e6a3fc82a3cd91c25085c354c1546a
+      internalID: -7357012636344267375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 361
+        width: 174
+        height: 227
+      alignment: 9
+      pivot: {x: 0.50574713, y: 0.68722467}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d86ddb40a249c27275919afb47eca1
+      internalID: -8585991901132207678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_8
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 357
+        width: 187
+        height: 231
+      alignment: 9
+      pivot: {x: 0.51871658, y: 0.67532468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc7e79f931b581b94df9ebe83b5bb46
+      internalID: 2145938420019189787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackDown_9
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 6
+        width: 194
+        height: 162
+      alignment: 9
+      pivot: {x: 0.53608247, y: 0.51851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79e8128ae38d3afce685d2f7a5e4c32
+      internalID: 7466547243948495791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 174
+        width: 194
+        height: 168
+      alignment: 9
+      pivot: {x: 0.51030928, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ca74ed9d8ab65ad44c72713423946e
+      internalID: 5317190873963476570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 2885
+        y: 417
+        width: 198
+        height: 171
+      alignment: 9
+      pivot: {x: 0.51010101, y: 0.49122807}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19f91fe93fbefd9452a839e0c2a23a5
+      internalID: 2422815647139098585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 5
+        width: 202
+        height: 163
+      alignment: 9
+      pivot: {x: 0.51980198, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9835b55eb51828ff775997e52d0e92f3
+      internalID: 1744499849045747967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 5
+        width: 205
+        height: 163
+      alignment: 9
+      pivot: {x: 0.52195122, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce0a00a2ee1ea58f2430ed96f2d9a77
+      internalID: -7142533043412932008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 5
+        width: 209
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5215311, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31142d47665994d8c0c5cf76268b8ebc
+      internalID: -5686870644779019048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 5
+        width: 205
+        height: 163
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6be9d29901d654173471895fb6349f1
+      internalID: 3944763125460198721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 5
+        width: 201
+        height: 163
+      alignment: 9
+      pivot: {x: 0.50248756, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbe3c5a58529c22831bf0c8a97ae417
+      internalID: -3621390691632767966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 5
+        width: 188
+        height: 163
+      alignment: 9
+      pivot: {x: 0.50531915, y: 0.51533742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585675b5b65f0cb180d6e9fd683d58d8
+      internalID: -2857967490210788175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1973
+        y: 403
+        width: 202
+        height: 185
+      alignment: 9
+      pivot: {x: 0.45544554, y: 0.45405405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fe56b5814f2ab78041310c853386ae
+      internalID: -6773881451960128841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 174
+        width: 215
+        height: 168
+      alignment: 9
+      pivot: {x: 0.46046512, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f971bfd7219f9ae7e20bcbc163821a42
+      internalID: 8750986481660566247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 2674
+        y: 13
+        width: 218
+        height: 155
+      alignment: 9
+      pivot: {x: 0.46788991, y: 0.50322581}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14be991acdfbd8afdf19ab7e8a510d53
+      internalID: -7728571570117158737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 172
+        width: 229
+        height: 170
+      alignment: 9
+      pivot: {x: 0.5371179, y: 0.49411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253203f4a1086477a3f4afc9137649e0
+      internalID: -6543162959407324041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 7
+        width: 207
+        height: 161
+      alignment: 9
+      pivot: {x: 0.50724638, y: 0.48447205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab81d979406ac9fc3335261d573d824c
+      internalID: 3135025930421586428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 2012
+        y: 177
+        width: 217
+        height: 165
+      alignment: 9
+      pivot: {x: 0.52073733, y: 0.47272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2ea6fb29632b9559e38e2ca13e4510
+      internalID: -3589748255306339435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 174
+        width: 240
+        height: 168
+      alignment: 9
+      pivot: {x: 0.55, y: 0.46428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d489ce4e7d96d9b14cff88c61d94008e
+      internalID: 6091626807505115569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 410
+        width: 248
+        height: 178
+      alignment: 9
+      pivot: {x: 0.53225806, y: 0.43820225}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b838d34ed1c874aa21d267afe9537c
+      internalID: -4343659360387217292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 398
+        width: 252
+        height: 190
+      alignment: 9
+      pivot: {x: 0.52380952, y: 0.41052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeef415ece3c856d091933e974ed26aa
+      internalID: 3381993720621335917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 387
+        width: 173
+        height: 201
+      alignment: 9
+      pivot: {x: 0.56647399, y: 0.41791045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911d2bd47ffe8a803fca533956a9acaf
+      internalID: 1233190064649833088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 364
+        width: 157
+        height: 224
+      alignment: 9
+      pivot: {x: 0.59872611, y: 0.375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b9e4cbed244ade3b1e5ef68f8b600f
+      internalID: 2862570602678733534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 346
+        width: 181
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5359116, y: 0.34710744}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1c123297b873d2a3ceb449dd162c3e
+      internalID: 4547529732240470994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_8
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 350
+        width: 193
+        height: 238
+      alignment: 9
+      pivot: {x: 0.52331606, y: 0.35294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10056cf64402a29495c4962523ee84b9
+      internalID: -8068923352405597548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex Shaman_AttackUp_9
+      rect:
+        serializedVersion: 2
+        x: 1833
+        y: 6
+        width: 194
+        height: 162
+      alignment: 9
+      pivot: {x: 0.52061856, y: 0.51851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396d263f8b28c3cb013aa51eef557901
+      internalID: -5085366349871922229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Hex Shaman_IdleDown_0: 3745464098049580664
+      Hex Shaman_IdleDown_1: 4023108344223108626
+      Hex Shaman_IdleDown_2: -2370990405335461129
+      Hex Shaman_IdleDown_3: 6331285676926291102
+      Hex Shaman_IdleDown_4: -9060525670404069068
+      Hex Shaman_IdleDown_5: -24177555739154386
+      Hex Shaman_IdleDown_6: 7681126958343156402
+      Hex Shaman_IdleDown_7: -4276269798658099363
+      Hex Shaman_RunDown_0: -6631667208246333468
+      Hex Shaman_RunDown_1: -1001213450156019569
+      Hex Shaman_RunDown_2: -1109831594869604624
+      Hex Shaman_RunDown_3: -7779463332053821091
+      Hex Shaman_AttackDown_0: -6271793469791927746
+      Hex Shaman_AttackDown_1: -5522034665092109618
+      Hex Shaman_AttackDown_2: -1704542452757120145
+      Hex Shaman_AttackDown_3: 1142000136704660061
+      Hex Shaman_AttackDown_4: 5893153126810367972
+      Hex Shaman_AttackDown_5: -551113509383169370
+      Hex Shaman_AttackDown_6: -7357012636344267375
+      Hex Shaman_AttackDown_7: -8585991901132207678
+      Hex Shaman_AttackDown_8: 2145938420019189787
+      Hex Shaman_AttackDown_9: 7466547243948495791
+      Hex Shaman_IdleUp_0: 5317190873963476570
+      Hex Shaman_IdleUp_1: 2422815647139098585
+      Hex Shaman_IdleUp_2: 1744499849045747967
+      Hex Shaman_IdleUp_3: -7142533043412932008
+      Hex Shaman_IdleUp_4: -5686870644779019048
+      Hex Shaman_IdleUp_5: 3944763125460198721
+      Hex Shaman_IdleUp_6: -3621390691632767966
+      Hex Shaman_IdleUp_7: -2857967490210788175
+      Hex Shaman_RunUp_0: -6773881451960128841
+      Hex Shaman_RunUp_1: 8750986481660566247
+      Hex Shaman_RunUp_2: -7728571570117158737
+      Hex Shaman_RunUp_3: -6543162959407324041
+      Hex Shaman_AttackUp_0: 3135025930421586428
+      Hex Shaman_AttackUp_1: -3589748255306339435
+      Hex Shaman_AttackUp_2: 6091626807505115569
+      Hex Shaman_AttackUp_3: -4343659360387217292
+      Hex Shaman_AttackUp_4: 3381993720621335917
+      Hex Shaman_AttackUp_5: 1233190064649833088
+      Hex Shaman_AttackUp_6: 2862570602678733534
+      Hex Shaman_AttackUp_7: 4547529732240470994
+      Hex Shaman_AttackUp_8: -8068923352405597548
+      Hex Shaman_AttackUp_9: -5085366349871922229
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,0 +1,1435 @@
+fileFormatVersion: 2
+guid: 463c5cdea1076d7350f12aed82f209df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4229185142438352286
+    second: Troll_IdleDown_0
+  - first:
+      213: 7109794551643849597
+    second: Troll_IdleDown_2
+  - first:
+      213: -5864245471582033776
+    second: Troll_IdleDown_3
+  - first:
+      213: 2348375495934906932
+    second: Troll_IdleDown_4
+  - first:
+      213: 8668534478241698237
+    second: Troll_IdleDown_5
+  - first:
+      213: 4183966527972421600
+    second: Troll_IdleDown_6
+  - first:
+      213: -4290509416056047100
+    second: Troll_IdleDown_7
+  - first:
+      213: -2566388880589307816
+    second: Troll_IdleDown_8
+  - first:
+      213: -3190268867416779058
+    second: Troll_IdleDown_9
+  - first:
+      213: 606716101734868671
+    second: Troll_RunDown_0
+  - first:
+      213: -676397791064237454
+    second: Troll_RunDown_1
+  - first:
+      213: 4031531175216641840
+    second: Troll_RunDown_2
+  - first:
+      213: 7394264416718251176
+    second: Troll_RunDown_3
+  - first:
+      213: -6124348849172783848
+    second: Troll_RunDown_4
+  - first:
+      213: -952055695285218865
+    second: Troll_RunDown_5
+  - first:
+      213: -5947123264138246347
+    second: Troll_RunDown_6
+  - first:
+      213: 5172931927289731084
+    second: Troll_RunDown_7
+  - first:
+      213: 3724096999427346290
+    second: Troll_RunDown_8
+  - first:
+      213: 6409802604052729831
+    second: Troll_RunDown_9
+  - first:
+      213: 7849615497846190385
+    second: Troll_AttackDown_0
+  - first:
+      213: 2114165164973972069
+    second: Troll_AttackDown_1
+  - first:
+      213: 872721875096984988
+    second: Troll_AttackDown_2
+  - first:
+      213: 3402760939030591127
+    second: Troll_AttackDown_3
+  - first:
+      213: -3924025089314218670
+    second: Troll_AttackDown_4
+  - first:
+      213: 1053796824132070439
+    second: Troll_AttackDown_5
+  - first:
+      213: 9082838677829639396
+    second: Troll_IdleUp_0
+  - first:
+      213: 447748491552481980
+    second: Troll_IdleUp_2
+  - first:
+      213: 3985401513581197591
+    second: Troll_IdleUp_3
+  - first:
+      213: -5529521628079917480
+    second: Troll_IdleUp_4
+  - first:
+      213: -610170994645510133
+    second: Troll_IdleUp_5
+  - first:
+      213: -4525629464620142424
+    second: Troll_IdleUp_6
+  - first:
+      213: 1896253283836033846
+    second: Troll_IdleUp_7
+  - first:
+      213: -2225127954037607309
+    second: Troll_IdleUp_8
+  - first:
+      213: -378652859973129721
+    second: Troll_IdleUp_9
+  - first:
+      213: -2166851374580838737
+    second: Troll_RunUp_0
+  - first:
+      213: -5463706639106304370
+    second: Troll_RunUp_1
+  - first:
+      213: -2791040425468328419
+    second: Troll_RunUp_2
+  - first:
+      213: 3192763815915634396
+    second: Troll_RunUp_3
+  - first:
+      213: -8768532991041894959
+    second: Troll_RunUp_4
+  - first:
+      213: -4391967623950440762
+    second: Troll_RunUp_5
+  - first:
+      213: -3491805368185466894
+    second: Troll_RunUp_6
+  - first:
+      213: -1104227028668437616
+    second: Troll_RunUp_7
+  - first:
+      213: -5107501835742252182
+    second: Troll_RunUp_8
+  - first:
+      213: -3230031442210445915
+    second: Troll_RunUp_9
+  - first:
+      213: -7532722283261540769
+    second: Troll_AttackUp_0
+  - first:
+      213: 1460272572275479884
+    second: Troll_AttackUp_1
+  - first:
+      213: -5859055875974351792
+    second: Troll_AttackUp_2
+  - first:
+      213: 3637210287103720040
+    second: Troll_AttackUp_3
+  - first:
+      213: 5601825576265314806
+    second: Troll_AttackUp_4
+  - first:
+      213: -2932424604821600781
+    second: Troll_AttackUp_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Troll_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 849
+        width: 333
+        height: 422
+      alignment: 9
+      pivot: {x: 0.4984985, y: 0.50236967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454eea85279a2a6226ae6fc41a08d328
+      internalID: -4229185142438352286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 851
+        width: 333
+        height: 420
+      alignment: 9
+      pivot: {x: 0.4984985, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ab1079b4bd437d001377ddd4a1851b
+      internalID: 7109794551643849597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 2692
+        y: 428
+        width: 335
+        height: 417
+      alignment: 9
+      pivot: {x: 0.49552239, y: 0.50839329}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9e03d04ea8e890ae6a54cf2a767b27
+      internalID: -5864245471582033776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 3031
+        y: 429
+        width: 333
+        height: 416
+      alignment: 9
+      pivot: {x: 0.49249249, y: 0.50961538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0971b12426e9234521e0d838dddb69d
+      internalID: 2348375495934906932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 7
+        width: 333
+        height: 415
+      alignment: 9
+      pivot: {x: 0.49249249, y: 0.51084337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84cd22e1ad291bd882f0aa5576d6701
+      internalID: 8668534478241698237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 7
+        width: 333
+        height: 415
+      alignment: 9
+      pivot: {x: 0.49249249, y: 0.51084337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba106f63bbebafe02eefafba7c7fa35d
+      internalID: 4183966527972421600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 3368
+        y: 429
+        width: 333
+        height: 416
+      alignment: 9
+      pivot: {x: 0.49249249, y: 0.50961538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44750c6b0e82ba04d1b57375f6baee7d
+      internalID: -4290509416056047100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_8
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 427
+        width: 333
+        height: 418
+      alignment: 9
+      pivot: {x: 0.49249249, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c625ae910f64058ee95072f17d014ff
+      internalID: -2566388880589307816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleDown_9
+      rect:
+        serializedVersion: 2
+        x: 2033
+        y: 851
+        width: 333
+        height: 420
+      alignment: 9
+      pivot: {x: 0.4984985, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b9e35e2ba296cea522f9a19df11e8a
+      internalID: -3190268867416779058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 850
+        width: 343
+        height: 421
+      alignment: 9
+      pivot: {x: 0.48979592, y: 0.50356295}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886b7d147b6aa6bf925edceea6597113
+      internalID: 606716101734868671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 1281
+        width: 335
+        height: 431
+      alignment: 9
+      pivot: {x: 0.47164179, y: 0.49187935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769cf3caf0c1da72cd54ddcc1e35c038
+      internalID: -676397791064237454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 1733
+        width: 329
+        height: 439
+      alignment: 9
+      pivot: {x: 0.46200608, y: 0.48291572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f2e03e6fb37730aba6852ba08bb9e6
+      internalID: 4031531175216641840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 3278
+        y: 1733
+        width: 323
+        height: 439
+      alignment: 9
+      pivot: {x: 0.46439628, y: 0.48291572}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69db44f7dcd64a81e17482c1f36742d
+      internalID: 7394264416718251176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 426
+        width: 324
+        height: 419
+      alignment: 9
+      pivot: {x: 0.47839506, y: 0.50596659}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b01f12b7c7bdd18a07266a3493d3e10
+      internalID: -6124348849172783848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 329
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5106383, y: 0.50961538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c99e63ac2311cfc3874e7f344ba9f1
+      internalID: -952055695285218865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_6
+      rect:
+        serializedVersion: 2
+        x: 2018
+        y: 1284
+        width: 333
+        height: 428
+      alignment: 9
+      pivot: {x: 0.52852853, y: 0.4953271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7792e685940735a4346cde5ccd05e4
+      internalID: -5947123264138246347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_7
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1276
+        width: 337
+        height: 436
+      alignment: 9
+      pivot: {x: 0.54005935, y: 0.48623853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c9f22e3561980cdbba14f34ecd21c3
+      internalID: 5172931927289731084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_8
+      rect:
+        serializedVersion: 2
+        x: 3040
+        y: 1286
+        width: 343
+        height: 426
+      alignment: 9
+      pivot: {x: 0.53061224, y: 0.49765258}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3aea67d67f70f7263ef8a49de2f1db3
+      internalID: 3724096999427346290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunDown_9
+      rect:
+        serializedVersion: 2
+        x: 2742
+        y: 12
+        width: 351
+        height: 410
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.51707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f43181feefcfe778a8abcd613c0c7f
+      internalID: 6409802604052729831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 2370
+        y: 851
+        width: 320
+        height: 420
+      alignment: 9
+      pivot: {x: 0.41875, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecef6fb4cc85f131cfe430664cb9395a
+      internalID: 7849615497846190385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 1726
+        width: 322
+        height: 446
+      alignment: 9
+      pivot: {x: 0.41614907, y: 0.47533632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d57060426c75a65f0501c33ffb42d9c
+      internalID: 2114165164973972069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1718
+        width: 585
+        height: 454
+      alignment: 9
+      pivot: {x: 0.52136752, y: 0.49339207}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1c87ebe8de5d9c3603292a881d024b
+      internalID: 872721875096984988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 10
+        width: 445
+        height: 412
+      alignment: 9
+      pivot: {x: 0.68539326, y: 0.51456311}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af39090ba27e36971d89c7645e95dc54
+      internalID: 3402760939030591127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 3097
+        y: 12
+        width: 445
+        height: 410
+      alignment: 9
+      pivot: {x: 0.68539326, y: 0.51707317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498b0ff8bdb49d52c8d69a2dc629d3c6
+      internalID: -3924025089314218670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 1728
+        width: 558
+        height: 444
+      alignment: 9
+      pivot: {x: 0.50179211, y: 0.48198198}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9fd6a0d7d3ac278cb1b4a3af70377b
+      internalID: 1053796824132070439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 3387
+        y: 1288
+        width: 332
+        height: 424
+      alignment: 9
+      pivot: {x: 0.48493976, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0cb9a79036dce43c4c5be19f24cac5
+      internalID: 9082838677829639396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 849
+        width: 332
+        height: 422
+      alignment: 9
+      pivot: {x: 0.48493976, y: 0.50236967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8636b8e17bb3e2bca2c648d630832789
+      internalID: 447748491552481980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 2694
+        y: 851
+        width: 334
+        height: 420
+      alignment: 9
+      pivot: {x: 0.48802395, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74efd8fa04fb917ef50a363b4b11503
+      internalID: 3985401513581197591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 427
+        width: 332
+        height: 418
+      alignment: 9
+      pivot: {x: 0.49096386, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334331603c74f6588d34bf2a6c16f3d1
+      internalID: -5529521628079917480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 427
+        width: 332
+        height: 418
+      alignment: 9
+      pivot: {x: 0.49096386, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77883cb693e8580ba21b4c5c2dba0938
+      internalID: -610170994645510133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 427
+        width: 332
+        height: 418
+      alignment: 9
+      pivot: {x: 0.49096386, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4131bbfad04670a82651b8b8b8966d19
+      internalID: -4525629464620142424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 427
+        width: 332
+        height: 418
+      alignment: 9
+      pivot: {x: 0.49096386, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a50d8509b36fb361038dcb82b6e12cd
+      internalID: 1896253283836033846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_8
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 849
+        width: 332
+        height: 422
+      alignment: 9
+      pivot: {x: 0.49096386, y: 0.50236967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611ec1ea3fcbf47331792e60b2312b5b
+      internalID: -2225127954037607309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_IdleUp_9
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 849
+        width: 332
+        height: 422
+      alignment: 9
+      pivot: {x: 0.48493976, y: 0.50236967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abec13ae41daa072ce0ed6cf6a15529
+      internalID: -378652859973129721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 2343
+        y: 427
+        width: 345
+        height: 418
+      alignment: 9
+      pivot: {x: 0.44927536, y: 0.50717703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61edcc27c10aceaf9f016372b26aa046
+      internalID: -2166851374580838737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 2355
+        y: 1284
+        width: 338
+        height: 428
+      alignment: 9
+      pivot: {x: 0.44674556, y: 0.4953271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342d03c27b20168e585a294b512ac7bd
+      internalID: -5463706639106304370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1276
+        width: 332
+        height: 436
+      alignment: 9
+      pivot: {x: 0.44879518, y: 0.48623853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59443b854634861ddc2bff93b147a730
+      internalID: -2791040425468328419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 1276
+        width: 326
+        height: 436
+      alignment: 9
+      pivot: {x: 0.46932515, y: 0.48623853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4ef9c64b5f3edc38b340e166660a3f
+      internalID: 3192763815915634396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 3032
+        y: 851
+        width: 324
+        height: 420
+      alignment: 9
+      pivot: {x: 0.50308642, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 064fe9b3cba785d16ec4bb5cc4f9aa9b
+      internalID: -8768532991041894959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 426
+        width: 326
+        height: 419
+      alignment: 9
+      pivot: {x: 0.51840491, y: 0.50596659}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430c98b7356ae6c60444e756ee9061ea
+      internalID: -4391967623950440762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_6
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 1281
+        width: 328
+        height: 431
+      alignment: 9
+      pivot: {x: 0.52134146, y: 0.49187935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8a9d849c80cff235ebe735134a90c3
+      internalID: -3491805368185466894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1275
+        width: 332
+        height: 437
+      alignment: 9
+      pivot: {x: 0.51506024, y: 0.48512586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70acff5e2cd52b90371726f421feb81f
+      internalID: -1104227028668437616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_8
+      rect:
+        serializedVersion: 2
+        x: 2697
+        y: 1285
+        width: 339
+        height: 427
+      alignment: 9
+      pivot: {x: 0.49262537, y: 0.49648712}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391e82241eed736ad0ad5e8c1013a70f
+      internalID: -5107501835742252182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_RunUp_9
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 10
+        width: 351
+        height: 412
+      alignment: 9
+      pivot: {x: 0.47008547, y: 0.51456311}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532c9f8449b425a58ed773b50f306975
+      internalID: -3230031442210445915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 3360
+        y: 851
+        width: 316
+        height: 420
+      alignment: 9
+      pivot: {x: 0.53481013, y: 0.5047619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 177664fe5286c65fb8ac33371ad3f11d
+      internalID: -7532722283261540769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 2632
+        y: 1731
+        width: 309
+        height: 441
+      alignment: 9
+      pivot: {x: 0.54692557, y: 0.48072562}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9443ee2ae9b9d54c7cd19f889fd34a2c
+      internalID: 1460272572275479884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1718
+        width: 585
+        height: 454
+      alignment: 9
+      pivot: {x: 0.46837607, y: 0.53744493}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb073b9316234504d3199546b843302
+      internalID: -5859055875974351792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 9
+        width: 459
+        height: 413
+      alignment: 9
+      pivot: {x: 0.32026144, y: 0.51331719}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b279f77c4036ba68c954cb1cf5799eb7
+      internalID: 3637210287103720040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 2278
+        y: 11
+        width: 460
+        height: 411
+      alignment: 9
+      pivot: {x: 0.32173913, y: 0.51581509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbdaeae8efdf1f6ba9b7c0f643ed2b6
+      internalID: 5601825576265314806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Troll_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1716
+        width: 558
+        height: 456
+      alignment: 9
+      pivot: {x: 0.4874552, y: 0.53508772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 574def5bcafe45f3424d343f9814971f
+      internalID: -2932424604821600781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Troll_IdleDown_0: -4229185142438352286
+      Troll_IdleDown_2: 7109794551643849597
+      Troll_IdleDown_3: -5864245471582033776
+      Troll_IdleDown_4: 2348375495934906932
+      Troll_IdleDown_5: 8668534478241698237
+      Troll_IdleDown_6: 4183966527972421600
+      Troll_IdleDown_7: -4290509416056047100
+      Troll_IdleDown_8: -2566388880589307816
+      Troll_IdleDown_9: -3190268867416779058
+      Troll_RunDown_0: 606716101734868671
+      Troll_RunDown_1: -676397791064237454
+      Troll_RunDown_2: 4031531175216641840
+      Troll_RunDown_3: 7394264416718251176
+      Troll_RunDown_4: -6124348849172783848
+      Troll_RunDown_5: -952055695285218865
+      Troll_RunDown_6: -5947123264138246347
+      Troll_RunDown_7: 5172931927289731084
+      Troll_RunDown_8: 3724096999427346290
+      Troll_RunDown_9: 6409802604052729831
+      Troll_AttackDown_0: 7849615497846190385
+      Troll_AttackDown_1: 2114165164973972069
+      Troll_AttackDown_2: 872721875096984988
+      Troll_AttackDown_3: 3402760939030591127
+      Troll_AttackDown_4: -3924025089314218670
+      Troll_AttackDown_5: 1053796824132070439
+      Troll_IdleUp_0: 9082838677829639396
+      Troll_IdleUp_2: 447748491552481980
+      Troll_IdleUp_3: 3985401513581197591
+      Troll_IdleUp_4: -5529521628079917480
+      Troll_IdleUp_5: -610170994645510133
+      Troll_IdleUp_6: -4525629464620142424
+      Troll_IdleUp_7: 1896253283836033846
+      Troll_IdleUp_8: -2225127954037607309
+      Troll_IdleUp_9: -378652859973129721
+      Troll_RunUp_0: -2166851374580838737
+      Troll_RunUp_1: -5463706639106304370
+      Troll_RunUp_2: -2791040425468328419
+      Troll_RunUp_3: 3192763815915634396
+      Troll_RunUp_4: -8768532991041894959
+      Troll_RunUp_5: -4391967623950440762
+      Troll_RunUp_6: -3491805368185466894
+      Troll_RunUp_7: -1104227028668437616
+      Troll_RunUp_8: -5107501835742252182
+      Troll_RunUp_9: -3230031442210445915
+      Troll_AttackUp_0: -7532722283261540769
+      Troll_AttackUp_1: 1460272572275479884
+      Troll_AttackUp_2: -5859055875974351792
+      Troll_AttackUp_3: 3637210287103720040
+      Troll_AttackUp_4: 5601825576265314806
+      Troll_AttackUp_5: -2932424604821600781
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

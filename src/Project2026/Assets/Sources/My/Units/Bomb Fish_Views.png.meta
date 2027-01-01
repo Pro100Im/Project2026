@@ -1,0 +1,1227 @@
+fileFormatVersion: 2
+guid: 0d0d447a20339a93dee7858ac4b85370
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5056539691962264223
+    second: Bomb Fish_IdleDown_0
+  - first:
+      213: -5395718883561953267
+    second: Bomb Fish_IdleDown_1
+  - first:
+      213: -5753667308359916048
+    second: Bomb Fish_IdleDown_2
+  - first:
+      213: 2085694655050407696
+    second: Bomb Fish_IdleDown_3
+  - first:
+      213: 8032291663267451661
+    second: Bomb Fish_IdleDown_4
+  - first:
+      213: -7068460498047797182
+    second: Bomb Fish_IdleDown_5
+  - first:
+      213: 8087044774951868195
+    second: Bomb Fish_IdleDown_6
+  - first:
+      213: 5771321349638293665
+    second: Bomb Fish_IdleDown_7
+  - first:
+      213: -561624312795827493
+    second: Bomb Fish_RunDown_0
+  - first:
+      213: 5139259867003035396
+    second: Bomb Fish_RunDown_1
+  - first:
+      213: 9212740959318179953
+    second: Bomb Fish_RunDown_2
+  - first:
+      213: -3216798194932841559
+    second: Bomb Fish_RunDown_3
+  - first:
+      213: -209530387317023309
+    second: Bomb Fish_RunDown_4
+  - first:
+      213: 7927372370663368573
+    second: Bomb Fish_RunDown_5
+  - first:
+      213: -2851945913896672201
+    second: Bomb Fish_AttackDown_0
+  - first:
+      213: -3024877883507555839
+    second: Bomb Fish_AttackDown_1
+  - first:
+      213: -5011823936379574204
+    second: Bomb Fish_AttackDown_2
+  - first:
+      213: 2570043927438705678
+    second: Bomb Fish_AttackDown_3
+  - first:
+      213: -858157847736771291
+    second: Bomb Fish_AttackDown_4
+  - first:
+      213: -7312980559734167720
+    second: Bomb Fish_AttackDown_5
+  - first:
+      213: 1202211171776825195
+    second: Bomb Fish_AttackDown_6
+  - first:
+      213: 5930090384555379495
+    second: Bomb Fish_IdleUp_0
+  - first:
+      213: 2682651426919716922
+    second: Bomb Fish_IdleUp_1
+  - first:
+      213: -3472688751212228657
+    second: Bomb Fish_IdleUp_2
+  - first:
+      213: 7981320983268878835
+    second: Bomb Fish_IdleUp_3
+  - first:
+      213: 1377896143912974734
+    second: Bomb Fish_IdleUp_4
+  - first:
+      213: 62302950309096524
+    second: Bomb Fish_IdleUp_5
+  - first:
+      213: 3016750004305269281
+    second: Bomb Fish_IdleUp_6
+  - first:
+      213: 4801460303735064753
+    second: Bomb Fish_IdleUp_7
+  - first:
+      213: 4297527072644209462
+    second: Bomb Fish_RunUp_0
+  - first:
+      213: -1627093859506922597
+    second: Bomb Fish_RunUp_1
+  - first:
+      213: 3658849394699546364
+    second: Bomb Fish_RunUp_2
+  - first:
+      213: -3430179160655186127
+    second: Bomb Fish_RunUp_3
+  - first:
+      213: 8393752750405615903
+    second: Bomb Fish_RunUp_4
+  - first:
+      213: 8704333690825367111
+    second: Bomb Fish_RunUp_5
+  - first:
+      213: -5557070781942765180
+    second: Bomb Fish_AttackUp_0
+  - first:
+      213: -1130088811779827055
+    second: Bomb Fish_AttackUp_1
+  - first:
+      213: -7332389121270481278
+    second: Bomb Fish_AttackUp_2
+  - first:
+      213: -6370753054052410239
+    second: Bomb Fish_AttackUp_3
+  - first:
+      213: -2775058630085306169
+    second: Bomb Fish_AttackUp_4
+  - first:
+      213: -8823082850883531736
+    second: Bomb Fish_AttackUp_5
+  - first:
+      213: -6636834144408861464
+    second: Bomb Fish_AttackUp_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 442
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d38ff0dbed1561407fea48948c223f
+      internalID: -5056539691962264223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 442
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351e8e435d6c280de5da2e588dd26bb3
+      internalID: -5395718883561953267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 289
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3026de11396de5f02bf31f0e04df45dc
+      internalID: -5753667308359916048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 145
+        width: 168
+        height: 138
+      alignment: 9
+      pivot: {x: 0.51190476, y: 0.56521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf1e03d0035df1086ad5a2cf9483fec
+      internalID: 2085694655050407696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 145
+        width: 167
+        height: 138
+      alignment: 9
+      pivot: {x: 0.51497006, y: 0.56521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef786eb5f963530dc65c68443f2a3852
+      internalID: 8032291663267451661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 289
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de7c8a098faf84266107abd964f3fde
+      internalID: -7068460498047797182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 289
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03af46035af572309828cfdc5e2288e
+      internalID: 8087044774951868195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 287
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d017da3091d188a1d8f2a5da09e213ec
+      internalID: 5771321349638293665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 625
+        width: 158
+        height: 151
+      alignment: 9
+      pivot: {x: 0.51265823, y: 0.51655629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7834b5a9c294f2db4b54545a049781ae
+      internalID: -561624312795827493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 437
+        width: 156
+        height: 147
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c752519ebd231f047329f2c3ddd3bf69
+      internalID: 5139259867003035396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 151
+        width: 172
+        height: 132
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.59090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffda3b175fda00711f095721089eeedd
+      internalID: 9212740959318179953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 433
+        width: 158
+        height: 151
+      alignment: 9
+      pivot: {x: 0.51265823, y: 0.51655629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535ba315c4e903a928899b0a084bc801
+      internalID: -3216798194932841559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 437
+        width: 156
+        height: 147
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1799390e519db33d775746f4df0c0f
+      internalID: -209530387317023309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 7
+        width: 172
+        height: 132
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.59090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee03af2b8ba2e77d407431204b371539
+      internalID: 7927372370663368573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 147
+        width: 168
+        height: 136
+      alignment: 9
+      pivot: {x: 0.51190476, y: 0.57352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586bda4d338fe437c2416942ec86f2c2
+      internalID: -2851945913896672201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 21
+        width: 205
+        height: 118
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.66101695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560579976898c2014ecf48b0a30bfe85
+      internalID: -3024877883507555839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 22
+        width: 208
+        height: 117
+      alignment: 9
+      pivot: {x: 0.50961538, y: 0.66666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a726caf034ba84497bec19dcd82166d
+      internalID: -5011823936379574204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 613
+        width: 159
+        height: 163
+      alignment: 9
+      pivot: {x: 0.51572327, y: 0.50306748}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3aaa155d822440e12c9d8e87e0fb251
+      internalID: 2570043927438705678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 588
+        width: 152
+        height: 188
+      alignment: 9
+      pivot: {x: 0.52631579, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741735fbf46f9d2556432cc98c462cdb
+      internalID: -858157847736771291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 590
+        width: 172
+        height: 186
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.50537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8312ed3fb5275860658545a6512eb7
+      internalID: -7312980559734167720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 596
+        width: 170
+        height: 180
+      alignment: 9
+      pivot: {x: 0.51764706, y: 0.51111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90af1cb0eec3876bee402f084d124ee7
+      internalID: 1202211171776825195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 287
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24be9c929620b27e9789d5ec15e1a98
+      internalID: 5930090384555379495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 287
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a53ab1426dbe983aee3d1a7069e976eb
+      internalID: 2682651426919716922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 289
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fce87fad8800fcf997b05e01bbc29f4
+      internalID: -3472688751212228657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 145
+        width: 168
+        height: 138
+      alignment: 9
+      pivot: {x: 0.51190476, y: 0.56521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec35925be1ce9f3ffc4c58cfc6cbc40
+      internalID: 7981320983268878835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 145
+        width: 167
+        height: 138
+      alignment: 9
+      pivot: {x: 0.51497006, y: 0.56521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931f453e1350398e480a870d8958acc8
+      internalID: 1377896143912974734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 289
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80dd583405a1ec4c57fe9ab6ba6448b8
+      internalID: 62302950309096524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 143
+        width: 164
+        height: 140
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dda6253ec612210fe7beb68da6926e
+      internalID: 3016750004305269281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 287
+        width: 164
+        height: 142
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.54929577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a236b4ff4488b12445802bb1a98acb
+      internalID: 4801460303735064753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 433
+        width: 158
+        height: 151
+      alignment: 9
+      pivot: {x: 0.51265823, y: 0.51655629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba3e21a71951b36d8292ad57a39b3c5
+      internalID: 4297527072644209462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 437
+        width: 156
+        height: 147
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696b66c167dedb9bacf710041a11672b
+      internalID: -1627093859506922597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 7
+        width: 172
+        height: 132
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.59090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c6d82399b82efcc4f8928dcfd704a7
+      internalID: 3658849394699546364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 433
+        width: 158
+        height: 151
+      alignment: 9
+      pivot: {x: 0.51265823, y: 0.51655629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50658e3a2d333731ea98598b196762a1
+      internalID: -3430179160655186127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 437
+        width: 156
+        height: 147
+      alignment: 9
+      pivot: {x: 0.51282051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47c99a78c62811ff2472c1fbea75e11
+      internalID: 8393752750405615903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 7
+        width: 172
+        height: 132
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.59090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8cc015fd01c5e47fbba95f63063e541
+      internalID: 8704333690825367111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 147
+        width: 168
+        height: 136
+      alignment: 9
+      pivot: {x: 0.51190476, y: 0.57352941}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e15191029969841dd3b67c0cd07736
+      internalID: -5557070781942765180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 21
+        width: 205
+        height: 118
+      alignment: 9
+      pivot: {x: 0.51219512, y: 0.66101695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70511e3691385a91d8593bc698f8549a
+      internalID: -1130088811779827055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 22
+        width: 208
+        height: 117
+      alignment: 9
+      pivot: {x: 0.50961538, y: 0.66666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3e1ef15fbbfe82c1a4c4f3bafe3a8b
+      internalID: -7332389121270481278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 609
+        width: 159
+        height: 167
+      alignment: 9
+      pivot: {x: 0.51572327, y: 0.49101796}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279689d9dd789c81e5e803a04733c39a
+      internalID: -6370753054052410239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 588
+        width: 152
+        height: 188
+      alignment: 9
+      pivot: {x: 0.52631579, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597d02e0fae218c7d97d9785980ca9f8
+      internalID: -2775058630085306169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 590
+        width: 172
+        height: 186
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.50537634}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058e1ce4d13f0c28fee3ecbcc4c32f7d
+      internalID: -8823082850883531736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bomb Fish_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 596
+        width: 170
+        height: 180
+      alignment: 9
+      pivot: {x: 0.51764706, y: 0.51111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e53a82555384e81cf4202e703f7480
+      internalID: -6636834144408861464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Bomb Fish_IdleDown_0: -5056539691962264223
+      Bomb Fish_IdleDown_1: -5395718883561953267
+      Bomb Fish_IdleDown_2: -5753667308359916048
+      Bomb Fish_IdleDown_3: 2085694655050407696
+      Bomb Fish_IdleDown_4: 8032291663267451661
+      Bomb Fish_IdleDown_5: -7068460498047797182
+      Bomb Fish_IdleDown_6: 8087044774951868195
+      Bomb Fish_IdleDown_7: 5771321349638293665
+      Bomb Fish_RunDown_0: -561624312795827493
+      Bomb Fish_RunDown_1: 5139259867003035396
+      Bomb Fish_RunDown_2: 9212740959318179953
+      Bomb Fish_RunDown_3: -3216798194932841559
+      Bomb Fish_RunDown_4: -209530387317023309
+      Bomb Fish_RunDown_5: 7927372370663368573
+      Bomb Fish_AttackDown_0: -2851945913896672201
+      Bomb Fish_AttackDown_1: -3024877883507555839
+      Bomb Fish_AttackDown_2: -5011823936379574204
+      Bomb Fish_AttackDown_3: 2570043927438705678
+      Bomb Fish_AttackDown_4: -858157847736771291
+      Bomb Fish_AttackDown_5: -7312980559734167720
+      Bomb Fish_AttackDown_6: 1202211171776825195
+      Bomb Fish_IdleUp_0: 5930090384555379495
+      Bomb Fish_IdleUp_1: 2682651426919716922
+      Bomb Fish_IdleUp_2: -3472688751212228657
+      Bomb Fish_IdleUp_3: 7981320983268878835
+      Bomb Fish_IdleUp_4: 1377896143912974734
+      Bomb Fish_IdleUp_5: 62302950309096524
+      Bomb Fish_IdleUp_6: 3016750004305269281
+      Bomb Fish_IdleUp_7: 4801460303735064753
+      Bomb Fish_RunUp_0: 4297527072644209462
+      Bomb Fish_RunUp_1: -1627093859506922597
+      Bomb Fish_RunUp_2: 3658849394699546364
+      Bomb Fish_RunUp_3: -3430179160655186127
+      Bomb Fish_RunUp_4: 8393752750405615903
+      Bomb Fish_RunUp_5: 8704333690825367111
+      Bomb Fish_AttackUp_0: -5557070781942765180
+      Bomb Fish_AttackUp_1: -1130088811779827055
+      Bomb Fish_AttackUp_2: -7332389121270481278
+      Bomb Fish_AttackUp_3: -6370753054052410239
+      Bomb Fish_AttackUp_4: -2775058630085306169
+      Bomb Fish_AttackUp_5: -8823082850883531736
+      Bomb Fish_AttackUp_6: -6636834144408861464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

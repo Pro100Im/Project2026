@@ -1,0 +1,1669 @@
+fileFormatVersion: 2
+guid: 5ab7a8348a44010d5159f48fc7daff59
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5071029098779583917
+    second: Turtle_IdleDown_0
+  - first:
+      213: 5562609863020273183
+    second: Turtle_IdleDown_2
+  - first:
+      213: 6539256726734656728
+    second: Turtle_IdleDown_3
+  - first:
+      213: 4870050651624189368
+    second: Turtle_IdleDown_4
+  - first:
+      213: -326054394150449431
+    second: Turtle_IdleDown_5
+  - first:
+      213: -6289299803785532772
+    second: Turtle_IdleDown_8
+  - first:
+      213: 3824858138165919963
+    second: Turtle_IdleDown_9
+  - first:
+      213: -255573298228035672
+    second: Turtle_RunDown_0
+  - first:
+      213: -8570966216684555816
+    second: Turtle_RunDown_1
+  - first:
+      213: -1361152571498058455
+    second: Turtle_RunDown_2
+  - first:
+      213: -8714879651320675858
+    second: Turtle_RunDown_3
+  - first:
+      213: -855279597337497231
+    second: Turtle_RunDown_4
+  - first:
+      213: -7297293473504168164
+    second: Turtle_RunDown_5
+  - first:
+      213: -414571518291792125
+    second: Turtle_RunDown_6
+  - first:
+      213: -929194338869590709
+    second: Turtle_AttackDown_1
+  - first:
+      213: 2455037287992282138
+    second: Turtle_AttackDown_2
+  - first:
+      213: -43534888066872243
+    second: Turtle_AttackDown_3
+  - first:
+      213: 8152817684406635459
+    second: Turtle_AttackDown_4
+  - first:
+      213: 504915960033294403
+    second: Turtle_AttackDown_5
+  - first:
+      213: 8386914811653332369
+    second: Turtle_AttackDown_6
+  - first:
+      213: -4777039399726389280
+    second: Turtle_AttackDown_7
+  - first:
+      213: 7658474489411340917
+    second: Turtle_AttackDown_8
+  - first:
+      213: 3720176460377143033
+    second: Turtle_AttackDown_9
+  - first:
+      213: 5176981019443792941
+    second: Turtle_BlockDown_0
+  - first:
+      213: -3259869979371875853
+    second: Turtle_BlockDown_1
+  - first:
+      213: -7678400084687312263
+    second: Turtle_BlockDown_2
+  - first:
+      213: -6348192572505013391
+    second: Turtle_BlockDown_3
+  - first:
+      213: 5449250315037882388
+    second: Turtle_BlockDown_4
+  - first:
+      213: 6577764479503944681
+    second: Turtle_BlockDown_5
+  - first:
+      213: -3239104329151232218
+    second: Turtle_IdleUp_0
+  - first:
+      213: 1026062704060245415
+    second: Turtle_IdleUp_1
+  - first:
+      213: -1837721379440621185
+    second: Turtle_IdleUp_2
+  - first:
+      213: 5156663449203548180
+    second: Turtle_IdleUp_3
+  - first:
+      213: -3994886125337041460
+    second: Turtle_IdleUp_4
+  - first:
+      213: 1608473818580568274
+    second: Turtle_IdleUp_5
+  - first:
+      213: 1020546903131112135
+    second: Turtle_IdleUp_7
+  - first:
+      213: -1140911436849561030
+    second: Turtle_IdleUp_8
+  - first:
+      213: -5507619007934728662
+    second: Turtle_RunUp_0
+  - first:
+      213: 2608249383707014299
+    second: Turtle_RunUp_1
+  - first:
+      213: -2269194470285500116
+    second: Turtle_RunUp_2
+  - first:
+      213: 6397056441198050921
+    second: Turtle_RunUp_3
+  - first:
+      213: 5936995846364114658
+    second: Turtle_RunUp_4
+  - first:
+      213: 3908214670961420442
+    second: Turtle_RunUp_5
+  - first:
+      213: 2499115128443066154
+    second: Turtle_RunUp_6
+  - first:
+      213: 8275403750732420568
+    second: Turtle_AttackUp_1
+  - first:
+      213: 8844781808326451097
+    second: Turtle_AttackUp_2
+  - first:
+      213: 2582508757729005820
+    second: Turtle_AttackUp_3
+  - first:
+      213: -7049369267692047410
+    second: Turtle_AttackUp_4
+  - first:
+      213: -2691230127738323360
+    second: Turtle_AttackUp_5
+  - first:
+      213: -1134780499281690844
+    second: Turtle_AttackUp_6
+  - first:
+      213: 6620598952113839012
+    second: Turtle_AttackUp_7
+  - first:
+      213: 7205342449578642405
+    second: Turtle_AttackUp_8
+  - first:
+      213: -6519240032753257664
+    second: Turtle_AttackUp_9
+  - first:
+      213: 7303812020840281815
+    second: Turtle_BlockUp_0
+  - first:
+      213: 2843563771074692164
+    second: Turtle_BlockUp_1
+  - first:
+      213: -7273964399345139472
+    second: Turtle_BlockUp_2
+  - first:
+      213: 7910643073691174214
+    second: Turtle_BlockUp_3
+  - first:
+      213: 8187170347665348557
+    second: Turtle_BlockUp_4
+  - first:
+      213: 7546218572790458104
+    second: Turtle_BlockUp_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Turtle_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 199
+        width: 208
+        height: 186
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c65fea190e6d25ad2e8a7a8f855e7106
+      internalID: 5071029098779583917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 1706
+        y: 200
+        width: 209
+        height: 185
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.51351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd325c32cd685e1f69fecd60ff9d4637
+      internalID: 5562609863020273183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 6
+        width: 208
+        height: 183
+      alignment: 9
+      pivot: {x: 0.54326923, y: 0.51912568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac01b58b41a54d823ab9d0be5d20de9
+      internalID: 6539256726734656728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 6
+        width: 208
+        height: 183
+      alignment: 9
+      pivot: {x: 0.54326923, y: 0.51912568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c395e543d8382db845c850afa09f1637
+      internalID: 4870050651624189368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 200
+        width: 209
+        height: 185
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.51351351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b799f418b350ee93f5a65b9d80c2e08
+      internalID: -326054394150449431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_8
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 199
+        width: 208
+        height: 186
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b7eb268d6dea9c41964cef18345f56
+      internalID: -6289299803785532772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleDown_9
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 199
+        width: 208
+        height: 186
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b514a03631a440dbb1d35bbb83dbd00f
+      internalID: 3824858138165919963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 208
+        height: 184
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51630435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c740570790affa8699a99c6b6c1e9cb
+      internalID: -255573298228035672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 391
+        width: 217
+        height: 192
+      alignment: 9
+      pivot: {x: 0.53917051, y: 0.515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090dcfa308a4b1d8534222e9a47d88e9
+      internalID: -8570966216684555816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 390
+        width: 220
+        height: 193
+      alignment: 9
+      pivot: {x: 0.54090909, y: 0.51295337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1c36f2aabfad2948321bab53f4d5eb
+      internalID: -1361152571498058455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 197
+        width: 213
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5399061, y: 0.5212766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070e87216ac041eec9befcf6f1eac4e8
+      internalID: -8714879651320675858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 197
+        width: 209
+        height: 188
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.50531915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74216fbcd90f3171fade1b764b4ec09b
+      internalID: -855279597337497231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 390
+        width: 217
+        height: 193
+      alignment: 9
+      pivot: {x: 0.53917051, y: 0.51813472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abace3fa201f71cdd4995c3e47d7cdd
+      internalID: -7297293473504168164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunDown_6
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 391
+        width: 212
+        height: 192
+      alignment: 9
+      pivot: {x: 0.54245283, y: 0.515625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3f25668e392f03e7ba4e76f73cc84d
+      internalID: -414571518291792125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 197
+        width: 208
+        height: 188
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.50531915}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731ad6ac005fc54bf1bb73f1425a3922
+      internalID: -929194338869590709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 389
+        width: 208
+        height: 194
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51030928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2120b67f51e4c1af8825af5d0520937
+      internalID: 2455037287992282138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 389
+        width: 208
+        height: 194
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.51030928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f65553ffd700c4d63be7acf4139f341
+      internalID: -43534888066872243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 193
+        width: 208
+        height: 192
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.50520833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f124a07d0d948bc33e3190e0b58e6529
+      internalID: 8152817684406635459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 1033
+        width: 220
+        height: 259
+      alignment: 9
+      pivot: {x: 0.53636364, y: 0.66023166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8701d263f735b8439b7e1c8423f6cbaf
+      internalID: 504915960033294403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1045
+        width: 216
+        height: 247
+      alignment: 9
+      pivot: {x: 0.53703704, y: 0.6437247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4644e95de0f1d912ffa8b7cbf857e92
+      internalID: 8386914811653332369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 1045
+        width: 212
+        height: 247
+      alignment: 9
+      pivot: {x: 0.53773585, y: 0.6437247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db48bf9cd4367e00706e33b70137f0f
+      internalID: -4777039399726389280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_8
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1063
+        width: 209
+        height: 229
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.59825328}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea485df8c6c10a757066b430489b2888
+      internalID: 7658474489411340917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackDown_9
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 389
+        width: 208
+        height: 194
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.53092784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a0b8c7c68cb6f9037fca22eb5ca329
+      internalID: 3720176460377143033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 787
+        width: 236
+        height: 209
+      alignment: 9
+      pivot: {x: 0.53813559, y: 0.51674641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d854cef0e30c2d92d666c862276494
+      internalID: 5176981019443792941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_1
+      rect:
+        serializedVersion: 2
+        x: 1749
+        y: 1077
+        width: 207
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5410628, y: 0.46511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c29d86799451f3a0458dc8bdb5b3ba
+      internalID: -3259869979371875853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_2
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 795
+        width: 190
+        height: 201
+      alignment: 9
+      pivot: {x: 0.54736842, y: 0.45771144}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1570d7ce0ce22a79fc0268515b9277ac
+      internalID: -7678400084687312263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_3
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 27
+        width: 206
+        height: 162
+      alignment: 9
+      pivot: {x: 0.54368932, y: 0.56790123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e6b07d4e10c371c9a6a027e9b86e2d
+      internalID: -6348192572505013391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 13
+        width: 191
+        height: 176
+      alignment: 9
+      pivot: {x: 0.54973822, y: 0.52272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9fa04a4804b8144f208b10a0016418
+      internalID: 5449250315037882388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockDown_5
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 17
+        width: 195
+        height: 172
+      alignment: 9
+      pivot: {x: 0.54871795, y: 0.53488372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db48e9f19103cbe94e3d1ecce99678de
+      internalID: 6577764479503944681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.54081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530c63c62e82c72687a115fff932fbc3
+      internalID: -3239104329151232218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.54081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3d4e97d0c9a5a7fea95db2560ce61d
+      internalID: 1026062704060245415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1935
+        y: 588
+        width: 209
+        height: 195
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.54871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667f1a245e4d097fe8460f77d4992f3b
+      internalID: -1837721379440621185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 193
+        width: 208
+        height: 192
+      alignment: 9
+      pivot: {x: 0.54326923, y: 0.55208333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7902615fc04a01438259ed3e09c2e05
+      internalID: 5156663449203548180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 390
+        width: 208
+        height: 193
+      alignment: 9
+      pivot: {x: 0.54326923, y: 0.55440415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488f503c1d2625cc2fddfe4c249f9aa9
+      internalID: -3994886125337041460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 389
+        width: 209
+        height: 194
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.54639175}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9652726a7b02c8d2ed3bed6ceef6b567
+      internalID: 1608473818580568274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.54081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e29b60055c142c77b92b04f27dd5a8f
+      internalID: 1020546903131112135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_IdleUp_8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.54081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702aab17ce66c23ae13d1ac9f5c3793e
+      internalID: -1140911436849561030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.55102041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339101b161dc762a2af26f21baf08d6e
+      internalID: -5507619007934728662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 587
+        width: 217
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53917051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4325cfed17cf49ba653af7c0ba48243
+      internalID: 2608249383707014299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 389
+        width: 220
+        height: 194
+      alignment: 9
+      pivot: {x: 0.54090909, y: 0.5257732}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608233a6e85a212c3a6e893575de7563
+      internalID: -2269194470285500116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 587
+        width: 213
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5399061, y: 0.55102041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c6e8f0b1bbfe69ef9dc9d6dc2c286d
+      internalID: 6397056441198050921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 799
+        width: 209
+        height: 197
+      alignment: 9
+      pivot: {x: 0.54066986, y: 0.53299492}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26472444780aee239c3fdf85ec71e59
+      internalID: 5936995846364114658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 587
+        width: 217
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53917051, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63cc48960a0289ac706e6ca423c5479
+      internalID: 3908214670961420442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_RunUp_6
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 799
+        width: 212
+        height: 197
+      alignment: 9
+      pivot: {x: 0.54245283, y: 0.53299492}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2aea3f7eba7572a09b495949638bca7
+      internalID: 2499115128443066154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 798
+        width: 208
+        height: 198
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.53535354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d823ddc75755d852a6c4a8130cd7d6
+      internalID: 8275403750732420568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 796
+        width: 208
+        height: 200
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.53}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabefa3169229f99921f6bd932596b2a
+      internalID: 8844781808326451097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 798
+        width: 208
+        height: 198
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.52525253}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d6ea084dc5d0fc70b7befaaaad128c
+      internalID: 2582508757729005820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 796
+        width: 208
+        height: 200
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.53}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b9c000ca8f3ce6d097c0bd0dfcc4b
+      internalID: -7049369267692047410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1000
+        width: 220
+        height: 292
+      alignment: 9
+      pivot: {x: 0.53636364, y: 0.35616438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa6d4752353fe60f225a9991a87e893
+      internalID: -2691230127738323360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1018
+        width: 216
+        height: 274
+      alignment: 9
+      pivot: {x: 0.53703704, y: 0.37956204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70407325f2463f2462a19cb1176b4c1a
+      internalID: -1134780499281690844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1016
+        width: 212
+        height: 276
+      alignment: 9
+      pivot: {x: 0.53773585, y: 0.38405797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe117ab65119ba42e484e081c9b3366
+      internalID: 6620598952113839012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_8
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 1048
+        width: 208
+        height: 244
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.43442623}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fe84c8482d8be51e1e280d4f246246
+      internalID: 7205342449578642405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_AttackUp_9
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 587
+        width: 208
+        height: 196
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.54081633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258701bb0a3c734028b61d619df9d7a9
+      internalID: -6519240032753257664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_0
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 793
+        width: 236
+        height: 203
+      alignment: 9
+      pivot: {x: 0.53813559, y: 0.50738916}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55c5a55f069b6d7652fc327bda81ebd
+      internalID: 7303812020840281815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_1
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 1079
+        width: 208
+        height: 213
+      alignment: 9
+      pivot: {x: 0.53846154, y: 0.4600939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7765e2f1713c444e74d9d15b91a345d
+      internalID: 2843563771074692164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_2
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 796
+        width: 190
+        height: 200
+      alignment: 9
+      pivot: {x: 0.54736842, y: 0.46}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0dafeafc3200f01eeceed412b114b2
+      internalID: -7273964399345139472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_3
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 27
+        width: 206
+        height: 162
+      alignment: 9
+      pivot: {x: 0.54368932, y: 0.56790123}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc83ff6904445460df0c27e71099b4b
+      internalID: 7910643073691174214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_4
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 13
+        width: 191
+        height: 176
+      alignment: 9
+      pivot: {x: 0.54973822, y: 0.52272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19eac0dc03457cdf1211279f960306b
+      internalID: 8187170347665348557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turtle_BlockUp_5
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 17
+        width: 195
+        height: 172
+      alignment: 9
+      pivot: {x: 0.54871795, y: 0.53488372}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b98dcf74a166f86f9d32c631b842d3
+      internalID: 7546218572790458104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Turtle_IdleDown_0: 5071029098779583917
+      Turtle_IdleDown_2: 5562609863020273183
+      Turtle_IdleDown_3: 6539256726734656728
+      Turtle_IdleDown_4: 4870050651624189368
+      Turtle_IdleDown_5: -326054394150449431
+      Turtle_IdleDown_8: -6289299803785532772
+      Turtle_IdleDown_9: 3824858138165919963
+      Turtle_RunDown_0: -255573298228035672
+      Turtle_RunDown_1: -8570966216684555816
+      Turtle_RunDown_2: -1361152571498058455
+      Turtle_RunDown_3: -8714879651320675858
+      Turtle_RunDown_4: -855279597337497231
+      Turtle_RunDown_5: -7297293473504168164
+      Turtle_RunDown_6: -414571518291792125
+      Turtle_AttackDown_1: -929194338869590709
+      Turtle_AttackDown_2: 2455037287992282138
+      Turtle_AttackDown_3: -43534888066872243
+      Turtle_AttackDown_4: 8152817684406635459
+      Turtle_AttackDown_5: 504915960033294403
+      Turtle_AttackDown_6: 8386914811653332369
+      Turtle_AttackDown_7: -4777039399726389280
+      Turtle_AttackDown_8: 7658474489411340917
+      Turtle_AttackDown_9: 3720176460377143033
+      Turtle_BlockDown_0: 5176981019443792941
+      Turtle_BlockDown_1: -3259869979371875853
+      Turtle_BlockDown_2: -7678400084687312263
+      Turtle_BlockDown_3: -6348192572505013391
+      Turtle_BlockDown_4: 5449250315037882388
+      Turtle_BlockDown_5: 6577764479503944681
+      Turtle_IdleUp_0: -3239104329151232218
+      Turtle_IdleUp_1: 1026062704060245415
+      Turtle_IdleUp_2: -1837721379440621185
+      Turtle_IdleUp_3: 5156663449203548180
+      Turtle_IdleUp_4: -3994886125337041460
+      Turtle_IdleUp_5: 1608473818580568274
+      Turtle_IdleUp_7: 1020546903131112135
+      Turtle_IdleUp_8: -1140911436849561030
+      Turtle_RunUp_0: -5507619007934728662
+      Turtle_RunUp_1: 2608249383707014299
+      Turtle_RunUp_2: -2269194470285500116
+      Turtle_RunUp_3: 6397056441198050921
+      Turtle_RunUp_4: 5936995846364114658
+      Turtle_RunUp_5: 3908214670961420442
+      Turtle_RunUp_6: 2499115128443066154
+      Turtle_AttackUp_1: 8275403750732420568
+      Turtle_AttackUp_2: 8844781808326451097
+      Turtle_AttackUp_3: 2582508757729005820
+      Turtle_AttackUp_4: -7049369267692047410
+      Turtle_AttackUp_5: -2691230127738323360
+      Turtle_AttackUp_6: -1134780499281690844
+      Turtle_AttackUp_7: 6620598952113839012
+      Turtle_AttackUp_8: 7205342449578642405
+      Turtle_AttackUp_9: -6519240032753257664
+      Turtle_BlockUp_0: 7303812020840281815
+      Turtle_BlockUp_1: 2843563771074692164
+      Turtle_BlockUp_2: -7273964399345139472
+      Turtle_BlockUp_3: 7910643073691174214
+      Turtle_BlockUp_4: 8187170347665348557
+      Turtle_BlockUp_5: 7546218572790458104
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

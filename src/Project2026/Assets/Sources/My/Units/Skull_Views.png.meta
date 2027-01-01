@@ -1,0 +1,1487 @@
+fileFormatVersion: 2
+guid: a3e1e96fdb97325d0706670423161117
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -494234903228207923
+    second: Skull_IdleDown_0
+  - first:
+      213: 2246856351364347634
+    second: Skull_IdleDown_2
+  - first:
+      213: -8078879503657710732
+    second: Skull_IdleDown_3
+  - first:
+      213: -5572515866310955666
+    second: Skull_IdleDown_4
+  - first:
+      213: 4348508821272791794
+    second: Skull_IdleDown_5
+  - first:
+      213: 841433422570460614
+    second: Skull_IdleDown_6
+  - first:
+      213: -2918602439561876876
+    second: Skull_IdleDown_7
+  - first:
+      213: -816896071573803209
+    second: Skull_RunDown_0
+  - first:
+      213: -1346490220011975904
+    second: Skull_RunDown_1
+  - first:
+      213: -6395558181293733022
+    second: Skull_RunDown_2
+  - first:
+      213: -2851309026696121961
+    second: Skull_RunDown_3
+  - first:
+      213: -3728970447324777534
+    second: Skull_RunDown_4
+  - first:
+      213: 3868547821666713489
+    second: Skull_RunDown_5
+  - first:
+      213: -7645934577135290726
+    second: Skull_AttackDown_0
+  - first:
+      213: 1980330461431231676
+    second: Skull_AttackDown_1
+  - first:
+      213: -3996268685550873198
+    second: Skull_AttackDown_2
+  - first:
+      213: 39624028398647324
+    second: Skull_AttackDown_3
+  - first:
+      213: -2190020141146988634
+    second: Skull_AttackDown_4
+  - first:
+      213: 2539936131164033136
+    second: Skull_AttackDown_5
+  - first:
+      213: 3716282017285273211
+    second: Skull_AttackDown_6
+  - first:
+      213: -3477994997294508167
+    second: Skull_BlockDown_0
+  - first:
+      213: -779904266389703917
+    second: Skull_BlockDown_1
+  - first:
+      213: 6779367801129420720
+    second: Skull_BlockDown_2
+  - first:
+      213: 2661791586408170207
+    second: Skull_BlockDown_3
+  - first:
+      213: 5536455738509684334
+    second: Skull_BlockDown_5
+  - first:
+      213: -8837870044527426221
+    second: Skull_BlockDown_6
+  - first:
+      213: 6911870568358367491
+    second: Skull_IdleUp_0
+  - first:
+      213: -2111212610480889053
+    second: Skull_IdleUp_2
+  - first:
+      213: -7135588533341504181
+    second: Skull_IdleUp_3
+  - first:
+      213: -5256142369322012236
+    second: Skull_IdleUp_4
+  - first:
+      213: -2766725583362008026
+    second: Skull_IdleUp_5
+  - first:
+      213: 3564143794864295360
+    second: Skull_IdleUp_6
+  - first:
+      213: -385227098571079047
+    second: Skull_IdleUp_7
+  - first:
+      213: 7368057417588615857
+    second: Skull_RunUp_0
+  - first:
+      213: -2733691580665653352
+    second: Skull_RunUp_1
+  - first:
+      213: -3196087628158411894
+    second: Skull_RunUp_2
+  - first:
+      213: 511421762606954571
+    second: Skull_RunUp_3
+  - first:
+      213: 8037388675453849575
+    second: Skull_RunUp_4
+  - first:
+      213: 2742455446074303293
+    second: Skull_RunUp_5
+  - first:
+      213: -7224098599024431090
+    second: Skull_AttackUp_0
+  - first:
+      213: 5947910818258343698
+    second: Skull_AttackUp_1
+  - first:
+      213: -466017110586354051
+    second: Skull_AttackUp_2
+  - first:
+      213: -2573726959341001033
+    second: Skull_AttackUp_3
+  - first:
+      213: 7041647309777259599
+    second: Skull_AttackUp_4
+  - first:
+      213: -7234082628595604161
+    second: Skull_AttackUp_5
+  - first:
+      213: 1177119091874768050
+    second: Skull_AttackUp_6
+  - first:
+      213: -4073239183048694810
+    second: Skull_BlockUp_0
+  - first:
+      213: 602601005840887489
+    second: Skull_BlockUp_1
+  - first:
+      213: 6307635834440844620
+    second: Skull_BlockUp_2
+  - first:
+      213: 2807121219831502793
+    second: Skull_BlockUp_3
+  - first:
+      213: -3072813128188592465
+    second: Skull_BlockUp_5
+  - first:
+      213: -2595926179403460586
+    second: Skull_BlockUp_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skull_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 761
+        width: 149
+        height: 150
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79241ff95d7baccd70612c2ebb91da66
+      internalID: -494234903228207923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 609
+        width: 149
+        height: 148
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2e6ff27c66f6f278bd417af3a569d7
+      internalID: 2246856351364347634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 305
+        width: 149
+        height: 146
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe20de5294c4b7498278e256403c634
+      internalID: -8078879503657710732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 305
+        width: 149
+        height: 146
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32aa7258134ead6e69415cc5c87ffff5
+      internalID: -5572515866310955666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 305
+        width: 149
+        height: 146
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5901bbca9e0af2daf511183ef1a760
+      internalID: 4348508821272791794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 154
+        width: 149
+        height: 146
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bad5f3d5e7415c6e38eb084036f7d88
+      internalID: 841433422570460614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 609
+        width: 149
+        height: 148
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577f0a8b6d536a7438ad27bb55cbcb32
+      internalID: -2918602439561876876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 915
+        width: 151
+        height: 154
+      alignment: 9
+      pivot: {x: 0.54304636, y: 0.45454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a9cd59db6e6f37fae73357bb5a23fd
+      internalID: -816896071573803209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 456
+        width: 149
+        height: 147
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d504e4766a60b201ace09ff8436935f
+      internalID: -1346490220011975904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 9
+        width: 148
+        height: 141
+      alignment: 9
+      pivot: {x: 0.53378378, y: 0.4964539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273e69b81fa4cb62f843cdf2212465ab
+      internalID: -6395558181293733022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 915
+        width: 151
+        height: 154
+      alignment: 9
+      pivot: {x: 0.54304636, y: 0.45454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586e1d8c0ee9b1974e1d4c852e69a425
+      internalID: -2851309026696121961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 456
+        width: 149
+        height: 147
+      alignment: 9
+      pivot: {x: 0.53691275, y: 0.47619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c4009229546f3c2a379f8ba6f50cbbb
+      internalID: -3728970447324777534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 9
+        width: 148
+        height: 141
+      alignment: 9
+      pivot: {x: 0.53378378, y: 0.4964539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5afd7bf530e3f915d7e115519a73bda
+      internalID: 3868547821666713489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 761
+        width: 173
+        height: 150
+      alignment: 9
+      pivot: {x: 0.58959538, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e42f0311f9769a1821bb9273c52331
+      internalID: -7645934577135290726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 917
+        width: 195
+        height: 152
+      alignment: 9
+      pivot: {x: 0.62564103, y: 0.46052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7b8c0ffb7e74bcac0ae24961381c6e
+      internalID: 1980330461431231676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1073
+        width: 128
+        height: 255
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.73333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488a66cdbab915928397d55d4fa249ef
+      internalID: -3996268685550873198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 1076
+        width: 128
+        height: 252
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.73015873}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808cc5d80945781ce63966fa6bb8dee7
+      internalID: 39624028398647324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1144
+        width: 126
+        height: 184
+      alignment: 9
+      pivot: {x: 0.41269841, y: 0.61413043}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619b7c48ebfb9fa6e910227ebb2927e2
+      internalID: -2190020141146988634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 127
+        height: 144
+      alignment: 9
+      pivot: {x: 0.44094488, y: 0.48611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33faa7442365070ac882724f17c9eb9
+      internalID: 2539936131164033136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 455
+        width: 144
+        height: 148
+      alignment: 9
+      pivot: {x: 0.52083333, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b392e2ce1575f67b4e82c1260d14798c
+      internalID: 3716282017285273211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_0
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 761
+        width: 126
+        height: 150
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fbbadfa27acd7796a3dad75bcbd44a2
+      internalID: -3477994997294508167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_1
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 761
+        width: 126
+        height: 150
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752d3933ab07b3133e7be6fbbdba39fc
+      internalID: -779904266389703917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_2
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 455
+        width: 126
+        height: 148
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de152718b40a47b01373d79ac3405587
+      internalID: 6779367801129420720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_3
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 154
+        width: 126
+        height: 146
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f0955855fb82df446f72bca0e7503d
+      internalID: 2661791586408170207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_5
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 761
+        width: 126
+        height: 150
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd57129288aee6eacf49c9cca80935a
+      internalID: 5536455738509684334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockDown_6
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 761
+        width: 126
+        height: 150
+      alignment: 9
+      pivot: {x: 0.63492063, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0559940500e08553b946b830addcfced
+      internalID: -8837870044527426221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 761
+        width: 147
+        height: 150
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfebe5a9487a510359cbae92c74c4eef
+      internalID: 6911870568358367491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 455
+        width: 147
+        height: 148
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b3775102f623231b0f52e59376b7da
+      internalID: -2111212610480889053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 154
+        width: 147
+        height: 146
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf94c08eed43d4b333cc32d50885866
+      internalID: -7135588533341504181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 154
+        width: 147
+        height: 146
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370e6e5d03ae71b49c48f40966fcbfb1
+      internalID: -5256142369322012236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 154
+        width: 147
+        height: 146
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599a9dbd9cb8dc26a568391c3f789aaf
+      internalID: -2766725583362008026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 154
+        width: 147
+        height: 146
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17661e5d54c8dc00aa1bbbbf601815a
+      internalID: 3564143794864295360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 455
+        width: 147
+        height: 148
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa765feafd10279c5a2ec47ed599c91
+      internalID: -385227098571079047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 915
+        width: 150
+        height: 154
+      alignment: 9
+      pivot: {x: 0.49333333, y: 0.45454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e640992f040d2ab1e7669d19cdee8969
+      internalID: 7368057417588615857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 304
+        width: 147
+        height: 147
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0ff9fdb8f29798cf9d3904d5cec381
+      internalID: -2733691580665653352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 9
+        width: 146
+        height: 141
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0.4964539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a5373c5c98db8a55e315bc6ac6738c
+      internalID: -3196087628158411894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 915
+        width: 150
+        height: 154
+      alignment: 9
+      pivot: {x: 0.49333333, y: 0.45454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8718ef622a97784baf2c002ebd3597d8
+      internalID: 511421762606954571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 304
+        width: 147
+        height: 147
+      alignment: 9
+      pivot: {x: 0.50340136, y: 0.47619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef8a8a6a9a2c8fe78f44c592ed9c131c
+      internalID: 8037388675453849575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 9
+        width: 146
+        height: 141
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0.4964539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60f28b2b398233dc4f08ea5c9bdb59d
+      internalID: 2742455446074303293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 607
+        width: 170
+        height: 150
+      alignment: 9
+      pivot: {x: 0.44705882, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbed8995ec0700ef7637096e1af435c
+      internalID: -7224098599024431090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 304
+        width: 188
+        height: 147
+      alignment: 9
+      pivot: {x: 0.41489362, y: 0.47619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28b396035fdd7126e47831d9223d42a
+      internalID: 5947910818258343698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1089
+        width: 142
+        height: 239
+      alignment: 9
+      pivot: {x: 0.54929577, y: 0.29288703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79885fe8303f167db4c8fe82cd248ca4
+      internalID: -466017110586354051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1084
+        width: 132
+        height: 244
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.28688525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4848f777a226b71524c728bc679e01
+      internalID: -2573726959341001033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1134
+        width: 122
+        height: 194
+      alignment: 9
+      pivot: {x: 0.62295082, y: 0.36082474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b8f4eb84dbcc4f11d9feeed80e6c16
+      internalID: 7041647309777259599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 1157
+        width: 136
+        height: 171
+      alignment: 9
+      pivot: {x: 0.54411765, y: 0.40935673}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9b602d56bc253f3d8a5f879d3430d0
+      internalID: -7234082628595604161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 915
+        width: 144
+        height: 154
+      alignment: 9
+      pivot: {x: 0.51388889, y: 0.45454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9055f793d186a4b2e9f661accd9ebdd1
+      internalID: 1177119091874768050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_0
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 607
+        width: 127
+        height: 150
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4778f28b412e23e69d36487d98d991ea
+      internalID: -4073239183048694810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_1
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 607
+        width: 127
+        height: 150
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885cde6c0e706ec1b5a6c30fdfd9c2cc
+      internalID: 602601005840887489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_2
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 455
+        width: 127
+        height: 148
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.47297297}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d789395f445f054c6d735633d6377f12
+      internalID: 6307635834440844620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_3
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 154
+        width: 127
+        height: 146
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.47945205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f4e5e06d8497c956cc8f7b3d6b960d
+      internalID: 2807121219831502793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_5
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 607
+        width: 127
+        height: 150
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555b2cbd89297eafc657be2298317b55
+      internalID: -3072813128188592465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skull_BlockUp_6
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 607
+        width: 127
+        height: 150
+      alignment: 9
+      pivot: {x: 0.42519685, y: 0.46666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf96ae4c5851016cc30087005eea0a4
+      internalID: -2595926179403460586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Skull_IdleDown_0: -494234903228207923
+      Skull_IdleDown_2: 2246856351364347634
+      Skull_IdleDown_3: -8078879503657710732
+      Skull_IdleDown_4: -5572515866310955666
+      Skull_IdleDown_5: 4348508821272791794
+      Skull_IdleDown_6: 841433422570460614
+      Skull_IdleDown_7: -2918602439561876876
+      Skull_RunDown_0: -816896071573803209
+      Skull_RunDown_1: -1346490220011975904
+      Skull_RunDown_2: -6395558181293733022
+      Skull_RunDown_3: -2851309026696121961
+      Skull_RunDown_4: -3728970447324777534
+      Skull_RunDown_5: 3868547821666713489
+      Skull_AttackDown_0: -7645934577135290726
+      Skull_AttackDown_1: 1980330461431231676
+      Skull_AttackDown_2: -3996268685550873198
+      Skull_AttackDown_3: 39624028398647324
+      Skull_AttackDown_4: -2190020141146988634
+      Skull_AttackDown_5: 2539936131164033136
+      Skull_AttackDown_6: 3716282017285273211
+      Skull_BlockDown_0: -3477994997294508167
+      Skull_BlockDown_1: -779904266389703917
+      Skull_BlockDown_2: 6779367801129420720
+      Skull_BlockDown_3: 2661791586408170207
+      Skull_BlockDown_5: 5536455738509684334
+      Skull_BlockDown_6: -8837870044527426221
+      Skull_IdleUp_0: 6911870568358367491
+      Skull_IdleUp_2: -2111212610480889053
+      Skull_IdleUp_3: -7135588533341504181
+      Skull_IdleUp_4: -5256142369322012236
+      Skull_IdleUp_5: -2766725583362008026
+      Skull_IdleUp_6: 3564143794864295360
+      Skull_IdleUp_7: -385227098571079047
+      Skull_RunUp_0: 7368057417588615857
+      Skull_RunUp_1: -2733691580665653352
+      Skull_RunUp_2: -3196087628158411894
+      Skull_RunUp_3: 511421762606954571
+      Skull_RunUp_4: 8037388675453849575
+      Skull_RunUp_5: 2742455446074303293
+      Skull_AttackUp_0: -7224098599024431090
+      Skull_AttackUp_1: 5947910818258343698
+      Skull_AttackUp_2: -466017110586354051
+      Skull_AttackUp_3: -2573726959341001033
+      Skull_AttackUp_4: 7041647309777259599
+      Skull_AttackUp_5: -7234082628595604161
+      Skull_AttackUp_6: 1177119091874768050
+      Skull_BlockUp_0: -4073239183048694810
+      Skull_BlockUp_1: 602601005840887489
+      Skull_BlockUp_2: 6307635834440844620
+      Skull_BlockUp_3: 2807121219831502793
+      Skull_BlockUp_5: -3072813128188592465
+      Skull_BlockUp_6: -2595926179403460586
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

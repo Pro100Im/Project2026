@@ -1,60 +1,6 @@
 {
  "looks": [
   {
-   "name": "Pawn",
-   "sheet": "Assets/Sources/My/Units/Pawn_Views.png",
-   "clips": [
-    {
-     "state": "IdleDown",
-     "sprites": [
-      "Pawn_IdleDown_0",
-      "Pawn_IdleDown_1",
-      "Pawn_IdleDown_2",
-      "Pawn_IdleDown_3",
-      "Pawn_IdleDown_4",
-      "Pawn_IdleDown_5",
-      "Pawn_IdleDown_6",
-      "Pawn_IdleDown_0"
-     ]
-    },
-    {
-     "state": "RunDown",
-     "sprites": [
-      "Pawn_RunDown_0",
-      "Pawn_RunDown_1",
-      "Pawn_RunDown_2",
-      "Pawn_RunDown_3",
-      "Pawn_RunDown_4",
-      "Pawn_RunDown_5"
-     ]
-    },
-    {
-     "state": "IdleUp",
-     "sprites": [
-      "Pawn_IdleUp_0",
-      "Pawn_IdleUp_1",
-      "Pawn_IdleUp_2",
-      "Pawn_IdleUp_3",
-      "Pawn_IdleUp_4",
-      "Pawn_IdleUp_5",
-      "Pawn_IdleUp_6",
-      "Pawn_IdleUp_0"
-     ]
-    },
-    {
-     "state": "RunUp",
-     "sprites": [
-      "Pawn_RunUp_0",
-      "Pawn_RunUp_1",
-      "Pawn_RunUp_2",
-      "Pawn_RunUp_3",
-      "Pawn_RunUp_4",
-      "Pawn_RunUp_5"
-     ]
-    }
-   ]
-  },
-  {
    "name": "Torch Goblin",
    "sheet": "Assets/Sources/My/Units/Torch Goblin_Views.png",
    "clips": [
@@ -304,6 +250,2012 @@
       "Warrior_BlockUp_3",
       "Warrior_BlockUp_4",
       "Warrior_BlockUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Thief",
+   "sheet": "Assets/Sources/My/Units/Thief_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Thief_IdleDown_0",
+      "Thief_IdleDown_1",
+      "Thief_IdleDown_2",
+      "Thief_IdleDown_3",
+      "Thief_IdleDown_4",
+      "Thief_IdleDown_5"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Thief_RunDown_0",
+      "Thief_RunDown_1",
+      "Thief_RunDown_2",
+      "Thief_RunDown_3",
+      "Thief_RunDown_4",
+      "Thief_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Thief_AttackDown_0",
+      "Thief_AttackDown_1",
+      "Thief_AttackDown_2",
+      "Thief_AttackDown_3",
+      "Thief_AttackDown_4",
+      "Thief_AttackDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Thief_IdleUp_0",
+      "Thief_IdleUp_1",
+      "Thief_IdleUp_2",
+      "Thief_IdleUp_3",
+      "Thief_IdleUp_4",
+      "Thief_IdleUp_5"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Thief_RunUp_0",
+      "Thief_RunUp_1",
+      "Thief_RunUp_2",
+      "Thief_RunUp_3",
+      "Thief_RunUp_4",
+      "Thief_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Thief_AttackUp_0",
+      "Thief_AttackUp_1",
+      "Thief_AttackUp_2",
+      "Thief_AttackUp_3",
+      "Thief_AttackUp_4",
+      "Thief_AttackUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pawn Knife",
+   "sheet": "Assets/Sources/My/Units/Pawn Knife_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Pawn Knife_IdleDown_0",
+      "Pawn Knife_IdleDown_1",
+      "Pawn Knife_IdleDown_2",
+      "Pawn Knife_IdleDown_3",
+      "Pawn Knife_IdleDown_4",
+      "Pawn Knife_IdleDown_5",
+      "Pawn Knife_IdleDown_6",
+      "Pawn Knife_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Pawn Knife_RunDown_0",
+      "Pawn Knife_RunDown_1",
+      "Pawn Knife_RunDown_2",
+      "Pawn Knife_RunDown_3",
+      "Pawn Knife_RunDown_4",
+      "Pawn Knife_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Pawn Knife_AttackDown_0",
+      "Pawn Knife_AttackDown_1",
+      "Pawn Knife_AttackDown_2",
+      "Pawn Knife_AttackDown_3"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Pawn Knife_IdleUp_0",
+      "Pawn Knife_IdleUp_1",
+      "Pawn Knife_IdleUp_2",
+      "Pawn Knife_IdleUp_3",
+      "Pawn Knife_IdleUp_4",
+      "Pawn Knife_IdleUp_5",
+      "Pawn Knife_IdleUp_6",
+      "Pawn Knife_IdleUp_0"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Pawn Knife_RunUp_0",
+      "Pawn Knife_RunUp_1",
+      "Pawn Knife_RunUp_2",
+      "Pawn Knife_RunUp_3",
+      "Pawn Knife_RunUp_4",
+      "Pawn Knife_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Pawn Knife_AttackUp_0",
+      "Pawn Knife_AttackUp_1",
+      "Pawn Knife_AttackUp_2",
+      "Pawn Knife_AttackUp_3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gnome",
+   "sheet": "Assets/Sources/My/Units/Gnome_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Gnome_IdleDown_0",
+      "Gnome_IdleDown_1",
+      "Gnome_IdleDown_2",
+      "Gnome_IdleDown_3",
+      "Gnome_IdleDown_4",
+      "Gnome_IdleDown_5",
+      "Gnome_IdleDown_6",
+      "Gnome_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Gnome_RunDown_0",
+      "Gnome_RunDown_1",
+      "Gnome_RunDown_2",
+      "Gnome_RunDown_3",
+      "Gnome_RunDown_4",
+      "Gnome_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Gnome_AttackDown_0",
+      "Gnome_AttackDown_1",
+      "Gnome_AttackDown_2",
+      "Gnome_AttackDown_3",
+      "Gnome_AttackDown_4",
+      "Gnome_AttackDown_5",
+      "Gnome_AttackDown_6"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Gnome_IdleUp_0",
+      "Gnome_IdleUp_1",
+      "Gnome_IdleUp_2",
+      "Gnome_IdleUp_3",
+      "Gnome_IdleUp_4",
+      "Gnome_IdleUp_5",
+      "Gnome_IdleUp_6",
+      "Gnome_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Gnome_RunUp_0",
+      "Gnome_RunUp_1",
+      "Gnome_RunUp_2",
+      "Gnome_RunUp_3",
+      "Gnome_RunUp_4",
+      "Gnome_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Gnome_AttackUp_0",
+      "Gnome_AttackUp_1",
+      "Gnome_AttackUp_2",
+      "Gnome_AttackUp_3",
+      "Gnome_AttackUp_4",
+      "Gnome_AttackUp_5",
+      "Gnome_AttackUp_6"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Archer",
+   "sheet": "Assets/Sources/My/Units/Archer_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Archer_IdleDown_0",
+      "Archer_IdleDown_1",
+      "Archer_IdleDown_2",
+      "Archer_IdleDown_3",
+      "Archer_IdleDown_4",
+      "Archer_IdleDown_5"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Archer_RunDown_0",
+      "Archer_RunDown_1",
+      "Archer_RunDown_2",
+      "Archer_RunDown_3"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Archer_AttackDown_0",
+      "Archer_AttackDown_1",
+      "Archer_AttackDown_2",
+      "Archer_AttackDown_3",
+      "Archer_AttackDown_4",
+      "Archer_AttackDown_5",
+      "Archer_AttackDown_6",
+      "Archer_AttackDown_7"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Archer_IdleUp_0",
+      "Archer_IdleUp_1",
+      "Archer_IdleUp_2",
+      "Archer_IdleUp_3",
+      "Archer_IdleUp_4",
+      "Archer_IdleUp_5"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Archer_RunUp_0",
+      "Archer_RunUp_1",
+      "Archer_RunUp_2",
+      "Archer_RunUp_3"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Archer_AttackUp_0",
+      "Archer_AttackUp_1",
+      "Archer_AttackUp_2",
+      "Archer_AttackUp_3",
+      "Archer_AttackUp_4",
+      "Archer_AttackUp_5",
+      "Archer_AttackUp_6",
+      "Archer_AttackUp_7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Monk",
+   "sheet": "Assets/Sources/My/Units/Monk_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Monk_IdleDown_0",
+      "Monk_IdleDown_1",
+      "Monk_IdleDown_2",
+      "Monk_IdleDown_3",
+      "Monk_IdleDown_4",
+      "Monk_IdleDown_5"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Monk_RunDown_0",
+      "Monk_RunDown_1",
+      "Monk_RunDown_2",
+      "Monk_RunDown_3"
+     ]
+    },
+    {
+     "state": "HealDown",
+     "sprites": [
+      "Monk_HealDown_0",
+      "Monk_HealDown_1",
+      "Monk_HealDown_2",
+      "Monk_HealDown_3",
+      "Monk_HealDown_4",
+      "Monk_HealDown_5",
+      "Monk_HealDown_6",
+      "Monk_HealDown_7",
+      "Monk_HealDown_8",
+      "Monk_HealDown_9",
+      "Monk_HealDown_10"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Monk_IdleUp_0",
+      "Monk_IdleUp_1",
+      "Monk_IdleUp_2",
+      "Monk_IdleUp_3",
+      "Monk_IdleUp_4",
+      "Monk_IdleUp_5"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Monk_RunUp_0",
+      "Monk_RunUp_1",
+      "Monk_RunUp_2",
+      "Monk_RunUp_3"
+     ]
+    },
+    {
+     "state": "HealUp",
+     "sprites": [
+      "Monk_HealUp_0",
+      "Monk_HealUp_1",
+      "Monk_HealUp_2",
+      "Monk_HealUp_3",
+      "Monk_HealUp_4",
+      "Monk_HealUp_5",
+      "Monk_HealUp_6",
+      "Monk_HealUp_7",
+      "Monk_HealUp_8",
+      "Monk_HealUp_9",
+      "Monk_HealUp_10"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pawn",
+   "sheet": "Assets/Sources/My/Units/Pawn_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Pawn_IdleDown_0",
+      "Pawn_IdleDown_1",
+      "Pawn_IdleDown_2",
+      "Pawn_IdleDown_3",
+      "Pawn_IdleDown_4",
+      "Pawn_IdleDown_5",
+      "Pawn_IdleDown_6",
+      "Pawn_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Pawn_RunDown_0",
+      "Pawn_RunDown_1",
+      "Pawn_RunDown_2",
+      "Pawn_RunDown_3",
+      "Pawn_RunDown_4",
+      "Pawn_RunDown_5"
+     ]
+    },
+    {
+     "state": "RunAxeDown",
+     "sprites": [
+      "Pawn_RunAxeDown_0",
+      "Pawn_RunAxeDown_1",
+      "Pawn_RunAxeDown_2",
+      "Pawn_RunAxeDown_0",
+      "Pawn_RunAxeDown_4",
+      "Pawn_RunAxeDown_5"
+     ]
+    },
+    {
+     "state": "RunPickaxeDown",
+     "sprites": [
+      "Pawn_RunPickaxeDown_0",
+      "Pawn_RunPickaxeDown_1",
+      "Pawn_RunPickaxeDown_2",
+      "Pawn_RunPickaxeDown_0",
+      "Pawn_RunPickaxeDown_4",
+      "Pawn_RunPickaxeDown_5"
+     ]
+    },
+    {
+     "state": "RunHammerDown",
+     "sprites": [
+      "Pawn_RunHammerDown_0",
+      "Pawn_RunHammerDown_1",
+      "Pawn_RunHammerDown_2",
+      "Pawn_RunHammerDown_0",
+      "Pawn_RunHammerDown_4",
+      "Pawn_RunHammerDown_5"
+     ]
+    },
+    {
+     "state": "RunBooksDown",
+     "sprites": [
+      "Pawn_RunBooksDown_0",
+      "Pawn_RunBooksDown_1",
+      "Pawn_RunBooksDown_2",
+      "Pawn_RunBooksDown_0",
+      "Pawn_RunBooksDown_4",
+      "Pawn_RunBooksDown_5"
+     ]
+    },
+    {
+     "state": "RunCrystalDown",
+     "sprites": [
+      "Pawn_RunCrystalDown_0",
+      "Pawn_RunCrystalDown_1",
+      "Pawn_RunCrystalDown_2",
+      "Pawn_RunCrystalDown_0",
+      "Pawn_RunCrystalDown_4",
+      "Pawn_RunCrystalDown_5"
+     ]
+    },
+    {
+     "state": "RunGoldDown",
+     "sprites": [
+      "Pawn_RunGoldDown_0",
+      "Pawn_RunGoldDown_1",
+      "Pawn_RunGoldDown_2",
+      "Pawn_RunGoldDown_0",
+      "Pawn_RunGoldDown_4",
+      "Pawn_RunGoldDown_5"
+     ]
+    },
+    {
+     "state": "RunStoneDown",
+     "sprites": [
+      "Pawn_RunStoneDown_0",
+      "Pawn_RunStoneDown_1",
+      "Pawn_RunStoneDown_2",
+      "Pawn_RunStoneDown_0",
+      "Pawn_RunStoneDown_4",
+      "Pawn_RunStoneDown_5"
+     ]
+    },
+    {
+     "state": "RunWoodDown",
+     "sprites": [
+      "Pawn_RunWoodDown_0",
+      "Pawn_RunWoodDown_1",
+      "Pawn_RunWoodDown_2",
+      "Pawn_RunWoodDown_0",
+      "Pawn_RunWoodDown_4",
+      "Pawn_RunWoodDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Pawn_IdleUp_0",
+      "Pawn_IdleUp_1",
+      "Pawn_IdleUp_2",
+      "Pawn_IdleUp_3",
+      "Pawn_IdleUp_4",
+      "Pawn_IdleUp_5",
+      "Pawn_IdleUp_6",
+      "Pawn_IdleUp_0"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Pawn_RunUp_0",
+      "Pawn_RunUp_1",
+      "Pawn_RunUp_2",
+      "Pawn_RunUp_3",
+      "Pawn_RunUp_4",
+      "Pawn_RunUp_5"
+     ]
+    },
+    {
+     "state": "RunAxeUp",
+     "sprites": [
+      "Pawn_RunAxeUp_0",
+      "Pawn_RunAxeUp_1",
+      "Pawn_RunAxeUp_2",
+      "Pawn_RunAxeUp_0",
+      "Pawn_RunAxeUp_4",
+      "Pawn_RunAxeUp_5"
+     ]
+    },
+    {
+     "state": "RunPickaxeUp",
+     "sprites": [
+      "Pawn_RunPickaxeUp_0",
+      "Pawn_RunPickaxeUp_1",
+      "Pawn_RunPickaxeUp_2",
+      "Pawn_RunPickaxeUp_0",
+      "Pawn_RunPickaxeUp_4",
+      "Pawn_RunPickaxeUp_5"
+     ]
+    },
+    {
+     "state": "RunHammerUp",
+     "sprites": [
+      "Pawn_RunHammerUp_0",
+      "Pawn_RunHammerUp_1",
+      "Pawn_RunHammerUp_2",
+      "Pawn_RunHammerUp_0",
+      "Pawn_RunHammerUp_4",
+      "Pawn_RunHammerUp_5"
+     ]
+    },
+    {
+     "state": "RunBooksUp",
+     "sprites": [
+      "Pawn_RunBooksUp_0",
+      "Pawn_RunBooksUp_1",
+      "Pawn_RunBooksUp_2",
+      "Pawn_RunBooksUp_0",
+      "Pawn_RunBooksUp_4",
+      "Pawn_RunBooksUp_5"
+     ]
+    },
+    {
+     "state": "RunCrystalUp",
+     "sprites": [
+      "Pawn_RunCrystalUp_0",
+      "Pawn_RunCrystalUp_1",
+      "Pawn_RunCrystalUp_2",
+      "Pawn_RunCrystalUp_0",
+      "Pawn_RunCrystalUp_4",
+      "Pawn_RunCrystalUp_5"
+     ]
+    },
+    {
+     "state": "RunGoldUp",
+     "sprites": [
+      "Pawn_RunGoldUp_0",
+      "Pawn_RunGoldUp_1",
+      "Pawn_RunGoldUp_2",
+      "Pawn_RunGoldUp_0",
+      "Pawn_RunGoldUp_4",
+      "Pawn_RunGoldUp_5"
+     ]
+    },
+    {
+     "state": "RunStoneUp",
+     "sprites": [
+      "Pawn_RunStoneUp_0",
+      "Pawn_RunStoneUp_1",
+      "Pawn_RunStoneUp_2",
+      "Pawn_RunStoneUp_0",
+      "Pawn_RunStoneUp_4",
+      "Pawn_RunStoneUp_5"
+     ]
+    },
+    {
+     "state": "RunWoodUp",
+     "sprites": [
+      "Pawn_RunWoodUp_0",
+      "Pawn_RunWoodUp_1",
+      "Pawn_RunWoodUp_2",
+      "Pawn_RunWoodUp_0",
+      "Pawn_RunWoodUp_4",
+      "Pawn_RunWoodUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Harpoon Shark",
+   "sheet": "Assets/Sources/My/Units/Harpoon Shark_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Harpoon Shark_IdleDown_0",
+      "Harpoon Shark_IdleDown_1",
+      "Harpoon Shark_IdleDown_2",
+      "Harpoon Shark_IdleDown_3",
+      "Harpoon Shark_IdleDown_4",
+      "Harpoon Shark_IdleDown_5",
+      "Harpoon Shark_IdleDown_6",
+      "Harpoon Shark_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Harpoon Shark_RunDown_0",
+      "Harpoon Shark_RunDown_1",
+      "Harpoon Shark_RunDown_2",
+      "Harpoon Shark_RunDown_3",
+      "Harpoon Shark_RunDown_4",
+      "Harpoon Shark_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Harpoon Shark_AttackDown_0",
+      "Harpoon Shark_AttackDown_1",
+      "Harpoon Shark_AttackDown_2",
+      "Harpoon Shark_AttackDown_3",
+      "Harpoon Shark_AttackDown_4",
+      "Harpoon Shark_AttackDown_5",
+      "Harpoon Shark_AttackDown_6",
+      "Harpoon Shark_IdleDown_0"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Harpoon Shark_IdleUp_0",
+      "Harpoon Shark_IdleUp_1",
+      "Harpoon Shark_IdleUp_2",
+      "Harpoon Shark_IdleUp_3",
+      "Harpoon Shark_IdleUp_4",
+      "Harpoon Shark_IdleUp_5",
+      "Harpoon Shark_IdleUp_6",
+      "Harpoon Shark_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Harpoon Shark_RunUp_0",
+      "Harpoon Shark_RunUp_1",
+      "Harpoon Shark_RunUp_2",
+      "Harpoon Shark_RunUp_3",
+      "Harpoon Shark_RunUp_4",
+      "Harpoon Shark_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Harpoon Shark_AttackUp_0",
+      "Harpoon Shark_AttackUp_1",
+      "Harpoon Shark_AttackUp_2",
+      "Harpoon Shark_AttackUp_3",
+      "Harpoon Shark_AttackUp_4",
+      "Harpoon Shark_AttackUp_5",
+      "Harpoon Shark_AttackUp_6",
+      "Harpoon Shark_IdleUp_0"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Spear Goblin",
+   "sheet": "Assets/Sources/My/Units/Spear Goblin_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Spear Goblin_IdleDown_0",
+      "Spear Goblin_IdleDown_1",
+      "Spear Goblin_IdleDown_2",
+      "Spear Goblin_IdleDown_3",
+      "Spear Goblin_IdleDown_4",
+      "Spear Goblin_IdleDown_5",
+      "Spear Goblin_IdleDown_6",
+      "Spear Goblin_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Spear Goblin_RunDown_0",
+      "Spear Goblin_RunDown_1",
+      "Spear Goblin_RunDown_2",
+      "Spear Goblin_RunDown_3",
+      "Spear Goblin_RunDown_4",
+      "Spear Goblin_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Spear Goblin_AttackDown_0",
+      "Spear Goblin_AttackDown_1",
+      "Spear Goblin_AttackDown_2",
+      "Spear Goblin_AttackDown_3",
+      "Spear Goblin_AttackDown_4",
+      "Spear Goblin_AttackDown_5",
+      "Spear Goblin_AttackDown_6"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Spear Goblin_IdleUp_0",
+      "Spear Goblin_IdleUp_1",
+      "Spear Goblin_IdleUp_2",
+      "Spear Goblin_IdleUp_3",
+      "Spear Goblin_IdleUp_4",
+      "Spear Goblin_IdleUp_5",
+      "Spear Goblin_IdleUp_6",
+      "Spear Goblin_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Spear Goblin_RunUp_0",
+      "Spear Goblin_RunUp_1",
+      "Spear Goblin_RunUp_2",
+      "Spear Goblin_RunUp_3",
+      "Spear Goblin_RunUp_4",
+      "Spear Goblin_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Spear Goblin_AttackUp_0",
+      "Spear Goblin_AttackUp_1",
+      "Spear Goblin_AttackUp_2",
+      "Spear Goblin_AttackUp_3",
+      "Spear Goblin_AttackUp_4",
+      "Spear Goblin_AttackUp_5",
+      "Spear Goblin_AttackUp_6"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gnoll",
+   "sheet": "Assets/Sources/My/Units/Gnoll_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Gnoll_IdleDown_0",
+      "Gnoll_IdleDown_1",
+      "Gnoll_IdleDown_2",
+      "Gnoll_IdleDown_3",
+      "Gnoll_IdleDown_4",
+      "Gnoll_IdleDown_5"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Gnoll_RunDown_0",
+      "Gnoll_RunDown_1",
+      "Gnoll_RunDown_2",
+      "Gnoll_RunDown_3",
+      "Gnoll_RunDown_4",
+      "Gnoll_RunDown_5",
+      "Gnoll_RunDown_6",
+      "Gnoll_RunDown_7"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Gnoll_AttackDown_0",
+      "Gnoll_AttackDown_1",
+      "Gnoll_AttackDown_2",
+      "Gnoll_AttackDown_3",
+      "Gnoll_AttackDown_4",
+      "Gnoll_AttackDown_5",
+      "Gnoll_AttackDown_6",
+      "Gnoll_AttackDown_7"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Gnoll_IdleUp_0",
+      "Gnoll_IdleUp_1",
+      "Gnoll_IdleUp_2",
+      "Gnoll_IdleUp_3",
+      "Gnoll_IdleUp_4",
+      "Gnoll_IdleUp_5"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Gnoll_RunUp_0",
+      "Gnoll_RunUp_1",
+      "Gnoll_RunUp_2",
+      "Gnoll_RunUp_3",
+      "Gnoll_RunUp_4",
+      "Gnoll_RunUp_5",
+      "Gnoll_RunUp_6",
+      "Gnoll_RunUp_7"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Gnoll_AttackUp_0",
+      "Gnoll_AttackUp_1",
+      "Gnoll_AttackUp_2",
+      "Gnoll_AttackUp_3",
+      "Gnoll_AttackUp_4",
+      "Gnoll_AttackUp_5",
+      "Gnoll_AttackUp_6",
+      "Gnoll_AttackUp_7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Paddle Shark",
+   "sheet": "Assets/Sources/My/Units/Paddle Shark_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Paddle Shark_IdleDown_0",
+      "Paddle Shark_IdleDown_1",
+      "Paddle Shark_IdleDown_2",
+      "Paddle Shark_IdleDown_3",
+      "Paddle Shark_IdleDown_4",
+      "Paddle Shark_IdleDown_5",
+      "Paddle Shark_IdleDown_6",
+      "Paddle Shark_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Paddle Shark_RunDown_0",
+      "Paddle Shark_RunDown_1",
+      "Paddle Shark_RunDown_2",
+      "Paddle Shark_RunDown_3",
+      "Paddle Shark_RunDown_4",
+      "Paddle Shark_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Paddle Shark_AttackDown_0",
+      "Paddle Shark_AttackDown_1",
+      "Paddle Shark_AttackDown_2",
+      "Paddle Shark_AttackDown_3",
+      "Paddle Shark_AttackDown_4",
+      "Paddle Shark_AttackDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Paddle Shark_IdleUp_0",
+      "Paddle Shark_IdleUp_1",
+      "Paddle Shark_IdleUp_2",
+      "Paddle Shark_IdleUp_3",
+      "Paddle Shark_IdleUp_4",
+      "Paddle Shark_IdleUp_5",
+      "Paddle Shark_IdleUp_6",
+      "Paddle Shark_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Paddle Shark_RunUp_0",
+      "Paddle Shark_RunUp_1",
+      "Paddle Shark_RunUp_2",
+      "Paddle Shark_RunUp_3",
+      "Paddle Shark_RunUp_4",
+      "Paddle Shark_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Paddle Shark_AttackUp_0",
+      "Paddle Shark_AttackUp_1",
+      "Paddle Shark_AttackUp_2",
+      "Paddle Shark_AttackUp_3",
+      "Paddle Shark_AttackUp_4",
+      "Paddle Shark_AttackUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bomb Fish",
+   "sheet": "Assets/Sources/My/Units/Bomb Fish_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Bomb Fish_IdleDown_0",
+      "Bomb Fish_IdleDown_1",
+      "Bomb Fish_IdleDown_2",
+      "Bomb Fish_IdleDown_3",
+      "Bomb Fish_IdleDown_4",
+      "Bomb Fish_IdleDown_5",
+      "Bomb Fish_IdleDown_6",
+      "Bomb Fish_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Bomb Fish_RunDown_0",
+      "Bomb Fish_RunDown_1",
+      "Bomb Fish_RunDown_2",
+      "Bomb Fish_RunDown_3",
+      "Bomb Fish_RunDown_4",
+      "Bomb Fish_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Bomb Fish_AttackDown_0",
+      "Bomb Fish_AttackDown_1",
+      "Bomb Fish_AttackDown_2",
+      "Bomb Fish_AttackDown_3",
+      "Bomb Fish_AttackDown_4",
+      "Bomb Fish_AttackDown_5",
+      "Bomb Fish_AttackDown_6"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Bomb Fish_IdleUp_0",
+      "Bomb Fish_IdleUp_1",
+      "Bomb Fish_IdleUp_2",
+      "Bomb Fish_IdleUp_3",
+      "Bomb Fish_IdleUp_4",
+      "Bomb Fish_IdleUp_5",
+      "Bomb Fish_IdleUp_6",
+      "Bomb Fish_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Bomb Fish_RunUp_0",
+      "Bomb Fish_RunUp_1",
+      "Bomb Fish_RunUp_2",
+      "Bomb Fish_RunUp_3",
+      "Bomb Fish_RunUp_4",
+      "Bomb Fish_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Bomb Fish_AttackUp_0",
+      "Bomb Fish_AttackUp_1",
+      "Bomb Fish_AttackUp_2",
+      "Bomb Fish_AttackUp_3",
+      "Bomb Fish_AttackUp_4",
+      "Bomb Fish_AttackUp_5",
+      "Bomb Fish_AttackUp_6"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Panda",
+   "sheet": "Assets/Sources/My/Units/Panda_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Panda_IdleDown_0",
+      "Panda_IdleDown_1",
+      "Panda_IdleDown_2",
+      "Panda_IdleDown_3",
+      "Panda_IdleDown_4",
+      "Panda_IdleDown_5",
+      "Panda_IdleDown_6",
+      "Panda_IdleDown_7",
+      "Panda_IdleDown_8",
+      "Panda_IdleDown_9"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Panda_RunDown_0",
+      "Panda_RunDown_1",
+      "Panda_RunDown_2",
+      "Panda_RunDown_3",
+      "Panda_RunDown_4",
+      "Panda_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Panda_AttackDown_0",
+      "Panda_AttackDown_1",
+      "Panda_AttackDown_2",
+      "Panda_AttackDown_3",
+      "Panda_AttackDown_4",
+      "Panda_AttackDown_5",
+      "Panda_AttackDown_6",
+      "Panda_AttackDown_7",
+      "Panda_AttackDown_8",
+      "Panda_AttackDown_9",
+      "Panda_AttackDown_10",
+      "Panda_AttackDown_11",
+      "Panda_AttackDown_12"
+     ]
+    },
+    {
+     "state": "BlockDown",
+     "sprites": [
+      "Panda_BlockDown_0",
+      "Panda_BlockDown_1",
+      "Panda_BlockDown_2",
+      "Panda_BlockDown_2",
+      "Panda_BlockDown_2",
+      "Panda_BlockDown_5",
+      "Panda_BlockDown_6",
+      "Panda_BlockDown_7"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Panda_IdleUp_0",
+      "Panda_IdleUp_1",
+      "Panda_IdleUp_2",
+      "Panda_IdleUp_3",
+      "Panda_IdleUp_4",
+      "Panda_IdleUp_5",
+      "Panda_IdleUp_6",
+      "Panda_IdleUp_7",
+      "Panda_IdleUp_8",
+      "Panda_IdleUp_9"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Panda_RunUp_0",
+      "Panda_RunUp_1",
+      "Panda_RunUp_2",
+      "Panda_RunUp_3",
+      "Panda_RunUp_4",
+      "Panda_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Panda_AttackUp_0",
+      "Panda_AttackUp_1",
+      "Panda_AttackUp_2",
+      "Panda_AttackUp_3",
+      "Panda_AttackUp_4",
+      "Panda_AttackUp_5",
+      "Panda_AttackUp_6",
+      "Panda_AttackUp_7",
+      "Panda_AttackUp_8",
+      "Panda_AttackUp_9",
+      "Panda_AttackUp_10",
+      "Panda_AttackUp_11",
+      "Panda_AttackUp_12"
+     ]
+    },
+    {
+     "state": "BlockUp",
+     "sprites": [
+      "Panda_BlockUp_0",
+      "Panda_BlockUp_1",
+      "Panda_BlockUp_2",
+      "Panda_BlockUp_2",
+      "Panda_BlockUp_2",
+      "Panda_BlockUp_5",
+      "Panda_BlockUp_6",
+      "Panda_BlockUp_7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Minotaur",
+   "sheet": "Assets/Sources/My/Units/Minotaur_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_3",
+      "Minotaur_IdleDown_4",
+      "Minotaur_IdleDown_5",
+      "Minotaur_IdleDown_6",
+      "Minotaur_IdleDown_7",
+      "Minotaur_IdleDown_8",
+      "Minotaur_IdleDown_9",
+      "Minotaur_IdleDown_10",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0",
+      "Minotaur_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Minotaur_RunDown_0",
+      "Minotaur_RunDown_1",
+      "Minotaur_RunDown_2",
+      "Minotaur_RunDown_3",
+      "Minotaur_RunDown_4",
+      "Minotaur_RunDown_5",
+      "Minotaur_RunDown_6",
+      "Minotaur_RunDown_7"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Minotaur_AttackDown_0",
+      "Minotaur_AttackDown_1",
+      "Minotaur_AttackDown_2",
+      "Minotaur_AttackDown_3",
+      "Minotaur_AttackDown_4",
+      "Minotaur_AttackDown_5",
+      "Minotaur_AttackDown_6",
+      "Minotaur_AttackDown_7",
+      "Minotaur_AttackDown_8",
+      "Minotaur_AttackDown_9",
+      "Minotaur_AttackDown_10",
+      "Minotaur_AttackDown_11"
+     ]
+    },
+    {
+     "state": "BlockDown",
+     "sprites": [
+      "Minotaur_BlockDown_0",
+      "Minotaur_BlockDown_1",
+      "Minotaur_BlockDown_2",
+      "Minotaur_BlockDown_3",
+      "Minotaur_BlockDown_3",
+      "Minotaur_BlockDown_3",
+      "Minotaur_BlockDown_3",
+      "Minotaur_BlockDown_7",
+      "Minotaur_BlockDown_8",
+      "Minotaur_BlockDown_9",
+      "Minotaur_BlockDown_10"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_3",
+      "Minotaur_IdleUp_4",
+      "Minotaur_IdleUp_5",
+      "Minotaur_IdleUp_6",
+      "Minotaur_IdleUp_7",
+      "Minotaur_IdleUp_8",
+      "Minotaur_IdleUp_9",
+      "Minotaur_IdleUp_10",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0",
+      "Minotaur_IdleUp_0"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Minotaur_RunUp_0",
+      "Minotaur_RunUp_1",
+      "Minotaur_RunUp_2",
+      "Minotaur_RunUp_3",
+      "Minotaur_RunUp_4",
+      "Minotaur_RunUp_5",
+      "Minotaur_RunUp_6",
+      "Minotaur_RunUp_7"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Minotaur_AttackUp_0",
+      "Minotaur_AttackUp_1",
+      "Minotaur_AttackUp_2",
+      "Minotaur_AttackUp_3",
+      "Minotaur_AttackUp_4",
+      "Minotaur_AttackUp_5",
+      "Minotaur_AttackUp_6",
+      "Minotaur_AttackUp_7",
+      "Minotaur_AttackUp_8",
+      "Minotaur_AttackUp_9",
+      "Minotaur_AttackUp_10",
+      "Minotaur_AttackUp_11"
+     ]
+    },
+    {
+     "state": "BlockUp",
+     "sprites": [
+      "Minotaur_BlockUp_0",
+      "Minotaur_BlockUp_1",
+      "Minotaur_BlockUp_2",
+      "Minotaur_BlockUp_3",
+      "Minotaur_BlockUp_3",
+      "Minotaur_BlockUp_3",
+      "Minotaur_BlockUp_3",
+      "Minotaur_BlockUp_7",
+      "Minotaur_BlockUp_8",
+      "Minotaur_BlockUp_9",
+      "Minotaur_BlockUp_10"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pig",
+   "sheet": "Assets/Sources/My/Units/Pig_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Pig_IdleDown_0",
+      "Pig_IdleDown_0",
+      "Pig_IdleDown_2",
+      "Pig_IdleDown_3",
+      "Pig_IdleDown_4",
+      "Pig_IdleDown_5",
+      "Pig_IdleDown_6",
+      "Pig_IdleDown_7",
+      "Pig_IdleDown_0",
+      "Pig_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Pig_RunDown_0",
+      "Pig_RunDown_1",
+      "Pig_RunDown_2",
+      "Pig_RunDown_3"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Pig_IdleUp_0",
+      "Pig_IdleUp_1",
+      "Pig_IdleUp_2",
+      "Pig_IdleUp_3",
+      "Pig_IdleUp_4",
+      "Pig_IdleUp_5",
+      "Pig_IdleUp_6",
+      "Pig_IdleUp_7",
+      "Pig_IdleUp_0",
+      "Pig_IdleUp_0"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Pig_RunUp_0",
+      "Pig_RunUp_1",
+      "Pig_RunUp_2",
+      "Pig_RunUp_3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pig Rider Spear Goblin",
+   "sheet": "Assets/Sources/My/Units/Pig Rider Spear Goblin_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Pig Rider Spear Goblin_IdleDown_0",
+      "Pig Rider Spear Goblin_IdleDown_1",
+      "Pig Rider Spear Goblin_IdleDown_2",
+      "Pig Rider Spear Goblin_IdleDown_3",
+      "Pig Rider Spear Goblin_IdleDown_4",
+      "Pig Rider Spear Goblin_IdleDown_5",
+      "Pig Rider Spear Goblin_IdleDown_6",
+      "Pig Rider Spear Goblin_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Pig Rider Spear Goblin_RunDown_0",
+      "Pig Rider Spear Goblin_RunDown_1",
+      "Pig Rider Spear Goblin_RunDown_2",
+      "Pig Rider Spear Goblin_RunDown_3"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Pig Rider Spear Goblin_AttackDown_0",
+      "Pig Rider Spear Goblin_AttackDown_1",
+      "Pig Rider Spear Goblin_AttackDown_2",
+      "Pig Rider Spear Goblin_AttackDown_3",
+      "Pig Rider Spear Goblin_AttackDown_4",
+      "Pig Rider Spear Goblin_AttackDown_5",
+      "Pig Rider Spear Goblin_AttackDown_6"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Pig Rider Spear Goblin_IdleUp_0",
+      "Pig Rider Spear Goblin_IdleUp_1",
+      "Pig Rider Spear Goblin_IdleUp_2",
+      "Pig Rider Spear Goblin_IdleUp_3",
+      "Pig Rider Spear Goblin_IdleUp_4",
+      "Pig Rider Spear Goblin_IdleUp_5",
+      "Pig Rider Spear Goblin_IdleUp_6",
+      "Pig Rider Spear Goblin_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Pig Rider Spear Goblin_RunUp_0",
+      "Pig Rider Spear Goblin_RunUp_1",
+      "Pig Rider Spear Goblin_RunUp_2",
+      "Pig Rider Spear Goblin_RunUp_3"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Pig Rider Spear Goblin_AttackUp_0",
+      "Pig Rider Spear Goblin_AttackUp_1",
+      "Pig Rider Spear Goblin_AttackUp_2",
+      "Pig Rider Spear Goblin_AttackUp_3",
+      "Pig Rider Spear Goblin_AttackUp_4",
+      "Pig Rider Spear Goblin_AttackUp_5",
+      "Pig Rider Spear Goblin_AttackUp_6"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Snake",
+   "sheet": "Assets/Sources/My/Units/Snake_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Snake_IdleDown_0",
+      "Snake_IdleDown_1",
+      "Snake_IdleDown_2",
+      "Snake_IdleDown_3",
+      "Snake_IdleDown_4",
+      "Snake_IdleDown_5",
+      "Snake_IdleDown_6",
+      "Snake_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Snake_RunDown_0",
+      "Snake_RunDown_1",
+      "Snake_RunDown_2",
+      "Snake_RunDown_3",
+      "Snake_RunDown_4",
+      "Snake_RunDown_5",
+      "Snake_RunDown_6",
+      "Snake_RunDown_7"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Snake_AttackDown_0",
+      "Snake_AttackDown_1",
+      "Snake_AttackDown_2",
+      "Snake_AttackDown_3",
+      "Snake_AttackDown_4",
+      "Snake_AttackDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Snake_IdleUp_0",
+      "Snake_IdleUp_1",
+      "Snake_IdleUp_2",
+      "Snake_IdleUp_3",
+      "Snake_IdleUp_4",
+      "Snake_IdleUp_5",
+      "Snake_IdleUp_6",
+      "Snake_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Snake_RunUp_0",
+      "Snake_RunUp_1",
+      "Snake_RunUp_2",
+      "Snake_RunUp_3",
+      "Snake_RunUp_4",
+      "Snake_RunUp_5",
+      "Snake_RunUp_6",
+      "Snake_RunUp_7"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Snake_AttackUp_0",
+      "Snake_AttackUp_1",
+      "Snake_AttackUp_2",
+      "Snake_AttackUp_3",
+      "Snake_AttackUp_4",
+      "Snake_AttackUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lizard",
+   "sheet": "Assets/Sources/My/Units/Lizard_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Lizard_IdleDown_0",
+      "Lizard_IdleDown_1",
+      "Lizard_IdleDown_2",
+      "Lizard_IdleDown_3",
+      "Lizard_IdleDown_4",
+      "Lizard_IdleDown_5",
+      "Lizard_IdleDown_6"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Lizard_RunDown_0",
+      "Lizard_RunDown_1",
+      "Lizard_RunDown_2",
+      "Lizard_RunDown_3",
+      "Lizard_RunDown_4",
+      "Lizard_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Lizard_AttackDown_0",
+      "Lizard_AttackDown_1",
+      "Lizard_AttackDown_2",
+      "Lizard_AttackDown_3",
+      "Lizard_AttackDown_4",
+      "Lizard_AttackDown_5",
+      "Lizard_AttackDown_6",
+      "Lizard_AttackDown_7",
+      "Lizard_AttackDown_8"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Lizard_IdleUp_0",
+      "Lizard_IdleUp_1",
+      "Lizard_IdleUp_2",
+      "Lizard_IdleUp_3",
+      "Lizard_IdleUp_4",
+      "Lizard_IdleUp_5",
+      "Lizard_IdleUp_6"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Lizard_RunUp_0",
+      "Lizard_RunUp_1",
+      "Lizard_RunUp_2",
+      "Lizard_RunUp_3",
+      "Lizard_RunUp_4",
+      "Lizard_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Lizard_AttackUp_0",
+      "Lizard_AttackUp_1",
+      "Lizard_AttackUp_2",
+      "Lizard_AttackUp_3",
+      "Lizard_AttackUp_4",
+      "Lizard_AttackUp_5",
+      "Lizard_AttackUp_6",
+      "Lizard_AttackUp_7",
+      "Lizard_AttackUp_8"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hex Shaman",
+   "sheet": "Assets/Sources/My/Units/Hex Shaman_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Hex Shaman_IdleDown_0",
+      "Hex Shaman_IdleDown_1",
+      "Hex Shaman_IdleDown_2",
+      "Hex Shaman_IdleDown_3",
+      "Hex Shaman_IdleDown_4",
+      "Hex Shaman_IdleDown_5",
+      "Hex Shaman_IdleDown_6",
+      "Hex Shaman_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Hex Shaman_RunDown_0",
+      "Hex Shaman_RunDown_1",
+      "Hex Shaman_RunDown_2",
+      "Hex Shaman_RunDown_3"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Hex Shaman_AttackDown_0",
+      "Hex Shaman_AttackDown_1",
+      "Hex Shaman_AttackDown_2",
+      "Hex Shaman_AttackDown_3",
+      "Hex Shaman_AttackDown_4",
+      "Hex Shaman_AttackDown_5",
+      "Hex Shaman_AttackDown_6",
+      "Hex Shaman_AttackDown_7",
+      "Hex Shaman_AttackDown_8",
+      "Hex Shaman_AttackDown_9"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Hex Shaman_IdleUp_0",
+      "Hex Shaman_IdleUp_1",
+      "Hex Shaman_IdleUp_2",
+      "Hex Shaman_IdleUp_3",
+      "Hex Shaman_IdleUp_4",
+      "Hex Shaman_IdleUp_5",
+      "Hex Shaman_IdleUp_6",
+      "Hex Shaman_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Hex Shaman_RunUp_0",
+      "Hex Shaman_RunUp_1",
+      "Hex Shaman_RunUp_2",
+      "Hex Shaman_RunUp_3"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Hex Shaman_AttackUp_0",
+      "Hex Shaman_AttackUp_1",
+      "Hex Shaman_AttackUp_2",
+      "Hex Shaman_AttackUp_3",
+      "Hex Shaman_AttackUp_4",
+      "Hex Shaman_AttackUp_5",
+      "Hex Shaman_AttackUp_6",
+      "Hex Shaman_AttackUp_7",
+      "Hex Shaman_AttackUp_8",
+      "Hex Shaman_AttackUp_9"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Troll",
+   "sheet": "Assets/Sources/My/Units/Troll_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Troll_IdleDown_0",
+      "Troll_IdleDown_0",
+      "Troll_IdleDown_2",
+      "Troll_IdleDown_3",
+      "Troll_IdleDown_4",
+      "Troll_IdleDown_5",
+      "Troll_IdleDown_6",
+      "Troll_IdleDown_7",
+      "Troll_IdleDown_8",
+      "Troll_IdleDown_9",
+      "Troll_IdleDown_0",
+      "Troll_IdleDown_0"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Troll_RunDown_0",
+      "Troll_RunDown_1",
+      "Troll_RunDown_2",
+      "Troll_RunDown_3",
+      "Troll_RunDown_4",
+      "Troll_RunDown_5",
+      "Troll_RunDown_6",
+      "Troll_RunDown_7",
+      "Troll_RunDown_8",
+      "Troll_RunDown_9"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Troll_AttackDown_0",
+      "Troll_AttackDown_1",
+      "Troll_AttackDown_2",
+      "Troll_AttackDown_3",
+      "Troll_AttackDown_4",
+      "Troll_AttackDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Troll_IdleUp_0",
+      "Troll_IdleUp_0",
+      "Troll_IdleUp_2",
+      "Troll_IdleUp_3",
+      "Troll_IdleUp_4",
+      "Troll_IdleUp_5",
+      "Troll_IdleUp_6",
+      "Troll_IdleUp_7",
+      "Troll_IdleUp_8",
+      "Troll_IdleUp_9",
+      "Troll_IdleUp_0",
+      "Troll_IdleUp_0"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Troll_RunUp_0",
+      "Troll_RunUp_1",
+      "Troll_RunUp_2",
+      "Troll_RunUp_3",
+      "Troll_RunUp_4",
+      "Troll_RunUp_5",
+      "Troll_RunUp_6",
+      "Troll_RunUp_7",
+      "Troll_RunUp_8",
+      "Troll_RunUp_9"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Troll_AttackUp_0",
+      "Troll_AttackUp_1",
+      "Troll_AttackUp_2",
+      "Troll_AttackUp_3",
+      "Troll_AttackUp_4",
+      "Troll_AttackUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Spider",
+   "sheet": "Assets/Sources/My/Units/Spider_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Spider_IdleDown_0",
+      "Spider_IdleDown_1",
+      "Spider_IdleDown_2",
+      "Spider_IdleDown_3",
+      "Spider_IdleDown_4",
+      "Spider_IdleDown_5",
+      "Spider_IdleDown_6",
+      "Spider_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Spider_RunDown_0",
+      "Spider_RunDown_1",
+      "Spider_RunDown_2",
+      "Spider_RunDown_3",
+      "Spider_RunDown_4"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Spider_IdleDown_0",
+      "Spider_AttackDown_1",
+      "Spider_AttackDown_2",
+      "Spider_AttackDown_3",
+      "Spider_AttackDown_4",
+      "Spider_AttackDown_5",
+      "Spider_AttackDown_6",
+      "Spider_AttackDown_7"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Spider_IdleUp_0",
+      "Spider_IdleUp_1",
+      "Spider_IdleUp_2",
+      "Spider_IdleUp_3",
+      "Spider_IdleUp_4",
+      "Spider_IdleUp_5",
+      "Spider_IdleUp_1",
+      "Spider_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Spider_RunUp_0",
+      "Spider_RunUp_1",
+      "Spider_RunUp_2",
+      "Spider_RunUp_3",
+      "Spider_RunUp_4"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Spider_IdleUp_0",
+      "Spider_AttackUp_1",
+      "Spider_AttackUp_2",
+      "Spider_AttackUp_3",
+      "Spider_AttackUp_4",
+      "Spider_AttackUp_5",
+      "Spider_AttackUp_6",
+      "Spider_AttackUp_7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Turtle",
+   "sheet": "Assets/Sources/My/Units/Turtle_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Turtle_IdleDown_0",
+      "Turtle_IdleDown_0",
+      "Turtle_IdleDown_2",
+      "Turtle_IdleDown_3",
+      "Turtle_IdleDown_4",
+      "Turtle_IdleDown_5",
+      "Turtle_IdleDown_0",
+      "Turtle_IdleDown_0",
+      "Turtle_IdleDown_8",
+      "Turtle_IdleDown_9"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Turtle_RunDown_0",
+      "Turtle_RunDown_1",
+      "Turtle_RunDown_2",
+      "Turtle_RunDown_3",
+      "Turtle_RunDown_4",
+      "Turtle_RunDown_5",
+      "Turtle_RunDown_6"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Turtle_IdleDown_0",
+      "Turtle_AttackDown_1",
+      "Turtle_AttackDown_2",
+      "Turtle_AttackDown_3",
+      "Turtle_AttackDown_4",
+      "Turtle_AttackDown_5",
+      "Turtle_AttackDown_6",
+      "Turtle_AttackDown_7",
+      "Turtle_AttackDown_8",
+      "Turtle_AttackDown_9"
+     ]
+    },
+    {
+     "state": "BlockDown",
+     "sprites": [
+      "Turtle_BlockDown_0",
+      "Turtle_BlockDown_1",
+      "Turtle_BlockDown_2",
+      "Turtle_BlockDown_3",
+      "Turtle_BlockDown_4",
+      "Turtle_BlockDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Turtle_IdleUp_0",
+      "Turtle_IdleUp_1",
+      "Turtle_IdleUp_2",
+      "Turtle_IdleUp_3",
+      "Turtle_IdleUp_4",
+      "Turtle_IdleUp_5",
+      "Turtle_IdleUp_0",
+      "Turtle_IdleUp_7",
+      "Turtle_IdleUp_8",
+      "Turtle_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Turtle_RunUp_0",
+      "Turtle_RunUp_1",
+      "Turtle_RunUp_2",
+      "Turtle_RunUp_3",
+      "Turtle_RunUp_4",
+      "Turtle_RunUp_5",
+      "Turtle_RunUp_6"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Turtle_IdleUp_0",
+      "Turtle_AttackUp_1",
+      "Turtle_AttackUp_2",
+      "Turtle_AttackUp_3",
+      "Turtle_AttackUp_4",
+      "Turtle_AttackUp_5",
+      "Turtle_AttackUp_6",
+      "Turtle_AttackUp_7",
+      "Turtle_AttackUp_8",
+      "Turtle_AttackUp_9"
+     ]
+    },
+    {
+     "state": "BlockUp",
+     "sprites": [
+      "Turtle_BlockUp_0",
+      "Turtle_BlockUp_1",
+      "Turtle_BlockUp_2",
+      "Turtle_BlockUp_3",
+      "Turtle_BlockUp_4",
+      "Turtle_BlockUp_5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skull",
+   "sheet": "Assets/Sources/My/Units/Skull_Views.png",
+   "clips": [
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Skull_IdleDown_0",
+      "Skull_IdleDown_0",
+      "Skull_IdleDown_2",
+      "Skull_IdleDown_3",
+      "Skull_IdleDown_4",
+      "Skull_IdleDown_5",
+      "Skull_IdleDown_6",
+      "Skull_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Skull_RunDown_0",
+      "Skull_RunDown_1",
+      "Skull_RunDown_2",
+      "Skull_RunDown_3",
+      "Skull_RunDown_4",
+      "Skull_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Skull_AttackDown_0",
+      "Skull_AttackDown_1",
+      "Skull_AttackDown_2",
+      "Skull_AttackDown_3",
+      "Skull_AttackDown_4",
+      "Skull_AttackDown_5",
+      "Skull_AttackDown_6"
+     ]
+    },
+    {
+     "state": "BlockDown",
+     "sprites": [
+      "Skull_BlockDown_0",
+      "Skull_BlockDown_1",
+      "Skull_BlockDown_2",
+      "Skull_BlockDown_3",
+      "Skull_BlockDown_2",
+      "Skull_BlockDown_5",
+      "Skull_BlockDown_6"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Skull_IdleUp_0",
+      "Skull_IdleUp_0",
+      "Skull_IdleUp_2",
+      "Skull_IdleUp_3",
+      "Skull_IdleUp_4",
+      "Skull_IdleUp_5",
+      "Skull_IdleUp_6",
+      "Skull_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Skull_RunUp_0",
+      "Skull_RunUp_1",
+      "Skull_RunUp_2",
+      "Skull_RunUp_3",
+      "Skull_RunUp_4",
+      "Skull_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Skull_AttackUp_0",
+      "Skull_AttackUp_1",
+      "Skull_AttackUp_2",
+      "Skull_AttackUp_3",
+      "Skull_AttackUp_4",
+      "Skull_AttackUp_5",
+      "Skull_AttackUp_6"
+     ]
+    },
+    {
+     "state": "BlockUp",
+     "sprites": [
+      "Skull_BlockUp_0",
+      "Skull_BlockUp_1",
+      "Skull_BlockUp_2",
+      "Skull_BlockUp_3",
+      "Skull_BlockUp_2",
+      "Skull_BlockUp_5",
+      "Skull_BlockUp_6"
      ]
     }
    ]

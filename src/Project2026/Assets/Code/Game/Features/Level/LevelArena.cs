@@ -154,6 +154,10 @@ namespace Code.Game.Features.Level
         public NativeArray<float> UnitDetourTimer;
         public NativeArray<float> UnitIdleTimer;
         public NativeArray<float> UnitFlipTimer;
+
+        // How far the unit has walked another way than it looks.
+        public NativeArray<float> UnitTurnWalk;
+
         public NativeArray<byte> UnitMode;
         public NativeArray<byte> UnitField;
         public NativeArray<byte> UnitClearance;
@@ -278,6 +282,7 @@ namespace Code.Game.Features.Level
             UnitDetourTimer = Take<float>(MaxUnits);
             UnitIdleTimer = Take<float>(MaxUnits);
             UnitFlipTimer = Take<float>(MaxUnits);
+            UnitTurnWalk = Take<float>(MaxUnits);
             UnitMode = Take<byte>(MaxUnits);
             UnitField = Take<byte>(MaxUnits);
             UnitClearance = Take<byte>(MaxUnits);
@@ -346,6 +351,7 @@ namespace Code.Game.Features.Level
             UnitDetourTimer[slot] = 0f;
             UnitIdleTimer[slot] = 0f;
             UnitFlipTimer[slot] = 0f;
+            UnitTurnWalk[slot] = 0f;
             UnitMode[slot] = UnitModes.Hold;
             UnitMoving[slot] = 0;
             UnitImmovable[slot] = 0;
