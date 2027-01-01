@@ -30,6 +30,24 @@ MonoBehaviour:
     - {fileID: -5623599378145798578, guid: eeb8be71991f59842990ae6ce95c374d, type: 3}
     - {fileID: -5368615170522500559, guid: eeb8be71991f59842990ae6ce95c374d, type: 3}
     - {fileID: 5475363174786605065, guid: eeb8be71991f59842990ae6ce95c374d, type: 3}
+    <FramesDown>k__BackingField:
+    - {fileID: 2072872949806808241, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -8493464705425955737, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 8706357145622725142, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -5706740767641702702, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -1405322447708985670, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 3177382676408594882, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 4081758101790507766, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 2072872949806808241, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    <FramesUp>k__BackingField:
+    - {fileID: -3244991152815883372, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -968158499918366503, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -3971543128731575017, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -8759537991335824658, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -8455556356355657579, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 1459338113219282001, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -5479588613549729921, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -3244991152815883372, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
     <Fps>k__BackingField: 8
   <Walk>k__BackingField:
     <Frames>k__BackingField:
@@ -39,6 +57,20 @@ MonoBehaviour:
     - {fileID: -4352081444224747174, guid: fcd0372443c8e4c4f8b9af3e170f4be6, type: 3}
     - {fileID: 9036425764018463110, guid: fcd0372443c8e4c4f8b9af3e170f4be6, type: 3}
     - {fileID: -5774403828569277791, guid: fcd0372443c8e4c4f8b9af3e170f4be6, type: 3}
+    <FramesDown>k__BackingField:
+    - {fileID: 688211605396982666, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -8154966032722645014, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 2026841611478896879, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 4193539087134555469, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -2107827313717969826, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -8384851582187642245, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    <FramesUp>k__BackingField:
+    - {fileID: -8007094326649536291, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 2586214271688054106, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: 3430998669787583329, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -5786916590418642958, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -2032408468094728376, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
+    - {fileID: -2880385540216722204, guid: 84c228bbcf0fe83e1b50da99034dbd58, type: 3}
     <Fps>k__BackingField: 9
   <WalkToRepair>k__BackingField:
     <Frames>k__BackingField:
@@ -48,10 +80,14 @@ MonoBehaviour:
     - {fileID: 462247125334077918, guid: 4e43bcf0355a05541b87c5083b3d01fc, type: 3}
     - {fileID: -6695372163347326071, guid: 4e43bcf0355a05541b87c5083b3d01fc, type: 3}
     - {fileID: 6584106843579084176, guid: 4e43bcf0355a05541b87c5083b3d01fc, type: 3}
+    <FramesDown>k__BackingField: []
+    <FramesUp>k__BackingField: []
     <Fps>k__BackingField: 9
   <Repair>k__BackingField:
     <Frames>k__BackingField:
     - {fileID: -1241957522165214808, guid: 1e55e34ddaff9ab448064d01c5f5f786, type: 3}
     - {fileID: -4152304209030961917, guid: 1e55e34ddaff9ab448064d01c5f5f786, type: 3}
     - {fileID: -7438993905676777009, guid: 1e55e34ddaff9ab448064d01c5f5f786, type: 3}
+    <FramesDown>k__BackingField: []
+    <FramesUp>k__BackingField: []
     <Fps>k__BackingField: 6

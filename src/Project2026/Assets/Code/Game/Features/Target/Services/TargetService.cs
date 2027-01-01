@@ -1,4 +1,5 @@
 ﻿using Code.Game.Common.Entity;
+using Code.Game.Common.Look;
 using Code.Game.Features.Attack;
 using Code.Game.Features.Level;
 using Entitas;
@@ -784,14 +785,14 @@ namespace Code.Game.Features.Target.Services
             return _neighborsBuffer;
         }
 
-        public AttackDirection GetAttackDirection(Vector3 closestA, Vector3 closestB)
+        public LookDirection GetAttackLook(Vector3 closestA, Vector3 closestB)
         {
             var dir = closestB - closestA;
 
             if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
-                return AttackDirection.Side;
+                return LookDirection.Side;
             else
-                return dir.y > 0 ? AttackDirection.Up : AttackDirection.Down;
+                return dir.y > 0 ? LookDirection.Up : LookDirection.Down;
         }
     }
 }

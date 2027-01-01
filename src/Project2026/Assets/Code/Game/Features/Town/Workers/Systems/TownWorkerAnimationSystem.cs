@@ -55,7 +55,7 @@ namespace Code.Game.Features.Town.Workers.Systems
         {
             var state = worker.townWorkerState.Value;
             var animation = config.GetAnimation(state);
-            var frames = animation.Frames;
+            var frames = animation.GetFrames(worker.townCitizenLook.Value);
 
             if (frames.Length == 0)
                 return;

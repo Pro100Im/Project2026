@@ -1,3 +1,4 @@
+using Code.Game.Common.Look;
 using Code.Game.Common.Random;
 using Code.Game.Common.Time;
 using Code.Game.StaticData.Configs;
@@ -10,9 +11,6 @@ namespace Code.Game.Features.Town.Citizens.Systems
     /// <summary>Moves citizens along their paths; at the end they start to repair or just stand.</summary>
     public class TownCitizenMoveSystem : IExecuteSystem
     {
-        // Almost vertical steps keep the side the citizen already looks at.
-        private const float TurnThreshold = 0.05f;
-
         private readonly TownCitizensConfig _config;
         private readonly ITimeService _time;
         private readonly IRandomService _random;
@@ -65,8 +63,7 @@ namespace Code.Game.Features.Town.Citizens.Systems
                 var offset = target - position;
                 var distance = offset.magnitude;
 
-                if (Mathf.Abs(offset.x) > TurnThreshold)
-                    citizen.isTownCitizenFacingLeft = offset.x < 0f;
+                TownCitizenTurn.Along(citizen, offset);
 
                 if (distance > step)
                 {
@@ -88,7 +85,7 @@ namespace Code.Game.Features.Town.Citizens.Systems
             var duration = isRepair ? _config.RepairDuration : _config.IdleDuration;
 
             if (isRepair)
-                citizen.isTownCitizenFacingLeft = map.Spots[citizen.townCitizenRepairSpot.Value].FaceLeft;
+                TownCitizenTurn.ToSide(citizen, map.Spots[citizen.townCitizenRepairSpot.Value].FaceLeft);
 
             citizen.ReplaceTownCitizenState(isRepair ? TownCitizenState.Repair : TownCitizenState.Idle);
             citizen.ReplaceTownCitizenTimer(_random.GetGlobalRandom(duration.x, duration.y));

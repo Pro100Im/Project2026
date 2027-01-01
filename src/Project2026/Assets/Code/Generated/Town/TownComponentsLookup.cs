@@ -58,56 +58,57 @@ public static class TownComponentsLookup {
     public const int UnlockedKnight = 47;
     public const int TownCitizen = 48;
     public const int TownCitizenFacingLeft = 49;
-    public const int TownCitizenPath = 50;
-    public const int TownCitizenPosition = 51;
-    public const int TownCitizenRepairSpot = 52;
-    public const int TownCitizenState = 53;
-    public const int TownCitizenTimer = 54;
-    public const int TownCitizenView = 55;
-    public const int TownWalkArea = 56;
-    public const int TownWalkMap = 57;
-    public const int TownBestiaryDetails = 58;
-    public const int TownBestiaryDetailsIndex = 59;
-    public const int TownBestiaryMenu = 60;
-    public const int TownBestiaryMenuOpened = 61;
-    public const int TownBestiaryPage = 62;
-    public const int TownBuildEffectTargets = 63;
-    public const int TownBuilding = 64;
-    public const int TownBuildingBuilt = 65;
-    public const int TownBuildingConfig = 66;
-    public const int TownBuildingLevel = 67;
-    public const int TownBuildingMaxLevel = 68;
-    public const int TownBuildingType = 69;
-    public const int TownBuildingWorkers = 70;
-    public const int TownBuildMenu = 71;
-    public const int TownBuildMenuOpened = 72;
-    public const int TownCrystal = 73;
-    public const int TownEquipmentMenu = 74;
-    public const int TownEquipmentMenuOpened = 75;
-    public const int TownEquipmentSelectedSlot = 76;
-    public const int TownExchequer = 77;
-    public const int TownGold = 78;
-    public const int TownKnowledge = 79;
-    public const int TownProductionCooldown = 80;
-    public const int TownProductionMultiplier = 81;
-    public const int TownProductionRemainder = 82;
-    public const int TownResourceGained = 83;
-    public const int TownResources = 84;
-    public const int TownRestIdleViews = 85;
-    public const int TownStone = 86;
-    public const int TownView = 87;
-    public const int TownWood = 88;
-    public const int TownBuildingShake = 89;
-    public const int TownResourceGainPosition = 90;
-    public const int TownWorker = 91;
-    public const int TownWorkerHome = 92;
-    public const int TownWorkerInside = 93;
-    public const int TownWorkerMapVersion = 94;
-    public const int TownWorkerState = 95;
-    public const int TownWorkerTargets = 96;
-    public const int TownWorkerTimer = 97;
+    public const int TownCitizenLook = 50;
+    public const int TownCitizenPath = 51;
+    public const int TownCitizenPosition = 52;
+    public const int TownCitizenRepairSpot = 53;
+    public const int TownCitizenState = 54;
+    public const int TownCitizenTimer = 55;
+    public const int TownCitizenView = 56;
+    public const int TownWalkArea = 57;
+    public const int TownWalkMap = 58;
+    public const int TownBestiaryDetails = 59;
+    public const int TownBestiaryDetailsIndex = 60;
+    public const int TownBestiaryMenu = 61;
+    public const int TownBestiaryMenuOpened = 62;
+    public const int TownBestiaryPage = 63;
+    public const int TownBuildEffectTargets = 64;
+    public const int TownBuilding = 65;
+    public const int TownBuildingBuilt = 66;
+    public const int TownBuildingConfig = 67;
+    public const int TownBuildingLevel = 68;
+    public const int TownBuildingMaxLevel = 69;
+    public const int TownBuildingType = 70;
+    public const int TownBuildingWorkers = 71;
+    public const int TownBuildMenu = 72;
+    public const int TownBuildMenuOpened = 73;
+    public const int TownCrystal = 74;
+    public const int TownEquipmentMenu = 75;
+    public const int TownEquipmentMenuOpened = 76;
+    public const int TownEquipmentSelectedSlot = 77;
+    public const int TownExchequer = 78;
+    public const int TownGold = 79;
+    public const int TownKnowledge = 80;
+    public const int TownProductionCooldown = 81;
+    public const int TownProductionMultiplier = 82;
+    public const int TownProductionRemainder = 83;
+    public const int TownResourceGained = 84;
+    public const int TownResources = 85;
+    public const int TownRestIdleViews = 86;
+    public const int TownStone = 87;
+    public const int TownView = 88;
+    public const int TownWood = 89;
+    public const int TownBuildingShake = 90;
+    public const int TownResourceGainPosition = 91;
+    public const int TownWorker = 92;
+    public const int TownWorkerHome = 93;
+    public const int TownWorkerInside = 94;
+    public const int TownWorkerMapVersion = 95;
+    public const int TownWorkerState = 96;
+    public const int TownWorkerTargets = 97;
+    public const int TownWorkerTimer = 98;
 
-    public const int TotalComponents = 98;
+    public const int TotalComponents = 99;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -160,6 +161,7 @@ public static class TownComponentsLookup {
         "UnlockedKnight",
         "TownCitizen",
         "TownCitizenFacingLeft",
+        "TownCitizenLook",
         "TownCitizenPath",
         "TownCitizenPosition",
         "TownCitizenRepairSpot",
@@ -261,6 +263,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.UnlockedKnight),
         typeof(Code.Game.Features.Town.Citizens.TownCitizen),
         typeof(Code.Game.Features.Town.Citizens.TownCitizenFacingLeft),
+        typeof(Code.Game.Features.Town.Citizens.TownCitizenLook),
         typeof(Code.Game.Features.Town.Citizens.TownCitizenPath),
         typeof(Code.Game.Features.Town.Citizens.TownCitizenPosition),
         typeof(Code.Game.Features.Town.Citizens.TownCitizenRepairSpot),

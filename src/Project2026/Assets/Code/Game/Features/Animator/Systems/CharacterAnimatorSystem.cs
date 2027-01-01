@@ -1,6 +1,7 @@
-using Code.Game.Features.Attack;
+using Code.Game.Common.Look;
 using Entitas;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Code.Game.Features.Animator.Systems
 {
@@ -29,19 +30,22 @@ namespace Code.Game.Features.Animator.Systems
                 var character = characters[i];
                 var animator = character.animator.Value;
                 var stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+                var look = (int)(character.hasUnitLook ? character.unitLook.Value : LookDirection.Side);
 
                 if (character.isDead)
                 {
-                    if (!stateInfo.IsName("Dead"))
-                        animator.Play("Dead");
+                    if (stateInfo.shortNameHash != UnitAnimatorStates.Dead)
+                        animator.Play(UnitAnimatorStates.Dead);
 
                     continue;
                 }
 
                 if (character.isBlocking)
                 {
-                    if (character.isBlockRequest || !stateInfo.IsName("Block"))
-                        animator.Play("Block", 0, 0f);
+                    var blockState = UnitAnimatorStates.Block[look];
+
+                    if (character.isBlockRequest || stateInfo.shortNameHash != blockState)
+                        animator.Play(blockState, 0, 0f);
 
                     if (character.isBlockRequest)
                         character.isBlockRequest = false;
@@ -51,17 +55,12 @@ namespace Code.Game.Features.Animator.Systems
 
                 if (character.isAttacking)
                 {
-                    if (!character.hasAttackDirection)
-                        continue;
-
                     // A heal cast has its own state: the Attack* states leave to Idle on exit time.
-                    var attackState = character.isHealing
-                        ? "Heal"
-                        : GetAttackStateName(character.attackDirection.Value);
+                    var attackState = (character.isHealing ? UnitAnimatorStates.Heal : UnitAnimatorStates.Attack)[look];
 
                     if (!character.isAttackAnimStarted)
                     {
-                        if (!stateInfo.IsName(attackState))
+                        if (stateInfo.shortNameHash != attackState)
                             animator.Play(attackState, 0, 0f);
 
                         character.isAttackAnimStarted = true;
@@ -72,9 +71,7 @@ namespace Code.Game.Features.Animator.Systems
 
                 if (character.isMoving)
                 {
-                    if (!stateInfo.IsName("Run"))
-                        animator.Play("Run");
-
+                    Loop(animator, stateInfo, UnitAnimatorStates.Run, look);
                     continue;
                 }
 
@@ -83,22 +80,21 @@ namespace Code.Game.Features.Animator.Systems
                     continue;
                 }
 
-                if (!stateInfo.IsName("Idle"))
-                    animator.Play("Idle");
+                Loop(animator, stateInfo, UnitAnimatorStates.Idle, look);
             }
         }
 
-        private string GetAttackStateName(AttackDirection direction)
+        private static void Loop(
+            UnityEngine.Animator animator, AnimatorStateInfo stateInfo, int[] states, int look)
         {
-            switch (direction)
-            {
-                case AttackDirection.Up:
-                    return "AttackUp";
-                case AttackDirection.Down:
-                    return "AttackDown";
-                default:
-                    return "AttackRight";
-            }
+            if (stateInfo.shortNameHash == states[look])
+                return;
+
+            // A turn goes on with the same step; anything else starts from the first frame.
+            if (UnitAnimatorStates.Contains(states, stateInfo.shortNameHash))
+                animator.Play(states[look], 0, stateInfo.normalizedTime);
+            else
+                animator.Play(states[look]);
         }
     }
 }

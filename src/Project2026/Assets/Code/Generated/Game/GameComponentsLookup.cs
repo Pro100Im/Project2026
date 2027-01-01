@@ -55,12 +55,12 @@ public static class GameComponentsLookup {
     public const int ChainArc = 44;
     public const int SpriteLoop = 45;
     public const int SpriteOnce = 46;
-    public const int AimRangeLimit = 47;
-    public const int AreaAttack = 48;
-    public const int AttackAnimStarted = 49;
-    public const int AttackAvailable = 50;
-    public const int AttackCooldown = 51;
-    public const int AttackDirection = 52;
+    public const int UnitLook = 47;
+    public const int AimRangeLimit = 48;
+    public const int AreaAttack = 49;
+    public const int AttackAnimStarted = 50;
+    public const int AttackAvailable = 51;
+    public const int AttackCooldown = 52;
     public const int AttackDuration = 53;
     public const int AttackerPoint = 54;
     public const int AttackHitPending = 55;
@@ -366,12 +366,12 @@ public static class GameComponentsLookup {
         "ChainArc",
         "SpriteLoop",
         "SpriteOnce",
+        "UnitLook",
         "AimRangeLimit",
         "AreaAttack",
         "AttackAnimStarted",
         "AttackAvailable",
         "AttackCooldown",
-        "AttackDirection",
         "AttackDuration",
         "AttackerPoint",
         "AttackHitPending",
@@ -676,12 +676,12 @@ public static class GameComponentsLookup {
         typeof(Code.Game.Features.Ability.ChainArc),
         typeof(Code.Game.Features.Animator.SpriteLoop),
         typeof(Code.Game.Features.Animator.SpriteOnce),
+        typeof(Code.Game.Features.Animator.UnitLook),
         typeof(Code.Game.Features.Attack.AimRangeLimit),
         typeof(Code.Game.Features.Attack.AreaAttack),
         typeof(Code.Game.Features.Attack.AttackAnimStarted),
         typeof(Code.Game.Features.Attack.AttackAvailable),
         typeof(Code.Game.Features.Attack.AttackCooldown),
-        typeof(Code.Game.Features.Attack.AttackDirectionComponent),
         typeof(Code.Game.Features.Attack.AttackDuration),
         typeof(Code.Game.Features.Attack.AttackerPoint),
         typeof(Code.Game.Features.Attack.AttackHitPending),

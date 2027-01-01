@@ -16,7 +16,6 @@ namespace Code.Game.Features.Attack
     [Game] public class AttackHitPending : IComponent { }
     [Game] public class AttackAvailable : IComponent { }
     [Game] public class Hitted : IComponent { }
-    [Game] public class AttackDirectionComponent : IComponent { public AttackDirection Value; }
     [Game] public class AttackerPoint : IComponent { public Vector2 Value; }
     [Game] public class FirePointOffset : IComponent { public Vector3 Value; }
     [Game] public class RangeHit : IComponent { }
@@ -57,12 +56,5 @@ namespace Code.Game.Features.Attack
         public float Falloff;    // fraction of the damage lost on every jump
         public Vector2 Offset;   // where the lightning starts, from the tower position
         public Code.Game.StaticData.Configs.EntityConfig HitEffect;
-    }
-
-    public enum AttackDirection
-    {
-        Up,
-        Down,
-        Side
     }
 }

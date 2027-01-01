@@ -111,7 +111,7 @@ namespace Code.Game.Features.Town.Workers.Systems
             worker.AddTownWorkerHome(building.townBuildingType.Value, slot);
 
             var position = TownWorkerPlaces.GetWork(building, worker, out var faceLeft);
-            worker.isTownCitizenFacingLeft = faceLeft;
+            TownCitizenTurn.ToSide(worker, faceLeft);
             worker.AddTownWorkerState(TownWorkerState.Work);
             worker.AddTownWorkerTimer(config.WorkDuration + delay);
             worker.AddTownWorkerMapVersion(map.Version);

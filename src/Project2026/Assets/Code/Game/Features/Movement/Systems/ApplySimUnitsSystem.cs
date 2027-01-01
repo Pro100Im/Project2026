@@ -1,3 +1,4 @@
+using Code.Game.Common.Look;
 using Code.Game.Common.Time;
 using Code.Game.Features.Level;
 using Entitas;
@@ -14,6 +15,7 @@ namespace Code.Game.Features.Movement.Systems
     {
         private const float FlipSpeedRatio = 0.35f;
         private const float FlipInterval = 0.25f;
+        private const float LookInterval = 0.5f; // a crowd pushes its units around: a turn to the face or the back stays longer
 
         private readonly ITimeService _timeService;
         private readonly IGroup<GameEntity> _maps;
@@ -106,20 +108,46 @@ namespace Code.Game.Features.Movement.Systems
             if (!moving || !unit.hasSpriteRenderer || arena.UnitFlipTimer[slot] > 0f)
                 return;
 
-            // Facing follows the velocity, with a dead zone and a minimum time between flips.
-            var velocityX = arena.UnitVel[slot].x;
+            // Facing follows the velocity, with a dead zone and a minimum time between turns.
+            var velocity = arena.UnitVel[slot];
+            var deadZone = arena.UnitSpeed[slot] * FlipSpeedRatio;
+            var turned = unit.hasUnitLook && Turn(unit, velocity, deadZone);
 
-            if (Mathf.Abs(velocityX) < arena.UnitSpeed[slot] * FlipSpeedRatio)
-                return;
+            // The front and the back are never mirrored, or the weapon would jump from hand to hand.
+            var mirrored = (!unit.hasUnitLook || unit.unitLook.Value == LookDirection.Side)
+                && Mirror(unit.spriteRenderer.Value, velocity.x, deadZone);
 
+            if (turned)
+                arena.UnitFlipTimer[slot] = LookInterval;
+            else if (mirrored)
+                arena.UnitFlipTimer[slot] = FlipInterval;
+        }
+
+        private static bool Turn(GameEntity unit, Vector2 velocity, float deadZone)
+        {
+            if (velocity.sqrMagnitude < deadZone * deadZone)
+                return false;
+
+            var look = LookRule.Resolve(unit.unitLook.Value, velocity);
+
+            if (look == unit.unitLook.Value)
+                return false;
+
+            unit.ReplaceUnitLook(look);
+
+            return true;
+        }
+
+        private static bool Mirror(SpriteRenderer spriteRenderer, float velocityX, float deadZone)
+        {
             var flipX = velocityX < 0f;
-            var spriteRenderer = unit.spriteRenderer.Value;
 
-            if (spriteRenderer.flipX == flipX)
-                return;
+            if (Mathf.Abs(velocityX) < deadZone || spriteRenderer.flipX == flipX)
+                return false;
 
             spriteRenderer.flipX = flipX;
-            arena.UnitFlipTimer[slot] = FlipInterval;
+
+            return true;
         }
     }
 }

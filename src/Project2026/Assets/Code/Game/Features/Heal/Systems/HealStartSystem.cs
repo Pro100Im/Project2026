@@ -1,5 +1,5 @@
 using Code.Game.Common.Entity;
-using Code.Game.Features.Attack;
+using Code.Game.Common.Look;
 using Code.Game.Features.Level;
 using Code.Game.Features.Target.Services;
 using Entitas;
@@ -10,7 +10,7 @@ namespace Code.Game.Features.Heal.Systems
 {
     /// <summary>
     /// Starts a heal cast when the target is in range and the heal is off cooldown. The cast reuses the attack
-    /// action state (Attacking + AttackDirection + AttackHitPending), so movement hold, the animator and
+    /// action state (Attacking + AttackHitPending), so movement hold, the animator and
     /// AttackActionCompleteSystem treat it like an attack.
     /// </summary>
     public class HealStartSystem : IExecuteSystem
@@ -81,7 +81,7 @@ namespace Code.Game.Features.Heal.Systems
                 }
                 else
                 {
-                    SetDirection(healer, AttackDirection.Side);
+                    SetLook(healer, LookDirection.Side);
                 }
 
                 healer.isAttacking = true;
@@ -129,11 +129,12 @@ namespace Code.Game.Features.Heal.Systems
             var from = healer.woldPos.Value;
             var to = target.woldPos.Value;
 
-            SetDirection(healer, _targetService.GetAttackDirection(from, to));
-
+            var look = healer.hasUnitLook ? _targetService.GetAttackLook(from, to) : LookDirection.Side;
             var dx = to.x - from.x;
 
-            if (!healer.hasSpriteRenderer || Mathf.Abs(dx) < 0.001f)
+            SetLook(healer, look);
+
+            if (look != LookDirection.Side || !healer.hasSpriteRenderer || Mathf.Abs(dx) < 0.001f)
                 return;
 
             var shouldFlipX = dx < 0f;
@@ -143,12 +144,10 @@ namespace Code.Game.Features.Heal.Systems
                 spriteRenderer.flipX = shouldFlipX;
         }
 
-        private static void SetDirection(GameEntity healer, AttackDirection direction)
+        private static void SetLook(GameEntity healer, LookDirection look)
         {
-            if (healer.hasAttackDirection)
-                healer.ReplaceAttackDirection(direction);
-            else
-                healer.AddAttackDirection(direction);
+            if (healer.hasUnitLook)
+                healer.ReplaceUnitLook(look);
         }
     }
 }

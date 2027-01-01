@@ -14,9 +14,6 @@ namespace Code.Game.Features.Town.Workers.Systems
     /// </summary>
     public class TownWorkerMoveSystem : IExecuteSystem
     {
-        // Almost vertical steps keep the side the worker already looks at.
-        private const float TurnThreshold = 0.05f;
-
         // This near to the line between the work place and the approach the worker is on it and keeps to it.
         private const float ApproachDistance = 0.3f;
 
@@ -134,8 +131,7 @@ namespace Code.Game.Features.Town.Workers.Systems
                 var offset = path.Points[path.Index] - position;
                 var distance = offset.magnitude;
 
-                if (Mathf.Abs(offset.x) > TurnThreshold)
-                    worker.isTownCitizenFacingLeft = offset.x < 0f;
+                TownCitizenTurn.Along(worker, offset);
 
                 if (distance > step)
                 {
@@ -205,7 +201,7 @@ namespace Code.Game.Features.Town.Workers.Systems
         private static void StandAtWork(TownEntity building, TownEntity worker)
         {
             worker.ReplaceTownCitizenPosition(TownWorkerPlaces.GetWork(building, worker, out var faceLeft));
-            worker.isTownCitizenFacingLeft = faceLeft;
+            TownCitizenTurn.ToSide(worker, faceLeft);
         }
 
         private static void Deliver(TownEntity building, TownEntity worker)

@@ -1,0 +1,1279 @@
+fileFormatVersion: 2
+guid: 7148cf00b5751f231e8950e3c32f278a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 117681369401823174
+    second: Torch Goblin_IdleDown_0
+  - first:
+      213: -827568867319007168
+    second: Torch Goblin_IdleDown_1
+  - first:
+      213: 4947288154069701924
+    second: Torch Goblin_IdleDown_2
+  - first:
+      213: 6956618870847470084
+    second: Torch Goblin_IdleDown_3
+  - first:
+      213: 6864894064602253184
+    second: Torch Goblin_IdleDown_4
+  - first:
+      213: 6465820916383622930
+    second: Torch Goblin_IdleDown_5
+  - first:
+      213: 885572495240562184
+    second: Torch Goblin_IdleDown_6
+  - first:
+      213: -7476120452635614029
+    second: Torch Goblin_IdleDown_7
+  - first:
+      213: 1404129592396539567
+    second: Torch Goblin_RunDown_0
+  - first:
+      213: 3771933826288118639
+    second: Torch Goblin_RunDown_1
+  - first:
+      213: 495718306298357909
+    second: Torch Goblin_RunDown_2
+  - first:
+      213: -8630741563972004767
+    second: Torch Goblin_RunDown_3
+  - first:
+      213: 6289052165525798532
+    second: Torch Goblin_RunDown_4
+  - first:
+      213: 3911373431199657397
+    second: Torch Goblin_RunDown_5
+  - first:
+      213: 1714526674103281494
+    second: Torch Goblin_AttackDown_0
+  - first:
+      213: -2039120157773119581
+    second: Torch Goblin_AttackDown_1
+  - first:
+      213: -4364727541140960858
+    second: Torch Goblin_AttackDown_2
+  - first:
+      213: -2798848158115423011
+    second: Torch Goblin_AttackDown_3
+  - first:
+      213: 4570908545636821252
+    second: Torch Goblin_AttackDown_4
+  - first:
+      213: 3963873521972781025
+    second: Torch Goblin_AttackDown_5
+  - first:
+      213: 2420107246947203071
+    second: Torch Goblin_AttackDown_6
+  - first:
+      213: 6326036449722486684
+    second: Torch Goblin_AttackDown_7
+  - first:
+      213: 4717752684363720695
+    second: Torch Goblin_IdleUp_0
+  - first:
+      213: -918146893834844589
+    second: Torch Goblin_IdleUp_1
+  - first:
+      213: -3857233169930992272
+    second: Torch Goblin_IdleUp_2
+  - first:
+      213: 1191594609600778645
+    second: Torch Goblin_IdleUp_3
+  - first:
+      213: -3781022765984269696
+    second: Torch Goblin_IdleUp_4
+  - first:
+      213: -5166233749576846098
+    second: Torch Goblin_IdleUp_5
+  - first:
+      213: -2378289899922917491
+    second: Torch Goblin_IdleUp_6
+  - first:
+      213: -908172631856871124
+    second: Torch Goblin_IdleUp_7
+  - first:
+      213: -601882595270839895
+    second: Torch Goblin_RunUp_0
+  - first:
+      213: 8017713150298749712
+    second: Torch Goblin_RunUp_1
+  - first:
+      213: -6312946069594063625
+    second: Torch Goblin_RunUp_2
+  - first:
+      213: 9005948389441105374
+    second: Torch Goblin_RunUp_3
+  - first:
+      213: -4273511498868477295
+    second: Torch Goblin_RunUp_4
+  - first:
+      213: 5362940773147489004
+    second: Torch Goblin_RunUp_5
+  - first:
+      213: 4516345655285865876
+    second: Torch Goblin_AttackUp_0
+  - first:
+      213: 3609443974689297397
+    second: Torch Goblin_AttackUp_1
+  - first:
+      213: -6017017149815148717
+    second: Torch Goblin_AttackUp_2
+  - first:
+      213: -7353741513856724503
+    second: Torch Goblin_AttackUp_3
+  - first:
+      213: -8191196397848269917
+    second: Torch Goblin_AttackUp_4
+  - first:
+      213: 6846674019160861083
+    second: Torch Goblin_AttackUp_5
+  - first:
+      213: 5651708537979102594
+    second: Torch Goblin_AttackUp_6
+  - first:
+      213: -6077536215219153321
+    second: Torch Goblin_AttackUp_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 322
+        width: 171
+        height: 152
+      alignment: 9
+      pivot: {x: 0.58479532, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a21694fbe08fc61e1e0a4b43329ba8
+      internalID: 117681369401823174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 322
+        width: 173
+        height: 152
+      alignment: 9
+      pivot: {x: 0.58959538, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7483e27ff447384045e1c2bd7eb0f205
+      internalID: -827568867319007168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 159
+        width: 176
+        height: 150
+      alignment: 9
+      pivot: {x: 0.59090909, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a84c5d40d29524e1cf77285b9cb7af
+      internalID: 4947288154069701924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 5
+        width: 175
+        height: 148
+      alignment: 9
+      pivot: {x: 0.58285714, y: 0.52702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08ae0015aa47a0479dfab38829abaeb
+      internalID: 6956618870847470084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 5
+        width: 171
+        height: 148
+      alignment: 9
+      pivot: {x: 0.57309942, y: 0.52702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4500c7ad4e0780349970fec63525a7
+      internalID: 6864894064602253184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 159
+        width: 168
+        height: 150
+      alignment: 9
+      pivot: {x: 0.57142857, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9bb35ddb6562712c09cde74be113611
+      internalID: 6465820916383622930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 159
+        width: 168
+        height: 150
+      alignment: 9
+      pivot: {x: 0.57142857, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4a2f7e11ab8608c76084b09d8824a3
+      internalID: 885572495240562184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 322
+        width: 167
+        height: 152
+      alignment: 9
+      pivot: {x: 0.5748503, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183f7c0efa9f24b336ac5fe48b1d256b
+      internalID: -7476120452635614029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 7
+        width: 182
+        height: 146
+      alignment: 9
+      pivot: {x: 0.57142857, y: 0.53424658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937c786cc568e6afa9f9c2cd8ecfbd3c
+      internalID: 1404129592396539567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1719
+        y: 575
+        width: 177
+        height: 161
+      alignment: 9
+      pivot: {x: 0.59887006, y: 0.48447205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45899d4982eeb6fde4e5c73b41cf768
+      internalID: 3771933826288118639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 573
+        width: 181
+        height: 163
+      alignment: 9
+      pivot: {x: 0.59668508, y: 0.47852761}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e1252c53926895158c30cd1c406bf4
+      internalID: 495718306298357909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 7
+        width: 184
+        height: 146
+      alignment: 9
+      pivot: {x: 0.57608696, y: 0.53424658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08397246733fd4616ded0bb3ac80eaea
+      internalID: -8630741563972004767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 314
+        width: 164
+        height: 160
+      alignment: 9
+      pivot: {x: 0.62195122, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d747339fac10fe84ac93fc7b6445a26c
+      internalID: 6289052165525798532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 314
+        width: 164
+        height: 160
+      alignment: 9
+      pivot: {x: 0.6097561, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b647fd698e8e6db589d83010fd146214
+      internalID: 3911373431199657397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 318
+        width: 185
+        height: 156
+      alignment: 9
+      pivot: {x: 0.60540541, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cb38ed17dba756dd71c7cd7c629b82
+      internalID: 1714526674103281494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 570
+        width: 189
+        height: 166
+      alignment: 9
+      pivot: {x: 0.65608466, y: 0.46987952}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b397052d983fa37fe2b613a8237813
+      internalID: -2039120157773119581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 480
+        width: 148
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47297297, y: 0.484375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436d5f6d38edc9a6c2fc8f0ea2aff3b6
+      internalID: -4364727541140960858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 478
+        width: 177
+        height: 258
+      alignment: 9
+      pivot: {x: 0.55367232, y: 0.48837209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59287e6ddb461cddb52fd35dd5b2b937
+      internalID: -2798848158115423011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 482
+        width: 181
+        height: 254
+      alignment: 9
+      pivot: {x: 0.57458564, y: 0.48425197}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6f211ac37ae90496d23ae392904ed0
+      internalID: 4570908545636821252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 7
+        width: 181
+        height: 146
+      alignment: 9
+      pivot: {x: 0.58563536, y: 0.53424658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70281f77bc39fe1b6d1636886fb0fda
+      internalID: 3963873521972781025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 159
+        width: 179
+        height: 150
+      alignment: 9
+      pivot: {x: 0.59217877, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a195f2b804a2f7ff4ee9afb503ed459b
+      internalID: 2420107246947203071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 322
+        width: 171
+        height: 152
+      alignment: 9
+      pivot: {x: 0.58479532, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ca98a25de1cf9c3a8fc6e6854d9827
+      internalID: 6326036449722486684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 322
+        width: 171
+        height: 152
+      alignment: 9
+      pivot: {x: 0.38011696, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c178d31219a527f7af66b212394f3391
+      internalID: 4717752684363720695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 157
+        width: 173
+        height: 152
+      alignment: 9
+      pivot: {x: 0.37572254, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73421643bd5886537cf4ef3c22920d99
+      internalID: -918146893834844589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 159
+        width: 176
+        height: 150
+      alignment: 9
+      pivot: {x: 0.375, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a785ade5268c57068b13749be2b8503
+      internalID: -3857233169930992272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 5
+        width: 176
+        height: 148
+      alignment: 9
+      pivot: {x: 0.38636364, y: 0.52702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908964fbed865195ffaba0fcb7beb572
+      internalID: 1191594609600778645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 5
+        width: 172
+        height: 148
+      alignment: 9
+      pivot: {x: 0.39534884, y: 0.52702703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b871bd3b9d7ba80b6b1496df8898939
+      internalID: -3781022765984269696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 159
+        width: 168
+        height: 150
+      alignment: 9
+      pivot: {x: 0.39285714, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384dd9c6d1d674eeb399a39a88780d6f
+      internalID: -5166233749576846098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 159
+        width: 168
+        height: 150
+      alignment: 9
+      pivot: {x: 0.39285714, y: 0.52}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5efe9defce31f78dac679da1e9480c72
+      internalID: -2378289899922917491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 157
+        width: 167
+        height: 152
+      alignment: 9
+      pivot: {x: 0.38922156, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736585cd9370892c30decbceb422533d
+      internalID: -908172631856871124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 7
+        width: 178
+        height: 146
+      alignment: 9
+      pivot: {x: 0.38202247, y: 0.53424658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a5aef7f06431a914506de36c4fa441
+      internalID: -601882595270839895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 313
+        width: 171
+        height: 161
+      alignment: 9
+      pivot: {x: 0.34502924, y: 0.48447205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef44a3a16a88fb10875b6d1c4ddef374
+      internalID: 8017713150298749712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 573
+        width: 173
+        height: 163
+      alignment: 9
+      pivot: {x: 0.34104046, y: 0.47852761}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2863e8ff43a5bcf718245e4bcf9cdee9
+      internalID: -6312946069594063625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 7
+        width: 180
+        height: 146
+      alignment: 9
+      pivot: {x: 0.37777778, y: 0.53424658}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfb8e583a236dde172713805e9beae4
+      internalID: 9005948389441105374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 314
+        width: 176
+        height: 160
+      alignment: 9
+      pivot: {x: 0.38636364, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b16fef0e65b291e6734365a0c32e82
+      internalID: -4273511498868477295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 314
+        width: 174
+        height: 160
+      alignment: 9
+      pivot: {x: 0.3908046, y: 0.4875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6cfe3816ea32ecac61d799e5b8fe71
+      internalID: 5362940773147489004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 187
+        height: 149
+      alignment: 9
+      pivot: {x: 0.35828877, y: 0.52348993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bead4871e2315d94382c830048558c9a
+      internalID: 4516345655285865876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 1830
+        y: 13
+        width: 200
+        height: 140
+      alignment: 9
+      pivot: {x: 0.34, y: 0.55714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b217522bdc0793f536b30538e2d44837
+      internalID: 3609443974689297397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 480
+        width: 139
+        height: 256
+      alignment: 9
+      pivot: {x: 0.45323741, y: 0.5703125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7f42c821d5af537e4a3b83c99856b3
+      internalID: -6017017149815148717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 478
+        width: 169
+        height: 258
+      alignment: 9
+      pivot: {x: 0.38461538, y: 0.56589147}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f2430e1086d1e974536194ad4e41aa
+      internalID: -7353741513856724503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 482
+        width: 176
+        height: 254
+      alignment: 9
+      pivot: {x: 0.375, y: 0.57086614}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e53064664cb6ba37b77c9ec7feb61d3
+      internalID: -8191196397848269917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 566
+        width: 142
+        height: 170
+      alignment: 9
+      pivot: {x: 0.46478873, y: 0.45882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0445bec4faa99b4aa5687de5cc2e0b
+      internalID: 6846674019160861083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 157
+        width: 159
+        height: 152
+      alignment: 9
+      pivot: {x: 0.40880503, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6ee6f8a44965825e86983a8375b970
+      internalID: 5651708537979102594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch Goblin_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 157
+        width: 167
+        height: 152
+      alignment: 9
+      pivot: {x: 0.38922156, y: 0.51315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba841032e4a565728941f4012f76d72
+      internalID: -6077536215219153321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Torch Goblin_IdleDown_0: 117681369401823174
+      Torch Goblin_IdleDown_1: -827568867319007168
+      Torch Goblin_IdleDown_2: 4947288154069701924
+      Torch Goblin_IdleDown_3: 6956618870847470084
+      Torch Goblin_IdleDown_4: 6864894064602253184
+      Torch Goblin_IdleDown_5: 6465820916383622930
+      Torch Goblin_IdleDown_6: 885572495240562184
+      Torch Goblin_IdleDown_7: -7476120452635614029
+      Torch Goblin_RunDown_0: 1404129592396539567
+      Torch Goblin_RunDown_1: 3771933826288118639
+      Torch Goblin_RunDown_2: 495718306298357909
+      Torch Goblin_RunDown_3: -8630741563972004767
+      Torch Goblin_RunDown_4: 6289052165525798532
+      Torch Goblin_RunDown_5: 3911373431199657397
+      Torch Goblin_AttackDown_0: 1714526674103281494
+      Torch Goblin_AttackDown_1: -2039120157773119581
+      Torch Goblin_AttackDown_2: -4364727541140960858
+      Torch Goblin_AttackDown_3: -2798848158115423011
+      Torch Goblin_AttackDown_4: 4570908545636821252
+      Torch Goblin_AttackDown_5: 3963873521972781025
+      Torch Goblin_AttackDown_6: 2420107246947203071
+      Torch Goblin_AttackDown_7: 6326036449722486684
+      Torch Goblin_IdleUp_0: 4717752684363720695
+      Torch Goblin_IdleUp_1: -918146893834844589
+      Torch Goblin_IdleUp_2: -3857233169930992272
+      Torch Goblin_IdleUp_3: 1191594609600778645
+      Torch Goblin_IdleUp_4: -3781022765984269696
+      Torch Goblin_IdleUp_5: -5166233749576846098
+      Torch Goblin_IdleUp_6: -2378289899922917491
+      Torch Goblin_IdleUp_7: -908172631856871124
+      Torch Goblin_RunUp_0: -601882595270839895
+      Torch Goblin_RunUp_1: 8017713150298749712
+      Torch Goblin_RunUp_2: -6312946069594063625
+      Torch Goblin_RunUp_3: 9005948389441105374
+      Torch Goblin_RunUp_4: -4273511498868477295
+      Torch Goblin_RunUp_5: 5362940773147489004
+      Torch Goblin_AttackUp_0: 4516345655285865876
+      Torch Goblin_AttackUp_1: 3609443974689297397
+      Torch Goblin_AttackUp_2: -6017017149815148717
+      Torch Goblin_AttackUp_3: -7353741513856724503
+      Torch Goblin_AttackUp_4: -8191196397848269917
+      Torch Goblin_AttackUp_5: 6846674019160861083
+      Torch Goblin_AttackUp_6: 5651708537979102594
+      Torch Goblin_AttackUp_7: -6077536215219153321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

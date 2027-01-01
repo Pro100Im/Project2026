@@ -35,7 +35,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3957222560721967994
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+  m_BlendShapeWeights: []
 --- !u!95 &3052839686461056626
 Animator:
   serializedVersion: 7
@@ -130,6 +131,7 @@ GameObject:
   - component: {fileID: 715177512618367007}
   - component: {fileID: 8123456789012345607}
   - component: {fileID: 8123456789012345608}
+  - component: {fileID: 1777993736608892740}
   m_Layer: 0
   m_Name: TorchHobGoblin
   m_TagString: Untagged
@@ -253,6 +255,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.HitReaction.Registrars.HitReactionRegistrar
   EntityView: {fileID: -3016027265122920863}
   _hitReactionView: {fileID: 8123456789012345607}
+--- !u!114 &1777993736608892740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543715583764140608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d978357173be66e42b31269b6bab4125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Game.Features.Animator.Registrars.UnitLookRegistrar
+  EntityView: {fileID: -3016027265122920863}
 --- !u!1 &2950239696066898662
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,7 +302,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1722115968394257049
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -344,3 +359,4 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []

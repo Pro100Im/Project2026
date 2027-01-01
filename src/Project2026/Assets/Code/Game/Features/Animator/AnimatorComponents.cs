@@ -1,8 +1,11 @@
+using Code.Game.Common.Look;
 using Entitas;
 using UnityEngine;
 
 namespace Code.Game.Features.Animator
 {
+    [Game] public class UnitLook : IComponent { public LookDirection Value; } // see UnitLookRegistrar
+
     // Sprite frames looped on the entity's SpriteRenderer by SpriteLoopSystem,
     // or on a town building's view by TownSpriteLoopSystem.
     [Game, Town] public class SpriteLoop : IComponent

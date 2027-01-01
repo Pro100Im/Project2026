@@ -1,0 +1,1331 @@
+fileFormatVersion: 2
+guid: 64e046bc86539a25b0dea74fefec3c07
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1229367666752517583
+    second: Warrior_IdleDown_0
+  - first:
+      213: -2300854432633367710
+    second: Warrior_IdleDown_2
+  - first:
+      213: -867792582284457561
+    second: Warrior_IdleDown_3
+  - first:
+      213: 3367132840001367936
+    second: Warrior_IdleDown_4
+  - first:
+      213: -438379825435573652
+    second: Warrior_IdleDown_5
+  - first:
+      213: -4923681193959148189
+    second: Warrior_IdleDown_6
+  - first:
+      213: -792484826694592392
+    second: Warrior_IdleDown_7
+  - first:
+      213: -8446936717890460455
+    second: Warrior_RunDown_0
+  - first:
+      213: -2951603201064727580
+    second: Warrior_RunDown_1
+  - first:
+      213: 4528992334428947343
+    second: Warrior_RunDown_2
+  - first:
+      213: -6956963302707648805
+    second: Warrior_RunDown_3
+  - first:
+      213: 8952217123893621535
+    second: Warrior_RunDown_4
+  - first:
+      213: 7179995973211485244
+    second: Warrior_RunDown_5
+  - first:
+      213: -1782271182599313876
+    second: Warrior_AttackDown_0
+  - first:
+      213: 2239241522639767047
+    second: Warrior_AttackDown_1
+  - first:
+      213: -259754936185927602
+    second: Warrior_AttackDown_2
+  - first:
+      213: 2954287859223915703
+    second: Warrior_AttackDown_3
+  - first:
+      213: -5188228845833828765
+    second: Warrior_BlockDown_0
+  - first:
+      213: 2796006158234124491
+    second: Warrior_BlockDown_1
+  - first:
+      213: -46617463239349572
+    second: Warrior_BlockDown_2
+  - first:
+      213: 4078646849877000204
+    second: Warrior_BlockDown_3
+  - first:
+      213: 1691508636495117775
+    second: Warrior_BlockDown_4
+  - first:
+      213: -7222078639721882381
+    second: Warrior_BlockDown_5
+  - first:
+      213: -2793441646381859099
+    second: Warrior_IdleUp_0
+  - first:
+      213: 2894347836285086909
+    second: Warrior_IdleUp_2
+  - first:
+      213: -835872134147373127
+    second: Warrior_IdleUp_3
+  - first:
+      213: 4494797581727537478
+    second: Warrior_IdleUp_4
+  - first:
+      213: 5732746215156294725
+    second: Warrior_IdleUp_5
+  - first:
+      213: 495106770097429154
+    second: Warrior_IdleUp_6
+  - first:
+      213: -6665283713967719249
+    second: Warrior_IdleUp_7
+  - first:
+      213: -928617291450621122
+    second: Warrior_RunUp_0
+  - first:
+      213: 1375539487659300250
+    second: Warrior_RunUp_1
+  - first:
+      213: 2805188534854577294
+    second: Warrior_RunUp_2
+  - first:
+      213: 8049721288042609273
+    second: Warrior_RunUp_3
+  - first:
+      213: -1659620732761748936
+    second: Warrior_RunUp_4
+  - first:
+      213: -5625675331610565467
+    second: Warrior_RunUp_5
+  - first:
+      213: -7852006450636885803
+    second: Warrior_AttackUp_0
+  - first:
+      213: -1661646164003200473
+    second: Warrior_AttackUp_1
+  - first:
+      213: -3234564848696059539
+    second: Warrior_AttackUp_2
+  - first:
+      213: -114911808540571264
+    second: Warrior_AttackUp_3
+  - first:
+      213: 1402183628127565800
+    second: Warrior_BlockUp_0
+  - first:
+      213: 3846650678186346780
+    second: Warrior_BlockUp_1
+  - first:
+      213: -5419551239291031437
+    second: Warrior_BlockUp_2
+  - first:
+      213: 8103752357666856548
+    second: Warrior_BlockUp_3
+  - first:
+      213: 767491138391802025
+    second: Warrior_BlockUp_4
+  - first:
+      213: -7605568496232285308
+    second: Warrior_BlockUp_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Warrior_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 626
+        width: 192
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910f9761232275cf8ef455a65b0beaca
+      internalID: 1229367666752517583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 400
+        width: 192
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6011b9157f015362af78594f1f925e4e
+      internalID: -2300854432633367710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 202
+        width: 192
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f4fb3e823749a7b45af713c07dfe02
+      internalID: -867792582284457561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 192
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeba757a67d56f803c0bc276d25c6aae
+      internalID: 3367132840001367936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 6
+        width: 192
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ea8fdf1437026c304edd172347c980
+      internalID: -438379825435573652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_6
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 198
+        width: 192
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bab920a76cb35635cbff35e3b6e67ab
+      internalID: -4923681193959148189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleDown_7
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 400
+        width: 192
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7500873fb6fb5878bcad69629e24b973
+      internalID: -792484826694592392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 14
+        width: 204
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac673cf11ef64d934772f119b99a995
+      internalID: -8446936717890460455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 602
+        width: 184
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5709cc86e2a18be4fe209736479f6ad8
+      internalID: -2951603201064727580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 602
+        width: 192
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beda3688541ac38f294f887fdec7e68e
+      internalID: 4528992334428947343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 14
+        width: 204
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f73e6bc5aaea6db6e2c4bae859e0d9f
+      internalID: -6956963302707648805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 602
+        width: 184
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3caa0b15d9331f3d368f7805a5ff98
+      internalID: 8952217123893621535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunDown_5
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 602
+        width: 192
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a4784be001743ce2801cce7e18568e
+      internalID: 7179995973211485244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 612
+        width: 150
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674419cd63c0a62c83827e6bdaee191b
+      internalID: -1782271182599313876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1828
+        y: 896
+        width: 146
+        height: 228
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f13624d033f8607df04cb596ad46a70
+      internalID: 2239241522639767047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 832
+        width: 260
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c652a4303fbc84e717108bdfceeafd3
+      internalID: -259754936185927602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 844
+        width: 264
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ffbd27cd4a6cb79a51cc30f55945ea
+      internalID: 2954287859223915703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_0
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 626
+        width: 152
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ffb55a66a3c6630547a4597cbae832
+      internalID: -5188228845833828765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_1
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 400
+        width: 152
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cd68c97b5980cb0ef7fe4aba8892d6
+      internalID: 2796006158234124491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_2
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 198
+        width: 152
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f5a61aa0749eabc3adf5e29375c0b92
+      internalID: -46617463239349572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 196
+        width: 152
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89a43b34b2f400cd8f7b8c2fec60592
+      internalID: 4078646849877000204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 198
+        width: 152
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9779722494cbfdcf5361dcd96aaf9d6e
+      internalID: 1691508636495117775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockDown_5
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 400
+        width: 152
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc605bdcb70dcf3d10d9f3ee3483b6b
+      internalID: -7222078639721882381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 622
+        width: 194
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593bb39f76a07ee55e3e2dbf04dee701
+      internalID: -2793441646381859099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 396
+        width: 194
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82aca05ae316cbdb52755e69ade74c4
+      internalID: 2894347836285086909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 200
+        width: 194
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746662b8fe7f87b951da0c1cc94c54e6
+      internalID: -835872134147373127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 204
+        width: 194
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be60ba960c2799469ec8542112f2d5c0
+      internalID: 4494797581727537478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 204
+        width: 194
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8ece4f2ddb2445f72d7cc4a0632516
+      internalID: 5732746215156294725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_6
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 400
+        width: 194
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86def8fbf58c5aa28bc7912fde24838a
+      internalID: 495106770097429154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_IdleUp_7
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 396
+        width: 194
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238027c6bdc1fcaf1a50cfb00fd63da0
+      internalID: -6665283713967719249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 10
+        width: 206
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731ce37e52cce33e04e2643326267392
+      internalID: -928617291450621122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 894
+        width: 186
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9316e5e04874959a21dfe1397c38aea2
+      internalID: 1375539487659300250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 894
+        width: 194
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ee081c24016c8eff8612c28284b887
+      internalID: 2805188534854577294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 10
+        width: 206
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb65adcbaadfa790a353db523bc3def
+      internalID: 8049721288042609273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 894
+        width: 186
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f7d7bc91dcca387021b7b679cc00aa
+      internalID: -1659620732761748936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_RunUp_5
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 894
+        width: 194
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ed96178daca4a5b65b6bc239840097
+      internalID: -5625675331610565467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 622
+        width: 302
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130811bc1fb670d54080a3d322dd9c11
+      internalID: -7852006450636885803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 202
+        width: 316
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f0a59e1c32e227be65f6234334f140
+      internalID: -1661646164003200473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 844
+        width: 250
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531c84685681996dbfe6b46c8b26c3ce
+      internalID: -3234564848696059539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 852
+        width: 258
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e67c051a7710980668fcc520d8a15a2
+      internalID: -114911808540571264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_0
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 622
+        width: 144
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93758e94a86977e8fc14d5c9b1407fbb
+      internalID: 1402183628127565800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 396
+        width: 144
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5620c695050091c9c825ea4a1530ef5
+      internalID: 3846650678186346780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_2
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 400
+        width: 144
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c9e2dca407b0738a6b72ec7516c3b6
+      internalID: -5419551239291031437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_3
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 198
+        width: 144
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0764fd572779e64ad91b56d06f9a925
+      internalID: 8103752357666856548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_4
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 400
+        width: 144
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa6ad1fc01a80a9155252f566a21338
+      internalID: 767491138391802025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior_BlockUp_5
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 396
+        width: 144
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167397bfab2c3b84b9735c221735f9ec
+      internalID: -7605568496232285308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Warrior_IdleDown_0: 1229367666752517583
+      Warrior_IdleDown_2: -2300854432633367710
+      Warrior_IdleDown_3: -867792582284457561
+      Warrior_IdleDown_4: 3367132840001367936
+      Warrior_IdleDown_5: -438379825435573652
+      Warrior_IdleDown_6: -4923681193959148189
+      Warrior_IdleDown_7: -792484826694592392
+      Warrior_RunDown_0: -8446936717890460455
+      Warrior_RunDown_1: -2951603201064727580
+      Warrior_RunDown_2: 4528992334428947343
+      Warrior_RunDown_3: -6956963302707648805
+      Warrior_RunDown_4: 8952217123893621535
+      Warrior_RunDown_5: 7179995973211485244
+      Warrior_AttackDown_0: -1782271182599313876
+      Warrior_AttackDown_1: 2239241522639767047
+      Warrior_AttackDown_2: -259754936185927602
+      Warrior_AttackDown_3: 2954287859223915703
+      Warrior_BlockDown_0: -5188228845833828765
+      Warrior_BlockDown_1: 2796006158234124491
+      Warrior_BlockDown_2: -46617463239349572
+      Warrior_BlockDown_3: 4078646849877000204
+      Warrior_BlockDown_4: 1691508636495117775
+      Warrior_BlockDown_5: -7222078639721882381
+      Warrior_IdleUp_0: -2793441646381859099
+      Warrior_IdleUp_2: 2894347836285086909
+      Warrior_IdleUp_3: -835872134147373127
+      Warrior_IdleUp_4: 4494797581727537478
+      Warrior_IdleUp_5: 5732746215156294725
+      Warrior_IdleUp_6: 495106770097429154
+      Warrior_IdleUp_7: -6665283713967719249
+      Warrior_RunUp_0: -928617291450621122
+      Warrior_RunUp_1: 1375539487659300250
+      Warrior_RunUp_2: 2805188534854577294
+      Warrior_RunUp_3: 8049721288042609273
+      Warrior_RunUp_4: -1659620732761748936
+      Warrior_RunUp_5: -5625675331610565467
+      Warrior_AttackUp_0: -7852006450636885803
+      Warrior_AttackUp_1: -1661646164003200473
+      Warrior_AttackUp_2: -3234564848696059539
+      Warrior_AttackUp_3: -114911808540571264
+      Warrior_BlockUp_0: 1402183628127565800
+      Warrior_BlockUp_1: 3846650678186346780
+      Warrior_BlockUp_2: -5419551239291031437
+      Warrior_BlockUp_3: 8103752357666856548
+      Warrior_BlockUp_4: 767491138391802025
+      Warrior_BlockUp_5: -7605568496232285308
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

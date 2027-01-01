@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Features.Animator;
 using Entitas;
 using System.Collections.Generic;
 
@@ -52,10 +53,8 @@ namespace Code.Game.Features.Attack.Systems
                 }
 
                 var stateInfo = attacker.animator.Value.GetCurrentAnimatorStateInfo(0);
-                var isAttackAnim = stateInfo.IsName("AttackRight")
-                    || stateInfo.IsName("AttackUp")
-                    || stateInfo.IsName("AttackDown")
-                    || stateInfo.IsName("Heal");
+                var isAttackAnim = UnitAnimatorStates.Contains(UnitAnimatorStates.Attack, stateInfo.shortNameHash)
+                    || UnitAnimatorStates.Contains(UnitAnimatorStates.Heal, stateInfo.shortNameHash);
 
                 if (attacker.isAttackAnimStarted && isAttackAnim && stateInfo.normalizedTime < 1f)
                     continue;

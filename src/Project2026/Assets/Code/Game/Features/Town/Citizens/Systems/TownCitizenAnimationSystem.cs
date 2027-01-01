@@ -40,7 +40,7 @@ namespace Code.Game.Features.Town.Citizens.Systems
                 var citizen = citizens[i];
                 var view = citizen.townCitizenView.Value;
                 var animation = GetAnimation(citizen);
-                var frames = animation.Frames;
+                var frames = animation.GetFrames(citizen.townCitizenLook.Value);
 
                 view.SetPosition(citizen.townCitizenPosition.Value);
 

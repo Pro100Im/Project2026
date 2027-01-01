@@ -86,7 +86,7 @@ namespace Code.Game.Features.Town.Citizens.Systems
 
             var citizen = CreateTownEntity.Empty();
             citizen.isTownCitizen = true;
-            citizen.isTownCitizenFacingLeft = _random.GetGlobalRandom(0, 2) == 0;
+            TownCitizenTurn.ToSide(citizen, _random.GetGlobalRandom(0, 2) == 0);
             citizen.AddTownCitizenPosition(position);
             citizen.AddTownCitizenPath(new Vector2[TownWalkMap.MaxPathPoints], 0, 0);
             citizen.AddTownCitizenState(TownCitizenState.Idle);

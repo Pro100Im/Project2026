@@ -1,0 +1,1175 @@
+fileFormatVersion: 2
+guid: 56fcbaf40c8e6b5ed6af5f2eb4d00265
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3553409858366778133
+    second: Bear_IdleDown_0
+  - first:
+      213: -890775371764121546
+    second: Bear_IdleDown_1
+  - first:
+      213: -993334017734941071
+    second: Bear_IdleDown_2
+  - first:
+      213: 8188586197474664984
+    second: Bear_IdleDown_3
+  - first:
+      213: 6700934417673816061
+    second: Bear_IdleDown_4
+  - first:
+      213: -8681208433246857589
+    second: Bear_IdleDown_5
+  - first:
+      213: 7155651843073027117
+    second: Bear_RunDown_0
+  - first:
+      213: 950169539911169625
+    second: Bear_RunDown_1
+  - first:
+      213: 6002725264544835325
+    second: Bear_RunDown_2
+  - first:
+      213: 4904595386664069829
+    second: Bear_RunDown_3
+  - first:
+      213: -9101548593078458087
+    second: Bear_RunDown_4
+  - first:
+      213: 826085976937356900
+    second: Bear_AttackDown_0
+  - first:
+      213: 8052673503827825540
+    second: Bear_AttackDown_1
+  - first:
+      213: -4924769749097975775
+    second: Bear_AttackDown_2
+  - first:
+      213: 4009488838853983051
+    second: Bear_AttackDown_3
+  - first:
+      213: -3186300855042089847
+    second: Bear_AttackDown_4
+  - first:
+      213: 3610249849057229681
+    second: Bear_AttackDown_5
+  - first:
+      213: -417863171065222808
+    second: Bear_AttackDown_6
+  - first:
+      213: -834571270231176975
+    second: Bear_AttackDown_7
+  - first:
+      213: -4156180343375324936
+    second: Bear_AttackDown_8
+  - first:
+      213: -5286593577350172469
+    second: Bear_IdleUp_0
+  - first:
+      213: -437182282494938854
+    second: Bear_IdleUp_1
+  - first:
+      213: 7264147144011143870
+    second: Bear_IdleUp_2
+  - first:
+      213: 7194028195444643806
+    second: Bear_IdleUp_3
+  - first:
+      213: 7112039898964058429
+    second: Bear_IdleUp_4
+  - first:
+      213: -4623832375590234555
+    second: Bear_IdleUp_5
+  - first:
+      213: 9209266566963174493
+    second: Bear_RunUp_0
+  - first:
+      213: 2755679287254762540
+    second: Bear_RunUp_1
+  - first:
+      213: 1030348409438441081
+    second: Bear_RunUp_2
+  - first:
+      213: 5337577741781541970
+    second: Bear_RunUp_3
+  - first:
+      213: 5910983429359440091
+    second: Bear_RunUp_4
+  - first:
+      213: -4484394038958048492
+    second: Bear_AttackUp_0
+  - first:
+      213: -1399404791399477174
+    second: Bear_AttackUp_1
+  - first:
+      213: -4657130168119494105
+    second: Bear_AttackUp_2
+  - first:
+      213: -926524255651159225
+    second: Bear_AttackUp_3
+  - first:
+      213: 6681816837722851181
+    second: Bear_AttackUp_4
+  - first:
+      213: 2645271888462181621
+    second: Bear_AttackUp_5
+  - first:
+      213: 5367724132162660459
+    second: Bear_AttackUp_6
+  - first:
+      213: 7773719626842049471
+    second: Bear_AttackUp_7
+  - first:
+      213: -4588814055114654696
+    second: Bear_AttackUp_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bear_IdleDown_0
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 211
+        width: 170
+        height: 197
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.52791878}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eafc08f82ad54eb4dc50cea0d27f50e
+      internalID: -3553409858366778133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleDown_1
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 213
+        width: 170
+        height: 195
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.53333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a35484d75540367dcdd31f7b30952d
+      internalID: -890775371764121546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 172
+        height: 193
+      alignment: 9
+      pivot: {x: 0.50581395, y: 0.5388601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7236f7f94998e67176a3655de7aaa7fd
+      internalID: -993334017734941071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleDown_3
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 6
+        width: 173
+        height: 191
+      alignment: 9
+      pivot: {x: 0.50867052, y: 0.54450262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a3b3c2f924e2189254a06f33b1a1c6
+      internalID: 8188586197474664984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleDown_4
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 6
+        width: 173
+        height: 191
+      alignment: 9
+      pivot: {x: 0.50867052, y: 0.54450262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcfe80598ca307fde35aae94a3d5ceb3
+      internalID: 6700934417673816061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleDown_5
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 213
+        width: 170
+        height: 195
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.53333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078626eccb32168b241e028b2036bfa7
+      internalID: -8681208433246857589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunDown_0
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 203
+        width: 170
+        height: 205
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.50731707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34dfb7062bcac2d42741f505df1ecf6
+      internalID: 7155651843073027117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunDown_1
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 496
+        width: 171
+        height: 210
+      alignment: 9
+      pivot: {x: 0.50292398, y: 0.4952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2fae298ecd365928c2c5568a87e26e
+      internalID: 950169539911169625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunDown_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 201
+        width: 170
+        height: 207
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.50241546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34df6d3057526fd8326079c5f9bb85d
+      internalID: 6002725264544835325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunDown_3
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 205
+        width: 174
+        height: 203
+      alignment: 9
+      pivot: {x: 0.51724138, y: 0.51231527}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4109f84bd21aac5fc444ecd402f720c
+      internalID: 4904595386664069829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunDown_4
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 10
+        width: 176
+        height: 187
+      alignment: 9
+      pivot: {x: 0.51136364, y: 0.55614973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b0cdc6d39a291919a14fc00abbd95a
+      internalID: -9101548593078458087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_0
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 6
+        width: 173
+        height: 191
+      alignment: 9
+      pivot: {x: 0.50867052, y: 0.54450262}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b76d8d1b9485e647ac84c5cf851089d
+      internalID: 826085976937356900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_1
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 14
+        width: 178
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50561798, y: 0.56830601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc0d7e307db9384c9359b70c7df9fe5
+      internalID: 8052673503827825540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_2
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 822
+        width: 258
+        height: 302
+      alignment: 9
+      pivot: {x: 0.50387597, y: 0.34437086}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba7b401786cf02143ea9f953298b62c
+      internalID: -4924769749097975775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_3
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 810
+        width: 224
+        height: 314
+      alignment: 9
+      pivot: {x: 0.50446429, y: 0.33121019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a490db12c8fb4b580a26bac75b4baf
+      internalID: 4009488838853983051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_4
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 812
+        width: 216
+        height: 312
+      alignment: 9
+      pivot: {x: 0.50462963, y: 0.33333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c7fc410bb15c89f667a291123798d9
+      internalID: -3186300855042089847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_5
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 810
+        width: 228
+        height: 314
+      alignment: 9
+      pivot: {x: 0.50438596, y: 0.33121019}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21a2f1c1b76bb711acc6268ae0843b5
+      internalID: 3610249849057229681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 710
+        width: 294
+        height: 414
+      alignment: 9
+      pivot: {x: 0.3877551, y: 0.48792271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3373a8ebf069688e3272f32ee45f8c
+      internalID: -417863171065222808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_7
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 419
+        width: 198
+        height: 287
+      alignment: 9
+      pivot: {x: 0.43434343, y: 0.72473868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746b01d9fa1fc8f10f4c509150f66f3f
+      internalID: -834571270231176975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackDown_8
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 413
+        width: 186
+        height: 293
+      alignment: 9
+      pivot: {x: 0.46774194, y: 0.70307167}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465247ff82a718f826a56cbb9299253c
+      internalID: -4156180343375324936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_0
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 209
+        width: 170
+        height: 199
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.52261307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a23f26a62e70cbd939a0a915145d92
+      internalID: -5286593577350172469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_1
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 212
+        width: 171
+        height: 196
+      alignment: 9
+      pivot: {x: 0.50292398, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79eed107c5cb711a0651b934cc4599e0
+      internalID: -437182282494938854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_2
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 214
+        width: 173
+        height: 194
+      alignment: 9
+      pivot: {x: 0.50289017, y: 0.53608247}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4cf6f5722f3dabe6e4daafd6eef209b
+      internalID: 7264147144011143870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_3
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 8
+        width: 175
+        height: 189
+      alignment: 9
+      pivot: {x: 0.50285714, y: 0.55026455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d65287359f57de6e1db75d28874f7c
+      internalID: 7194028195444643806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_4
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 8
+        width: 175
+        height: 189
+      alignment: 9
+      pivot: {x: 0.50285714, y: 0.55026455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b30a9b5e28613dfd22eaece07547ed
+      internalID: 7112039898964058429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_IdleUp_5
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 212
+        width: 171
+        height: 196
+      alignment: 9
+      pivot: {x: 0.50292398, y: 0.53061224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd4d8f3d7fe56451f9cbce00c7a1efb
+      internalID: -4623832375590234555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunUp_0
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 497
+        width: 171
+        height: 209
+      alignment: 9
+      pivot: {x: 0.50292398, y: 0.49760766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffcde3265db89c5d9317382a6440d260
+      internalID: 9209266566963174493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunUp_1
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 489
+        width: 172
+        height: 217
+      alignment: 9
+      pivot: {x: 0.5, y: 0.47926267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63e23b627b8c42c0100af1c32025d24
+      internalID: 2755679287254762540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunUp_2
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 498
+        width: 170
+        height: 208
+      alignment: 9
+      pivot: {x: 0.50588235, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4c886b5b778e791b3da710f207223f
+      internalID: 1030348409438441081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunUp_3
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 203
+        width: 172
+        height: 205
+      alignment: 9
+      pivot: {x: 0.51162791, y: 0.50731707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca12e2ad2beba452ba57e83c623f62c3
+      internalID: 5337577741781541970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_RunUp_4
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 14
+        width: 177
+        height: 183
+      alignment: 9
+      pivot: {x: 0.50847458, y: 0.56830601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d208081c7c3090db28a3758766cb99aa
+      internalID: 5910983429359440091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_0
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 8
+        width: 175
+        height: 189
+      alignment: 9
+      pivot: {x: 0.50285714, y: 0.55026455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c43b618306bb14ee627f72bb53fc7c
+      internalID: -4484394038958048492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_1
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 7
+        width: 179
+        height: 190
+      alignment: 9
+      pivot: {x: 0.5027933, y: 0.54736842}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9450c1afa7904aa604834fed816e39
+      internalID: -1399404791399477174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_2
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 422
+        width: 258
+        height: 284
+      alignment: 9
+      pivot: {x: 0.50387597, y: 0.36619718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5e8cc9607b7a2706b624f9835c0a48
+      internalID: -4657130168119494105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_3
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 828
+        width: 224
+        height: 296
+      alignment: 9
+      pivot: {x: 0.50446429, y: 0.35135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73245319322123479ef3ee3767f20900
+      internalID: -926524255651159225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_4
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 414
+        width: 216
+        height: 292
+      alignment: 9
+      pivot: {x: 0.50462963, y: 0.35616438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcba95031ab1c76d8f169c41c3fb43ae
+      internalID: 6681816837722851181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_5
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 828
+        width: 228
+        height: 296
+      alignment: 9
+      pivot: {x: 0.50438596, y: 0.35135135}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b5e4c46e1d74f582717e5d3e06c509
+      internalID: 2645271888462181621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_6
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 710
+        width: 294
+        height: 414
+      alignment: 9
+      pivot: {x: 0.61904762, y: 0.55555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7dfca8a5d8e86b0dca7acb1f6a2400
+      internalID: 5367724132162660459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 412
+        width: 211
+        height: 294
+      alignment: 9
+      pivot: {x: 0.54028436, y: 0.3537415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe1ccd04d670bbf1d5d8078cdd304ce
+      internalID: 7773719626842049471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bear_AttackUp_8
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 414
+        width: 185
+        height: 292
+      alignment: 9
+      pivot: {x: 0.54594595, y: 0.35616438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405141edf0923c1887c741f16ff25eb8
+      internalID: -4588814055114654696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd0ec96119372554db1dc40ef2b5d8fb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":192.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Bear_IdleDown_0: -3553409858366778133
+      Bear_IdleDown_1: -890775371764121546
+      Bear_IdleDown_2: -993334017734941071
+      Bear_IdleDown_3: 8188586197474664984
+      Bear_IdleDown_4: 6700934417673816061
+      Bear_IdleDown_5: -8681208433246857589
+      Bear_RunDown_0: 7155651843073027117
+      Bear_RunDown_1: 950169539911169625
+      Bear_RunDown_2: 6002725264544835325
+      Bear_RunDown_3: 4904595386664069829
+      Bear_RunDown_4: -9101548593078458087
+      Bear_AttackDown_0: 826085976937356900
+      Bear_AttackDown_1: 8052673503827825540
+      Bear_AttackDown_2: -4924769749097975775
+      Bear_AttackDown_3: 4009488838853983051
+      Bear_AttackDown_4: -3186300855042089847
+      Bear_AttackDown_5: 3610249849057229681
+      Bear_AttackDown_6: -417863171065222808
+      Bear_AttackDown_7: -834571270231176975
+      Bear_AttackDown_8: -4156180343375324936
+      Bear_IdleUp_0: -5286593577350172469
+      Bear_IdleUp_1: -437182282494938854
+      Bear_IdleUp_2: 7264147144011143870
+      Bear_IdleUp_3: 7194028195444643806
+      Bear_IdleUp_4: 7112039898964058429
+      Bear_IdleUp_5: -4623832375590234555
+      Bear_RunUp_0: 9209266566963174493
+      Bear_RunUp_1: 2755679287254762540
+      Bear_RunUp_2: 1030348409438441081
+      Bear_RunUp_3: 5337577741781541970
+      Bear_RunUp_4: 5910983429359440091
+      Bear_AttackUp_0: -4484394038958048492
+      Bear_AttackUp_1: -1399404791399477174
+      Bear_AttackUp_2: -4657130168119494105
+      Bear_AttackUp_3: -926524255651159225
+      Bear_AttackUp_4: 6681816837722851181
+      Bear_AttackUp_5: 2645271888462181621
+      Bear_AttackUp_6: 5367724132162660459
+      Bear_AttackUp_7: 7773719626842049471
+      Bear_AttackUp_8: -4588814055114654696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,3 +1,4 @@
+using Code.Game.Common.Look;
 using Code.Infrastructure.View;
 using System;
 using UnityEngine;
@@ -41,6 +42,23 @@ namespace Code.Game.StaticData.Configs
     public class TownCitizenAnimation
     {
         [field: SerializeField] public Sprite[] Frames { get; private set; } = Array.Empty<Sprite>();
+
+        // From the front and from behind. Empty: the side is shown instead.
+        [field: SerializeField] public Sprite[] FramesDown { get; private set; } = Array.Empty<Sprite>();
+        [field: SerializeField] public Sprite[] FramesUp { get; private set; } = Array.Empty<Sprite>();
+
         [field: SerializeField] public float Fps { get; private set; } = 8f;
+
+        public Sprite[] GetFrames(LookDirection look)
+        {
+            var frames = look switch
+            {
+                LookDirection.Down => FramesDown,
+                LookDirection.Up => FramesUp,
+                _ => Frames
+            };
+
+            return frames.Length > 0 ? frames : Frames;
+        }
     }
 }

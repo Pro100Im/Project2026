@@ -1,4 +1,5 @@
 using Code.Game.Common.Entity;
+using Code.Game.Common.Look;
 using Code.Game.Features.Target.Services;
 using Entitas;
 using System.Collections.Generic;
@@ -66,14 +67,15 @@ namespace Code.Game.Features.Attack.Systems
                     continue;
                 }
 
-                ResolveAttackFacing(attacker, target, out var attackDirection, out var flipDx);
+                ResolveAttackFacing(attacker, target, out var look, out var flipDx);
 
-                if (attacker.hasAttackDirection)
-                    attacker.ReplaceAttackDirection(attackDirection);
+                if (attacker.hasUnitLook)
+                    attacker.ReplaceUnitLook(look);
                 else
-                    attacker.AddAttackDirection(attackDirection);
+                    look = LookDirection.Side;
 
-                if (!attacker.isTower && attacker.hasSpriteRenderer && flipDx != 0f)
+                // The front and the back are never mirrored, or the weapon would jump from hand to hand.
+                if (!attacker.isTower && attacker.hasSpriteRenderer && look == LookDirection.Side && flipDx != 0f)
                 {
                     var shouldFlipX = flipDx < 0f;
                     var spriteRenderer = attacker.spriteRenderer.Value;
@@ -107,14 +109,14 @@ namespace Code.Game.Features.Attack.Systems
             }
         }
 
-        private void ResolveAttackFacing(GameEntity attacker, GameEntity target, out AttackDirection attackDirection, out float flipDx)
+        private void ResolveAttackFacing(GameEntity attacker, GameEntity target, out LookDirection look, out float flipDx)
         {
             var worldDx = attacker.targetPoint.Value.x - attacker.attackerPoint.Value.x;
             var worldDy = attacker.targetPoint.Value.y - attacker.attackerPoint.Value.y;
 
             if ((worldDx * worldDx) + (worldDy * worldDy) >= 1e-6f)
             {
-                attackDirection = _targetService.GetAttackDirection(
+                look = _targetService.GetAttackLook(
                     attacker.attackerPoint.Value,
                     attacker.targetPoint.Value);
                 flipDx = worldDx;
@@ -128,9 +130,9 @@ namespace Code.Game.Features.Attack.Systems
             var dy = Mathf.Clamp(cell.y, minY, maxY) - cell.y;
 
             if (Mathf.Abs(dx) > Mathf.Abs(dy))
-                attackDirection = AttackDirection.Side;
+                look = LookDirection.Side;
             else
-                attackDirection = dy > 0 ? AttackDirection.Up : AttackDirection.Down;
+                look = dy > 0 ? LookDirection.Up : LookDirection.Down;
 
             flipDx = dx;
         }
