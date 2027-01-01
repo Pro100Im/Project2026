@@ -214,6 +214,59 @@ def bits(name, n, area):
     return cut(np.where(effects[n][..., None], 0, frames[n]).astype(np.uint8), area)
 
 
+# ---------------------------------------------------------------- paladin: the yellow knight of the pack with a hammer and a cape
+# The pack's yellow units have the same pixels as the blue ones, only these colours differ.
+GOLD = {"#485884": "#886049", "#4697ac": "#dcaa46", "#9cbeaa": "#d5cc45", "#a2beaf": "#d5cc45", "#d4edc2": "#fffaba", "#688c8a": "#ac9256"}
+
+
+@functools.cache
+def hammer():
+    """Upright, held at (95, 95)."""
+    f = Figure(192)
+    light, steel, shade, gold, bright, brown = "#d4edc2", "#9cbeaa", "#688c8a", "#dcaa46", "#fffaba", "#886049"
+    m = f.part([(93, 66), (97, 66), (97, 102), (93, 102)], "#b48150", smooth=False)
+    f.paint(m, [(95.6, 60), (99, 60), (99, 110), (95.6, 110)], "#866353", False)
+    for y in (87, 90.4):                                                                 # the wrapped grip
+        f.paint(m, [(92, y), (98, y - 1.6), (98, y - 0.4), (92, y + 1.2)], "#654848", False)
+    m = f.part([(92.4, 101), (97.6, 101), (98.4, 104), (95, 106), (91.6, 104)], gold)
+    f.paint(m, [(91, 100), (94.4, 100), (94.4, 104), (91, 104)], bright, False)
+    m = f.part([(82, 52), (87, 51), (89, 53), (101, 53), (103, 51), (108, 52), (109, 60), (108, 68), (103, 69), (101, 67), (89, 67), (87, 69), (82, 68), (81, 60)], steel)
+    f.paint(m, [(78, 46), (112, 46), (112, 56.4), (78, 56.4)], light, False)
+    f.paint(m, [(78, 64), (112, 64), (112, 72), (78, 72)], shade, False)
+    for x in (87.6, 102.4):                                                              # the edge of the striking faces
+        f.line([(x, 53.6), (x, 66.4)], 1.2, shade, m)
+    m = f.part([(91.6, 50), (98.4, 50), (98.4, 70), (91.6, 70)], gold, 1, False)
+    f.paint(m, [(91, 49), (94, 49), (94, 71), (91, 71)], bright, False)
+    f.paint(m, [(97, 49), (99.4, 49), (99.4, 71), (97, 71)], brown, False)
+    return f.rgba
+
+
+def _fist(f, x, y):
+    f.part([(x - 3, y - 2), (x, y - 3.4), (x + 3, y - 2), (x + 3.4, y + 1), (x + 1, y + 3.4), (x - 2, y + 3), (x - 3.4, y + 1)], "#c8a876")
+
+
+def _cape(f, view, swing=0, up=0, slim=0):
+    """swing: the hem goes so far to the right, up: so far up, slim: so much narrower at each side. It lies close to the body: from
+    the front only its edges show, from the side (behind a figure that looks right) it peeps out from behind the shield."""
+    deep, sky = "#485884", "#4697ac"
+
+    def h(*points):
+        """The lower a point, the more it moves."""
+        return [(95 + (x - 95) * (1 - slim / 28 * low) + swing * low, y - up * low) for x, y, low in ((x, y, max(y - 92, 0) / 32) for x, y in points)]
+    if view == "down":
+        m = f.part(h((82, 98), (108, 98), (117, 101), (121, 109), (123, 122), (123, 122), (117, 126), (112, 122), (109, 117), (81, 117), (78, 122), (73, 126), (67, 122), (67, 122), (69, 109), (73, 101)), deep)
+        f.paint(m, h((113, 99), (118, 102), (121, 110), (123, 121), (118, 125), (117, 112)), sky)
+    elif view == "up":
+        m = f.part(h((76, 99), (82, 101), (95, 102.6), (108, 101), (114, 99), (118, 108), (120, 117), (122, 126), (122, 126), (115, 128), (108, 125.6), (101, 129), (95, 126.6), (88, 129), (82, 125.6), (75, 128), (68, 126), (68, 126), (70, 117), (72, 108)), deep)
+        for a, b, c in ((79, 73, 2.4), (89, 86, 2.2), (101, 104, 2.4), (111, 117, 2)):             # folds
+            f.paint(m, h((a - 1, 107), (a + 1, 107), (b + c, 120), (b + c, 131), (b - c, 131), (b - c, 120)), sky)
+        f.paint(m, [(70, 95), (82, 101), (95, 102.6), (108, 101), (120, 95), (120, 103), (108, 105.6), (95, 107), (82, 105.6), (70, 103)], GOLD["#4697ac"])
+    else:
+        m = f.part(h((84, 94), (76, 91), (69, 93), (63, 99), (59, 107), (56, 115), (53, 123), (53, 123), (58, 126), (63, 123), (69, 126), (76, 120), (92, 112)), deep)
+        f.paint(m, h((80, 92), (70, 93), (65, 100), (61, 109), (58, 117), (56, 123), (59, 124), (63, 114), (67, 104), (74, 96)), sky)
+    return m
+
+
 # ---------------------------------------------------------------- knight
 SHIELD = [(60, 87), (66, 86), (71, 90), (75, 94), (82, 96), (92.4, 96), (92.4, 124), (80, 134), (74, 134), (60, 116)]
 BACK_OF_SHIELD = [(61, 80), (77, 79), (83, 82), (83, 101), (80, 114.4), (76, 114.6), (75, 116.6), (66, 117.5), (61, 115)]
@@ -221,10 +274,13 @@ SWORD = [(146, 64), (132, 66), (121, 82), (115, 99), (111, 101), (111, 124), (12
 FIST = (118, 113)
 
 
-def knight(view, dy=0, sq=1, lean=0, lag=0, head=0, feet=(0, 0), sword=(0, 0, 0), shield=(0, 0, 0), behind=False, blow=None):
-    """sword, shield: (dx, dy, angle) from their usual place. behind: the sword is behind the head. blow: (side frame, angle)."""
-    f = Figure(192)
+def knight(view, dy=0, sq=1, lean=0, lag=0, head=0, feet=(0, 0), sword=(0, 0, 0), shield=(0, 0, 0), behind=False, blow=None, cape=None):
+    """sword, shield: (dx, dy, angle) from their usual place. behind: the sword is behind the head. blow: (side frame, angle).
+    cape: the paladin, how far the hem of his cape swings aside and up; he has a hammer and the gold cloth."""
+    armed = cape is not None
+    f, tint = Figure(192), GOLD if armed else {}
     dark, blue, cream, tan = "#485884", "#4697ac", "#efe1ab", "#c8a876"
+    gown, trim = tint.get(dark, dark), tint.get(blue, blue)
     down = view == "down"
     s = 1 if down else -1
     fist = (95 + s * 24, 113)
@@ -232,23 +288,31 @@ def knight(view, dy=0, sq=1, lean=0, lag=0, head=0, feet=(0, 0), sword=(0, 0, 0)
 
     def blade():
         with f.move(dx=sword[0], dy=sword[1] + dy):
-            f.put(thing("Warrior", 0, SWORD), FIST, fist, sword[2], flip=not down)
+            if armed:
+                f.put(hammer(), (95, 95), fist, s * 26 + sword[2], flip=not down)
+                f.part([(fist[0] - s * 5 + a, fist[1] + 3 + b) for a, b in ((-3, -2), (0, -3), (3, -2), (3, 2), (0, 3), (-3, 2))], gown)
+                _fist(f, *fist)
+            else:
+                f.put(thing("Warrior", 0, SWORD), FIST, fist, sword[2], flip=not down)
 
     def strokes():
         if blow:
-            f.put(arc("Warrior", blow[0]), (95, 95), (95, 97), blow[1], effect=True)
+            f.put(arc("Warrior", blow[0]), (95, 95), (95, 97), blow[1], recolor=tint, effect=True)
     if not down:
         strokes()
     if behind:
         blade()
+    if armed and down:
+        with f.move(95, 104, dy=dy):
+            _cape(f, view, *cape)
     for x, up in zip((88, 102), feet):                                                   # feet: stubs of ink
         f.part([(x - 2, 118 - up), (x + 2, 118 - up), (x + 2, 126 - up), (x - 2, 126 - up)], INK, 1)
     with f.move(95, 124, dy=dy, angle=lean, sx=2 - sq, sy=sq):
         if not down:
             with f.move(dx=shield[0], dy=shield[1]):
-                f.put(thing("Warrior", 17, BACK_OF_SHIELD), (71, 99), (122, 103), shield[2], flip=True)
-        trunk = f.part([(80, 104), (110, 104), (112, 113), (110, 121), (95, 122), (80, 121), (78, 113)], dark)
-        f.paint(trunk, [(78, 106), (95, 112), (112, 106), (112, 110), (95, 116), (78, 110)], blue)
+                f.put(thing("Warrior", 17, BACK_OF_SHIELD), (71, 99), (122, 103), shield[2], flip=True, recolor=tint)
+        trunk = f.part([(80, 104), (110, 104), (112, 113), (110, 121), (95, 122), (80, 121), (78, 113)], gown)
+        f.paint(trunk, [(78, 106), (95, 112), (112, 106), (112, 110), (95, 116), (78, 110)], trim)
         with f.move(95, 104, dy=head):
             if down:
                 helmet = f.part([(83, 70), (95, 67), (107, 70), (112, 84), (114, 97), (106, 104), (95, 108), (95, 108), (84, 104), (76, 97), (78, 84)], cream)
@@ -278,9 +342,11 @@ def knight(view, dy=0, sq=1, lean=0, lag=0, head=0, feet=(0, 0), sword=(0, 0, 0)
                     f.paint(m, [(84, 60), (89, 53), (95, 51), (92, 59), (93, 70), (90, 80), (89, 70)], blue)
                     f.paint(m, [(97, 52), (101, 53), (99, 62), (101, 74), (100, 86), (96, 76), (95, 62)], blue)
                     f.paint(m, [(104, 54), (107, 59), (104, 67), (106, 78), (102, 70), (102, 60)], blue)
+        if armed and not down:
+            _cape(f, view, *cape)
         if down:
             with f.move(dx=shield[0], dy=shield[1]):
-                f.put(thing("Warrior", 0, SHIELD), (76, 110), (75, 110), shield[2])
+                f.put(thing("Warrior", 0, SHIELD), (76, 110), (75, 110), shield[2], recolor=tint)
     if down:
         strokes()
     if not behind:
@@ -318,6 +384,136 @@ def knight_clips(view):
         guard = dict(shield=(-8, -14, -4), sword=(7, -16, 14), behind=True)
     guard = [dict(guard, sq=1 - v / 100, lag=v, shield=(guard["shield"][0], guard["shield"][1] + v / 2, guard["shield"][2])) for v in (0, 1, 2, 3, 2, 1)]
     return {"Idle": idle, "Run": run, "Attack": attack, "Guard": guard}
+
+
+# Frames of the pack's side clips for the paladin: where the hammer is held, its angle, whether it is behind the body, how the
+# body stands against the first frame, how the hem of the cape swings.
+_IDLE = [((119, 114), 25, False, (0, 0), (2, 0)), ((119, 114), 25, False, (0, 1), (2.5, 0)), ((119, 115), 25, False, (0, 3), (3, 0)),
+         ((120, 116), 23, False, (0, 4), (2, 1)), ((121, 117), 23, False, (0, 4), (1.5, 1)), ((121, 118), 25, False, (0, 3), (1, 1)),
+         ((119, 116), 27, False, (0, 1), (1, 0)), ((119, 115), 26, False, (0, 0), (1.5, 0))]
+_RUN = [((116, 119), 25, False, (0, 2), (1, 1)), ((117, 110), 20, False, (2, -3), (2.5, 2)), ((117, 114), 21, False, (1, -1), (2.5, 4)),
+        ((116, 118), 25, False, (0, 2), (1, 1)), ((119, 113), 33, False, (-2, -2), (-3, 3)), ((118, 116), 29, False, (-2, 0), (-2, 4))]
+_BLOWS = [((114, 89), -6, True, (-2, -1), (1, 0)), ((113, 80), -20, True, (-4, -2), (3, 1)), ((90, 118), -105, False, (7, 4), (-5, 7)),
+          ((90, 118), -108, False, (8, 3), (-2, 3)), ((85, 115), -66, False, (7, 0), (1, 0)), ((80, 110), -54, False, (6, -2), (2, 1)),
+          ((121, 99), -8, False, (-6, 2), (-1, 5)), ((121, 99), -12, False, (-6, 2), (0, 2))]
+_GUARD = [((105, 88), -10, True, (-7, 7 + v), (5, v)) for v in (0, 1, 2, 1, 1, 0)]
+PALADIN_SIDE = {"Idle": _IDLE, "Run": _RUN, "Attack1": _BLOWS[:4], "Attack2": _BLOWS[4:], "Guard": _GUARD}
+HILTS = {16: (79, 110), 17: (79, 110), 18: (73, 103), 19: (67, 98)}                      # corner of the guard where it lies on the body
+BLADES = {14: [(80, 30), (130, 30), (130, 90), (80, 90)], 15: [(70, 30), (130, 30), (130, 90), (70, 90)],
+          16: [(30, 100), (92, 100), (92, 123), (74, 127), (57, 130), (51, 138), (30, 138)], 20: [(96, 50), (124, 50), (124, 100), (96, 100)]}    # of it in the arcs: gone
+SHIELD_BEHIND = {18: (17, BACK_OF_SHIELD, (71, 99), (70, 102), 24), 19: (0, SHIELD, (76, 110), (72, 105), 26)}    # the blade hides it: taken from another frame
+
+
+def _spread(mask, r):
+    q = range(-r, r + 1)
+    return np.any([np.roll(mask, (y, x), (0, 1)) for y in q for x in q if x * x + y * y <= r * r + 0.5], 0)
+
+
+@functools.cache
+def unarmed(n):
+    """A side frame of the pack's knight without shadow, sword, arcs and the hand that holds it, his outline closed again."""
+    frames, effects = side("Warrior")
+    out = np.where(effects[n][..., None] | (frames[n][..., 3:] < 255), 0, frames[n]).astype(np.uint8)
+
+    def of(*colors):
+        return (out[..., 3] == 255) & np.any([(out[..., :3] == C.rgb(c)).all(-1) for c in colors], 0)
+    line, gone = of(INK), of("#d4edc2", "#9cbeaa", "#688c8a", "#a2beaf")
+    for ys, xs in pieces(of("#485884", "#4697ac")):
+        corner = xs.min(), ys.min()
+        if (25 <= len(ys) <= 70 and corner[0] >= 101) or corner == HILTS.get(n) or (len(ys) < 8 and corner[0] > 82):
+            gone[ys, xs] = True
+    if n < 14:                                                                           # raised hands stay: they hold the handle
+        for ys, xs in pieces(of("#485884", "#4697ac", "#c8a876", "#efe1ab")):
+            if len(ys) < 20 and xs.min() > 108:
+                gone[ys, xs] = True
+    if n in SHIELD_BEHIND:
+        gone |= of("#485884", "#4697ac", "#41425b", "#c8a876", "#efe1ab", "#ffffff") & Figure(192).mask(
+            [(40, 78), (76, 78), (82, 84), (84, 99), (82, 106), (80, 122), (40, 130)] if n == 18 else
+            [(40, 78), (74, 78), (90, 97), (88, 106), (78, 107), (82, 122), (40, 130)], False)
+    if n in (20, 21):                                                                    # the blade stood close to the helmet
+        gone |= Figure(192).mask([(99, 68), (123, 68), (123, 92), (109, 92), (104, 84)], False) & ~of("#c8a876", "#efe1ab", "#485884")
+    gone |= line & _spread(gone, 3)
+    out[gone] = 0
+    rest = (out[..., 3] == 255) & ~line
+    out[_spread(rest, 2) & gone] = (*C.rgb(INK), 255)
+    for ys, xs in pieces(out[..., 3] == 255):
+        if len(ys) < 60 and xs.mean() < 104:                                             # crumbs of the blade's outline
+            out[ys, xs] = 0
+    return out
+
+
+def paladin(view, n=None, at=None, angle=0, behind=False, body=(0, 0), cape=(0, 0), **pose):
+    """The side frames: the pack's knight number n in gold cloth, the hammer instead of the sword, the cape behind him."""
+    if view != "side":
+        return knight(view, behind=behind, cape=cape, **pose)
+    f, rgba, frame = Figure(192), unarmed(n), side("Warrior")[0][n]
+    if n in (16, 17):                                                                    # the arc has eaten a part of the shadow
+        f.shadow("unit", 99, 127.5, 43, 17)
+    else:
+        f.rgba[(frame[..., 3] > 0) & (frame[..., 3] < 255)] = (*C.rgb(SHADOW["unit"][0]), SHADOW["unit"][1])
+    with f.move(*body):
+        _cape(f, view, *cape)
+    blue, solid, cloth = f.rgba[..., 2] > 100, rgba[..., 3] == 255, rgba.copy()
+    for ys, xs in pieces(solid & np.isin(_number(rgba), [_number(np.array([*C.rgb(c), 255])) for c in ("#485884", "#4697ac")])):
+        if ys.min() >= 77 or xs.min() > 100:                                             # not the plume, that stays blue
+            for a, b in GOLD.items():
+                m = (rgba[ys, xs, :3] == C.rgb(a)).all(-1)
+                cloth[ys[m], xs[m], :3] = C.rgb(b)
+    if behind:
+        f.put(hammer(), (95, 95), at, angle)
+    if n in SHIELD_BEHIND:
+        number, area, pivot, place, turn = SHIELD_BEHIND[n]
+        f.put(thing("Warrior", number, area), pivot, place, turn, recolor=GOLD)
+    f.rgba[solid] = cloth[solid]
+    light = arc("Warrior", n)
+    if n in BLADES:
+        light[f.mask(BLADES[n], False)] = 0
+    for ys, xs in pieces(light[..., 3] > 0):
+        if len(ys) < 4:
+            light[ys, xs] = 0
+    f.put(light, (0, 0), recolor=GOLD, effect=True)
+    if not behind:
+        x, y = at
+        if n < 14:
+            f.part([(x - 8, y), (x - 5, y - 1), (x - 2, y + 1), (x - 2, y + 4), (x - 5, y + 5), (x - 8, y + 4)], GOLD["#485884"])
+        f.put(hammer(), (95, 95), at, angle)
+        _fist(f, x, y)
+    for ys, xs in pieces(blue & ~solid & np.isin(_number(f.rgba), [_number(np.array([*C.rgb(c), 255])) for c in ("#485884", "#4697ac")])):
+        if len(ys) < 24:                                                                 # a crumb of the cape between helmet and shield
+            f.rgba[ys, xs] = (*C.rgb(INK), 255)
+    for ys, xs in pieces(f.rgba[..., 3] < 255):
+        if len(ys) < 24 and not f.effect[ys.min() - 1:ys.max() + 2, xs.min() - 1:xs.max() + 2].any():      # holes between shield and handle
+            f.rgba[ys, xs] = (*C.rgb(INK), 255)
+    return f
+
+
+def paladin_clips(view):
+    if view != "side":
+        sway = {"Idle": [(0, 0), (0.5, 0), (1, 0), (1, 1), (0.5, 1), (0, 1), (-1, 0), (-0.5, 0)], "Run": [(-2, 1), (-1, 3), (1, 4), (2, 1), (1, 3), (-1, 4)],
+                "Attack": [(0, 0, 3), (1, 1, 3), (2, 5, 4), (1, 2, 4)] if view == "down" else [(-1, 0), (-1, 1), (-1, 4), (0, 2)], "Guard": [(0, v / 2, 4 if view == "down" else 0) for v in (0, 1, 2, 3, 2, 1)]}
+        clips = {clip: [dict(pose, cape=cape) for pose, cape in zip(poses, sway[clip])] for clip, poses in knight_clips(view).items()}
+        if view == "down":                                                               # the head of a hammer is wide: beside the head, not behind it
+            for pose, place in zip(clips["Attack"] + clips["Guard"], ((1, -28, -22), (0, -34, -34))):
+                pose["sword"] = place
+            for pose in clips["Guard"]:
+                pose["sword"] = (2, -22, -28)
+        return clips
+    n, clips = 0, {}
+    for clip, poses in PALADIN_SIDE.items():
+        clips[clip] = [dict(n=n + i, at=at, angle=angle, behind=behind, body=body, cape=cape) for i, (at, angle, behind, body, cape) in enumerate(poses)]
+        n += len(poses)
+    return clips
+
+
+def paladin_portrait():
+    """For windows: the pack's yellow knight. Helmet and plume in the colours of the knight's portrait (Avatars_21), so that
+    they get its paint; the plate behind them is golden."""
+    import repaint as R
+    f, (roots, _) = Figure(256), R.manifest()
+    knight = S.load(R.original(R.expand("{pack}/UI Elements/UI Elements/Human Avatars/Avatars_11.png", roots)))
+    f.put(knight, (0, 0), recolor={"#dcaa46": "#5e6f86", "#886049": "#434055",                            # plume
+                                   "#bbb552": "#dcaa46", "#e6e195": "#fffaba", "#a78f62": "#ac9256", "#6f5a48": "#866353"})
+    return f.rgba
 
 
 # ---------------------------------------------------------------- town worker
@@ -3162,7 +3358,7 @@ def spider_clips(view):
     return {"Idle": idle, "Run": run, "Attack": attack}
 
 
-LOOKS = {"Warrior": (knight, knight_clips), "Pawn": (pawn, pawn_clips), "Pawn Knife": (pawn, knife_clips), "Archer": (archer, archer_clips), "Monk": (monk, monk_clips),
+LOOKS = {"Warrior": (knight, knight_clips), "Paladin": (paladin, paladin_clips), "Pawn": (pawn, pawn_clips), "Pawn Knife": (pawn, knife_clips), "Archer": (archer, archer_clips), "Monk": (monk, monk_clips),
          "Torch Goblin": (goblin, goblin_clips), "Bear": (bear, bear_clips),
          "Skull": (skeleton, skeleton_clips), "Thief": (thief, thief_clips), "Gnome": (gnome, gnome_clips),
          "Spear Goblin": (spearman, spearman_clips), "Gnoll": (gnoll, gnoll_clips), "Hex Shaman": (shaman, shaman_clips),
@@ -3173,7 +3369,7 @@ LOOKS = {"Warrior": (knight, knight_clips), "Pawn": (pawn, pawn_clips), "Pawn Kn
 VIEWS = "down", "up"
 
 
-def frames(name):
-    """[(clip, view, number in the clip, Figure)] of a look."""
+def frames(name, views=VIEWS):
+    """[(clip, view, number in the clip, Figure)] of a look. The view "side" is only there for looks that the pack has not got."""
     draw, clips = LOOKS[name]
-    return [(clip, view, i, draw(view, **pose)) for view in VIEWS for clip, poses in clips(view).items() for i, pose in enumerate(poses)]
+    return [(clip, view, i, draw(view, **pose)) for view in views for clip, poses in clips(view).items() for i, pose in enumerate(poses)]

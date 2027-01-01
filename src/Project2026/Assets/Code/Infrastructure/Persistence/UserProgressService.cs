@@ -589,6 +589,10 @@ namespace Code.Infrastructure.Persistence
             if (_save.Version < 8 && ResearchSaveMigration.MergeChains(_save.Town.Research))
                 mutated = true;
 
+            // Version 9 put the paladin in the place of the elite knight.
+            if (_save.Version < 9 && ResearchSaveMigration.ReplaceElite(_save.Town.Research))
+                mutated = true;
+
             if (string.IsNullOrEmpty(_save.UserId))
             {
                 _save.UserId = NewUserId();

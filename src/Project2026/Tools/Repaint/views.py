@@ -33,6 +33,9 @@ LOOKS = {
     "Warrior": {"down": "The knight faces the viewer, a straight front view.",
                 "up": "The knight is seen from behind: the plain back of the cream helmet without a slit, no face; the dark inner side of the shield.",
                 "keys": {("down", "Idle", 0): 2, ("up", "Idle", 0): 1, ("down", "Guard", 0): 3, ("down", "Attack", 2): 3, ("up", "Guard", 0): 3}},
+    "Paladin": {"down": "The paladin faces the viewer, a straight front view.",
+                "up": "The paladin is seen from behind: the plain back of the cream helmet without a slit, no face; a long blue cape with a golden collar covers the whole back; the dark inner side of the shield.",
+                "keys": {("down", "Idle", 0): 2, ("up", "Idle", 0): 3, ("down", "Attack", 2): 1, ("down", "Guard", 0): 5, ("up", "Guard", 0): 5}, "strength": 0.75},
     "Pawn": {"down": "The worker faces the viewer, a straight front view, two small black eyes and a small mouth.",
              "up": "The worker is seen from behind: only the back of the brown leather hood, no face, no eyes.",
              "clips": {"Run Axe": "An axe in one hand.", "Run Pickaxe": "A pickaxe in one hand.", "Run Hammer": "A hammer in one hand.",
@@ -253,18 +256,27 @@ def compose(name):
 
 # ---------------------------------------------------------------- sheets for the game
 STATES = {"Guard": "Block", "Guard In": "Block", "Walk": "Run", "Throw": "Attack", "Shoot": "Attack", "Attack Fast": "Attack"}  # clip -> state of the animator with another name
-CENTERED = {"Warrior", "Pawn", "Pawn Knife", "Archer", "Monk"}                          # sorted by the centre of the sprite: it must be the pivot
+CENTERED = {"Warrior", "Paladin", "Pawn", "Pawn Knife", "Archer", "Monk"}               # sorted by the centre of the sprite: it must be the pivot
 FOLDER, CLIPS, WIDTHS, GAP = "Assets/Sources/My/Units", os.path.join(R.HERE, "views_clips.json"), range(1024, 4097, 64), 4
+
+
+def finished(name):
+    """(state of the animator, number, picture) of every finished frame, for a unit that the pack has not got the side view too."""
+    strips = [(name + "_views", load(name)[1], 1)]                                       # frame 0 is the side view's key frame
+    if "figures" in R.manifest()[1][LOOKS[name].get("side", name)]:
+        strips.insert(0, (name, [(clip, "", i) for clip, _, i, _ in F.frames(name, ["side"])], 0))
+    for folder, frames, first in strips:
+        strip = np.asarray(Image.open(os.path.join(R.OUT, folder, folder + ".png")))
+        cell = strip.shape[1] // (first + len(frames))
+        for n, (clip, view, i) in enumerate(frames, first):
+            yield STATES.get(clip, clip.replace(" ", "")) + view.capitalize(), i, strip[:, n * cell:(n + 1) * cell]
 
 
 def sheet(name):
     """Packs the finished frames: the same picture once, empty borders cut off, the pivot in the middle of the frame."""
-    _, frames = load(name)
-    strip = np.asarray(Image.open(os.path.join(R.OUT, name + "_views", name + "_views.png")))
-    cell, sprites, clips, seen = strip.shape[1] // (len(frames) + 1), [], {}, {}
-    for n, (clip, view, i) in enumerate(frames):
-        picture = strip[:, (n + 1) * cell:(n + 2) * cell]
-        state, data = STATES.get(clip, clip.replace(" ", "")) + view.capitalize(), picture.tobytes()
+    frames, sprites, clips, seen = list(finished(name)), [], {}, {}
+    for state, i, picture in frames:
+        cell, data = picture.shape[0], picture.tobytes()
         if data not in seen:
             ys, xs = np.nonzero(picture[..., 3])
             x0, y0, x1, y1 = max(xs.min() - 2, 0), max(ys.min() - 2, 0), min(xs.max() + 3, cell), min(ys.max() + 3, cell)

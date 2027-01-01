@@ -2,7 +2,10 @@ using System.Collections.Generic;
 
 namespace Code.Infrastructure.Persistence
 {
-    /// <summary>Before version 8 every level of a research was a node of its own (Gold1, Gold2...). They become levels of the first one.</summary>
+    /// <summary>
+    /// Before version 8 every level of a research was a node of its own (Gold1, Gold2...). They become levels of the first one.
+    /// Before version 9 the knights ended with Elite, whose place the paladin took.
+    /// </summary>
     public static class ResearchSaveMigration
     {
         // The nodes of a chain go in a row in ResearchId.
@@ -28,6 +31,28 @@ namespace Code.Infrastructure.Persistence
 
             for (var i = 0; i < Chains.Length; i++)
                 changed |= Merge(research, Chains[i].First, Chains[i].Last);
+
+            return changed;
+        }
+
+        /// <summary>Who owned the elite knight owns the paladin. True when the list was changed.</summary>
+        public static bool ReplaceElite(List<ResearchProgressData> research)
+        {
+            var changed = false;
+            var owned = false;
+
+            for (var i = research.Count - 1; i >= 0; i--)
+            {
+                if (research[i].Id != ResearchId.EliteKnight)
+                    continue;
+
+                owned |= research[i].Level > 0;
+                research.RemoveAt(i);
+                changed = true;
+            }
+
+            if (owned)
+                research.Add(new ResearchProgressData { Id = ResearchId.Paladin, Level = 1 });
 
             return changed;
         }

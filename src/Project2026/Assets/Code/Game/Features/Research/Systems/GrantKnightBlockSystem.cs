@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 namespace Code.Game.Features.Research.Systems
 {
+    /// <summary>The researched block chance goes to everyone with a shield: knights and paladins.</summary>
     public class GrantKnightBlockSystem : IExecuteSystem
     {
         private readonly IGroup<GameEntity> _bonuses;
@@ -30,7 +31,7 @@ namespace Code.Game.Features.Research.Systems
             {
                 var knight = knights[i];
 
-                if (!knight.isUnit || knight.unitKind.Value != UnitKind.Knight)
+                if (!knight.isUnit || knight.unitKind.Value is not (UnitKind.Knight or UnitKind.Paladin))
                     continue;
 
                 if (knight.hasPassiveBlockChance && knight.passiveBlockChance.Value == chance)

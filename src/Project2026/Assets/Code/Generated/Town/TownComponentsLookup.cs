@@ -48,67 +48,68 @@ public static class TownComponentsLookup {
     public const int ResearchRequiredBuildingLevel = 37;
     public const int ResearchResistanceBonus = 38;
     public const int ResearchStartingLevel = 39;
-    public const int ResearchTitle = 40;
-    public const int ResearchTowerStat = 41;
-    public const int ResearchTowerUpgradeUnlock = 42;
-    public const int ResearchUnitSlotUnlock = 43;
-    public const int ResearchUnitUpgrade = 44;
-    public const int TownResearchMenu = 45;
-    public const int TownResearchMenuOpened = 46;
-    public const int UnlockedKnight = 47;
-    public const int TownCitizen = 48;
-    public const int TownCitizenFacingLeft = 49;
-    public const int TownCitizenLook = 50;
-    public const int TownCitizenPath = 51;
-    public const int TownCitizenPosition = 52;
-    public const int TownCitizenRepairSpot = 53;
-    public const int TownCitizenState = 54;
-    public const int TownCitizenTimer = 55;
-    public const int TownCitizenView = 56;
-    public const int TownWalkArea = 57;
-    public const int TownWalkMap = 58;
-    public const int TownBestiaryDetails = 59;
-    public const int TownBestiaryDetailsIndex = 60;
-    public const int TownBestiaryMenu = 61;
-    public const int TownBestiaryMenuOpened = 62;
-    public const int TownBestiaryPage = 63;
-    public const int TownBuildEffectTargets = 64;
-    public const int TownBuilding = 65;
-    public const int TownBuildingBuilt = 66;
-    public const int TownBuildingConfig = 67;
-    public const int TownBuildingLevel = 68;
-    public const int TownBuildingMaxLevel = 69;
-    public const int TownBuildingType = 70;
-    public const int TownBuildingWorkers = 71;
-    public const int TownBuildMenu = 72;
-    public const int TownBuildMenuOpened = 73;
-    public const int TownCrystal = 74;
-    public const int TownEquipmentMenu = 75;
-    public const int TownEquipmentMenuOpened = 76;
-    public const int TownEquipmentSelectedSlot = 77;
-    public const int TownExchequer = 78;
-    public const int TownGold = 79;
-    public const int TownKnowledge = 80;
-    public const int TownProductionCooldown = 81;
-    public const int TownProductionMultiplier = 82;
-    public const int TownProductionRemainder = 83;
-    public const int TownResourceGained = 84;
-    public const int TownResources = 85;
-    public const int TownRestIdleViews = 86;
-    public const int TownStone = 87;
-    public const int TownView = 88;
-    public const int TownWood = 89;
-    public const int TownBuildingShake = 90;
-    public const int TownResourceGainPosition = 91;
-    public const int TownWorker = 92;
-    public const int TownWorkerHome = 93;
-    public const int TownWorkerInside = 94;
-    public const int TownWorkerMapVersion = 95;
-    public const int TownWorkerState = 96;
-    public const int TownWorkerTargets = 97;
-    public const int TownWorkerTimer = 98;
+    public const int ResearchStunBonus = 40;
+    public const int ResearchTitle = 41;
+    public const int ResearchTowerStat = 42;
+    public const int ResearchTowerUpgradeUnlock = 43;
+    public const int ResearchUnitSlotUnlock = 44;
+    public const int ResearchUnitUpgrade = 45;
+    public const int TownResearchMenu = 46;
+    public const int TownResearchMenuOpened = 47;
+    public const int UnlockedKnight = 48;
+    public const int TownCitizen = 49;
+    public const int TownCitizenFacingLeft = 50;
+    public const int TownCitizenLook = 51;
+    public const int TownCitizenPath = 52;
+    public const int TownCitizenPosition = 53;
+    public const int TownCitizenRepairSpot = 54;
+    public const int TownCitizenState = 55;
+    public const int TownCitizenTimer = 56;
+    public const int TownCitizenView = 57;
+    public const int TownWalkArea = 58;
+    public const int TownWalkMap = 59;
+    public const int TownBestiaryDetails = 60;
+    public const int TownBestiaryDetailsIndex = 61;
+    public const int TownBestiaryMenu = 62;
+    public const int TownBestiaryMenuOpened = 63;
+    public const int TownBestiaryPage = 64;
+    public const int TownBuildEffectTargets = 65;
+    public const int TownBuilding = 66;
+    public const int TownBuildingBuilt = 67;
+    public const int TownBuildingConfig = 68;
+    public const int TownBuildingLevel = 69;
+    public const int TownBuildingMaxLevel = 70;
+    public const int TownBuildingType = 71;
+    public const int TownBuildingWorkers = 72;
+    public const int TownBuildMenu = 73;
+    public const int TownBuildMenuOpened = 74;
+    public const int TownCrystal = 75;
+    public const int TownEquipmentMenu = 76;
+    public const int TownEquipmentMenuOpened = 77;
+    public const int TownEquipmentSelectedSlot = 78;
+    public const int TownExchequer = 79;
+    public const int TownGold = 80;
+    public const int TownKnowledge = 81;
+    public const int TownProductionCooldown = 82;
+    public const int TownProductionMultiplier = 83;
+    public const int TownProductionRemainder = 84;
+    public const int TownResourceGained = 85;
+    public const int TownResources = 86;
+    public const int TownRestIdleViews = 87;
+    public const int TownStone = 88;
+    public const int TownView = 89;
+    public const int TownWood = 90;
+    public const int TownBuildingShake = 91;
+    public const int TownResourceGainPosition = 92;
+    public const int TownWorker = 93;
+    public const int TownWorkerHome = 94;
+    public const int TownWorkerInside = 95;
+    public const int TownWorkerMapVersion = 96;
+    public const int TownWorkerState = 97;
+    public const int TownWorkerTargets = 98;
+    public const int TownWorkerTimer = 99;
 
-    public const int TotalComponents = 99;
+    public const int TotalComponents = 100;
 
     public static readonly string[] componentNames = {
         "Attached",
@@ -151,6 +152,7 @@ public static class TownComponentsLookup {
         "ResearchRequiredBuildingLevel",
         "ResearchResistanceBonus",
         "ResearchStartingLevel",
+        "ResearchStunBonus",
         "ResearchTitle",
         "ResearchTowerStat",
         "ResearchTowerUpgradeUnlock",
@@ -253,6 +255,7 @@ public static class TownComponentsLookup {
         typeof(Code.Game.Features.Research.ResearchRequiredBuildingLevel),
         typeof(Code.Game.Features.Research.ResearchResistanceBonus),
         typeof(Code.Game.Features.Research.ResearchStartingLevel),
+        typeof(Code.Game.Features.Research.ResearchStunBonus),
         typeof(Code.Game.Features.Research.ResearchTitle),
         typeof(Code.Game.Features.Research.ResearchTowerStat),
         typeof(Code.Game.Features.Research.ResearchTowerUpgradeUnlock),

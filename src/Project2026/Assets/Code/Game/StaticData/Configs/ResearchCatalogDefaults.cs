@@ -12,9 +12,11 @@ namespace Code.Game.StaticData.Configs
                 Branch("Knights", ResearchLinkDirection.West,
                     Node(ResearchId.Knights, "Knights", "Unlocks the basic knight. Requires Barracks.", 0, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Knight }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
                     Branch("Block", ResearchLinkDirection.SouthWest,
-                        Node(ResearchId.Block1, "Block", "Each level gives knights 10% block chance.", 15, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense, nextLevels: Costs(30, 45, 60, 80))),
+                        Node(ResearchId.Block1, "Block", "Each level gives knights and paladins 10% block chance.", 15, new KnightBlockResearchEffect { Value = 0.1f }, kind: ResearchNodeKind.Defense, nextLevels: Costs(30, 45, 60, 80))),
                     Node(ResearchId.VeteranKnight, "Veteran", "Unlocks a stronger knight. Requires Barracks.", 50, new KnightUnlockResearchEffect { Priority = 1 }, true, BuildingType.Barracks, 1, kind: ResearchNodeKind.Special),
-                    Node(ResearchId.EliteKnight, "Elite", "Unlocks the strongest knight.", 150, new KnightUnlockResearchEffect { Priority = 2 }, kind: ResearchNodeKind.Special)),
+                    Node(ResearchId.Paladin, "Paladin", "Unlocks the paladin: a tough defender with a shield and a war hammer. Requires Church.", 80, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Paladin }, true, BuildingType.Church, 1, kind: ResearchNodeKind.Special),
+                    Branch("Hammer Stun", ResearchLinkDirection.SouthWest,
+                        Node(ResearchId.PaladinStun, "Hammer Stun", "Each level gives a paladin's blow a 5% chance to stun the enemy for 0.5 seconds.", 10, new PaladinStunResearchEffect { Value = 0.05f }, kind: ResearchNodeKind.Attack, nextLevels: Costs(10, 15, 15, 20, 25, 30, 30, 35, 40)))),
                 Branch("Archers", ResearchLinkDirection.NorthWest,
                     Node(ResearchId.Archers, "Archers", "Unlocks archers. Requires Archery.", 10, new UnitSlotUnlockResearchEffect { Kind = UnitKind.Archer }, true, BuildingType.Archery, 1, kind: ResearchNodeKind.Special),
                     // The upgrade configs of the monk nodes are assigned in the catalog asset.

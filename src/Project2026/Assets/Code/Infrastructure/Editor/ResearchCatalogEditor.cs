@@ -48,7 +48,6 @@ namespace Code.Infrastructure.Editor
 
             EditorGUILayout.Space();
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_veteranKnight"));
-            EditorGUILayout.PropertyField(_catalogObject.FindProperty("_eliteKnight"));
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_knightIcon"));
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_blockIcon"));
             EditorGUILayout.PropertyField(_catalogObject.FindProperty("_goldIcon"));

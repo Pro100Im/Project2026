@@ -2259,6 +2259,153 @@
      ]
     }
    ]
+  },
+  {
+   "name": "Paladin",
+   "sheet": "Assets/Sources/My/Units/Paladin_Views.png",
+   "clips": [
+    {
+     "state": "Idle",
+     "sprites": [
+      "Paladin_Idle_0",
+      "Paladin_Idle_1",
+      "Paladin_Idle_2",
+      "Paladin_Idle_3",
+      "Paladin_Idle_4",
+      "Paladin_Idle_5",
+      "Paladin_Idle_6",
+      "Paladin_Idle_7"
+     ]
+    },
+    {
+     "state": "Run",
+     "sprites": [
+      "Paladin_Run_0",
+      "Paladin_Run_1",
+      "Paladin_Run_2",
+      "Paladin_Run_3",
+      "Paladin_Run_4",
+      "Paladin_Run_5"
+     ]
+    },
+    {
+     "state": "Attack1",
+     "sprites": [
+      "Paladin_Attack1_0",
+      "Paladin_Attack1_1",
+      "Paladin_Attack1_2",
+      "Paladin_Attack1_3"
+     ]
+    },
+    {
+     "state": "Attack2",
+     "sprites": [
+      "Paladin_Attack2_0",
+      "Paladin_Attack2_1",
+      "Paladin_Attack2_2",
+      "Paladin_Attack2_3"
+     ]
+    },
+    {
+     "state": "Block",
+     "sprites": [
+      "Paladin_Block_0",
+      "Paladin_Block_1",
+      "Paladin_Block_2",
+      "Paladin_Block_3",
+      "Paladin_Block_4",
+      "Paladin_Block_5"
+     ]
+    },
+    {
+     "state": "IdleDown",
+     "sprites": [
+      "Paladin_IdleDown_0",
+      "Paladin_IdleDown_1",
+      "Paladin_IdleDown_2",
+      "Paladin_IdleDown_3",
+      "Paladin_IdleDown_4",
+      "Paladin_IdleDown_5",
+      "Paladin_IdleDown_6",
+      "Paladin_IdleDown_7"
+     ]
+    },
+    {
+     "state": "RunDown",
+     "sprites": [
+      "Paladin_RunDown_0",
+      "Paladin_RunDown_1",
+      "Paladin_RunDown_2",
+      "Paladin_RunDown_3",
+      "Paladin_RunDown_4",
+      "Paladin_RunDown_5"
+     ]
+    },
+    {
+     "state": "AttackDown",
+     "sprites": [
+      "Paladin_AttackDown_0",
+      "Paladin_AttackDown_1",
+      "Paladin_AttackDown_2",
+      "Paladin_AttackDown_3"
+     ]
+    },
+    {
+     "state": "BlockDown",
+     "sprites": [
+      "Paladin_BlockDown_0",
+      "Paladin_BlockDown_1",
+      "Paladin_BlockDown_2",
+      "Paladin_BlockDown_3",
+      "Paladin_BlockDown_4",
+      "Paladin_BlockDown_5"
+     ]
+    },
+    {
+     "state": "IdleUp",
+     "sprites": [
+      "Paladin_IdleUp_0",
+      "Paladin_IdleUp_1",
+      "Paladin_IdleUp_2",
+      "Paladin_IdleUp_3",
+      "Paladin_IdleUp_4",
+      "Paladin_IdleUp_5",
+      "Paladin_IdleUp_6",
+      "Paladin_IdleUp_7"
+     ]
+    },
+    {
+     "state": "RunUp",
+     "sprites": [
+      "Paladin_RunUp_0",
+      "Paladin_RunUp_1",
+      "Paladin_RunUp_2",
+      "Paladin_RunUp_3",
+      "Paladin_RunUp_4",
+      "Paladin_RunUp_5"
+     ]
+    },
+    {
+     "state": "AttackUp",
+     "sprites": [
+      "Paladin_AttackUp_0",
+      "Paladin_AttackUp_1",
+      "Paladin_AttackUp_2",
+      "Paladin_AttackUp_3"
+     ]
+    },
+    {
+     "state": "BlockUp",
+     "sprites": [
+      "Paladin_BlockUp_0",
+      "Paladin_BlockUp_1",
+      "Paladin_BlockUp_2",
+      "Paladin_BlockUp_3",
+      "Paladin_BlockUp_4",
+      "Paladin_BlockUp_5"
+     ]
+    }
+   ]
   }
  ]
 }

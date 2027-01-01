@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d2652ec64a2cfac428b7546f4941961e, type: 3}
-  m_Name: EliteKnightConfig
+  m_Name: PaladinConfig
   m_EditorClassIdentifier: Assembly-CSharp::Code.Game.StaticData.Configs.EntityConfig
   Properties:
   - rid: 8171215584738410588
@@ -35,11 +35,12 @@ MonoBehaviour:
   - rid: 8171215584738410700
   - rid: 5901847263518492011
   - rid: 9100000000000000101
-  - rid: 7430000000000000205
+  - rid: 7430000000000000203
+  - rid: 9100000000000000401
   references:
     version: 2
     RefIds:
-    - rid: 7430000000000000205
+    - rid: 7430000000000000203
       type: {class: LightSourceProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
@@ -87,7 +88,7 @@ MonoBehaviour:
       type: {class: PhysicalAttackProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <PhysicalDamage>k__BackingField: 12
+        <PhysicalDamage>k__BackingField: 9
         <PhysicalHitEffect>k__BackingField: {fileID: 11400000, guid: 0801227ced598bd4fa883a790a2e14b0, type: 2}
     - rid: 5901847263518492011
       type: {class: PassiveBlockProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
@@ -103,7 +104,7 @@ MonoBehaviour:
       type: {class: ViewPrefabProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Prefab>k__BackingField: {fileID: -3016027265122920863, guid: bae8bf94428dd9f43a506f90cebed8bf, type: 3}
+        <Prefab>k__BackingField: {fileID: -3016027265122920863, guid: e530015762c40c54290aba1d5b3273a9, type: 3}
     - rid: 8171215584738410595
       type: {class: TargetableProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
@@ -117,7 +118,7 @@ MonoBehaviour:
       type: {class: HealthProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Health>k__BackingField: 220
+        <Health>k__BackingField: 200
     - rid: 8171215584738410598
       type: {class: HealthBarProperty, ns: Code.Game.StaticData.Data, asm: Assembly-CSharp}
       data:
@@ -162,4 +163,9 @@ MonoBehaviour:
       type: {class: UnitKindProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
       data:
         <Mode>k__BackingField: 0
-        <Kind>k__BackingField: 0
+        <Kind>k__BackingField: 4
+    - rid: 9100000000000000401
+      type: {class: MicroStunEffectProperty, ns: Code.Game.StaticData.Property, asm: Assembly-CSharp}
+      data:
+        <Mode>k__BackingField: 0
+        <Config>k__BackingField: {fileID: 11400000, guid: bafcfc5d3dbd54ceb73f69a561aa45bc, type: 2}

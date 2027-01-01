@@ -28,5 +28,6 @@ public enum UnitKind
     Knight,
     Archer,
     Pawn,
-    Monk
+    Monk,
+    Paladin
 }

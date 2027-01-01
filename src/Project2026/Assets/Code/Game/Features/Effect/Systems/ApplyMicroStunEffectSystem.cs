@@ -7,8 +7,9 @@ using System.Collections.Generic;
 namespace Code.Game.Features.Effect.Systems
 {
     /// <summary>
-    /// Every projectile of a tower with MicroStunEffect that hits may stun: the chance is the researched StunChance
-    /// of the tower's kind. A stunned unit carries one stun, another one starts its time anew.
+    /// A hit may stun when the one who strikes has MicroStunEffect: a tower through its projectile, with the researched
+    /// StunChance of its kind, or a unit with its own blow, with its MicroStunChance.
+    /// A stunned unit carries one stun, another one starts its time anew.
     /// </summary>
     public class ApplyMicroStunEffectSystem : IExecuteSystem
     {
@@ -56,20 +57,20 @@ namespace Code.Game.Features.Effect.Systems
             for (var i = 0; i < requests.Count; i++)
             {
                 var request = requests[i];
-                var projectile = GetGameEntityById.Get(request.ownerId.Value);
+                var attacker = GetGameEntityById.Get(request.ownerId.Value);
                 var target = GetGameEntityById.Get(request.targetId.Value);
 
-                if (projectile == null || !projectile.hasOwnerId || target == null || target.isDead)
+                if (attacker == null || target == null || target.isDead)
                     continue;
 
-                var tower = GetGameEntityById.Get(projectile.ownerId.Value);
+                var striker = Striker(attacker);
 
-                if (tower == null || !tower.isTower || !tower.hasMicroStunEffect)
+                if (striker == null || !striker.hasMicroStunEffect)
                     continue;
 
-                var bonus = TowerPrice.Bonus(tower, options);
+                var chance = Chance(striker, options);
 
-                if (bonus == null || bonus.StunChance <= 0f || _random.GetGlobalRandom(0f, 1f) >= bonus.StunChance)
+                if (chance <= 0f || _random.GetGlobalRandom(0f, 1f) >= chance)
                     continue;
 
                 var stun = target.isMicroStunDebuff ? ActiveStun(target.id.Value) : null;
@@ -77,21 +78,42 @@ namespace Code.Game.Features.Effect.Systems
                 if (stun != null)
                     stun.ReplaceDuration(stun.microStunDuration.Value);
                 else
-                    Create(tower, target, request);
+                    Create(striker, target, request);
             }
         }
 
-        private static void Create(GameEntity tower, GameEntity target, GameEntity request)
+        // A unit strikes itself, a tower through its projectile.
+        private static GameEntity Striker(GameEntity attacker)
+        {
+            if (attacker.isUnit)
+                return attacker;
+
+            var tower = attacker.hasOwnerId ? GetGameEntityById.Get(attacker.ownerId.Value) : null;
+
+            return tower != null && tower.isTower ? tower : null;
+        }
+
+        private static float Chance(GameEntity striker, List<GameEntity> options)
+        {
+            if (striker.isUnit)
+                return striker.hasMicroStunChance ? striker.microStunChance.Value : 0f;
+
+            var bonus = TowerPrice.Bonus(striker, options);
+
+            return bonus != null ? bonus.StunChance : 0f;
+        }
+
+        private static void Create(GameEntity striker, GameEntity target, GameEntity request)
         {
             var effect = CreateGameEntity.Empty();
 
-            effect.AddOwnerId(tower.id.Value);
+            effect.AddOwnerId(striker.id.Value);
             effect.AddTargetId(target.id.Value);
             effect.AddSpawnPosition(request.targetPoint.Value);
             effect.isEffect = true;
             effect.isAttached = true;
 
-            foreach (var property in tower.microStunEffect.Value.Properties)
+            foreach (var property in striker.microStunEffect.Value.Properties)
                 property.Apply(effect);
 
             effect.AddDuration(effect.microStunDuration.Value);

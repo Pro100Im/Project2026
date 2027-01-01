@@ -24,7 +24,6 @@ namespace Code.Game.StaticData.Configs
         [field: SerializeField, HideInInspector] public ResearchNodeDefinition[] Nodes { get; private set; }
 
         [SerializeField] private EntityConfig _veteranKnight;
-        [SerializeField] private EntityConfig _eliteKnight;
         [SerializeField] private Sprite _knightIcon;
         [SerializeField] private Sprite _blockIcon;
         [SerializeField] private Sprite _goldIcon;
@@ -176,10 +175,8 @@ namespace Code.Game.StaticData.Configs
 
             node.AssignIconIfEmpty(IconFor(node.Id));
 
-            if (node.Effect is not KnightUnlockResearchEffect unlock)
-                return;
-
-            unlock.Config = unlock.Priority <= 1 ? _veteranKnight : _eliteKnight;
+            if (node.Effect is KnightUnlockResearchEffect unlock)
+                unlock.Config = _veteranKnight;
         }
 
         private Sprite IconFor(ResearchId id)
@@ -188,7 +185,6 @@ namespace Code.Game.StaticData.Configs
             {
                 case ResearchId.Knights:
                 case ResearchId.VeteranKnight:
-                case ResearchId.EliteKnight:
                     return _knightIcon;
                 case ResearchId.Block1:
                     return _blockIcon;
@@ -227,6 +223,7 @@ namespace Code.Game.StaticData.Configs
                 case ResearchId.LightningTower3:
                     return _lightningTowerIcon;
                 case ResearchId.MicroStun1:
+                case ResearchId.PaladinStun:
                     return _microStunIcon;
                 case ResearchId.FireBurnDamage1:
                 case ResearchId.FireBurnDuration1:

@@ -5,6 +5,8 @@
 //   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Units                 all of the table, or some:
 //   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Unit --args '["Warrior"]'
 //   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Town
+// A unit that the pack has not got (figures.py draws its side view too) first gets a body after the example of another one:
+//   unity command script run --file Tools/Repaint/unity/ViewClips.cs --entry ViewClips.Body --args '["Paladin", "Warrior"]'
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -55,7 +57,7 @@ public static class ViewClips
     // Look, its controller and prefab.
     private static readonly (string look, string path)[] Prefabs =
     {
-        ("Warrior", "Defenders/Knights/DefaultKnight/DefaultKnight"), ("Archer", "Defenders/Atchers/DefaultArcher/DefaultArcher"),
+        ("Warrior", "Defenders/Knights/DefaultKnight/DefaultKnight"), ("Paladin", "Defenders/Paladins/DefaultPaladin/DefaultPaladin"), ("Archer", "Defenders/Atchers/DefaultArcher/DefaultArcher"),
         ("Monk", "Defenders/Monks/DefaultMonk/DefaultMonk"), ("Pawn Knife", "Defenders/Pawns/DefaultPawn/DefaultPawn"),
         ("Torch Goblin", "Enemies/Goblins/Torch/TorchGoblin"), ("Bear", "Enemies/Bear/Bear"), ("Skull", "Enemies/Skull/Skull"),
         ("Thief", "Enemies/Thief/Thief"), ("Gnome", "Enemies/Gnome/Gnome"), ("Spear Goblin", "Enemies/SpearGoblin/SpearGoblin"),
@@ -72,6 +74,55 @@ public static class ViewClips
     {
         var path = "Assets/Prefabs/" + Prefabs.Single(p => p.look == look).path;
         return $"{look}: {Clips(look, path + ".overrideController")}; {Registrar(path + ".prefab")}";
+    }
+
+    /// <summary>Copies the prefab, the controller and the side clips of a unit and puts the pictures of the look in. The views are for Unit().</summary>
+    public static string Body(string look, string like)
+    {
+        string from = "Assets/Prefabs/" + Prefabs.Single(p => p.look == like).path, to = "Assets/Prefabs/" + Prefabs.Single(p => p.look == look).path;
+        var art = Load(look);
+        var sprites = Sprites(art);
+        Directory.CreateDirectory(Path.GetDirectoryName(to));
+        AssetDatabase.Refresh();
+        foreach (var file in new[] { ".overrideController", ".prefab" })
+            if (!File.Exists(to + file) && !AssetDatabase.CopyAsset(from + file, to + file))
+                throw new InvalidOperationException($"{to}{file}: not copied");
+
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(to + ".overrideController");
+        var model = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(from + ".overrideController");
+        var pairs = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        model.GetOverrides(pairs);
+        var log = new List<string>();
+        for (var i = 0; i < pairs.Count; i++)
+        {
+            var side = pairs[i].Value != null ? pairs[i].Value : pairs[i].Key;     // the base controller plays the knight's own block
+            var path = AssetDatabase.GetAssetPath(side);
+            var clip = path.StartsWith(from) ? art.clips.FirstOrDefault(c => from + c.state + ".anim" == path) : null;
+            if (clip == null || Views.Any(clip.state.EndsWith))
+                continue;
+            var made = Copy(side, clip.sprites.Select(s => sprites[s]).ToArray(), $"{to}{clip.state}.anim");
+            pairs[i] = new KeyValuePair<AnimationClip, AnimationClip>(pairs[i].Key, made);
+            log.Add($"{clip.state} {made.length:0.###}/{side.length:0.###}");
+        }
+
+        controller.ApplyOverrides(pairs);
+        EditorUtility.SetDirty(controller);
+        AssetDatabase.SaveAssets();
+
+        var root = PrefabUtility.LoadPrefabContents(to + ".prefab");
+        try
+        {
+            var animator = root.GetComponentInChildren<Animator>(true);
+            animator.runtimeAnimatorController = controller;
+            animator.GetComponent<SpriteRenderer>().sprite = sprites[art.clips.Single(c => c.state == "Idle").sprites[0]];
+            PrefabUtility.SaveAsPrefabAsset(root, to + ".prefab");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        return $"{look} like {like}: {string.Join(", ", log)}";
     }
 
     private static string Clips(string look, string overridePath)

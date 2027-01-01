@@ -145,13 +145,18 @@ def style(name, k):
 class Still:
     """One picture that does not move. "also": other files that get the same picture. "base": another entry whose paint is
     used wherever both show the same in the pack, like the next level of a building; "at": where the base lies in it.
-    "enlarge": for icons of 32 pixels: they are painted from a picture so many times larger."""
+    "enlarge": for icons of 32 pixels: they are painted from a picture so many times larger.
+    "figure": a function of figures.py draws the shape."""
 
     def __init__(self, name, entry, roots):
         self.name, self.entry, self._maps = name, entry, None
         self.target = expand(entry["target"], roots)
         self.also = [expand(p, roots) for p in entry.get("also", [])]
-        rgba = S.load(original(expand(entry.get("shape", entry["target"]), roots)))
+        if "figure" in entry:
+            import figures
+            rgba = getattr(figures, entry["figure"])()
+        else:
+            rgba = S.load(original(expand(entry.get("shape", entry["target"]), roots)))
         self.size_up = SCALE * entry.get("enlarge", 1)
         if "enlarge" in entry:
             rgba = icon_shape(rgba, entry["enlarge"])
@@ -302,16 +307,21 @@ class Plain:
 class Unit:
     """An animated unit. A big painting of the key frame gives the look: its brushwork is carried over to the other frames
     (motion.py). All frames are also painted several at a time on common pages with the key painting as the example: that
-    paint fills what the key frame has not got, like a raised sword."""
+    paint fills what the key frame has not got, like a raised sword. "figures": its side view is drawn by figures.py."""
 
     MARGIN = 5
     size_up = SCALE
 
     def __init__(self, name, entry, roots):
         self.name, self.entry = name, entry
-        colors = table(entry["palette"])
+        colors, drawn = table(entry["palette"]), []
         self.frames, self.files = [], []                                                 # frames: (file number, index, shape)
-        if "aseprite" in entry:
+        if "figures" in entry:                                                           # a unit that the pack has not got
+            import figures
+            drawn = [figure for *_, figure in figures.frames(name, ["side"])]
+            self.files.append((name + ".png", len(drawn)))
+            pictures = [(0, i, figure.rgba) for i, figure in enumerate(drawn)]
+        elif "aseprite" in entry:
             path = expand(entry["aseprite"], roots)
             self.source = A.read(original(path))
             self.files.append((path, len(self.source.frames)))
@@ -324,8 +334,8 @@ class Unit:
                 self.files.append((target, len(frames)))
         missing = set()
         for file, i, rgba in pictures:
-            shape = FlatShape(rgba, colors, effect=effect_of(entry, rgba, len(self.frames)), dots=entry.get("dots", ()),
-                              dot=entry.get("dot", 4))
+            effect = drawn[i].effect if drawn else effect_of(entry, rgba, len(self.frames))
+            shape = FlatShape(rgba, colors, effect=effect, dots=entry.get("dots", ()), dot=entry.get("dot", 4))
             missing |= set(shape.missing)
             self.frames.append((file, i, shape))
         if missing:

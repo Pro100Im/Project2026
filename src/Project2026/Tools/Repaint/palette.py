@@ -55,6 +55,10 @@ UNITS = {
     "#d4edc2": "#e9f0e0", "#9cbeaa": "#a9bfba", "#a2beaf": "#a9bfba", "#688c8a": "#6c868f",             # steel
     "#ffffff": "#ffffff",
 }
+PALADIN = {                           # the yellow cloth of the pack, golden arcs of a blow, the handle of the hammer
+    "#886049": "#8c5730", "#dcaa46": "#e6a638", "#fffaba": "#fff0b4", "#d5cc45": "#f2bb42", "#ac9256": "#b9823a",
+    "#b48150": "#b9743a", "#866353": "#8a5130", "#654848": "#573420",
+}
 GOBLINS = {
     "#8abc61": "#86b53f", "#417168": "#2f6a55",                                                         # skin
     "#714646": "#6e3f2c", "#8d6e52": "#96603a", "#9a7655": "#b27a48", "#404e55": "#39505a",             # hood, belt, shirt

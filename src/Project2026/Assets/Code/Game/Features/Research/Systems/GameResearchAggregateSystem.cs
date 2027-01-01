@@ -30,6 +30,7 @@ namespace Code.Game.Features.Research.Systems
             var resistance = 0;
             var gold = 0f;
             var block = 0f;
+            var stun = 0f;
             var mana = 0;
             var pig = 0f;
             EntityConfig knight = null;
@@ -55,6 +56,9 @@ namespace Code.Game.Features.Research.Systems
 
                 if (node.hasResearchBlockBonus)
                     block += node.researchBlockBonus.Value * level;
+
+                if (node.hasResearchStunBonus)
+                    stun += node.researchStunBonus.Value * level;
 
                 if (node.hasResearchManaBonus)
                     mana += node.researchManaBonus.Value * level;
@@ -89,6 +93,11 @@ namespace Code.Game.Features.Research.Systems
                 bonus.AddKnightBlockBonus(block);
             else if (bonus.knightBlockBonus.Value != block)
                 bonus.ReplaceKnightBlockBonus(block);
+
+            if (!bonus.hasPaladinStunBonus)
+                bonus.AddPaladinStunBonus(stun);
+            else if (bonus.paladinStunBonus.Value != stun)
+                bonus.ReplacePaladinStunBonus(stun);
 
             if (!bonus.hasManaIncomeBonus)
                 bonus.AddManaIncomeBonus(mana);

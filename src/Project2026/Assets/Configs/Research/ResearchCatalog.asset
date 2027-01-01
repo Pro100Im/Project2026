@@ -103,7 +103,6 @@ MonoBehaviour:
     - rid: 9100000000000009132
   <Nodes>k__BackingField: []
   _veteranKnight: {fileID: 11400000, guid: a7c3e1b24d5f4a6890b1c2d3e4f50617, type: 2}
-  _eliteKnight: {fileID: 11400000, guid: b8d4f2c35e604b7901c2d3e4f5061728, type: 2}
   _knightIcon: {fileID: 21300000, guid: 6509adb73ba1de04d898264b898cdf2e, type: 3}
   _blockIcon: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
   _goldIcon: {fileID: 21300000, guid: 68f03904aa02ba244a61e03fee3f6293, type: 3}
@@ -128,10 +127,9 @@ MonoBehaviour:
         Config: {fileID: 11400000, guid: a7c3e1b24d5f4a6890b1c2d3e4f50617, type: 2}
         Priority: 1
     - rid: 947547580571058253
-      type: {class: KnightUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      type: {class: UnitSlotUnlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
-        Config: {fileID: 11400000, guid: b8d4f2c35e604b7901c2d3e4f5061728, type: 2}
-        Priority: 2
+        Kind: 4
     - rid: 947547580571058254
       type: {class: KnightBlockResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
       data:
@@ -194,19 +192,19 @@ MonoBehaviour:
     - rid: 947547583889014863
       type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
-        <Id>k__BackingField: 3
-        <Title>k__BackingField: Elite
-        <Description>k__BackingField: Unlocks the strongest knight.
-        <Icon>k__BackingField: {fileID: 21300000, guid: 6509adb73ba1de04d898264b898cdf2e, type: 3}
+        <Id>k__BackingField: 117
+        <Title>k__BackingField: Paladin
+        <Description>k__BackingField: 'Unlocks the paladin: a tough defender with a shield and a war hammer. Requires Church.'
+        <Icon>k__BackingField: {fileID: -5188477129246000778, guid: 689c1c9753aaa5c46b8a0d71679efe35, type: 3}
         <StartingLevel>k__BackingField: 0
-        <Cost>k__BackingField: 150
+        <Cost>k__BackingField: 80
         <Kind>k__BackingField: 3
         <NextLevels>k__BackingField: []
         <Parent>k__BackingField: 2
         <Direction>k__BackingField: 4
-        <RequiredBuilding>k__BackingField: 1
+        <RequiredBuilding>k__BackingField: 6
         <RequiredBuildingLevel>k__BackingField: 1
-        <HasBuildingRequirement>k__BackingField: 0
+        <HasBuildingRequirement>k__BackingField: 1
         Effect:
           rid: 947547580571058253
     - rid: 947547583889014864
@@ -316,7 +314,7 @@ MonoBehaviour:
       data:
         <Id>k__BackingField: 4
         <Title>k__BackingField: Block
-        <Description>k__BackingField: Each level gives knights 10% block chance.
+        <Description>k__BackingField: Each level gives knights and paladins 10% block chance.
         <Icon>k__BackingField: {fileID: 21300000, guid: b227c6c1c35b36940b602110d9556b13, type: 3}
         <StartingLevel>k__BackingField: 0
         <Cost>k__BackingField: 15
@@ -411,6 +409,7 @@ MonoBehaviour:
         - rid: 947547583889014861
         - rid: 947547583889014862
         - rid: 947547583889014863
+        - rid: 9100000000000009301
     - rid: 9100000000000000300
       type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
       data:
@@ -2176,3 +2175,69 @@ MonoBehaviour:
         <Distance>k__BackingField: 1
         Entries:
         - rid: 947547583889014874
+    - rid: 9100000000000009301
+      type: {class: ResearchBranchDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Name>k__BackingField: Hammer Stun
+        <Direction>k__BackingField: 5
+        <Distance>k__BackingField: 1
+        Entries:
+        - rid: 9100000000000009302
+    - rid: 9100000000000009302
+      type: {class: ResearchNodeDefinition, ns: Code.Game.StaticData.Configs, asm: Assembly-CSharp}
+      data:
+        <Id>k__BackingField: 118
+        <Title>k__BackingField: Hammer Stun
+        <Description>k__BackingField: Each level gives a paladin's blow a 5% chance to stun the enemy for 0.5 seconds.
+        <Icon>k__BackingField: {fileID: 845963549351885388, guid: 88b7e091b7b105b5cf8a15827962ed7e, type: 3}
+        <StartingLevel>k__BackingField: 0
+        <Cost>k__BackingField: 10
+        <Kind>k__BackingField: 1
+        <NextLevels>k__BackingField:
+        - <Cost>k__BackingField: 10
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 15
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 15
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 20
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 25
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 30
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 30
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 35
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        - <Cost>k__BackingField: 40
+          <HasBuildingRequirement>k__BackingField: 0
+          <RequiredBuilding>k__BackingField: 1
+          <RequiredBuildingLevel>k__BackingField: 1
+        <Parent>k__BackingField: 0
+        <Direction>k__BackingField: 5
+        <RequiredBuilding>k__BackingField: 1
+        <RequiredBuildingLevel>k__BackingField: 1
+        <HasBuildingRequirement>k__BackingField: 0
+        Effect:
+          rid: 9100000000000009303
+    - rid: 9100000000000009303
+      type: {class: PaladinStunResearchEffect, ns: Code.Game.StaticData.Research, asm: Assembly-CSharp}
+      data:
+        Value: 0.05

@@ -27,6 +27,7 @@ namespace Code.Game.Features.Effect
     [Game] public class ShockPower : IComponent { public float Value; } // on the effect: fraction added to the damage the unit takes
 
     [Game] public class MicroStunEffect : IComponent { public EntityConfig Value; } // on a tower: its projectiles may stun, the chance is TowerResearchBonus.StunChance
+    [Game] public class MicroStunChance : IComponent { public float Value; } // on a unit with MicroStunEffect: chance (0..1) of its blow to stun
     [Game] public class MicroStunDuration : IComponent { public float Value; }
 
     [Game] public class PolymorphEffect : IComponent { public EntityConfig Value; }

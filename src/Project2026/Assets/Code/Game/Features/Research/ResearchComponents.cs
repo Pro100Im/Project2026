@@ -28,6 +28,7 @@ namespace Code.Game.Features.Research
     [Game, Town] public class ResearchManaBonus : IComponent { public int Value; }
     [Game, Town] public class ResearchPigBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchBlockBonus : IComponent { public float Value; }
+    [Game, Town] public class ResearchStunBonus : IComponent { public float Value; }
     [Game, Town] public class ResearchKnightUnlock : IComponent
     {
         public EntityConfig Config;
@@ -65,6 +66,8 @@ namespace Code.Game.Features.Research
     [Game, Town] public class FireDamageBonus : IComponent { public int Value; }
     [Game, Town] public class GoldIncomeBonus : IComponent { public float Value; }
     [Game, Town] public class KnightBlockBonus : IComponent { public float Value; }
+    // Chance (0..1) of a paladin's blow to stun.
+    [Game] public class PaladinStunBonus : IComponent { public float Value; }
     // Mana that every income interval of a running wave brings; the timer counts towards the next one.
     [Game] public class ManaIncomeBonus : IComponent { public int Value; }
     [Game] public class ManaIncomeTimer : IComponent { public float Value; }
@@ -88,7 +91,8 @@ namespace Code.Game.Features.Research
 }
 
 // Saves store the names and the catalog the numbers, so members are never renamed, removed or reordered.
-// Gold2-5 and the other old chains are now levels of their first node: ResearchSaveMigration still reads them.
+// Gold2-5 and the other old chains are now levels of their first node, and EliteKnight gave its place to Paladin:
+// ResearchSaveMigration still reads them.
 public enum ResearchId
 {
     None,
@@ -207,7 +211,9 @@ public enum ResearchId
     IceWall1,
     Polymorph1,
     Meteor1,
-    Ignite1
+    Ignite1,
+    Paladin,
+    PaladinStun
 }
 
 public enum TowerStat

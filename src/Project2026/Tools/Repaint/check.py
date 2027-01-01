@@ -8,12 +8,13 @@ For every sprite: same name and id, rect and pixels per unit exactly twice, same
 rubbish in empty places, the same shade of every colour in neighbouring frames, no ink line that jumps from place to
 place. For .aseprite also frames, durations and tags. For tile assets: only the script and the pattern may differ. In Unity: the same sprites, world sizes, pivots
 and clips, no new broken reference, no picture cut by the size limit. The kept first drawings (source/) are the files of the
-base commit.
+base commit. A picture whose shape figures.py draws anew is compared with that shape.
 
 --again: the same sprites with the same ids, pivots and sizes in the world (to a pixel), whatever is drawn in them now. It
 prints how much of the area of the old drawing the new one covers: on the whole and in the frame that lost the most.
 """
 import argparse
+import importlib
 import io
 import os
 import re
@@ -73,6 +74,12 @@ def scale_of(path):
         if "enlarge" in e and R.expand(e["target"], roots) == path:
             return 2 * e["enlarge"]
     return 2
+
+
+def figure_of(path):
+    """Entry of a picture whose shape is drawn by figures.py, None for a picture with the shape of the pack."""
+    roots, entries = R.manifest()
+    return next((e for e in entries.values() if "figure" in e and "target" in e and R.expand(e["target"], roots) == path), None)
 
 
 def half(rgba):
@@ -259,7 +266,10 @@ def check_picture(job):
     else:
         scale = scale_of(path)
         old, new = (np.asarray(Image.open(p).convert("RGBA")) for p in (io.BytesIO(data), os.path.join(ROOT, path)))
+        anew = figure_of(path)
         bad, pairs, added = check_meta(old_meta, new_meta, (new.shape[1], new.shape[0]), scale)
+        if anew:
+            old = getattr(importlib.import_module("figures"), anew["figure"])()
         if not pairs and [v * scale for v in old.shape[:2]] != list(new.shape[:2]):
             bad.append(f"canvas {old.shape} -> {new.shape}")
         if "Tilemap_color" in path:                                                      # Water Foam draws that line now

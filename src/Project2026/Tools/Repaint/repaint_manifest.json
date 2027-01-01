@@ -27,7 +27,7 @@
    "{my}/UI/Icons/ManaPotion.png", "{my}/Other/Equipment/Helm.png", "{my}/Other/Equipment/Iron Armor.png",
    "{my}/Other/Equipment/Iron Helmet.png", "{my}/Other/Misc/Book 3.png", "{my}/Other/Misc/Rune Stone.png",
    "{my}/Other/Ore & Gem/Diamond.png", "{my}/Other/Ore & Gem/Gold Nugget.png", "{my}/UI/Paper/BestiaryIcon.png",
-   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_25.png"
+   "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_25.png", "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_11.png"
   ],
   "in the world too": [
    "{my}/GoldMine/GoldMine_Active.png", "{my}/GoldMine/GoldMine_Active_Lvl2.png",
@@ -96,6 +96,18 @@
    "anchors": {"24": 4},
    "prompt": "A small stout knight: a closed cream metal helmet covers the whole head, dark cross slit, no face, blue plume, blue tunic, a quartered blue and cream shield, a steel sword with a blue hilt.",
    "effect": {"colors": ["#d4edc2", "#9cbeaa", "#a2beaf", "#688c8a", "#ffffff"], "open": 0.7}
+  },
+  "Paladin": {
+   "figures": true,
+   "palette": "UNITS+PALADIN",
+   "tones": {"#d4edc2 #9cbeaa #688c8a": 4},
+   "key": 0,
+   "key_seed": 1,
+   "anchors": {"14": 3, "16": 2, "22": 4},
+   "page_strength": 0.75,
+   "look": [["shield", 3]],
+   "seeds": [11, 12, 21, 22],
+   "prompt": "A small stout paladin: a closed cream metal helmet covers the whole head, dark cross slit, no face, blue plume, a blue cape, a brown and golden tunic, a quartered golden and cream shield, a big steel war hammer with a golden band and a short wooden handle."
   },
   "Torch Goblin": {
    "aseprite": "{enemies}/Goblin Raiders/Torch Goblin/Torch Goblin.aseprite",
@@ -1614,6 +1626,16 @@
    "look": [["shield", 3]],
    "seed": 1,
    "prompt": "The portrait of a worker: a big fluffy brown fur hat with ear flaps, a round cream face with two black dot eyes and a small smile, on a slanted steel-blue plate with notched corners.",
+   "hand": {"rare": 4}
+  },
+  "Avatars_11": {
+   "figure": "paladin_portrait",
+   "target": "{pack}/UI Elements/UI Elements/Human Avatars/Avatars_11.png",
+   "base": "Avatars_21",
+   "palette": "UNITS+ALLIES+PALADIN+PORTRAITS",
+   "look": [["shield", 3]],
+   "seed": 3,
+   "prompt": "The portrait of a paladin: a closed cream metal helmet with a dark cross slit, a big curly blue plume behind it, on a slanted golden plate with notched corners.",
    "hand": {"rare": 4}
   },
   "ResourceIcons": {
