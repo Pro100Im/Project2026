@@ -1,13 +1,25 @@
 fileFormatVersion: 2
-guid: fd1f58e7645d845c30256fa20989719e
+guid: d28378de667acec38f7095a1014f41c4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8428519770537614851
-    second: FireTowerLvl1_0
+      213: 735991886192906819
+    second: DabTrail_0
   - first:
-      213: 6363558358244990945
-    second: FireTowerLvl1_1
+      213: 689043578959417150
+    second: DabTrail_1
+  - first:
+      213: 519095028808390196
+    second: DabTrail_2
+  - first:
+      213: 536002304312186564
+    second: DabTrail_3
+  - first:
+      213: 473539988556556150
+    second: DabTrail_4
+  - first:
+      213: 761674593830389973
+    second: DabTrail_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -43,18 +55,18 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
+    wrapU: 1
     wrapV: 1
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -78,7 +90,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -91,7 +103,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -104,7 +116,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -116,45 +128,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FireTowerLvl1_0
+      name: DabTrail_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 22
-        width: 126
-        height: 222
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df1afb6cce1e70b80800000000000000
-      internalID: -8428519770537614851
+      spriteID: a36c4b896190e5b8017672c835bf0478
+      internalID: 735991886192906819
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FireTowerLvl1_1
+      name: DabTrail_1
       rect:
         serializedVersion: 2
-        x: 63
-        y: 231
-        width: 17
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ef19aa7c96ef4850800000000000000
-      internalID: 6363558358244990945
+      spriteID: 98ff97bfea3cb561f0b1251a477ca6ba
+      internalID: 689043578959417150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DabTrail_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734322daccb924cd4c79a6473e4f5986
+      internalID: 519095028808390196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DabTrail_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7704341835192dcd9b4664fa3a923600
+      internalID: 536002304312186564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DabTrail_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6925a1c54db238e03fafbeb7d32e3deb
+      internalID: 473539988556556150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DabTrail_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a920301efb344ed58c30a618d4bb2f33
+      internalID: 761674593830389973
       vertices: []
       indices: 
       edges: []
@@ -163,7 +263,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: a20a0ed30cd373879b52b4d5c3e9c9c3
     internalID: 0
     vertices: []
     indices: 
@@ -173,8 +273,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      FireTowerLvl1_0: -8428519770537614851
-      FireTowerLvl1_1: 6363558358244990945
+      DabTrail_0: 735991886192906819
+      DabTrail_1: 689043578959417150
+      DabTrail_2: 519095028808390196
+      DabTrail_3: 536002304312186564
+      DabTrail_4: 473539988556556150
+      DabTrail_5: 761674593830389973
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

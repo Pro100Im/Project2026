@@ -51,43 +51,95 @@ DULL = np.array([0.50, 0.56, 0.70])
 WHITE_COLD = np.array([0.93, 0.99, 1.0])
 GLOW = np.array([0.55, 0.86, 1.0])
 
-SNOW = (246, 252, 255)
-SNOW_TAIL = (176, 224, 255)
-FROST = (120, 200, 255)
+SNOW, SNOW_SHADE, SNOW_EDGE = (250, 253, 255), (186, 221, 244), (78, 130, 188)     # lit side, shaded side, outline
+WIND, WIND_LIGHT = (168, 214, 246), (226, 243, 255)
+FROST, FROST_SHADE, FROST_LIT = (120, 200, 255), (74, 142, 206), (224, 245, 255)
+FLASH = ((1, FROST), (0.8, (210, 240, 255)), (0.5, (255, 255, 255)))               # share of the radius, colour
+BEAM_FLASH = ((1, FROST_SHADE), (0.82, FROST), (0.62, FROST_LIT), (0.4, (255, 255, 255)))
+ICE_INK = (46, 57, 80)
 
 SYMMETRY = 3                      # the swirl repeats every 120 degrees, so a third of a turn is a loop
 SECTOR = 2 * math.pi / SYMMETRY
 
 
+class Flakes:
+    """The snow of a blizzard, used here and for the slow on a unit (Tools/Ability/generate_chill.py): lumps that circle on
+    wavy orbits, each pulls one stroke of the brush behind it."""
+
+    def __init__(self, sizes, heights, rx, ry, wave, seed=7):
+        """One sector of the swirl. sizes: radius of every flake; every third one is a big lump, flies twice as fast and
+        pulls a long stroke. heights: of their orbits. rx, ry: the orbit, seen from above at an angle, wave: how far up
+        and down it goes."""
+        rng = np.random.RandomState(seed)
+        self.rx, self.ry, self.wave, self.flakes = rx, ry, wave, []
+        for j, (size, height) in enumerate(zip(sizes, heights)):
+            angle, factor = (j + rng.uniform(0.2, 0.8)) / len(sizes) * SECTOR, 0.78 + 0.4 * ((j + 1) * 0.618 % 1)
+            turn, apart, phases = rng.uniform(0, 2 * math.pi), rng.uniform(2.7, 3.6), rng.uniform(0, 2 * math.pi, 2)
+            big = j % 3 == 0
+            lump = ((0, 0, 0.8), (turn, 0.72, 0.6), (turn + apart, 0.7, 0.44)) if big else ((0, 0, 0.88), (turn, 0.36, 0.74))
+            self.flakes.append((angle, factor, height, size, 2 if big else 1, 0.92 if big else 0.42, lump, phases))
+
+    def swirl(self, phase, pull=1.0, gathered=1.0, tail=1.0, burst=0.0, reach=(0, 1e9), open_=0.85, lift=0):
+        """Snow behind and in front of the thing in the middle: lists of (way it came, the newest point first; radius; lump)
+        around 0, 0. phase: rotation, one SECTOR is a seamless loop. pull: orbit radius factor. gathered: 0..1, how much of
+        the snow is there. tail: length of the strokes. burst: 0..1, thrown outwards, reach: how far at 1 and the limit,
+        open_: how round the flat orbit gets then, lift: how much higher the snow is at 1."""
+        back, front = [], []
+        total = len(self.flakes) * SYMMETRY
+        for sector in range(SYMMETRY):
+            for j, (a0, rf, height, size, turns, length, lump, (p0, p1)) in enumerate(self.flakes):
+                appear = ((j * 5 + sector * 3) % total) / total
+                r = size * min(max((gathered - appear * 0.8) / 0.2, 0.0), 1.0)
+                if r <= 0:
+                    continue
+                a = a0 + sector * SECTOR + phase * turns
+                lump_now = [(d * math.cos(t + a) * r, d * math.sin(t + a) * 0.85 * r, q * r) for t, d, q in lump]
+
+                if burst > 0:                                        # the strokes point back at the middle
+                    far = min(self.rx * rf * pull + burst * reach[0], reach[1])
+                    flat = self.ry / self.rx + (open_ - self.ry / self.rx) * min(burst * 1.5, 1)
+                    x, y = math.cos(a) * far, math.sin(a) * far * flat - height - burst * lift
+                    way = np.array([x, y]) * (1 - np.linspace(0, 1, 10)[:, None] * min(3.2 * r / (math.hypot(x, y) or 1), 0.9))
+                    front.append((y, way, r * 0.9, lump_now))
+                    continue
+
+                at = a - np.linspace(0, length * tail, 18)
+                q = rf * pull * (1 + 0.1 * np.sin(SYMMETRY * at + p0))
+                way = np.stack([np.cos(at) * self.rx * q,
+                                np.sin(at) * self.ry * q - height * (0.35 + 0.65 * pull) + self.wave * np.sin(SYMMETRY * at + p1)], 1)
+                near = math.sin(a) > 0                               # the far side is a little smaller
+                (front if near else back).append((math.sin(a), way, r if near else r * 0.8, lump_now if near else [
+                    (x * 0.8, y * 0.8, q * 0.8) for x, y, q in lump_now]))
+        return [[flake[1:] for flake in sorted(side, key=lambda flake: flake[0])] for side in (back, front)]
+
+
 class SnowPainter(base.Painter):
-    def dots(self, dots, color, alpha=1.0):
-        """Many circles (x, y, r) in one layer."""
-        if not dots:
-            return
+    def snow(self, cx, cy, flakes, alpha=1.0):
+        """Snow as if drawn by hand: lumps of two tones with a blue edge and the strokes of the wind behind them."""
+        def wind(brush):
+            for way, r, lump in flakes:
+                half = r * (0.74 if len(lump) > 2 else 0.6)
+                brush.polygon(base.stroke(way + (cx, cy), half), WIND)
+                brush.polygon(base.stroke(way[:10] + (cx, cy), half * 0.55), WIND_LIGHT)
 
-        def draw(d, s):
-            for x, y, r in dots:
-                r = max(r, 0.35)
-                d.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=255)
-        self._layer(color, alpha, draw)
+        def lumps(brush):
+            for way, r, lump in flakes:
+                x, y = way[0] + (cx, cy)
+                for dx, dy, q in lump:
+                    brush.disc(x + dx, y + dy, q + 0.5, SNOW_EDGE)
+                for dx, dy, q in lump:
+                    brush.disc(x + dx, y + dy, q, SNOW_SHADE)
+                for dx, dy, q in lump:
+                    brush.disc(x + dx - 0.12 * q, y + dy - 0.24 * q, q * 0.8, SNOW)
 
-
-def make_flakes():
-    """One sector of the swirl: (angle, radius factor, height, size, turns per loop, tail length)."""
-    rng = np.random.RandomState(7)
-    flakes = []
-    for j in range(9):
-        flakes.append((
-            (j + rng.uniform(0.1, 0.9)) / 9 * SECTOR,
-            rng.uniform(0.78, 1.28),
-            rng.uniform(-17, 15),
-            rng.uniform(1.5, 2.9),
-            1 if j % 3 else 2,
-            10 if j % 4 == 0 else 4))
-    return flakes
+        if flakes and alpha > 0:
+            self.picture(0.74 * alpha, wind)
+            self.picture(alpha, lumps)
 
 
-FLAKES = make_flakes()
+# the blizzard around a crystal, frame pixels: radius of the flakes of one sector, heights of their orbits over its middle
+SIZES = (3.0, 1.5, 1.9, 3.1, 1.5, 1.7, 2.7, 1.6)
+HEIGHTS = (4, -12, 16, -3, 11, -8, 8, 0)
 
 
 # ---------------------------------------------------------------- level 3 sprite
@@ -260,55 +312,12 @@ class IceTower:
 
     # ---- the blizzard -----------------------------------------------------
 
-    def blizzard(self, phase, pull=1.0, alpha=1.0, gathered=1.0, tail=1.0, burst=0.0):
-        """
-        Returns (paint_back, paint_front).
-        phase: rotation, one SECTOR is a seamless loop. pull: orbit radius factor.
-        gathered: 0..1, how much of the snow is there. burst: 0..1, thrown outwards from the orbit.
-        """
-        rx = min(self.c_half_w, 24) + 15                  # the wide cluster of level 3 would throw it out of the frame
-        ry = 9.0
-        back = {"head": [], "tail": [], "far": []}
-        front = {"head": [], "tail": [], "far": []}
-
-        for sector in range(SYMMETRY):
-            for j, (a0, rf, h, size, turns, tail_len) in enumerate(FLAKES):
-                appear = ((j * 5 + sector * 3) % (len(FLAKES) * SYMMETRY)) / (len(FLAKES) * SYMMETRY)
-                k = np.clip((gathered - appear * 0.8) / 0.2, 0, 1)
-                if k <= 0:
-                    continue
-
-                a = a0 + sector * SECTOR + phase * turns
-                target = front if math.sin(a) > 0 else back
-
-                if burst > 0:
-                    # thrown out: the flat orbit opens into a circle, tails point back at the crystal
-                    reach = min(rx * rf * pull + burst * 62, 70)
-                    flat = ry / rx + (0.85 - ry / rx) * min(burst * 1.5, 1)
-                    dx, dy = math.cos(a) * reach, math.sin(a) * reach * flat + h * (1 - burst * 0.5)
-                    norm = math.hypot(dx, dy) or 1
-                    for t in range(int(tail_len * 1.6)):
-                        d = t * 2.6
-                        bucket = "head" if t == 0 else ("tail" if t < 3 else "far")
-                        front[bucket].append((dx - dx / norm * d, dy - dy / norm * d, size * k * (1 - t * 0.09)))
-                    continue
-
-                for t in range(int(round(tail_len * tail))):
-                    at = a - t * 0.1 * turns
-                    x = math.cos(at) * rx * rf * pull
-                    y = math.sin(at) * ry * rf * pull + h * (0.35 + 0.65 * pull)
-                    depth = 1.0 if math.sin(at) > 0 else 0.8          # the far side is a little smaller
-                    bucket = "head" if t == 0 else ("tail" if t < 3 else "far")
-                    target[bucket].append((x, y, size * k * depth * (1 - t * 0.085)))
-
-        def painter(groups, dim):
-            def paint(p, cx, cy):
-                p.dots([(cx + x, cy + y, r) for x, y, r in groups["far"]], SNOW_TAIL, 0.3 * alpha * dim)
-                p.dots([(cx + x, cy + y, r) for x, y, r in groups["tail"]], SNOW_TAIL, 0.6 * alpha * dim)
-                p.dots([(cx + x, cy + y, r) for x, y, r in groups["head"]], SNOW, alpha * dim)
-            return paint
-
-        return painter(back, 0.8), painter(front, 1.0)
+    def blizzard(self, phase, alpha=1.0, **how):
+        """(paint_back, paint_front) of Flakes.swirl around the crystal."""
+        # the wide cluster of level 3 would throw it out of the frame
+        snow = Flakes(SIZES, HEIGHTS, rx=min(self.c_half_w, 24) + 15, ry=9.0, wave=2.5)
+        back, front = snow.swirl(phase, reach=(62, 70), **how)
+        return (lambda p, cx, cy: p.snow(cx, cy, back, 0.62 * alpha)), (lambda p, cx, cy: p.snow(cx, cy, front, alpha))
 
     # ---- the clips --------------------------------------------------------
 
@@ -338,12 +347,12 @@ class IceTower:
         _, snow = self.blizzard(2.4 + i * 0.35, pull=0.58 + 0.3 * i / n, alpha=1 - 0.6 * end, tail=2.2)
 
         def flare(p, cx, cy):
-            k = 1 - end
-            if k > 0.05:
-                p.star(cx, cy, (24 + 5 * pulse) * k, 5, 6, FROST, 0.75 * k, rot=i * 0.26)
-                p.star(cx, cy, (17 + 3 * pulse) * k, 4, 6, (255, 255, 255), k, rot=i * 0.26)
+            radius = (26 + 5 * pulse) * (1 - end)
+            if radius > 6:
+                p.flash(cx, cy, radius, BEAM_FLASH, seed=20 + i % 4, valley=0.44, ink=None, rays=10, short=0.8)
             if i < 3:
-                p.ring(cx, cy, 24 + i * 9, 3 - i * 0.8, FROST, 0.8 - i * 0.25)
+                p.loop(cx, cy, 30 + i * 9, 3.2 - i * 0.6, FROST, FROST_SHADE, seed=8 + i, alpha=0.95 - i * 0.15,
+                       strokes=3 + i, overlap=(0, -0.3, -0.6)[i])
             snow(p, cx, cy)
 
         return self.frame(
@@ -359,22 +368,18 @@ class IceTower:
 
         if i == 0:
             def flash(p, cx, cy):
-                p.star(cx, cy, 38, 7, 6, FROST, 1.0)
-                p.star(cx, cy, 30, 9, 6, (214, 242, 255), 1.0, rot=math.pi / 6)
-                p.star(cx, cy, 24, 5, 6, (255, 255, 255), 1.0)
-                p.circle(cx, cy, 9, (255, 255, 255))
+                p.flash(cx, cy, 39, FLASH, seed=3, valley=0.36, ink=ICE_INK, rays=12, short=0.66)
                 snow(p, cx, cy)
             return self.frame(crystal=1.9, crystal_scale=(1.1, 1.18), body_scale=(0.95, 1.08),
                               halo=1.0, paint_front=flash)
         if i == 1:
             def ring(p, cx, cy):
-                p.ring(cx, cy, 30, 5, FROST, 0.8)
-                p.ring(cx, cy, 27, 2, (236, 250, 255), 0.9)
+                p.loop(cx, cy, 36, 3.8, FROST_LIT, FROST_SHADE, seed=2, strokes=4, overlap=0.05, stray=6)
                 snow(p, cx, cy)
             return self.frame(crystal=0.5, body_scale=(1.025, 0.965), halo=0.25, paint_front=ring)
         if i == 2:
             def fading(p, cx, cy):
-                p.ring(cx, cy, 40, 2, FROST, 0.4)
+                p.loop(cx, cy, 42, 1.9, FROST_LIT, FROST_SHADE, seed=5, alpha=0.75, strokes=5, overlap=-0.55)
                 snow(p, cx, cy)
             return self.frame(crystal=0.12, paint_front=fading)
 

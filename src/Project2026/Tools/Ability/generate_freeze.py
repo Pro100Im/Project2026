@@ -4,7 +4,7 @@ burst over the spell area.
 
     python Tools/Ability/generate_freeze.py [preview_dir]
 
-Writes to Assets/Sources/My/Abilities:
+Writes the finished picture, K times larger than the numbers here, to Assets/Sources/My/Abilities:
     Freeze_Anim.png (+ .meta)    FreezeIce_Grow_0..3    gems like the one on the ice towers rise around the unit, 48x56, pivot at the base
                                  FreezeIce_Hold_0..5    the finished ice, a glint runs over it
                                  FreezeIce_Break_0..3   it cracks and the shards fly off
@@ -13,10 +13,8 @@ Writes to Assets/Sources/My/Abilities:
 and Tools/Ability/freeze_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
 With preview_dir also writes a contact sheet and GIFs.
 
-What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
-and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
-    python Tools/Repaint/repaint.py compose Freeze
-    python Tools/Repaint/repaint.py install Freeze
+The ice and the frost are drawn in pixels and redrawn by hand like every effect (Tools/Repaint/effects.py). The snowflakes
+on the frost are too fine for that, so they are painted at the final size at once.
 """
 import json
 import math
@@ -26,15 +24,21 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Projectile"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, "..", folder) for folder in ("Projectile", "TowerAnim", "Repaint")]
+import effects
 from generate_fire_bolt import ROOT, grid, grow, stable_guid, stable_id, write_meta
+from generate_fire_tower_anim import Painter, over, ribbon, to_image
+from palette import ICE
+from unity_meta import scale_png_meta
 
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Abilities")
 ICON_META_TEMPLATE = os.path.join(ROOT, "Assets", "Sources", "My", "UI", "Icons", "ManaPotion.png.meta")
-MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "freeze_manifest.json")
+MANIFEST = os.path.join(HERE, "freeze_manifest.json")
 ICON = "FreezeIcon.png"
 SHEET = "Freeze_Anim.png"
 
+K = 2
 IS = 64                      # icon
 IW, IH = 48, 56              # ice frame
 BS = 164                     # burst frame
@@ -48,6 +52,11 @@ MID = (76, 174, 199)
 CYAN = (94, 223, 225)
 PALE = (189, 235, 245)
 WHITE = (232, 250, 255)
+FLAKE_EDGE, FLAKE_SHADE, FLAKE, FLAKE_LIT = (70, 124, 182), (150, 208, 240), (214, 240, 252), (255, 255, 255)
+
+# how the ice is redrawn; the frost lies on the ground and has no outline
+DRAWN = {"line": ["#2e3950"], "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.5}, "soft": 0.45}
+FROSTY = {**DRAWN, "line": [], "dense": 2, "soft": 0.3}
 
 
 def outlined(rgba):
@@ -58,42 +67,43 @@ def outlined(rgba):
     return rgba
 
 
-def segment_distance(dx, dy, ax, ay, bx, by):
-    vx, vy = bx - ax, by - ay
-    t = np.clip(((dx - ax) * vx + (dy - ay) * vy) / (vx * vx + vy * vy), 0.0, 1.0)
-    return np.sqrt((dx - ax - t * vx) ** 2 + (dy - ay - t * vy) ** 2)
-
-
 # ---------------------------------------------------------------- snowflake
 
-def snowflake(rgba, cx, cy, size, core=True):
-    """Six-armed snowflake with twigs; size is the length of an arm in pixels."""
-    h, w = rgba.shape[:2]
-    xs, ys = grid(w, h)
-    dx, dy = xs - cx, ys - cy
-    thick = max(0.8, size * 0.09)
-    arms = np.full((h, w), 1e9, dtype=np.float32)
+def limb(start, angle, length, wide, tip):
+    """Tapered branch of a snowflake: its points and half widths."""
+    t = np.linspace(0, 1, 7)
+    return np.array(start) + length * t[:, None] * np.array([math.cos(angle), math.sin(angle)]), wide + (tip - wide) * t
+
+
+def snowflake(painter, cx, cy, size, turn, alpha=1.0):
+    """Six-armed snowflake with twigs, no two arms are quite alike; size: length of an arm in pixels."""
+    rng = np.random.RandomState(int(turn))
+    wide, limbs = max(0.75, 0.13 * size), []
     for k in range(6):
-        a = math.radians(90 + 60 * k)
-        ca, sa = math.cos(a), -math.sin(a)
-        arms = np.minimum(arms, segment_distance(dx, dy, 0, 0, ca * size, sa * size))
-        for at, length in ((0.48, 0.34), (0.74, 0.22)):               # two pairs of twigs
-            for side in (-1, 1):
-                b = a + side * math.radians(55)
-                ox, oy = ca * size * at, sa * size * at
-                arms = np.minimum(arms, segment_distance(
-                    dx, dy, ox, oy, ox + math.cos(b) * size * length, oy - math.sin(b) * size * length))
-    body = arms < thick
-    rgba[body] = (*CYAN, 255)
-    rgba[body & (dx + dy > 0)] = (*MID, 255)                          # light from the top left
-    rgba[arms < thick * 0.45] = (*PALE, 255)
-    rgba[(arms < thick * 0.45) & (dx + dy < 0)] = (*WHITE, 255)
-    if core:                                                          # faceted crystal in the middle
-        r = size * 0.24
-        hexagon = np.maximum(np.abs(dy), np.abs(dy) * 0.5 + np.abs(dx) * 0.866)
-        rgba[hexagon < r] = (*MID, 255)
-        rgba[(hexagon < r) & (dx + dy < 0)] = (*CYAN, 255)
-        rgba[hexagon < r * 0.55] = (*WHITE, 255)
+        a, length = math.radians(turn + 60 * k + rng.uniform(-3, 3)), size * rng.uniform(0.92, 1.06)
+        limbs.append(limb((cx, cy), a, length, wide * 1.15, wide * 0.8))
+        if size > 5:
+            fork = cx + math.cos(a) * length * 0.62, cy + math.sin(a) * length * 0.62
+            for way in (-1, 1):
+                limbs.append(limb(fork, a + way * math.radians(52), size * 0.34 * rng.uniform(0.9, 1.1), wide * 0.85, wide * 0.6))
+
+    def core(radius):
+        return [(cx + math.cos(math.radians(turn + 30 + 60 * k)) * radius, cy + math.sin(math.radians(turn + 30 + 60 * k)) * radius)
+                for k in range(6)]
+
+    def draw(brush):
+        for extra, color in ((1.1, FLAKE_EDGE), (0, FLAKE)):
+            for points, half in limbs:
+                brush.polygon(ribbon(points, half + extra), color)
+                brush.disc(*points[-1], half[-1] + extra, color)
+            brush.polygon(core(0.27 * size + extra), color)
+        for points, half in limbs:                                    # light from the top left
+            brush.polygon(ribbon(points - half[0] * 0.3, half * 0.5), FLAKE_LIT)
+        brush.polygon(core(0.27 * size), FLAKE_LIT)
+        if size > 5:
+            brush.polygon(core(0.14 * size), FLAKE_SHADE)
+
+    painter.picture(alpha, draw)
 
 
 # ---------------------------------------------------------------- ice on a unit
@@ -238,8 +248,11 @@ def break_frame(index):
 
 # ---------------------------------------------------------------- burst over the area
 
-# small snowflakes that settle inside the ring: angle (degrees), distance (0..1 of the rim), size
-FLAKES = ((20, 0.55, 9), (95, 0.62, 11), (160, 0.5, 8), (215, 0.68, 10), (285, 0.58, 9), (335, 0.3, 7), (130, 0.22, 7))
+# snowflakes that settle inside the ring: angle (degrees), distance (0..1 of the rim), size, how it is turned
+FLAKES = ((20, 0.55, 9, 90), (95, 0.62, 11, 70), (160, 0.5, 8, 104), (215, 0.68, 10, 82), (285, 0.58, 9, 97), (335, 0.3, 7, 76),
+          (130, 0.22, 7, 110))
+SPREAD = (0.3, 0.58, 0.8, 0.93, 1.0, 1.0, 1.0, 1.0)                   # the ring runs out to the rim and stays
+FADE = (1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.5, 0.22)
 
 
 def burst_frame(index):
@@ -250,8 +263,7 @@ def burst_frame(index):
     ang = np.arctan2(dy, dx)
     rgba = np.zeros((BS, BS, 4), dtype=np.uint8)
 
-    spread = (0.3, 0.58, 0.8, 0.93, 1.0, 1.0, 1.0, 1.0)[index]        # the ring runs out to the rim and stays
-    fade = (1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.5, 0.22)[index]
+    spread = SPREAD[index]
     # jagged icy edge: long and short teeth around the ring
     teeth = 1.0 - 0.07 * np.abs(((ang * 18.0 / math.pi) % 2.0) - 1.0) - 0.03 * np.abs(((ang * 7.0 / math.pi) % 2.0) - 1.0)
     edge = (RIM - 1.0) * spread * teeth
@@ -269,25 +281,32 @@ def burst_frame(index):
     rgba[ring & (r > edge - 1.6)] = (*WHITE, 255)
     rgba[frost & (r > edge - width - 1.5) & ~ring] = (*MID, 255)      # inner line of the ring
 
-    if index >= 2:                                                    # snowflakes settle behind the ring
-        grown = min(1.0, (index - 1) / 3.0)
-        for a, dist, size in FLAKES:
-            if dist > spread - 0.12:
-                continue
-            fx = c + math.cos(math.radians(a)) * dist * RIM
-            fy = c - math.sin(math.radians(a)) * dist * RIM
-            snowflake(rgba, fx, fy, size * grown, core=False)
+    rgba[..., 3] = (rgba[..., 3] * FADE[index]).astype(np.uint8)
+    return rgba
 
-    rng = np.random.RandomState(11)                                   # glitter
-    for _ in range(26):
-        a, d = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform(0.02, 1.0)) * 0.95
-        twinkle = rng.randint(0, 3)
-        if d < spread and (index + twinkle) % 3 != 0:
-            x, y = int(c + math.cos(a) * d * RIM), int(c + math.sin(a) * d * RIM)
-            rgba[y, x] = (*WHITE, 255)
 
-    rgba[..., 3] = (rgba[..., 3] * fade).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA")
+def burst_picture(index):
+    """The frost redrawn by hand, with the snowflakes that settle behind the ring and the glitter."""
+    frost = effects.draw(burst_frame(index), ICE, FROSTY, K).astype(np.float32) / 255
+    frost[..., :3] *= frost[..., 3:]
+    painter = Painter(K, size=(BS, BS))
+
+    def glitter(brush):
+        rng = np.random.RandomState(11)
+        for _ in range(26):
+            a, d = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform(0.02, 1.0)) * 0.87
+            twinkle = rng.randint(0, 3)
+            if d < SPREAD[index] * 0.9 and (index + twinkle) % 3 != 0:
+                x, y, r = BS / 2 + math.cos(a) * d * RIM, BS / 2 + math.sin(a) * d * RIM, 1.5 + 0.35 * twinkle
+                brush.polygon([(x - r, y), (x - 0.4, y - 0.4), (x, y - r), (x + 0.4, y - 0.4), (x + r, y), (x + 0.4, y + 0.4),
+                               (x, y + r), (x - 0.4, y + 0.4)], FLAKE_LIT)
+
+    painter.picture(FADE[index], glitter)
+    for a, distance, size, turn in FLAKES if index >= 2 else ():
+        if distance <= SPREAD[index] - 0.12:
+            snowflake(painter, BS / 2 + math.cos(math.radians(a)) * distance * RIM, BS / 2 - math.sin(math.radians(a)) * distance * RIM,
+                      size * min(1.0, (index - 1) / 3.0), turn, FADE[index])
+    return to_image(over(painter.out, frost))
 
 
 # ---------------------------------------------------------------- unity meta
@@ -309,17 +328,20 @@ def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(OUT_DIR, exist_ok=True)
 
+    def by_hand(image):
+        return Image.fromarray(effects.draw(np.array(image), ICE, DRAWN, K), "RGBA")
 
     ice = {
-        "Grow": [grow_frame(i) for i in range(GROW)],
-        "Hold": [hold_frame(i) for i in range(HOLD)],
-        "Break": [break_frame(i) for i in range(BREAK)],
+        "Grow": [by_hand(grow_frame(i)) for i in range(GROW)],
+        "Hold": [by_hand(hold_frame(i)) for i in range(HOLD)],
+        "Break": [by_hand(break_frame(i)) for i in range(BREAK)],
     }
-    bursts = [burst_frame(i) for i in range(BURST)]
+    bursts = [burst_picture(i) for i in range(BURST)]
 
     ice_count = GROW + HOLD + BREAK
     burst_cols = 4
-    sheet = Image.new("RGBA", (max(ice_count * IW, burst_cols * BS), IH + 2 * BS), (0, 0, 0, 0))
+    width, height = max(ice_count * IW, burst_cols * BS), IH + 2 * BS
+    sheet = Image.new("RGBA", (width * K, height * K), (0, 0, 0, 0))
     sprites = []
     manifest = {ICON: {"guid": stable_guid(ICON)}, SHEET: {"guid": stable_guid(SHEET)}}
     entry = manifest[SHEET]
@@ -328,7 +350,7 @@ def main():
     ice_pivot = (0.5, (IH - BASE_Y - 0.5) / IH)                       # the ground line under the crystals
     for phase, frames in ice.items():
         for i, image in enumerate(frames):
-            sheet.paste(image, (column * IW, 0))
+            sheet.paste(image, (column * IW * K, 0))
             name = f"FreezeIce_{phase}_{i}"
             sprites.append((name, stable_id(name), (column * IW, 0, IW, IH), ice_pivot))
             entry.setdefault(phase, []).append(stable_id(name))
@@ -336,46 +358,38 @@ def main():
 
     for i, image in enumerate(bursts):
         x, y = (i % burst_cols) * BS, IH + (i // burst_cols) * BS
-        sheet.paste(image, (x, y))
+        sheet.paste(image, (x * K, y * K))
         name = f"FreezeBurst_{i}"
         sprites.append((name, stable_id(name), (x, y, BS, BS), (0.5, 0.5)))
         entry.setdefault("Burst", []).append(stable_id(name))
 
     path = os.path.join(OUT_DIR, SHEET)
     sheet.save(path)
-    write_meta(path, sprites, sheet.height)
+    write_meta(path, sprites, height)
+    with open(path + ".meta", encoding="utf-8") as f:
+        text = scale_png_meta(f.read(), K, sheet.size)
+    with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)
         f.write("\n")
-    print("written", OUT_DIR)
+    print("written", path)
 
     if preview_dir:
         os.makedirs(preview_dir, exist_ok=True)
-        icon = Image.open(os.path.join(OUT_DIR, ICON)).convert("RGBA")
-        grass = (92, 152, 112, 255)
-        slot = (38, 43, 66, 255)
+        grass = (126, 158, 62, 255)
+        contact = Image.new("RGBA", sheet.size, grass)
+        contact.alpha_composite(sheet)
+        contact.save(os.path.join(preview_dir, "freeze_contact.png"))
 
-        contact = Image.new("RGBA", (ice_count * IW, IH + IS + 8), grass)
-        contact.alpha_composite(sheet.crop((0, 0, ice_count * IW, IH)))
-        contact.paste(slot, (0, IH + 4, IS + 8, IH + IS + 8))
-        contact.alpha_composite(icon, (4, IH + 6))
-        contact.alpha_composite(icon, (IS + 20, IH + 6))
-        contact.resize((contact.width * 3, contact.height * 3), Image.NEAREST).save(
-            os.path.join(preview_dir, "freeze_contact.png"))
-
-        strip = Image.new("RGBA", (burst_cols * BS, 2 * BS), grass)
-        strip.alpha_composite(sheet.crop((0, IH, burst_cols * BS, IH + 2 * BS)))
-        strip.resize((strip.width * 2, strip.height * 2), Image.NEAREST).save(
-            os.path.join(preview_dir, "freeze_burst.png"))
-
-        order = ice["Grow"] + ice["Hold"] * 2 + ice["Break"]
         gif = []
-        for i, image in enumerate(order):
-            canvas = Image.new("RGBA", (BS, BS), grass)
-            canvas.alpha_composite(bursts[min(i, BURST - 1)] if i < BURST else Image.new("RGBA", (BS, BS)))
-            canvas.alpha_composite(image, ((BS - IW) // 2, (BS - IH) // 2))
-            gif.append(canvas.convert("RGB").resize((BS * 3, BS * 3), Image.NEAREST))
+        for i, image in enumerate(ice["Grow"] + ice["Hold"] * 2 + ice["Break"]):
+            canvas = Image.new("RGBA", (BS * K, BS * K), grass)
+            if i < BURST:
+                canvas.alpha_composite(bursts[i])
+            canvas.alpha_composite(image, ((BS - IW) * K // 2, (BS - IH) * K // 2))
+            gif.append(canvas.convert("RGB"))
         gif[0].save(os.path.join(preview_dir, "freeze.gif"), save_all=True, append_images=gif[1:],
                     duration=110, loop=0)
 

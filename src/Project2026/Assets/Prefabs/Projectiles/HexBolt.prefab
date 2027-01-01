@@ -1002,14 +1002,14 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 183528579585589470, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 603665798154894606, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 869334312858266363, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 859807337573577310, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 1030046089011900176, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 135160621562223645, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 223085510555657556, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
-    - sprite: {fileID: 841502470671027360, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
+    - sprite: {fileID: 565297235822395040, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 459226199033213622, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 287175738735019358, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 439756787516260111, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 14421923043496229, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 343978668738724947, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 638069451968802430, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
+    - sprite: {fileID: 219232669984271202, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -3392,7 +3392,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 240274933781411646, guid: 78342a9035a194dd68bd817707a9bb8c, type: 3}
+    - sprite: {fileID: 155093778108223403, guid: abf48adfeecc939742090cf7fde223dc, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:

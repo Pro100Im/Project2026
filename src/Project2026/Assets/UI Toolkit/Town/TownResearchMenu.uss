@@ -161,7 +161,7 @@
     top: -20px;
     width: 460px;
     height: 666px;
-    padding: 62px 44px 70px 44px;
+    padding: 44px 34px 46px 34px;
     align-items: center;
 }
 
@@ -182,7 +182,7 @@
 }
 
 .research-detail__frame {
-    margin-top: 16px;
+    margin-top: 10px;
     align-items: center;
     justify-content: center;
     padding-bottom: 14px;
@@ -217,17 +217,19 @@
 
 .research-detail__level--max { color: rgb(255, 222, 110); }
 
+/* Long texts are set smaller, so that they stay between the frame and the price. */
 .research-detail__description {
-    width: 372px;
-    height: 114px;
-    margin-top: 16px;
+    width: 392px;
+    height: 196px;
+    margin-top: 8px;
     font-size: 34px;
+    -unity-text-auto-size: best-fit 24px 34px;
     white-space: normal;
 }
 
 .research-detail__price-row {
-    height: 56px;
-    margin: 16px 0;
+    height: 52px;
+    margin: 6px 0 10px 0;
     flex-direction: row;
     align-items: center;
 }

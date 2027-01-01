@@ -49,6 +49,11 @@ LAVA_COLD = np.array([0.50, 0.36, 0.38])
 CRYSTAL_COLD = np.array([0.56, 0.52, 0.66])
 WHITE_HOT = np.array([1.0, 0.97, 0.72])
 GLOW = np.array([1.0, 0.55, 0.12])
+INK = (28, 35, 56)           # outline of the interface and of the effects, see Tools/Repaint
+FLASH = ((1, (255, 122, 24)), (0.8, (255, 204, 62)), (0.5, (255, 250, 224)))    # share of the radius, colour
+EMBER = ((222, 92, 24), (255, 204, 62))
+SINGED = (132, 46, 18)       # edge of the sparks
+SMOKE = ((124, 117, 136), (160, 152, 170), (201, 194, 206))                     # shade, body, light
 
 
 REPAINT = os.path.join(ROOT, "Tools", "Repaint")
@@ -130,36 +135,178 @@ def scale_about(pm, sx, sy, ax, ay):
     return np.asarray(img, dtype=np.float32) / 255.0
 
 
+def ribbon(points, half):
+    """Outline of a line through the points, `half` wide to both sides; half may differ from point to point."""
+    p = np.asarray(points, dtype=np.float64)
+    along = np.gradient(p, axis=0)
+    side = np.stack([-along[:, 1], along[:, 0]], 1) / np.maximum(np.hypot(*along.T), 1e-6)[:, None]
+    half = np.broadcast_to(half, len(p))[:, None]
+    return np.concatenate([p + side * half, (p - side * half)[::-1]])
+
+
+def stroke(points, half):
+    """Outline of one stroke of a brush along the points: `half` wide to both sides at the first one, a tip at the last."""
+    return ribbon(points, half * np.linspace(1, 0, len(points)) ** 0.75)
+
+
+def pressure(rng, count, thin=0.18):
+    """Width of a stroke of a brush from end to end: thin at both, full in between and never even."""
+    t = np.linspace(0, 1, count)
+    full = np.sin(np.pi * t ** rng.uniform(0.7, 1.3)) ** 0.6
+    return (thin + (1 - thin) * full) * (1 + 0.16 * np.sin(t * rng.uniform(6, 10) + rng.uniform(0, 6)))
+
+
+def hoop(x, y, radius, half, seed, strokes=4, overlap=0.36, stray=1.8):
+    """A circle drawn with a few strokes of a brush, as polygons. Each runs `overlap` (radians) past the start of the next one
+    and ends up to `stray` closer to the centre; nothing lies outside the radius."""
+    rng = np.random.RandomState(seed)
+    lengths = rng.uniform(0.7, 1.3, strokes)
+    lengths *= 2 * math.pi / lengths.sum()
+    start, out = rng.uniform(0, 2 * math.pi), []
+    for length in lengths:
+        t = np.linspace(0, 1, 48)
+        a = start - overlap / 2 + (length + overlap) * t
+        wide = half * pressure(rng, len(t))
+        r = radius - wide * 1.16 - stray * (0.9 * t ** 3 + 0.2 * (1 - t) ** 4) \
+            - 0.35 * (1 + np.sin(t * rng.uniform(5, 8) + rng.uniform(0, 6)))
+        out.append(ribbon(np.stack([x + np.cos(a) * r, y + np.sin(a) * r], 1), wide))
+        start += length
+    return out
+
+
+def soften(points, cut=0.9):
+    """The same shape with the needles taken off its corners; cut: how far from a corner that starts."""
+    p = np.asarray(points, dtype=np.float64)
+    for _ in range(2):
+        ahead = np.roll(p, -1, 0) - p
+        part = np.minimum(0.3, cut / np.maximum(np.hypot(*ahead.T), 1e-6))[:, None]
+        p = np.stack([p + ahead * part, p + ahead * (1 - part)], 1).reshape(-1, 2)
+    return p
+
+
+def flare(x, y, radius, valley, seed, rays=9, turn=None, short=1.0):
+    """Star of a flash, no ray as long as the next one. radius: of the longest ray, valley: between two rays as a share of it,
+    short: length of every second ray. The same seed gives the same star in any size, so several tones fit into each other."""
+    rng = np.random.RandomState(seed)
+    start = rng.uniform(0, 2 * math.pi)
+    a = (np.arange(rays) + rng.uniform(-0.15, 0.15, rays)) * 2 * math.pi / rays + (start if turn is None else turn)
+    reach, dent = rng.uniform(0.72, 1, rays) * np.where(np.arange(rays) % 2, short, 1), rng.uniform(0.9, 1.1, rays) * valley
+    between = (a + np.roll(a, -1) + np.where(np.arange(rays) == rays - 1, 2 * math.pi, 0)) / 2
+    angles, r = np.stack([a, between], 1).ravel(), np.stack([reach / reach.max(), dent], 1).ravel() * radius
+    return soften(np.stack([x + np.cos(angles) * r, y + np.sin(angles) * r], 1), min(0.9, 0.08 * radius))
+
+
+def shard(x, y, angle, length, half):
+    """Splinter that flies in the direction of the angle: a long sharp tail, widest past the middle."""
+    along = np.array([math.cos(angle), math.sin(angle)])
+    across = np.array([-along[1], along[0]])
+    return soften([np.array([x, y]) + along * length * far + across * half * side
+                   for far, side in ((-0.55, 0), (0.1, 1), (0.45, 0), (0.1, -1))], 0.6)
+
+
+class Brush:
+    """Draws on the enlarged picture of a Painter, later shapes cover earlier ones."""
+
+    def __init__(self, image, s):
+        self.draw, self.s = ImageDraw.Draw(image), s
+
+    def polygon(self, points, color):
+        self.draw.polygon([(x * self.s, y * self.s) for x, y in points], fill=(*color, 255))
+
+    def disc(self, x, y, r, color):
+        s = self.s
+        self.draw.ellipse([(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=(*color, 255))
+
+    def outline(self, points, half, color=INK):
+        """A line around a closed shape, about `half` to both sides, that swells and thins. Comes before the shape itself."""
+        p = np.vstack([points, points[:1]])
+        run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        at = np.linspace(0, run[-1], max(int(run[-1] / 0.5), 8), endpoint=False)
+        wide = half * (1 + 0.25 * np.sin(2 * math.pi * max(round(run[-1] / 22), 1) * at / run[-1] + p[0, 0]))
+        for x, y, r in zip(np.interp(at, run, p[:, 0]), np.interp(at, run, p[:, 1]), wide):
+            self.disc(x, y, r, color)
+
+    def wipe(self, points):
+        """Takes away what this layer has there."""
+        self.draw.polygon([(x * self.s, y * self.s) for x, y in points], fill=(0, 0, 0, 0))
+
+
 class Painter:
-    """Flat cartoon shapes, one colour per layer. Coordinates are those of a 160x288 frame; k: how many times larger the
-    frame really is, ss: supersampling."""
+    """Flat cartoon shapes. Coordinates are those of a 160x288 frame; k: how many times larger the frame really is, ss:
+    supersampling."""
 
-    def __init__(self, k=1, ss=4):
+    def __init__(self, k=1, ss=4, size=(FW, FH)):
         self.k, self.SS = k, ss
-        self.out = np.zeros((FH * k, FW * k, 4), dtype=np.float32)
+        self.out = np.zeros((size[1] * k, size[0] * k, 4), dtype=np.float32)
 
-    def _layer(self, color, alpha, draw_fn):
+    def picture(self, alpha, draw_fn):
+        """Many shapes as one layer: draw_fn(brush)."""
         h, w = self.out.shape[:2]
-        img = Image.new("L", (w * self.SS, h * self.SS), 0)
-        draw_fn(ImageDraw.Draw(img), self.SS * self.k)
-        cov = np.asarray(img.resize((w, h), Image.BOX), dtype=np.float32) / 255.0 * alpha
-        self.out = over(premul(np.broadcast_to(np.array(color) / 255.0, (h, w, 3)), cov), self.out)
+        img = Image.new("RGBA", (w * self.SS, h * self.SS))
+        draw_fn(Brush(img, self.SS * self.k))
+        layer = np.asarray(img.convert("RGBa").resize((w, h), Image.BOX), dtype=np.float32) / 255.0
+        self.out = over(layer * alpha, self.out)
 
-    def circle(self, x, y, r, color, alpha=1.0):
-        self._layer(color, alpha, lambda d, s: d.ellipse(
-            [(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], fill=255))
+    def flash(self, x, y, radius, tones, seed, valley=0.46, ink=INK, **star):
+        """Star with an outline, if there is ink. tones: (share of the radius, colour) from the outside in."""
+        def draw(brush):
+            shapes = [(flare(x, y, radius * share, valley, seed, **star), color) for share, color in tones]
+            if ink:
+                brush.outline(shapes[0][0], 1.0, ink)
+            for points, color in shapes:
+                brush.polygon(points, color)
+        self.picture(1, draw)
 
-    def ring(self, x, y, r, width, color, alpha=1.0):
-        self._layer(color, alpha, lambda d, s: d.ellipse(
-            [(x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s], outline=255, width=int(width * s)))
+    def loop(self, x, y, radius, half, color, shade, seed, alpha=1.0, **strokes):
+        """Ring of a few strokes of a brush that lie over each other, darker along the inner side."""
+        def draw(brush):
+            for dark, light in zip(*(hoop(x, y, radius - inner, half, seed, **strokes) for inner in (0.6 + 0.4 * half, 0))):
+                brush.polygon(dark, shade)
+                brush.polygon(light, color)
+        self.picture(alpha, draw)
 
-    def star(self, x, y, r_out, r_in, points, color, alpha=1.0, rot=0.0):
-        pts = []
-        for i in range(points * 2):
-            r = r_out if i % 2 == 0 else r_in
-            a = rot + math.pi * i / points - math.pi / 2
-            pts.append((x + math.cos(a) * r, y + math.sin(a) * r))
-        self._layer(color, alpha, lambda d, s: d.polygon([(px * s, py * s) for px, py in pts], fill=255))
+    def shards(self, places, tones, ink=INK, edge=0.75):
+        """Splinters with an outline. places: x, y, angle, length, half width; tones: rim, core."""
+        def draw(brush):
+            for x, y, angle, length, half in places:
+                points = shard(x, y, angle, length, half)
+                brush.outline(points, edge, ink)
+                brush.polygon(points, tones[0])
+                brush.polygon(shard(x + 0.06 * length * math.cos(angle), y + 0.06 * length * math.sin(angle) - 0.1 * half,
+                                    angle, length * 0.62, half * 0.6), tones[1])
+        self.picture(1, draw)
+
+    def puffs(self, places, tones, seed, bite=0.5, alpha=1.0, ink=INK):
+        """Smoke that curls, like the dust of the game: every puff has a bite taken out of it. places: x, y, radius; tones:
+        shade, body, light; bite: a share of the radius, the smoke thins out as it grows; 0: a plain round cloud."""
+        ss, s = self.SS, self.k * self.SS
+        h, w = self.out.shape[:2]
+        x0, y0 = (max(int((min(p[n] - 1.4 * p[2] for p in places) - 3) * self.k), 0) for n in (0, 1))
+        x1, y1 = (min(int((max(p[n] + 1.4 * p[2] for p in places) + 3) * self.k), limit) for n, limit in ((0, w), (1, h)))
+        layers = [Image.new("L", ((x1 - x0) * ss, (y1 - y0) * ss)) for _ in range(2)]
+        smoke, bites = (ImageDraw.Draw(layer) for layer in layers)
+
+        def disc(draw, x, y, r):
+            draw.ellipse([x * s - x0 * ss - r * s, y * s - y0 * ss - r * s, x * s - x0 * ss + r * s, y * s - y0 * ss + r * s], fill=255)
+
+        for n, (x, y, r) in enumerate(places):
+            rng = np.random.RandomState(100 * seed + n)
+            side, way = rng.uniform(0, 2 * math.pi), rng.choice((-1, 1))
+            curl = ((smoke, side + way * 1.15, 0.92, 0.4), (bites, side - way * 0.12, 0.88, bite)) if bite else ()
+            for draw, angle, far, size in ((smoke, side + math.pi, 0.1, 0.92), *curl):
+                disc(draw, x + math.cos(angle) * far * r, y + math.sin(angle) * far * r * 0.9, size * r)
+        size = sum(p[2] for p in places) / len(places) * s
+        mask = (np.asarray(layers[0]) > 127) & (np.asarray(layers[1]) < 128)
+        mask = blur(mask.astype(np.float32), 0.16 * size) > 0.5                          # soft necks between the puffs
+        rgb = np.broadcast_to(np.array(ink, dtype=np.float32), (*mask.shape, 3)).copy()
+        rgb[mask] = tones[2]
+        for share, tone in ((0.34, tones[1]), (0.15, tones[0])):                         # light from the top left
+            step = max(int(share * size), 1)
+            rgb[mask & ~np.roll(mask, (-step, -step // 2), (0, 1))] = tone
+        cov = mask | (blur(mask.astype(np.float32), 1.25 * s / 1.175) > 0.12)
+        layer = premul(rgb / 255, cov.astype(np.float32))
+        layer = layer.reshape(y1 - y0, ss, x1 - x0, ss, 4).mean((1, 3)) * alpha
+        self.out[y0:y1, x0:x1] = over(layer, self.out[y0:y1, x0:x1])
 
 
 def rgba_of(path):
@@ -377,11 +524,13 @@ class Tower:
     def windup(self, i, n):
         q = (i + 1) / n
 
-        def gather(p, cx, cy):
+        def gather(p, cx, cy):                        # sparks fly to the crystal
+            places = []
             for k in range(6):
                 a = k * math.pi / 3 + q * 1.2
                 r = 16 + 26 * (1 - q)
-                p.circle(cx + math.cos(a) * r, cy + math.sin(a) * r * 0.9, 1.2 + 1.3 * q, (255, 214, 96), 0.9)
+                places.append((cx + math.cos(a) * r, cy + math.sin(a) * r * 0.9, a + math.pi, 6.5 + 2 * q, 1.5 + 0.8 * q))
+            p.shards(places, EMBER, SINGED)
 
         return self.frame(
             lava=1 + 0.45 * q,
@@ -392,26 +541,25 @@ class Tower:
             paint_over=gather)
 
     def shot(self, i, n):
+        def sparks(p, cx, cy, far, length, half):
+            p.shards([(cx + math.cos(a) * r, cy + math.sin(a) * r + (far - 41) * 0.3, a, length * size, half * size) for a, r, size in
+                      ((k * math.pi / 4 + 0.4 + 0.12 * math.sin(k * 2.6), far + 2 * math.sin(k * 4.1), 1 + 0.2 * math.sin(k * 1.9))
+                       for k in range(8))], EMBER)
+
         if i == 0:
             def burst(p, cx, cy):
-                p.star(cx, cy, 36, 15, 8, (255, 122, 24), 1.0, rot=0.2)
-                p.star(cx, cy, 27, 12, 8, (255, 214, 70), 1.0, rot=0.2)
-                p.circle(cx, cy, 11, (255, 250, 224))
+                p.flash(cx, cy, 38, FLASH, seed=4)
             return self.frame(lava=1.5, crystal=1.9, crystal_scale=(1.12, 1.2),
                               body_scale=(0.95, 1.08), halo=1.0, paint_over=burst)
         if i == 1:
             def ring(p, cx, cy):
-                p.ring(cx, cy, 31, 5, (255, 150, 40), 0.85)
-                for k in range(8):
-                    a = k * math.pi / 4 + 0.4
-                    p.circle(cx + math.cos(a) * 41, cy + math.sin(a) * 41, 2.4, (255, 214, 96), 0.95)
+                p.loop(cx, cy, 36, 4.2, (255, 158, 44), (196, 74, 22), seed=11, strokes=3, overlap=-0.05, stray=4)
+                sparks(p, cx, cy, 42, 9, 2.4)
             return self.frame(lava=0.75, crystal=0.45, body_scale=(1.025, 0.965), sparks=0.4, paint_over=ring)
 
         def fade(p, cx, cy):
-            p.ring(cx, cy, 39, 2, (255, 170, 70), 0.4)
-            for k in range(8):
-                a = k * math.pi / 4 + 0.4
-                p.circle(cx + math.cos(a) * 48, cy + math.sin(a) * 48 + 2, 1.5, (255, 200, 110), 0.6)
+            p.loop(cx, cy, 41, 1.9, (255, 170, 70), (196, 84, 30), seed=5, alpha=0.75, strokes=5, overlap=-0.55)
+            sparks(p, cx, cy, 49, 6, 1.6)
             self._smoke(p, cx, 0)
         return self.frame(lava=0.3, crystal=0.08, sparks=0.0, paint_over=fade)
 
@@ -428,13 +576,9 @@ class Tower:
 
     def _smoke(self, p, cx, step):
         """Grey puffs leaving the dead crystal, 5 steps."""
-        fade = 1 - step / 5
-        top = OY + self.c_top
-        for dx, dy, r in ((-5, 0, 5), (4, -5, 6), (-1, -11, 4.5)):
-            p.circle(cx + dx + math.sin(step * 0.9 + dx) * 2, top + dy - step * 5,
-                     r + step * 0.6, (74, 68, 82), 0.55 * fade)
-            p.circle(cx + dx + math.sin(step * 0.9 + dx) * 2 - 1, top + dy - step * 5 - 1,
-                     (r + step * 0.6) * 0.6, (128, 120, 134), 0.5 * fade)
+        size, apart, bite = ((0.72, 0.6, 0), (0.95, 0.8, 0), (1, 1, 0.3), (0.85, 1.3, 0.5), (0.55, 1.5, 0.56))[step]
+        p.puffs([(cx + dx * apart + math.sin(step * 0.9 + dx) * 2, OY + self.c_top + dy * apart - step * 5, r * size)
+                 for dx, dy, r in ((-5, 0, 7.5), (6, -5, 8.5), (-2, -12, 6.5))], SMOKE, seed=3, bite=bite)
 
     def frames(self):
         clips = {"Idle": self.idle, "Windup": self.windup, "Shot": self.shot, "Recharge": self.recharge}
@@ -455,6 +599,10 @@ def write_meta(source_meta, sheet_path, sprites, sheet_h, k=1):
     """k: how many times larger than 160x288 a frame is. sheet_h is the real height of the sheet."""
     with open(source_meta, encoding="utf-8") as f:
         text = f.read()
+    # windows show the still sprite as an icon and it has mipmaps (Tools/Repaint/unity_meta.py); with them a sheet would
+    # take four times the memory
+    for field, value in (("enableMipMap", 0), ("ignoreMipmapLimit", 0), ("filterMode", 1), ("mipBias", 0)):
+        text = re.sub(rf"^( *{field}: ).*$", rf"\g<1>{value}", text, flags=re.M)
     side = max(COLS * FW * k, sheet_h)
     limit = 2048
     while limit < side:

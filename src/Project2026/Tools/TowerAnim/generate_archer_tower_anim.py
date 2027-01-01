@@ -61,23 +61,27 @@ SLITS = ((64, 112), (30, 106), (98, 106))               # where arrows leave: mi
 
 WARM = np.array([1.0, 0.80, 0.38])
 GAP = np.array([0.07, 0.06, 0.11])
-DUST = (216, 208, 190)
-DUST_LIGHT = (240, 235, 222)
+DUST = ((150, 142, 148), (206, 200, 190), (250, 245, 232))      # shade, body, light
+FLASH = ((1, (255, 176, 52)), (0.78, (255, 240, 172)), (0.46, (255, 255, 255)))     # share of the radius, colour
 MARK = (255, 244, 214)
+WOOD, STEEL = (120, 92, 60), (226, 236, 244)
 
 
 class ActionPainter(base.Painter):
-    def line(self, x0, y0, x1, y1, width, color, alpha=1.0):
-        def draw(d, s):
-            d.line([x0 * s, y0 * s, x1 * s, y1 * s], fill=255, width=max(int(width * s), 1))
-            r = width * s / 2
-            for x, y in ((x0, y0), (x1, y1)):
-                d.ellipse([x * s - r, y * s - r, x * s + r, y * s + r], fill=255)
-        self._layer(color, alpha, draw)
+    def dashes(self, lines, half):
+        """Marks of a comic around something that shakes: short strokes of a brush with an outline. lines: x0, y0, x1, y1."""
+        def draw(brush):
+            for x0, y0, x1, y1 in lines:
+                points = base.stroke(np.linspace((x1, y1), (x0, y0), 12), half)
+                brush.outline(points, 0.7)
+                brush.polygon(points, MARK)
+        self.picture(1, draw)
 
-    def puff(self, x, y, r, alpha):
-        self.circle(x, y, r, DUST, 0.75 * alpha)
-        self.circle(x - r * 0.25, y - r * 0.25, r * 0.55, DUST_LIGHT, 0.7 * alpha)
+    def dust(self, x, y, r, way, step):
+        """A small cloud from under the roof in three steps: it swells, then it falls apart. way: -1 to the left, 1 to the right."""
+        lumps = (((-0.3, 0, 0.6), (0.45, 0.1, 0.72), (0, 0.55, 0.5)), ((-0.45, 0, 0.55), (0.45, 0.15, 0.66), (-0.05, 0.75, 0.46)),
+                 ((-0.75, 0, 0.42), (0.7, 0.55, 0.52)))[step]
+        self.puffs([(x + way * far * r, y - up * r, r * share) for far, up, share in lumps], DUST, seed=4, bite=(0, 0, 0.5)[step])
 
 
 def move(pm, dx=0.0, dy=0.0, angle=0.0, cx=0.0, cy=0.0):
@@ -281,11 +285,15 @@ class ArcherTower:
 
         def arrow(p):
             # an arrow tip coming out of every slit that shoots
-            for slit_x, slit_y in self.slits:
-                x, y = OX + slit_x, OY + slit_y + 5 * q
-                p.line(x, y - 7, x, y, 1.6, (120, 92, 60))
-                p.star(x, y + 1, 3.6, 1.4, 2, (226, 236, 244), rot=0)
-                p.circle(x - 0.6, y + 0.5, 0.9, (255, 255, 255), q)
+            def draw(brush):
+                for slit_x, slit_y in self.slits:
+                    x, y = OX + slit_x, OY + slit_y + 5 * q
+                    brush.polygon(base.ribbon([(x, y - 7), (x, y)], 0.9), WOOD)
+                    head = [(x, y + 6), (x + 2.5, y + 0.5), (x, y - 3), (x - 2.5, y + 0.5)]
+                    brush.outline(head, 0.75)
+                    brush.polygon(head, STEEL)
+                    brush.polygon([head[0], head[1], head[2]], (150, 172, 190))
+            p.picture(1, draw)
 
         return self.frame(light=tuple(0.5 + 0.5 * q for _ in range(3)),
                           flag_phase=q * 1.2, roof_dy=0,
@@ -296,31 +304,25 @@ class ArcherTower:
 
         if i == 0:
             def flash(p):
-                y = sy - 6
-                p.star(sx, y, 19, 6, 6, (255, 196, 72), 1.0, rot=0.3)
-                p.star(sx, y, 13, 5, 6, (255, 246, 190), 1.0, rot=0.3)
-                p.circle(sx, y, 5, (255, 255, 255))
-                for slit_x, slit_y in self.slits[1:]:
-                    x, y = OX + slit_x, OY + slit_y - 5
-                    p.star(x, y, 14, 4.5, 6, (255, 196, 72), 1.0, rot=0.1)
-                    p.star(x, y, 9.5, 3.6, 6, (255, 246, 190), 1.0, rot=0.1)
-                    p.circle(x, y, 3.6, (255, 255, 255))
-                for a in (-2.5, -1.9, -1.2, -0.65):
-                    p.line(OX + 64 + math.cos(a) * 54, OY + 62 + math.sin(a) * 50,
-                           OX + 64 + math.cos(a) * 64, OY + 62 + math.sin(a) * 60, 1.6, MARK, 0.9)
+                p.flash(sx, sy - 6, 20, FLASH, seed=2, valley=0.42, rays=8)
+                for k, (slit_x, slit_y) in enumerate(self.slits[1:]):
+                    p.flash(OX + slit_x, OY + slit_y - 5, 15, FLASH, seed=5 + k, valley=0.44, rays=7)
+                p.dashes([(OX + 64 + math.cos(a) * 54, OY + 62 + math.sin(a) * 50,
+                           OX + 64 + math.cos(a) * (64 + more), OY + 62 + math.sin(a) * (60 + more))
+                          for a, more in ((-2.5, 1), (-1.9, 3), (-1.2, 0), (-0.65, 2))], 1.7)
             return self.frame(light=(1, 1, 1), flag_phase=1.6, roof_dy=-6,
                               body_scale=(0.95, 1.08), paint_over=flash)
         if i == 1:
             def land(p):
-                p.puff(OX + 20, OY + 90, 5, 0.9)
-                p.puff(OX + 108, OY + 90, 5, 0.9)
-                p.ring(sx, sy, 9, 2, (255, 230, 150), 0.55)
+                p.dust(OX + 18, OY + 90, 8, -1, 1)
+                p.dust(OX + 110, OY + 90, 7.5, 1, 1)
+                p.loop(sx, sy, 11, 1.3, (255, 238, 176), (206, 140, 52), seed=3, alpha=0.9, strokes=4, overlap=-0.75)
             return self.frame(light=(0.8, 0.9, 0.8), flag_phase=2.2, roof_dy=1, roof_tilt=1.6,
                               body_scale=(1.03, 0.96), paint_over=land)
 
         def settle(p):
-            p.puff(OX + 14, OY + 86, 6.5, 0.6)
-            p.puff(OX + 114, OY + 86, 6.5, 0.6)
+            p.dust(OX + 12, OY + 86, 8, -1, 2)
+            p.dust(OX + 116, OY + 86, 7.5, 1, 2)
         return self.frame(light=(0.6, 0.3, 0.6), flag_phase=2.8, roof_dy=-2, roof_tilt=-1.0, paint_over=settle)
 
     def recharge(self, i, n):
@@ -342,18 +344,16 @@ class ArcherTower:
             for born, side in ((0, -1), (3, 1)):
                 age = i - born
                 if 0 <= age < 3:
-                    grow = age / 2
-                    p.puff(OX + 64 + side * (46 + 7 * grow), OY + 90 - 5 * grow,
-                           3 + 2 * grow, (0.6 - grow * 0.35) * amp)
+                    p.dust(OX + 64 + side * (46 + 3.5 * age), OY + 90 - 2.5 * age, (4.5, 6.5, 6.5)[age], side, age)
             # rattle marks around the roof
+            marks, cx, cy = [], OX + 64, OY + 62
             for k in range(3):
                 a = -math.pi / 2 + (k - 1) * 0.95 + math.sin(i * 2.3 + k) * 0.3
-                r0 = 50 + ((i + k) % 2) * 4
-                cx, cy = OX + 64, OY + 62
-                p.line(cx + math.cos(a) * r0, cy + math.sin(a) * r0 * 0.95,
-                       cx + math.cos(a) * (r0 + 7), cy + math.sin(a) * (r0 + 7) * 0.95, 1.7, MARK, 0.9 * amp)
+                r0, r1 = (50 + ((i + k) % 2) * 4 + far for far in (0, 4 + 5 * amp))
+                marks.append((cx + math.cos(a) * r0, cy + math.sin(a) * r0 * 0.95, cx + math.cos(a) * r1, cy + math.sin(a) * r1 * 0.95))
+            p.dashes(marks, 1.7)
             side = 1 if i % 2 == 0 else -1
-            p.star(OX + 64 + side * 44, OY + 44 + (i % 3) * 5, 5, 1.8, 4, MARK, 0.95 * amp, rot=i * 0.5)
+            p.flash(OX + 64 + side * 44, OY + 44 + (i % 3) * 5, 3 + 4 * amp, ((1, MARK), (0.5, (255, 255, 255))), seed=i, valley=0.36, rays=5)
 
         return self.frame(
             light=light, shadow=shadow, flag_phase=t,

@@ -1,220 +1,115 @@
 """
-Draws the burning (combustion) of a unit set on fire by the fire towers: tongues of flame in the style of the
-fire bolts (generate_fire_bolt.py) on the upper half of the unit, from the waist up and over its head.
-No flame stays in one place: each one catches on the body, stretches, climbs, tears off, cools and dies,
-and the next one catches somewhere else.
-The lower half stays free for the blizzard of the chill (generate_chill.py).
+Draws the burning (combustion) of a unit set on fire by the fire towers: a few small and very small tongues of flame that
+catch on the body, sway, climb, shrink and cool. They are small and few on purpose: the first version covered the unit and
+looked coarse next to the blizzard of the chill (generate_chill.py).
 
     python Tools/Ability/generate_combustion.py [preview_dir]
 
 Writes Assets/Sources/My/Debuffs/Combustion_Anim.png (+ .meta):
-    Combustion_Grow_0..2    the flames flare up, 48x84, pivot at the ground line
-    Combustion_Hold_0..7    the flames stream upwards, loops
-    Combustion_Break_0..2   they sink, darken and leave as smoke
+    Combustion_Grow_0..2    the first tongues catch, 48x84, pivot at the ground line
+    Combustion_Hold_0..7    they stream upwards, loops
+    Combustion_Break_0..2   no new ones catch, the rest burns out
 and Tools/Ability/combustion_manifest.json (guid + sprite ids, used to fill the configs).
 With preview_dir also writes a contact sheet and a GIF.
 
-What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
-and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
-    python Tools/Repaint/repaint.py compose Combustion
-    python Tools/Repaint/repaint.py install Combustion
+The tongues are only a few pixels large, so like the snow they are painted at their final size at once and do not pass
+through Tools/Repaint.
 """
-import json
-import math
-import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "Projectile"))
-from generate_fire_bolt import (AMBER, DEEP, ORANGE, RED, ROOT, SMOKE, SMOKE_DARK, WHITE_HOT, YELLOW,
-                                grid, paint, stable_guid, stable_id, write_meta)
-
-OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Debuffs")
-MANIFEST = os.path.join(HERE, "combustion_manifest.json")
-SHEET = "Combustion_Anim.png"
+from generate_chill import K, write_effect, write_preview
+from generate_fire_tower_anim import Painter, smooth, to_image
 
 W, H = 48, 84
 BASE_Y = H - 3.0             # the ground line under the unit
-CX = (W - 1) / 2.0
 GROW, HOLD, BREAK = 3, 8, 3
-TAU = 2.0 * math.pi
 
-# x from the middle, height above the ground where it catches, full length, half width, sway, phase (0..1),
-# lives per loop, how far it climbs. They catch from just below the waist (19) to the chest; the ones on the chest are
-# small, so the unit stays visible. The phases are spread: flames of every age burn at any moment.
-FLAMES = (
-    (-10.0, 19.0, 22.0, 4.4, 2.6, 0.00, 1, 18.0),
-    (9.0, 22.0, 19.0, 4.0, 2.4, 0.57, 1, 16.0),
-    (-5.0, 33.0, 18.0, 3.6, 2.2, 0.29, 1, 20.0),
-    (6.0, 35.0, 16.0, 3.4, 2.0, 0.86, 1, 18.0),
-    (0.0, 24.0, 9.0, 2.6, 1.2, 0.43, 1, 12.0),
-    (-11.0, 28.0, 17.0, 3.6, 2.4, 0.71, 1, 20.0),
-    (11.0, 31.0, 16.0, 3.4, 2.2, 0.14, 1, 18.0),
+# when it catches and how long it burns (frames of the loop), x, height above the ground, climb, width, length, phase of the sway
+TONGUES = (
+    (0.0, 7.2, 15, 5.6, 20.0, 6.0, 11.0, 0.3),
+    (2.7, 7.0, 32, 9.9, 19.2, 5.6, 10.0, 2.1),
+    (5.3, 7.4, 23, 17.1, 20.0, 5.2, 9.5, 4.0),
+    (1.2, 5.6, 38, 2.7, 19.2, 3.5, 6.3, 1.0),
+    (3.6, 6.0, 10, 15.0, 20.8, 3.8, 6.3, 3.2),
+    (4.6, 5.4, 27, 2.0, 19.2, 3.3, 5.8, 5.1),
+    (6.4, 5.8, 36, 19.3, 19.2, 3.8, 6.3, 0.0),
+    (7.3, 5.4, 19, 22.9, 19.2, 3.1, 5.6, 2.6),
 )
+LARGE = 5                    # from this width on a small tongue splits off at the side
 
-SPARK_FROM, SPARK_RISE = 21.0, 42.0
-
-
-def make_sparks():
-    """Sparks that fly up through the flames and die above the head: x from the middle, phase, loops, drift."""
-    rng = np.random.RandomState(3)
-    return [(rng.uniform(-12.0, 12.0), (i + rng.uniform(0.0, 0.8)) / 8.0, 1 if i % 3 else 2, rng.uniform(-2.5, 2.5))
-            for i in range(8)]
+EDGE = (74, 26, 24)
+RED, AMBER, CORE = (238, 96, 28), (255, 164, 48), (255, 236, 142)
+LINE = 0.75                  # thickness of the edge
 
 
-SPARKS = make_sparks()
+def tongue(x, foot, width, length, lean, grow=0.0):
+    """Outline: round at the foot, the body sways to one side and the thin tip to the other. grow: larger all around."""
+    v = np.concatenate([np.linspace(0, 0.26, 7), np.linspace(0.32, 1, 12)])              # from the foot to the tip
+    up = np.clip((v - 0.26) / 0.74, 0, 1)
+    half = np.where(v < 0.26, np.sqrt(np.clip(1 - ((0.26 - v) / 0.26) ** 2, 0, 1)), (1 - up) ** 1.25 * (1 + 0.25 * up))
+    half = half * (width / 2 + grow)
+    xs = x + lean * (v ** 1.5 - 0.55 * np.sin(np.pi * np.minimum(v * 1.25, 1)))
+    ys = foot + grow - (length + grow * 3.1) * v                                         # the tip is thin: its edge needs more room
+    return [*zip(xs - half, ys), *zip((xs + half)[::-1], ys[::-1])]
 
-HOT = ((0.0, RED), (0.28, ORANGE), (0.52, AMBER), (0.74, YELLOW))
+
+def lick(painter, x, foot, width, length, sway, alpha, cool, split):
+    """One tongue with its edge and tones. sway: -1..1; cool: 0 hot, 1 about to die; split: with a small one at its side."""
+    way = 1 if sway >= 0 else -1
+    lean = (0.22 + 0.3 * abs(sway)) * way * width
+    parts = [(x, foot, width, length, lean)]
+    if split:
+        parts.append((x - way * width * 0.34, foot - length * 0.1, width * 0.5, length * (0.52 + 0.1 * abs(sway)), -lean * 0.75))
+
+    def draw(brush):
+        for part in parts:
+            brush.polygon(tongue(*part, LINE * min(max(width / 5, 0.55), 1)), EDGE)
+        for part in parts:
+            brush.polygon(tongue(*part), RED)
+        for px, pf, pw, pl, bend in parts:
+            if pw > 2.2 and cool < 0.75:
+                brush.polygon(tongue(px, pf - pl * 0.05, pw * 0.68, pl * 0.7, bend * 0.62), AMBER)
+        if width > 2.6 and cool < 0.35:
+            brush.polygon(tongue(x - lean * 0.1, foot - length * 0.09, width * 0.4, length * 0.42, lean * 0.35), CORE)
+
+    painter.picture(alpha, draw)
 
 
-def ramp(x, a, b):
-    return min(max((x - a) / (b - a), 0.0), 1.0)
-
-
-def heat_field(t, rise=0.0, born=(0.0, 1.0)):
-    """
-    1 in the hot core of a flame, 0 on its edge. t in [0, 1) loops.
-    born: only flames whose age (0..1) is inside this range burn (the fire starting up or dying down).
-    """
-    xs, ys = grid(W, H)
-    heat = np.full((H, W), -1.0, dtype=np.float32)
-    core = np.zeros((H, W), dtype=bool)
-
-    for x0, catch, full, half0, sway, phase, lives, climb in FLAMES:
-        age = (phase + t * lives) % 1.0
-        if age < born[0] or age > born[1] or age > 0.95:
+def flames(t):
+    """Frame of the loop; below 0 the fire starts, from HOLD on nothing new catches."""
+    painter, alive = Painter(K, ss=6, size=(W, H)), []
+    for i, (born, life, x, height, climb, width, length, phase) in enumerate(TONGUES):
+        age = (t - born) % HOLD
+        share = age / life
+        if share >= 1 or t - age >= HOLD:
             continue
-
-        # catches small, stretches, then climbs off the body, thins, cools and dies
-        length = full * (0.25 + 0.75 * ramp(age, 0.0, 0.3)) * (1.0 - 0.6 * ramp(age, 0.7, 0.95))
-        half = half0 * (0.45 + 0.55 * ramp(age, 0.0, 0.18)) * (1.0 - 0.55 * ramp(age, 0.55, 0.95))
-        cool = 1.0 - 0.62 * ramp(age, 0.5, 0.95)
-        lift = climb * ramp(age, 0.2, 1.0) ** 1.3
-
-        root_y = BASE_Y - catch - lift - rise
-        u = (root_y - ys) / length                                   # 0 at the root, 1 at the tip
-
-        uc = np.clip(u, 0.0, 1.0)
-        centre = CX + x0 + sway * (0.8 * uc + 0.25 * ramp(age, 0.3, 1.0)) * np.sin(TAU * (1.2 * uc - 2.0 * age + phase))
-        # bulges that run from the root to the tip
-        bulge = 0.4 * (1.0 - 0.5 * ramp(age, 0.6, 1.0)) * np.clip(uc * 4.0, 0.0, 1.0) * np.sin(TAU * (1.6 * uc - 3.0 * age) + 7.0 * phase)
-        width = half * (1.0 - uc) ** 0.85 * (1.0 + bulge)
-        tongue = (1.0 - np.abs(xs - centre) / np.maximum(width, 0.35)) * (1.0 - 0.55 * uc)
-        tongue = np.where((u >= 0.0) & (u < 1.0), tongue, -1.0)
-
-        # rounded root
-        root_x = CX + x0 + sway * 0.25 * ramp(age, 0.3, 1.0) * math.sin(TAU * (-2.0 * age + phase))
-        bulb = 1.0 - np.sqrt((xs - root_x) ** 2 + ((ys - root_y) * 1.25) ** 2) / max(half, 0.5)
-        bulb = np.where(u < 0.0, bulb, -1.0)
-
-        one = np.maximum(tongue, bulb)
-        heat = np.maximum(heat, np.where(one > 0.0, one * cool, one))
-        if age < 0.45 and half > 3.0:
-            core |= (one > 0.82) & (u < 0.22)
-    return heat, core
-
-
-def sparks(rgba, t):
-    for x0, phase, loops, drift in SPARKS:
-        p = (phase + t * loops) % 1.0
-        if p > 0.9:
-            continue
-        x = int(round(CX + x0 * (1.0 - 0.25 * p) + drift * math.sin(TAU * (p + phase))))
-        y = int(round(BASE_Y - SPARK_FROM - p * SPARK_RISE))
-        colour = WHITE_HOT if p < 0.25 else YELLOW if p < 0.5 else ORANGE if p < 0.72 else RED
-        for oy in ((0, 1) if p < 0.5 else (0,)):                      # two pixels long while it is young
-            if 0 <= x < W and 0 <= y + oy < H:
-                rgba[y + oy, x] = (*colour, 255)
-
-
-def flame(t, bands=HOT, with_sparks=True, born=(0.0, 1.0)):
-    heat, core = heat_field(t, born=born)
-    rgba = paint(heat, bands)
-    if bands is HOT:
-        rgba[core] = (*WHITE_HOT, 255)
-    if with_sparks:
-        sparks(rgba, t)
-    return Image.fromarray(rgba, "RGBA")
-
-
-def grow_frame(index):
-    # only the flames that have just caught: the fire starts young and low
-    return flame((index - GROW) / HOLD, with_sparks=index > 0, born=(0.0, (0.3, 0.55, 0.8)[index]))
-
-
-def hold_frame(index):
-    return flame(index / HOLD)
-
-
-def break_frame(index):
-    t = index / HOLD                                                  # nothing new catches, the rest burns out
-    if index == 0:
-        return flame(t, ((0.0, RED), (0.3, ORANGE), (0.62, AMBER)), born=(0.25, 1.0))
-    if index == 1:
-        return flame(t, ((0.0, DEEP), (0.3, RED), (0.62, ORANGE)), born=(0.45, 1.0))
-    heat, _ = heat_field(t, rise=4.0, born=(0.5, 1.0))                # what is left drifts up as smoke
-    rgba = paint(heat, ((0.0, SMOKE_DARK), (0.4, SMOKE)), outline=SMOKE_DARK)
-    rgba[..., 3] = (rgba[..., 3].astype(np.float32) * 0.6).astype(np.uint8)
-    return Image.fromarray(rgba, "RGBA")
+        strength = 1.0
+        if t < 0:
+            strength = min(max((t + 3.6 - i * 0.3) / 1.2, 0), 1)
+        elif t >= HOLD:
+            strength = 1 - (t - HOLD + 1) * 0.22
+        size = smooth(share / 0.18) * (1 - 0.5 * smooth((share - 0.45) / 0.55)) * (0.6 + 0.4 * strength)
+        alpha = smooth(share / 0.1) * (1 - smooth((share - 0.78) / 0.22)) * min(strength * 1.15, 1)
+        if size > 0.12 and alpha > 0.05:
+            alive.append((BASE_Y - height - climb * share, x + 1.6 * np.sin(share * 5 + phase), width * size,
+                          length * size * (1 + 0.12 * np.sin(share * 9 + 2 * phase)), np.sin(share * 8 + phase), alpha,
+                          smooth((share - 0.5) / 0.45), width > LARGE and share < 0.72))
+    for foot, x, *rest in sorted(alive):
+        lick(painter, x, foot, *rest)
+    return to_image(painter.out)
 
 
 def main():
-    preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
-    os.makedirs(OUT_DIR, exist_ok=True)
-
     phases = {
-        "Grow": [grow_frame(i) for i in range(GROW)],
-        "Hold": [hold_frame(i) for i in range(HOLD)],
-        "Break": [break_frame(i) for i in range(BREAK)],
+        "Grow": [flames(i - GROW) for i in range(GROW)],
+        "Hold": [flames(i) for i in range(HOLD)],
+        "Break": [flames(HOLD + i) for i in range(BREAK)],
     }
-    count = GROW + HOLD + BREAK
-    sheet = Image.new("RGBA", (count * W, H), (0, 0, 0, 0))
-    sprites = []
-    entry = {"guid": stable_guid(SHEET)}
-    pivot = (0.5, (H - BASE_Y - 0.5) / H)
-
-    column = 0
-    for phase, frames in phases.items():
-        for i, image in enumerate(frames):
-            sheet.paste(image, (column * W, 0))
-            name = f"Combustion_{phase}_{i}"
-            sprites.append((name, stable_id(name), (column * W, 0, W, H), pivot))
-            entry.setdefault(phase, []).append(stable_id(name))
-            column += 1
-
-    path = os.path.join(OUT_DIR, SHEET)
-    sheet.save(path)
-    write_meta(path, sprites, sheet.height)
-
-    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({SHEET: entry}, f, indent=2)
-        f.write("\n")
-    print("written", path)
-
-    if preview_dir:
-        os.makedirs(preview_dir, exist_ok=True)
-        grass = (92, 152, 112, 255)
-        unit = (int(CX) - 7, int(BASE_Y) - 48, int(CX) + 8, int(BASE_Y))      # stand-in for a unit
-
-        def on_unit(image):
-            canvas = Image.new("RGBA", (W, H), grass)
-            ImageDraw.Draw(canvas).rectangle(unit, fill=(120, 90, 70, 255))
-            canvas.alpha_composite(image)
-            return canvas
-
-        contact = Image.new("RGBA", (count * W, H), grass)
-        for i, image in enumerate(phases["Grow"] + phases["Hold"] + phases["Break"]):
-            contact.paste(on_unit(image), (i * W, 0))
-        contact.resize((contact.width * 3, contact.height * 3), Image.NEAREST).save(
-            os.path.join(preview_dir, "combustion_contact.png"))
-
-        order = phases["Grow"] + phases["Hold"] * 3 + phases["Break"]
-        gif = [on_unit(image).convert("RGB").resize((W * 5, H * 5), Image.NEAREST) for image in order]
-        gif[0].save(os.path.join(preview_dir, "combustion.gif"), save_all=True, append_images=gif[1:],
-                    duration=100, loop=0)
+    write_effect("Combustion_Anim.png", "combustion_manifest.json", "Combustion", phases, (W, H), BASE_Y)
+    if len(sys.argv) > 1:
+        write_preview(sys.argv[1], "combustion", phases, (W, H), BASE_Y, 100)
 
 
 if __name__ == "__main__":

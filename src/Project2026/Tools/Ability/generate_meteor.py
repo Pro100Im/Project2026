@@ -4,15 +4,14 @@ Same flat shapes as the lightning spells, in the colours of the fire towers.
 
     python Tools/Ability/generate_meteor.py [preview_dir]
 
-Writes to Assets/Sources/My/Abilities:
+Writes the first drawings with their .meta to Tools/Repaint/source/My/Abilities:
     MeteorFall_Anim.png (+ .meta)   MeteorFall_0..17, 160x320, pivot at the point it hits; 18 frames at 20 fps = 0.9 s
     MeteorBurst_Anim.png (+ .meta)  MeteorBurst_0..8, 192x176, pivot at the point it hits
     IgniteBurst_Anim.png (+ .meta)  IgniteBurst_0..6, 96x96, pivot in the middle
 and Tools/Ability/meteor_manifest.json (guid + sprite ids, used to fill the configs and prefabs).
 The area of the spells is 0.8 units = 80 pixels in radius.
 
-What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
-and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
+What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run
     python Tools/Repaint/repaint.py compose MeteorFall MeteorBurst IgniteBurst
     python Tools/Repaint/repaint.py install MeteorFall MeteorBurst IgniteBurst
 """
@@ -25,12 +24,14 @@ import numpy as np
 from PIL import Image
 
 from generate_lightning import cut, disc, drop, paint, star
-from generate_fire_bolt import (AMBER, DEEP, ORANGE, RED, ROCK, ROCK_DARK, ROCK_LIGHT, SMOKE, SMOKE_DARK, WHITE_HOT,
+from generate_fire_bolt import (AMBER, DEEP, ORANGE, RED, ROCK, ROCK_DARK, ROCK_LIGHT, ROOT, SMOKE, WHITE_HOT,
                                 YELLOW, grow, stable_guid, stable_id, write_meta)
-from generate_freeze import OUT_DIR
+from generate_fire_tower_anim import pressure, ribbon
 
+OUT_DIR = os.path.join(ROOT, "Tools", "Repaint", "source", "My", "Abilities")
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meteor_manifest.json")
 OUTLINE = (74, 20, 22)
+SMOKE_LIT, SMOKE_PALE = (140, 128, 134), (186, 176, 180)
 AREA = 80
 
 FW, FH, FALLS = 160, 320, 18
@@ -40,17 +41,43 @@ BX, BY = 95.5, 103.5
 IS, IGNITES = 96, 7
 
 
+# glowing cracks of the rock before it turns: points and half widths; they never meet in one place like spokes
+CRACKS = (((-13, -5), (-7, -2), (-3, -5), (2, 0), (7, -2), (13, 3)), ((-3, -5), (-1, -9), (2, -14)),
+          ((2, 0), (0, 6), (3, 9), (1, 14)), ((-7, -2), (-9, 4)), ((7, -2), (9, -8)))
+CRACK_HALF = (1.9, 1.3, 1.4, 1.0, 1.0)
+
+
+def dashes(turn, inner=0.0):
+    """Strokes of a brush along the edge of the area, all of different length and weight."""
+    out = []
+    for k in range(12):
+        rng = np.random.RandomState(40 + k)
+        half, width = math.pi / 24 * rng.uniform(0.8, 1.35), 1.9 * rng.uniform(0.8, 1.3)
+        a = 2 * math.pi * (k + 0.5 + rng.uniform(-0.14, 0.14)) / 12 + turn + np.linspace(-half, half, 12)
+        wide = width * pressure(rng, len(a), 0.35)
+        r = AREA - 1 - inner - wide * 1.16 - np.linspace(0, rng.uniform(-1.5, 1.5), 12).clip(0)
+        out.append(ribbon(np.stack([FX + np.cos(a) * r, FY + np.sin(a) * r], 1), wide))
+    return out
+
+
+def patch(x, y, radius, flat, seed):
+    """Disc with an uneven edge."""
+    rng = np.random.RandomState(seed)
+    a = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+    r = radius * (1 - 0.035 * (1 + sum(np.sin(a * n + rng.uniform(0, 6)) for n in (2, 3, 5)) / 1.5))
+    return [*zip(x + np.cos(a) * r, y + np.sin(a) * r * flat)]
+
+
 def fall_frame(index):
     rgba = np.zeros((FH, FW, 4), dtype=np.uint8)
     size = (FW, FH)
     t = index / (FALLS - 1)
 
-    # the shadow grows on the ground, its rim shows the area from the start
-    ring = cut(size, [disc(FX, FY, AREA - 1)]) & ~cut(size, [disc(FX, FY, AREA - 4)])
-    ys, xs = np.nonzero(ring)
-    dashes = (np.floor((np.arctan2(ys - FY, xs - FX) / (2 * math.pi) + 0.5) * 24 + index * 0.15) % 2) == 0
-    rgba[ys[dashes], xs[dashes]] = (*ORANGE, 200)
-    rgba[cut(size, [disc(FX, FY, 10 + 34 * t, 0.6)])] = (*ROCK_DARK, int(60 + 90 * t))
+    # the shadow grows on the ground, the strokes around it show the area from the start
+    turn = -index * 0.15 * math.pi / 12
+    rgba[cut(size, dashes(turn, 1.3))] = (*RED, 200)
+    rgba[cut(size, dashes(turn))] = (*ORANGE, 200)
+    rgba[cut(size, [patch(FX, FY, 10 + 34 * t, 0.6, 6)])] = (*ROCK_DARK, int(60 + 90 * t))
 
     # it comes from the top right and speeds up
     away = 1 - t ** 1.6
@@ -79,22 +106,42 @@ def fall_frame(index):
                        for a, r in zip(np.linspace(0, 2 * math.pi, 9)[:-1], (16, 14, 16.5, 13.5, 16, 15, 13.5, 16))]])
     rgba[grow(rock)] = (*OUTLINE, 255)
     paint(rgba, rock, (ROCK_DARK, ROCK, ROCK_LIGHT))
-    for a in (0.4, 2.4, 4.4):
-        a += turn
-        end = (x + math.cos(a) * 12, y + math.sin(a) * 12)
-        crack = cut(size, [[(x - math.sin(a) * 2.4, y + math.cos(a) * 2.4), end, (x + math.sin(a) * 2.4, y - math.cos(a) * 2.4)]])
-        rgba[crack & rock] = (*YELLOW, 255)
+    ca, sa = math.cos(turn), math.sin(turn)
+    for extra, colour in ((0.9, ORANGE), (0, YELLOW)):
+        lines = []
+        for points, half in zip(CRACKS, CRACK_HALF):
+            line = [(x + u * ca - v * sa, y + u * sa + v * ca) for u, v in points]
+            swell = np.sin(np.linspace(0.35, math.pi if half > 1.5 else 2.8, len(line)))
+            lines.append(ribbon(line, half * swell + extra * 0.6))
+        rgba[cut(size, lines) & rock] = (*colour, 255)
     return Image.fromarray(rgba, "RGBA")
 
 
 def lumps(cx, cy, distance, radius, count, seed, flat=0.85, lift=0.0):
+    """Places and sizes of the clouds of the explosion; the same seed keeps them together while they drift."""
     rng = np.random.RandomState(seed)
     out = []
     for k in range(count):
         a = 2 * math.pi * (k + rng.uniform(-0.2, 0.2)) / count
         r = distance * rng.uniform(0.85, 1.08)
-        out.append(disc(cx + math.cos(a) * r, cy + math.sin(a) * r * flat - lift, radius * rng.uniform(0.75, 1.1)))
+        out.append((cx + math.cos(a) * r, cy + math.sin(a) * r * flat - lift, radius * rng.uniform(0.75, 1.1)))
     return out
+
+
+def curls(size, places, seed):
+    """Mask of puffs of smoke that curl up: a thick body, a horn on each side of a bite, like the dust of the game."""
+    bodies, bites = [], []
+    for k, (x, y, radius) in enumerate(places):
+        rng = np.random.RandomState(100 * seed + k)
+        bite, way, squeeze = rng.uniform(0, 2 * math.pi), rng.choice((-1, 1)), rng.uniform(0.78, 0.92)
+
+        def at(angle, distance):
+            return x + math.cos(angle) * distance * radius, y + math.sin(angle) * distance * radius * squeeze
+
+        bodies.append(disc(*at(bite + math.pi, 0.1), radius * 0.92, squeeze))
+        bodies.append(disc(*at(bite + way * 1.15, 0.92), radius * 0.36))                # the longer horn
+        bites.append(disc(*at(bite - way * 0.12, 0.86), radius * 0.5))
+    return cut(size, bodies) & ~cut(size, bites)
 
 
 def sparks(cx, cy, distance, length, width, count, seed, flat=0.85, lift=0.0):
@@ -115,30 +162,36 @@ def burst_frame(index):
     def put(shapes, colours):
         paint(rgba, cut(size, shapes), colours)
 
+    def cloud(distance, radius, count, seed):
+        return [disc(*place) for place in lumps(*c, distance, radius, count, seed)]
+
+    def smoke(far, large, near, small, lift, colours):
+        paint(rgba, curls(size, lumps(*c, far, large, 12, 4, lift=lift), 4) | curls(size, lumps(*c, near, small, 7, 5, lift=lift), 5), colours)
+
     if index == 0:
         put([star(*c, 62, 32, 10, 2, 0.85)], (ORANGE, YELLOW, WHITE_HOT))
     elif index == 1:
-        put([disc(*c, 50, 0.85)] + lumps(*c, 48, 22, 10, 3), fire)
+        put([disc(*c, 50, 0.85)] + cloud(48, 22, 10, 3), fire)
         put([star(*c, 46, 26, 9, 5, 0.85)], (YELLOW, WHITE_HOT))
         put(sparks(*c, 74, 14, 3.4, 9, 4), (ORANGE, YELLOW))
     elif index == 2:
-        put([disc(*c, 52, 0.85)] + lumps(*c, 56, 23, 11, 4), fire)
+        put([disc(*c, 52, 0.85)] + cloud(56, 23, 11, 4), fire)
         put([star(*c, 36, 20, 8, 6, 0.85)], (YELLOW, WHITE_HOT))
     elif index == 3:
-        put(lumps(*c, 60, 20, 12, 4) + lumps(*c, 34, 18, 7, 5), (DEEP, RED, ORANGE, AMBER))
+        smoke(60, 25, 34, 23, 0, (DEEP, RED, ORANGE, AMBER))
     elif index == 4:
-        put(lumps(*c, 63, 16, 12, 4, lift=3) + lumps(*c, 36, 14, 7, 5, lift=3), (OUTLINE, DEEP, RED, ORANGE))
+        smoke(63, 21, 36, 18.5, 3, (OUTLINE, DEEP, RED, ORANGE))
         put(sparks(*c, 48, 13, 3.4, 9, 8, lift=8), (ORANGE, YELLOW))
     elif index == 5:
-        put(lumps(*c, 65, 13, 12, 4, lift=6) + lumps(*c, 38, 11, 7, 5, lift=6), (SMOKE_DARK, SMOKE))
+        smoke(65, 18, 38, 15.5, 6, (SMOKE, SMOKE_LIT, SMOKE_PALE))
         put(sparks(*c, 54, 10, 2.8, 9, 8, lift=14), (RED, ORANGE))
     elif index == 6:
-        put(lumps(*c, 67, 9, 12, 4, lift=10) + lumps(*c, 40, 7, 7, 5, lift=10), (SMOKE_DARK, SMOKE))
+        smoke(67, 14, 40, 11.5, 10, (SMOKE, SMOKE_LIT, SMOKE_PALE))
         put(sparks(*c, 58, 7, 2.2, 9, 8, lift=18), embers[1:])
     elif index == 7:
-        put(lumps(*c, 69, 5.5, 12, 4, lift=14) + lumps(*c, 42, 4, 7, 5, lift=14), (SMOKE_DARK, SMOKE))
+        smoke(69, 9.5, 42, 7.5, 14, (SMOKE, SMOKE_LIT))
     else:
-        put(lumps(*c, 70, 2.8, 12, 4, lift=17), (SMOKE_DARK,))
+        paint(rgba, curls(size, lumps(*c, 70, 5.5, 12, 4, lift=17), 4), (SMOKE_LIT,))
     return Image.fromarray(rgba, "RGBA")
 
 
@@ -183,6 +236,7 @@ def write_sheet(name, draw, count, w, h, pivot, manifest, row=None):
     path = os.path.join(OUT_DIR, file)
     sheet.save(path)
     write_meta(path, sprites, sheet.height)
+    os.replace(path + ".meta", path + ".meta.txt")
     manifest[file] = {"guid": stable_guid(file), "Frames": ids}
     return sheet
 

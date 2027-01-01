@@ -173,7 +173,15 @@ def bolt_frame(name, index):
     return Image.fromarray(rgba, "RGBA")
 
 
-def trail_frame(index):
+# the puff of the trail while it burns, frame by frame: threshold of heat -> colour
+BURNING = (((0.0, ORANGE), (0.32, AMBER), (0.6, YELLOW)),
+           ((0.0, ORANGE), (0.32, AMBER), (0.6, YELLOW)),
+           ((0.0, RED), (0.3, ORANGE), (0.62, AMBER)),
+           ((0.0, DEEP), (0.3, RED), (0.62, ORANGE)),
+           ((0.0, SMOKE_DARK), (0.34, DEEP), (0.7, RED)))
+
+
+def trail_frame(index, burning=BURNING, smoke=(SMOKE_DARK, SMOKE), outline=OUTLINE):
     """Flame puff that shrinks, chars and ends as a wisp of smoke."""
     xs, ys = grid(TW, TW)
     c = (TW - 1) / 2.0
@@ -186,27 +194,20 @@ def trail_frame(index):
     heat = 1.0 - np.sqrt(dx ** 2 + dy ** 2) / (radius * lump)
     heat = heat + 0.12 * (dx - dy) / radius * (heat > 0)             # hot spot off centre
 
-    if index <= 1:
-        return Image.fromarray(paint(heat, ((0.0, ORANGE), (0.32, AMBER), (0.6, YELLOW))), "RGBA")
-    if index == 2:
-        return Image.fromarray(paint(heat, ((0.0, RED), (0.3, ORANGE), (0.62, AMBER))), "RGBA")
-    if index == 3:
-        return Image.fromarray(paint(heat, ((0.0, DEEP), (0.3, RED), (0.62, ORANGE))), "RGBA")
-    if index == 4:
-        return Image.fromarray(paint(heat, ((0.0, SMOKE_DARK), (0.34, DEEP), (0.7, RED))), "RGBA")
-
-    rgba = paint(heat, ((0.0, SMOKE_DARK), (0.4, SMOKE)), outline=SMOKE_DARK)
+    if index < len(burning):
+        return Image.fromarray(paint(heat, burning[index], outline), "RGBA")
+    rgba = paint(heat, ((0.0, smoke[0]), (0.4, smoke[1])), outline=smoke[0])
     alpha = {5: 215, 6: 150, 7: 85}[index]
     rgba[..., 3] = (rgba[..., 3].astype(np.float32) * alpha / 255.0).astype(np.uint8)
     return Image.fromarray(rgba, "RGBA")
 
 
-def spark_frame():
+def spark_frame(rim=ORANGE, core=WHITE_HOT):
     rgba = np.zeros((TW, TW, 4), dtype=np.uint8)
     c = TW // 2
     for x, y in ((c, c - 1), (c - 1, c), (c + 1, c), (c, c + 1)):
-        rgba[y, x] = (*ORANGE, 255)
-    rgba[c, c] = (*WHITE_HOT, 255)
+        rgba[y, x] = (*rim, 255)
+    rgba[c, c] = (*core, 255)
     return Image.fromarray(rgba, "RGBA")
 
 

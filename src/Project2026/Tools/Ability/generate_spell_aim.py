@@ -3,7 +3,7 @@ Draws the spell aiming marker: a magic circle and a wand tapping an open book in
 
     python Tools/Ability/generate_spell_aim.py [preview_dir]
 
-Writes to Assets/Sources/My/Abilities:
+Writes the finished picture, K times larger than the numbers here, to Assets/Sources/My/Abilities:
     SpellAim.png (+ .meta)    SpellAimRing      plain ring, its rim is RIM pixels from the centre
                               SpellAimStar      hexagram and the faint fill of the area, same frame as the ring
                               SpellAimCast_0..7 the wand swings down on the book, 64x64, looping
@@ -11,10 +11,8 @@ Writes to Assets/Sources/My/Abilities:
 and Tools/Ability/spell_aim_manifest.json (guid + sprite ids, used to fill the prefab).
 With preview_dir also writes a contact sheet and a GIF.
 
-What this script draws is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
-and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
-    python Tools/Repaint/repaint.py compose SpellAim
-    python Tools/Repaint/repaint.py install SpellAim
+The book and the wand are drawn in pixels and redrawn by hand like every effect (Tools/Repaint/effects.py). The lines of the
+circle are strokes of a brush and the sparks are a few pixels large, so they are painted at the final size at once.
 """
 import json
 import math
@@ -24,12 +22,19 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Projectile"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(HERE, "..", folder) for folder in ("Projectile", "TowerAnim", "Repaint")]
+import effects
 from generate_fire_bolt import ROOT, grid, grow, stable_guid, stable_id, write_meta
+from generate_fire_tower_anim import Painter, hoop, over, pressure, ribbon, to_image
+from palette import MAGIC
+from unity_meta import scale_png_meta
 
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Abilities")
-MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spell_aim_manifest.json")
+MANIFEST = os.path.join(HERE, "spell_aim_manifest.json")
 SHEET = "SpellAim.png"
+
+K = 2
 
 S = 164                      # ring and star frame
 RIM = 80.0                   # radius of the rim: the edge of the spell area
@@ -50,7 +55,9 @@ PAGE_LEFT = (236, 222, 188)
 LEAF = (176, 152, 130)
 DEEP = (89, 61, 129)
 
-LINE = 1.25                  # half width of the circle lines
+STROKE, SHADOW = (190, 150, 238), (74, 48, 112)      # lines of the circle; the shadow lies on their inner side
+EDGE = (66, 42, 104)                                 # of a spark
+DRAWN = {"line": ["#1c2338"], "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.45}, "soft": 0.35}
 
 
 def outlined(rgba):
@@ -61,41 +68,78 @@ def outlined(rgba):
     return rgba
 
 
-def polar():
-    xs, ys = grid(S, S)
-    c = (S - 1) / 2.0
-    dx, dy = xs - c, ys - c
-    return dx, dy, np.sqrt(dx ** 2 + dy ** 2)
+def around(radius, wobble, seed):
+    """A patch of paint with an uneven edge."""
+    rng = np.random.RandomState(seed)
+    a = np.linspace(0, 2 * math.pi, 90, endpoint=False)
+    r = radius * (1 - wobble * (1 + sum(0.5 * np.sin(a * n + rng.uniform(0, 6)) for n in (3, 5, 8))))
+    return [*zip(S / 2 + np.cos(a) * r, S / 2 + np.sin(a) * r)]
 
 
 def ring_frame():
-    """One plain line along the edge of the spell area."""
-    dx, dy, r = polar()
-    rgba = np.zeros((S, S, 4), dtype=np.uint8)
-    rgba[np.abs(r - (RIM - LINE)) < LINE] = (*LIGHT, 255)
-    return Image.fromarray(rgba, "RGBA")
+    """A line along the edge of the spell area."""
+    painter = Painter(K, size=(S, S))
+
+    def draw(brush):
+        for inner, color in ((0.95, SHADOW), (0, STROKE)):
+            for line in hoop(S / 2, S / 2, RIM - inner, 2.2, seed=5):
+                brush.polygon(line, color)
+
+    painter.picture(1.0, draw)
+    return to_image(painter.out)
 
 
-def segment_distance(dx, dy, ax, ay, bx, by):
-    vx, vy = bx - ax, by - ay
-    t = np.clip(((dx - ax) * vx + (dy - ay) * vy) / (vx * vx + vy * vy), 0.0, 1.0)
-    return np.sqrt((dx - ax - t * vx) ** 2 + (dy - ay - t * vy) ** 2)
+def side(start, end, rng):
+    """One line of the star: it runs a little past both corners and is not quite straight."""
+    a, b = np.array(start), np.array(end)
+    along = (b - a) / math.dist(a, b)
+    t = np.linspace(0, 1, 24)
+    bow = rng.uniform(-2, 2) * np.sin(np.pi * t) + 0.35 * np.sin(t * rng.uniform(5, 9) + rng.uniform(0, 6))
+    line = a - along * 5 + t[:, None] * (b - a + along * 10) + bow[:, None] * np.array([-along[1], along[0]])
+    return ribbon(line, 1.75 * pressure(rng, len(t), 0.25))
 
 
 def star_frame():
-    """Hexagram inscribed in the ring, the same plain lines, over a faint fill of the area."""
-    dx, dy, r = polar()
-    rgba = np.zeros((S, S, 4), dtype=np.uint8)
-    rgba[r < RIM - LINE] = (*PURPLE, 40)
+    """Hexagram inscribed in the ring, drawn with the same brush, over a faint wash of the area, darker to its edge."""
+    painter = Painter(K, size=(S, S))
+    painter.picture(0.15, lambda brush: brush.polygon(around(RIM - 1.5, 0.006, 1), PURPLE))
 
-    tip = RIM - 2.0 * LINE
-    points = [(tip * math.cos(math.radians(a)), tip * math.sin(math.radians(a))) for a in range(-90, 270, 60)]
-    for start in (0, 1):
-        tri = points[start::2]
-        for k in range(3):
-            (ax, ay), (bx, by) = tri[k], tri[(k + 1) % 3]
-            rgba[segment_distance(dx, dy, ax, ay, bx, by) < LINE] = (*LIGHT, 255)
-    return Image.fromarray(rgba, "RGBA")
+    def band(brush):
+        brush.polygon(around(RIM - 1.5, 0.006, 1), PURPLE)
+        brush.wipe(around(RIM - 8, 0.045, 2))
+
+    painter.picture(0.14, band)
+    rng, tip = np.random.RandomState(21), RIM - 6.5
+    corners = [(S / 2 + tip * math.cos(math.radians(a)), S / 2 + tip * math.sin(math.radians(a))) for a in range(-90, 270, 60)]
+    sides = [side(corners[k], corners[(k + 2) % 6], rng) for k in (0, 2, 4, 1, 3, 5)]
+
+    def draw(brush):
+        for line in sides:
+            brush.polygon(S / 2 + (line - S / 2) * 0.983, SHADOW)
+        for line in sides:
+            brush.polygon(line, STROKE)
+
+    painter.picture(1.0, draw)
+    return to_image(painter.out)
+
+
+def twinkle(x, y, radius, rays=(1.0, 0.86, 1.05, 0.9), waist=0.3, turn=0.0):
+    """Star with rays of uneven length, clockwise from the right one."""
+    points, step = [], 360 / len(rays)
+    for k, ray in enumerate(rays):
+        for at, r in ((0, ray), (0.5, waist)):
+            a = math.radians((k + at) * step + turn)
+            points.append((x + math.cos(a) * r * radius, y + math.sin(a) * r * radius))
+    return points
+
+
+def spark(painter, x, y, radius, fill=PALE, core=WHITE, **shape):
+    def draw(brush):
+        brush.polygon(twinkle(x, y, radius + 1.7, **{**shape, "waist": shape.get("waist", 0.3) + 0.12}), EDGE)
+        brush.polygon(twinkle(x, y, radius, **shape), fill)
+        brush.polygon(twinkle(x, y, radius * 0.66, **shape), core)
+
+    painter.picture(1.0, draw)
 
 
 # wand angle (degrees, from the handle to the tip), spark age (None = no sparks)
@@ -112,13 +156,7 @@ CAST = (
 HANDLE = (61.0, 3.0)
 WAND = 34.0
 GEM = 4                      # radius of the gem on the tip
-SPARKS = (205, 240, 268, 300, 335)   # directions the stars fly, degrees
-
-
-def sparkle(draw, x, y, size, colour):
-    x, y = int(round(x)), int(round(y))
-    draw.line((x - size, y, x + size, y), fill=colour)
-    draw.line((x, y - size, x, y + size), fill=colour)
+SPARKS = ((196, 1.0), (226, 0.86), (254, 1.0), (281, 0.84), (346, 0.66))    # where the stars fly, degrees and how far
 
 
 def book(rgba, drop):
@@ -170,110 +208,94 @@ def cast_frame(index):
     draw.ellipse((gx - GEM + 1, gy - GEM + 1, gx + 1, gy + 1), fill=(*PALE, 255))
     draw.rectangle((gx - 2, gy - 2, gx - 1, gy - 1), fill=(*WHITE, 255))
 
+    return outlined(np.array(image)), age
+
+
+def cast_picture(index):
+    """The same redrawn by hand, with the stars of the hit."""
+    rgba, age = cast_frame(index)
+    drawn = effects.draw(rgba, MAGIC, DRAWN, K).astype(np.float32) / 255
+    drawn[..., :3] *= drawn[..., 3:]
+    painter = Painter(K, ss=6, size=(CW, CW))
     if age is not None:
         hit = math.radians(CAST[4][0])
-        px, py = hx + WAND * math.cos(hit), hy + WAND * math.sin(hit)
-        if age == 0:                                                  # four-pointed flash of the hit
-            sparkle(draw, px, py, 11, (*WHITE, 255))
-            sparkle(draw, px + 1, py + 1, 6, (*WHITE, 255))
-        for k, direction in enumerate(SPARKS):                        # a few stars fly up and out
-            d = math.radians(direction)
-            dist = (6.0 + (k % 2) * 2.0) * (age + 0.7) + GEM
-            size = (3, 3, 2, 1)[age]
-            sparkle(draw, px + dist * math.cos(d), py + dist * math.sin(d), size, (*(WHITE if age < 2 else PALE), 255))
-
-    rgba = outlined(np.array(image))
-    return Image.fromarray(rgba, "RGBA")
+        px, py = HANDLE[0] + WAND * math.cos(hit), HANDLE[1] + WAND * math.sin(hit)
+        if age == 0:                                                  # the flash of the hit
+            spark(painter, px, py, 12.5, rays=(1, 0.42, 0.8, 0.5, 0.95, 0.44, 1.05, 0.5), waist=0.26, turn=4)
+        for k, (direction, share) in enumerate(SPARKS):               # a few stars fly up and out
+            d, far = math.radians(direction), (15, 20, 24, 27)[age] * share
+            spark(painter, px + far * math.cos(d), py + far * math.sin(d), (3.0, 4.0, 3.2, 2.2)[age], turn=14 * (k % 3 - 1))
+    return to_image(over(painter.out, drawn))
 
 
 def spark_frame():
     """Four-pointed star that drifts off the ring."""
-    xs, ys = grid(SW, SW)
-    c = (SW - 1) / 2.0
-    dx, dy = np.abs(xs - c) / (SW / 2.0), np.abs(ys - c) / (SW / 2.0)
-    shape = dx ** 0.55 + dy ** 0.55
-    rgba = np.zeros((SW, SW, 4), dtype=np.uint8)
-    rgba[shape < 1.0] = (*PALE, 255)
-    rgba[shape < 0.78] = (*WHITE, 255)
-    return Image.fromarray(rgba, "RGBA")
+    painter = Painter(K, ss=6, size=(SW, SW))
+    spark(painter, SW / 2, SW / 2, 5.6, waist=0.27)
+    return to_image(painter.out)
 
 
-def ring_sparks(canvas, spark, time, radius):
+def ring_sparks(canvas, star, time):
     """Preview of the stars the game lets off the ring (AbilityTargetingPreviewSystem.ApplySparks)."""
+    radius = RIM * K
     for i in range(8):
         period = 0.9 + 0.5 * ((i * 0.618) % 1.0)
         tt = time / period + i * 0.37
         cycle, k = math.floor(tt), tt % 1.0
         angle = 2.0 * math.pi * ((i * 0.618 + cycle * 0.381) % 1.0)
         dist = radius * (1.0 + 0.22 * k)
-        x = S / 2.0 + dist * math.cos(angle)
-        y = S / 2.0 - dist * math.sin(angle) - 0.12 * radius * k
-        size = max(1, int(round(SW * math.sin(math.pi * k))))
-        star = spark.resize((size, size), Image.NEAREST)
-        canvas.alpha_composite(star, (int(x - size / 2), int(y - size / 2)))
+        size = max(1, int(round(SW * K * math.sin(math.pi * k))))
+        x = canvas.width / 2.0 + dist * math.cos(angle) - size / 2
+        y = canvas.height / 2.0 - dist * math.sin(angle) - 0.12 * radius * k - size / 2
+        canvas.alpha_composite(star.resize((size, size), Image.BICUBIC), (int(x), int(y)))
 
 
 def main():
     preview_dir = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    sheet = Image.new("RGBA", (CAST_FRAMES * CW, S + CW), (0, 0, 0, 0))
-    sprites = []
-    manifest = {SHEET: {"guid": stable_guid(SHEET), "Cast": []}}
-    entry = manifest[SHEET]
+    ring, star, drifting = ring_frame(), star_frame(), spark_frame()
+    casts = [cast_picture(i) for i in range(CAST_FRAMES)]
+    places = [("SpellAimRing", ring, (0, 0, S, S)), ("SpellAimStar", star, (S, 0, S, S))]
+    places += [(f"SpellAimCast_{i}", image, (i * CW, S, CW, CW)) for i, image in enumerate(casts)]
+    places.append(("SpellAimSpark", drifting, (2 * S, 0, SW, SW)))
 
-    ring, star = ring_frame(), star_frame()
-    for i, (name, image) in enumerate((("SpellAimRing", ring), ("SpellAimStar", star))):
-        sheet.paste(image, (i * S, 0))
-        sprites.append((name, stable_id(name), (i * S, 0, S, S), (0.5, 0.5)))
-        entry[name] = stable_id(name)
-
-    casts = [cast_frame(i) for i in range(CAST_FRAMES)]
-    for i, image in enumerate(casts):
-        sheet.paste(image, (i * CW, S))
-        name = f"SpellAimCast_{i}"
-        sprites.append((name, stable_id(name), (i * CW, S, CW, CW), (0.5, 0.5)))
-        entry["Cast"].append(stable_id(name))
-
-    spark = spark_frame()
-    sheet.paste(spark, (2 * S, 0))
-    sprites.append(("SpellAimSpark", stable_id("SpellAimSpark"), (2 * S, 0, SW, SW), (0.5, 0.5)))
-    entry["SpellAimSpark"] = stable_id("SpellAimSpark")
-
+    sheet = Image.new("RGBA", (CAST_FRAMES * CW * K, (S + CW) * K))
+    for _, image, (x, y, _, _) in places:
+        sheet.paste(image, (x * K, y * K))
     path = os.path.join(OUT_DIR, SHEET)
     sheet.save(path)
-    write_meta(path, sprites, sheet.height)
+    write_meta(path, [(name, stable_id(name), rect, (0.5, 0.5)) for name, _, rect in places], S + CW)
+    with open(path + ".meta", encoding="utf-8") as f:
+        text = scale_png_meta(f.read(), K, sheet.size)
+    with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
+    entry = {"guid": stable_guid(SHEET), "Cast": [stable_id(f"SpellAimCast_{i}") for i in range(CAST_FRAMES)]}
+    entry |= {name: stable_id(name) for name in ("SpellAimRing", "SpellAimStar", "SpellAimSpark")}
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(manifest, f, indent=2)
+        json.dump({SHEET: entry}, f, indent=2)
         f.write("\n")
-    print("written", OUT_DIR)
+    print("written", path)
 
     if preview_dir:
         os.makedirs(preview_dir, exist_ok=True)
-        grass = (92, 152, 112, 255)
+        grass = (126, 158, 62, 255)
         contact = Image.new("RGBA", sheet.size, grass)
         contact.alpha_composite(sheet)
-        contact.resize((contact.width * 3, contact.height * 3), Image.NEAREST).save(
-            os.path.join(preview_dir, "spell_aim_contact.png"))
+        contact.save(os.path.join(preview_dir, "spell_aim_contact.png"))
 
         gif = []
-        steps = CAST_FRAMES + 7                                       # the tap, then the rest the game adds
-        pad = 24                                                      # room for the stars around the ring
-        for i in range(steps):
-            canvas = Image.new("RGBA", (S, S), grass)
-            canvas.alpha_composite(star.rotate(-i * 3.75, Image.BICUBIC))
-            canvas.alpha_composite(ring.rotate(i * 2.25, Image.BICUBIC))
-            canvas.alpha_composite(casts[i if i < CAST_FRAMES else 0], ((S - CW) // 2, (S - CW) // 2))
-            wide = Image.new("RGBA", (S + 2 * pad, S + 2 * pad), grass)
-            wide.alpha_composite(canvas, (pad, pad))
-            shifted = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-            ring_sparks(shifted, spark, i * 0.125, RIM * S / (S + 2.0 * pad))
-            wide.alpha_composite(shifted.resize(wide.size, Image.NEAREST))
-            gif.append(wide.convert("RGB").resize((wide.width * 3, wide.height * 3), Image.NEAREST))
+        wide = (S + 48) * K                                           # room for the stars around the ring
+        for i in range(CAST_FRAMES + 7):                              # the tap, then the rest the game adds
+            canvas = Image.new("RGBA", (wide, wide), grass)
+            for image in (star.rotate(-i * 3.75, Image.BICUBIC), ring.rotate(i * 2.25, Image.BICUBIC),
+                          casts[i if i < CAST_FRAMES else 0]):
+                canvas.alpha_composite(image, ((wide - image.width) // 2, (wide - image.height) // 2))
+            ring_sparks(canvas, drifting, i * 0.125)
+            gif.append(canvas.convert("RGB"))
         gif[0].save(os.path.join(preview_dir, "spell_aim.gif"), save_all=True, append_images=gif[1:],
                     duration=125, loop=0)
-        gif[4].save(os.path.join(preview_dir, "spell_aim_hit.png"))
 
 
 if __name__ == "__main__":

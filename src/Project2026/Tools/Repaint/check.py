@@ -1,6 +1,7 @@
 """Compares repainted files with the ones they replaced, taken from git.
 
     python Tools/Repaint/check.py [--base HEAD]                       every changed picture under Assets
+    python Tools/Repaint/check.py --again [--base HEAD]               pictures that were repainted there already
     python Tools/Repaint/check.py --snapshots before.tsv after.tsv    what Unity made of them (unity/SpriteSnapshot.cs)
 
 For every sprite: same name and id, rect and pixels per unit exactly twice, same pivot, the silhouette of the pack, no
@@ -8,6 +9,9 @@ rubbish in empty places, the same shade of every colour in neighbouring frames, 
 place. For .aseprite also frames, durations and tags. For tile assets: only the script and the pattern may differ. In Unity: the same sprites, world sizes, pivots
 and clips, no new broken reference, no picture cut by the size limit. The kept first drawings (source/) are the files of the
 base commit.
+
+--again: the same sprites with the same ids, pivots and sizes in the world (to a pixel), whatever is drawn in them now. It
+prints how much of the area of the old drawing the new one covers: on the whole and in the frame that lost the most.
 """
 import argparse
 import io
@@ -189,8 +193,8 @@ def check_frames(old, new, effects):
     return lost, extra, worst, jumps
 
 
-def check_meta(old, new, size, scale=2):
-    """Problems of a sheet's .meta and its sprites: {name: (old rect, new rect)}."""
+def check_meta(old, new, size, scale=2, slack=0):
+    """Problems of a sheet's .meta and its sprites: {name: (old rect, new rect)}. slack: pixels a size may be off by."""
     bad = []
     if field(old, "guid") != field(new, "guid"):
         bad.append("guid")
@@ -207,11 +211,11 @@ def check_meta(old, new, size, scale=2):
         rect2, i2, rest2 = b[name]
         if i != i2:
             bad.append(f"{name}: id")
-        if [v * scale for v in rect[2:]] != list(rect2[2:]):
+        if max(abs(v * scale - u) for v, u in zip(rect[2:], rect2[2:])) > slack:
             bad.append(f"{name}: size {rect[2:]} -> {rect2[2:]}")
         if rest != rest2:
             bad.append(f"{name}: pivot, border or shape")
-        if re.search(r"border: \{(?!x: 0, y: 0, z: 0, w: 0\})", rest) or "- - {" in rest:
+        if scale != 1 and (re.search(r"border: \{(?!x: 0, y: 0, z: 0, w: 0\})", rest) or "- - {" in rest):
             bad.append(f"{name}: has a border or a shape in pixels, that has to be scaled by hand")
         pairs[name] = rect, rect2
     ids = [i for _, i, _ in b.values()]
@@ -278,6 +282,26 @@ def check_picture(job):
         if moved > JUMP[quick]:
             bad.append(f"{clip}: a line jumps, {moved} pixels")
     return path, bad, f"{note}, flicker {worst:.3f}, jump {jumps}"
+
+
+def check_again(job):
+    """A picture that was repainted at the base commit already: only the drawing and the layout of the sheet may differ."""
+    base, path = job
+    metas = old_file(base, path + ".meta").decode(), open(os.path.join(ROOT, path) + ".meta", encoding="utf-8").read()
+    old, new = (np.asarray(Image.open(p).convert("RGBA")) for p in (io.BytesIO(old_file(base, path)), os.path.join(ROOT, path)))
+    scale = float(field(metas[1], "spritePixelsToUnits")) / float(field(metas[0], "spritePixelsToUnits"))
+    bad, pairs, added = check_meta(*metas, (new.shape[1], new.shape[0]), scale, slack=1)     # a pixel is 0.01 in the world
+    if not pairs and [v * scale for v in old.shape[:2]] != list(new.shape[:2]):
+        bad.append(f"canvas {old.shape} -> {new.shape}")
+    places = pairs or {"the picture": ((0, 0, old.shape[1], old.shape[0]), (0, 0, new.shape[1], new.shape[0]))}
+    area = {name: [(cut(p, r)[..., 3] / 255).sum() / k for p, r, k in zip((old, new), rects, (1, scale * scale))]
+            for name, rects in places.items()}
+    bad += [f"{name}: {'nothing' if a else 'something'} is drawn in it now" for name, (a, b) in area.items() if (a > 0) != (b > 0)]
+    share = {name: b / a for name, (a, b) in area.items() if a > 0} or {"": 1}
+    least = min(share, key=share.get)
+    note = f"{len(places)} sprites" + (f", {added} new" if added else "") + (f", {scale:g} of the old resolution" if scale != 1 else "")
+    whole = sum(b for _, b in area.values()) / max(sum(a for a, _ in area.values()), 1)
+    return path, bad, f"{note}, covers {whole:.0%} of the old area, {least} {share[least]:.0%}"
 
 
 def check_tile(base, path):
@@ -348,6 +372,7 @@ def compare_snapshots(before, after):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="HEAD", help="commit with the untouched files")
+    parser.add_argument("--again", action="store_true", help="the pictures were repainted at the base commit already")
     parser.add_argument("--snapshots", nargs=2)
     args = parser.parse_args()
     if args.snapshots:
@@ -359,7 +384,7 @@ def main():
                                                                                       errors="replace").read()]
     metas = {p[:-5] for p in changed if p.endswith(".meta")} - set(pictures)
     with ProcessPoolExecutor(6) as pool:
-        results = list(pool.map(check_picture, [(base, p) for p in pictures]))
+        results = list(pool.map(check_again if args.again else check_picture, [(base, p) for p in pictures]))
     tile_results = [check_tile(base, p) for p in tiles]
     failed = 0
     for path, bad, note in results:
@@ -372,8 +397,8 @@ def main():
     others = [p for p in changed if not p.endswith((".png", ".aseprite", ".meta")) and p not in tiles]
     print(f"other changed files: {len(others)}", *others[:10])
     count, replaced = check_kept(base)
-    print(f"first drawings: {count}, not the pack's: {len(replaced)}", *replaced[:10])
-    print("FAILED" if failed or wrong or metas or replaced else "all good")
+    print(f"first drawings: {count}, not the ones of the base commit: {len(replaced)}", *replaced[:10])
+    print("FAILED" if failed or wrong or metas or replaced and not args.again else "all good")
 
 
 if __name__ == "__main__":

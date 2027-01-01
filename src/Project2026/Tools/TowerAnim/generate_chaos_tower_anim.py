@@ -19,10 +19,7 @@ The body of a tower is a painted picture: --bodies writes its first drawing into
 paints it (entries ChaosTowerLvl1_Body..) into Tools/TowerAnim/bodies. The head, the fire and all that moves is drawn here,
 in the same hand: flat tones, navy ink and lines that wander a little.
 
-The beam atlas is only the shape: the game shows it redrawn by hand by Tools/Repaint. After a run copy the new .png
-and its .meta (as .png.meta.txt) over the ones in Tools/Repaint/source, then run
-    python Tools/Repaint/repaint.py compose Beams
-    python Tools/Repaint/repaint.py install Beams
+The beams are too narrow on the screen to be redrawn by Tools/Repaint, they are painted at the final size at once.
 """
 import json
 import math
@@ -35,12 +32,13 @@ from PIL import Image, ImageDraw
 
 sys.dont_write_bytecode = True
 import generate_fire_tower_anim as fire  # noqa: E402
-from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, OX, OY, ROOT, SH, SW, Painter, blur, components,  # noqa: E402
+from generate_fire_tower_anim import (BASE_Y, COLS, FH, FW, INK, OX, OY, ROOT, SH, SW, Painter, blur, components,  # noqa: E402
                                       dilate, over, premul, smooth, stable_guid, stable_id, to_image, write_meta)
 
 sys.path.insert(0, fire.REPAINT)
 import drawn  # noqa: E402
 import sheets  # noqa: E402
+from unity_meta import scale_png_meta  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Towers", "ChaosTower")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,10 +50,10 @@ BODIES = ["FireTowerLvl1", "FireTowerLvl2", "FireTowerLvl2.1"]
 
 K = 2                              # size of the pictures against the numbers here
 R = 2 * K                          # a frame is drawn at this scale and averaged down: smooth edges
-INK = (28, 35, 56)                 # outline of the interface and of Tools/Repaint
 CX = OX + 63                       # skull axis, frame px
 FOOT = OY + 110                    # chin line: puts the head in the middle of the platform
 
+SMOKE = ((94, 116, 96), (140, 164, 134), (190, 208, 176))     # shade, body, light
 GREEN = [(0.0, (8, 26, 20)), (0.3, (14, 84, 40)), (0.55, (44, 176, 48)), (0.8, (142, 244, 66)), (1.0, (232, 255, 176))]
 
 Y1, X1 = np.mgrid[0:FH, 0:FW].astype(np.float32) + 0.5            # pixels of the first drawing
@@ -342,8 +340,8 @@ class Head:
     PAD = 6
 
     def __init__(self):
-        sheet = Image.open(os.path.join(ROOT, "Assets", "Sources", "NotMy", "Dead", "Dead.png")).convert("RGBA")
-        art = np.asarray(sheet.crop((6 * 128 + 42, 56, 6 * 128 + 90, 100))).astype(int)
+        sheet = fire.first_drawing(os.path.join(ROOT, "Assets", "Sources", "NotMy", "Dead", "Dead.png"))
+        art = np.rint(sheet[56:100, 6 * 128 + 42:6 * 128 + 90] * 255).astype(int)
         solid = art[..., 3] > 200                     # drops the ground shadow
         dist = np.stack([np.abs(art[..., :3] - np.array(c)).sum(axis=2) for c in SKULL])
         kind = dist.argmin(axis=0)
@@ -543,7 +541,7 @@ class ChaosTower:
             out = self.sparks(out, self.level, t)
         out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
         if paint_over:
-            p = Painter(R, 1)
+            p = Painter(R, 2)
             x, y = self.mouth
             paint_over(p, x, y - (squash[1] - 1) * (OY + BASE_Y - y))
             out = over(p.out, out)
@@ -571,14 +569,13 @@ class ChaosTower:
         q = (i + 1) / n
 
         def gather(p, x, y):
+            places = []
             for k in range(6):
                 a = k * math.pi / 3 + q * 1.4
                 r = 10 + 24 * (1 - q)
-                p.circle(x + math.cos(a) * r, y + math.sin(a) * r * 0.8, 1.2 + 1.2 * q, (176, 250, 96), 0.9)
-            r = 1.5 + 3 * q
-            p.circle(x, y, r + 1.5, (44, 176, 48))
-            p.circle(x, y, r, (142, 244, 66))
-            p.circle(x, y, r * 0.55, (240, 255, 206))
+                places.append((x + math.cos(a) * r, y + math.sin(a) * r * 0.8, a + math.pi, 6 + 1.5 * q, 1.4 + 0.7 * q))
+            p.shards(places, (BEAM_COLORS[1], BEAM_COLORS[2]), BEAM_COLORS[0])
+            p.flash(x, y, 4 + 4.5 * q, tuple(zip((1, 0.72, 0.42), BEAM_COLORS[1:])), seed=i, valley=0.7, ink=BEAM_COLORS[0], rays=7)
 
         return self.frame(i * math.pi / 3, open_=smooth(q), eyes=1 + 0.5 * q, cracks=0.4 + 1.0 * q,
                           boost=1 + 0.12 * q, squash=(1 + 0.03 * q, 1 - 0.045 * q), paint_over=gather)
@@ -596,10 +593,9 @@ class ChaosTower:
         open_ = (0.28, 0.0, 0.13, 0.0, 0, 0, 0, 0)[i]
 
         def smoke(p, x, y):
-            fade = 1 - (i + 1) / 5
-            for dx, dy, r in ((4, 0, 4), (10, -6, 5), (6, -12, 4)):
-                p.circle(x + dx + i * 2, y + dy - i * 5, r + i * 0.6, (62, 78, 66), 0.6 * fade)
-                p.circle(x + dx + i * 2 - 1, y + dy - i * 5 - 1, (r + i * 0.6) * 0.55, (120, 150, 112), 0.5 * fade)
+            size, apart, bite = ((0.72, 0.6, 0), (1, 0.85, 0), (0.98, 1.1, 0.32), (0.68, 1.4, 0.52))[i]
+            p.puffs([(x + 10 + i * 3 + dx * apart, y - 1 - i * 6 + dy * apart, r * size) for dx, dy, r in ((-4, 2, 5.5), (5, -2, 6.5), (-1, -8, 5))],
+                    SMOKE, seed=3, bite=bite)
         return self.frame(i * math.pi / 3, open_=open_, eyes=warm, cracks=-2.8 * (1 - p01), boost=warm,
                           spark=warm > 0.5, paint_over=smoke if i < 4 else None)
 
@@ -618,50 +614,96 @@ class ChaosTower:
 # ---------------------------------------------------------------- beam
 
 BEAM_W, BEAM_H = 64, 64
-BEAM_COLORS = ((0.0, (16, 92, 44)), (0.22, (44, 176, 48)), (0.48, (132, 238, 62)), (0.72, (236, 255, 186)))
-ICE_BEAM_COLORS = ((0.0, (30, 88, 168)), (0.22, (58, 164, 236)), (0.48, (150, 226, 255)), (0.72, (246, 253, 255)))
-LIGHT_BEAM_COLORS = ((0.0, (196, 132, 44)), (0.16, (246, 200, 92)), (0.36, (255, 238, 164)), (0.58, (255, 254, 240)))
+# edge, body, light, core
+BEAM_COLORS = ((28, 84, 52), (62, 164, 62), (150, 224, 78), (240, 251, 200))
+ICE_BEAM_COLORS = ((38, 92, 154), (72, 158, 216), (150, 216, 242), (243, 252, 255))
+LIGHT_BEAM_COLORS = ((174, 106, 34), (246, 200, 92), (255, 238, 164), (255, 254, 240))
 BEAM_STYLES = (BEAM_COLORS, ICE_BEAM_COLORS, LIGHT_BEAM_COLORS)     # BeamAttackProperty.Style, rows of the atlas from the bottom up
-BEAM_WAVES = (1.0, 1.0, 0.3)            # chaos and ice crackle like lightning, light is a straight ray
+BEAM_WAVES = (1.0, 1.0, 0.25)           # chaos and ice crackle like lightning, light is a straight ray
 
 
 def make_beam_atlas():
-    atlas = Image.new("RGBA", (BEAM_W, BEAM_H * len(BEAM_STYLES)))
+    atlas = Image.new("RGBA", (BEAM_W * K, BEAM_H * len(BEAM_STYLES) * K))
     for style, (colors, wave) in enumerate(zip(BEAM_STYLES, BEAM_WAVES)):
-        atlas.paste(make_beam(colors, wave), (0, BEAM_H * (len(BEAM_STYLES) - 1 - style)))
+        top = BEAM_H * (len(BEAM_STYLES) - 1 - style) * K
+        for frame in range(2):
+            atlas.paste(beam_flash(colors, 10 * style + frame), (frame * BEAM_W // 2 * K, top))
+        atlas.paste(beam_body(colors, wave, 2 + style), (0, top + BEAM_H // 2 * K))
     return atlas
 
 
-def make_beam(colors, wave):
+def beam_flash(colors, seed):
+    """One of the two 32x32 flashes at the muzzle and at the target."""
+    painter, c = Painter(K, size=(BEAM_W // 2, BEAM_H // 2)), BEAM_H / 4
+
+    def draw(brush):
+        for share, up, color in zip((1, 0.8, 0.6, 0.38), (0, 0.4, 0.6, 0.7), colors):
+            brush.polygon(fire.flare(c - up * 0.7, c - up, 15.4 * share, 0.54, seed), color)
+
+    painter.picture(1, draw)
+    return to_image(painter.out)
+
+
+def beam_body(colors, wave, seed):
     """
-    64x64 row of the atlas, texture repeats along U:
-        rows 0..31    two 32x32 flash frames (muzzle and impact)
-        rows 32..63   the beam body, 64 px long, seamless along U; wave scales how much its edges ripple
+    The beam itself, 64x32, seamless along U because the texture repeats: an uneven edge whose crests lean back against the flow,
+    the light and the core are long strokes of a brush. wave: how high the crests are.
     """
-    img = np.zeros((BEAM_H, BEAM_W, 4), dtype=np.uint8)
-    yy, xx = np.mgrid[0:32, 0:64].astype(np.float32)
-    k = 2 * np.pi / 64
+    rng = np.random.RandomState(seed)
+    edge, body, light, core = colors
+    u = np.linspace(0, 3 * BEAM_W, 3 * 256 + 1)                       # three tiles, the one in the middle is cut out
 
-    def paint(field, region):
-        for limit, color in colors:
-            region[field > limit] = (*color, 255)
+    def sway(*waves):
+        """A wavy line; (turns in a tile, height)."""
+        return sum(height * np.sin(2 * math.pi * turns * u / BEAM_W + rng.uniform(0, 2 * math.pi)) for turns, height in waves)
 
-    middle = 15.5 + wave * 1.0 * np.sin(k * xx * 2 + 0.6)
-    top = 9.0 + wave * (2.0 * np.sin(k * xx * 3) + 1.4 * np.sin(k * xx * 7 + 1.0))
-    low = 9.0 + wave * (2.0 * np.sin(k * xx * 4 + 2.0) + 1.4 * np.sin(k * xx * 6 + 0.4))
-    dy = yy - middle
-    paint(1 - np.abs(dy) / np.where(dy < 0, top, low), img[32:64])
+    def crests():
+        """(place, height, half width, lean) of the three waves of one side."""
+        start = rng.uniform(0, BEAM_W / 3)
+        return [(start + BEAM_W * (k + rng.uniform(-0.16, 0.16)) / 3, 5.2 * wave * rng.uniform(0.72, 1.1), 12 * rng.uniform(0.85, 1.2),
+                 7 * wave * rng.uniform(0.8, 1.2)) for k in range(3)]
 
-    for f in range(2):
-        x, y = xx[:, :32] - 15.5, yy[:, :32] - 15.5
-        a = np.arctan2(y, x)
-        reach = 10.5 + 2.6 * np.cos(a * 7 + f * np.pi) + 1.2 * np.cos(a * 4 + 1 + f * 2)
-        paint((1 - np.hypot(x, y) / reach) * 1.15, img[0:32, f * 32:f * 32 + 32])
-    return Image.fromarray(img, "RGBA")
+    def side(half, waves, share, late):
+        """Line of one edge, `half` away from the middle, and its crests on top of that."""
+        x, far = u.copy(), np.full_like(u, half)
+        for at, height, width, lean in waves:
+            near = np.clip(1 - np.abs((u - at - late + BEAM_W / 2) % BEAM_W - BEAM_W / 2) / width, 0, 1) ** 1.7
+            x, far = x - lean * share * near, far + height * share * near
+        return x, far
+
+    def strokes(count, length, half, lift):
+        start, out = rng.uniform(0, BEAM_W), []
+        for k in range(count):
+            t = np.linspace(0, 1, 40)
+            x = start + BEAM_W * k / count + rng.uniform(-3, 3) + length * rng.uniform(0.85, 1.15) * t
+            out.append((x, rng.uniform(-lift, lift) + 0.5 * np.sin(5 * t + k), half * fire.pressure(rng, 40, 0.08)))
+        return out
+
+    middle = BEAM_H / 4 - 0.3 + sway((1, 0.5 * wave), (2, 0.6 * wave))
+    above, below = crests(), crests()
+    rough = sway((2, 0.35), (5, 0.3)), sway((3, 0.35), (4, 0.3))
+    plump = 1.2 - 0.2 * wave                                          # a straight ray is light almost to its edge
+    shine, heart = strokes(3, 44, 5.7 * plump, 1.1), strokes(3 if wave < 0.5 else 2, 48, 3.5 * (2 * plump - 1), 0.6)
+
+    def draw(brush):
+        for top, low, share, late, color in ((8.0, 8.8, 1, 0, edge), (5.7, 5.5, 0.72, 1.2, body)):
+            (x0, up), (x1, down) = side(top, above, share, late), side(low, below, share, late)
+            brush.polygon(np.concatenate([np.stack([x0, middle - up - rough[0]], 1),
+                                          np.stack([x1, middle + down + rough[1]], 1)[::-1]]), color)
+        for lines, color in ((shine, light), (heart, core)):
+            for x, lift, half in lines:
+                y = np.interp(x % BEAM_W + BEAM_W, u, middle) - 0.6 + lift
+                for tile in range(-2, 4):
+                    brush.polygon(fire.ribbon(np.stack([x + tile * BEAM_W, y], 1), half), color)
+
+    painter = Painter(K, size=(3 * BEAM_W, BEAM_H // 2))
+    painter.picture(1, draw)
+    return to_image(painter.out).crop((BEAM_W * K, 0, 2 * BEAM_W * K, BEAM_H // 2 * K))
 
 
-def write_texture_meta(path, repeat_u=False):
-    """Single sprite texture with the import settings of the fire tower sprites."""
+def write_texture_meta(path, repeat_u=None):
+    """Single sprite texture with the import settings of the fire tower sprites. repeat_u: size of a picture that repeats
+    along U."""
     source = os.path.join(fire.SRC_DIR, "FireTowerLvl1.png.meta")
     if repeat_u:                                      # a texture for effects, not one of the enlarged sprites
         source = os.path.join(fire.REPAINT, "source", "My", "Towers", "FireTower", "FireTowerLvl1.png.meta.txt")
@@ -671,7 +713,7 @@ def write_texture_meta(path, repeat_u=False):
     text = text[:a] + "guid: " + stable_guid(os.path.basename(path)) + text[text.index("\n", a):]
     if repeat_u:
         assert "    wrapU: 1\n" in text
-        text = text.replace("    wrapU: 1\n", "    wrapU: 0\n")
+        text = scale_png_meta(text.replace("    wrapU: 1\n", "    wrapU: 0\n"), K, repeat_u)
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
@@ -699,7 +741,7 @@ def write_beam(preview_dir=None):
     beam = os.path.join(OUT_DIR, "chaos_beam.png")
     image = make_beam_atlas()
     image.save(beam)
-    write_texture_meta(beam, repeat_u=True)
+    write_texture_meta(beam, image.size)
     if preview_dir:
         wide = Image.new("RGBA", (image.width * 2, image.height), (92, 122, 72, 255))
         wide.alpha_composite(image)

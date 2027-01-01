@@ -43,6 +43,7 @@ light.STONE = [(0.0, (16, 18, 38)), (0.13, (28, 32, 60)), (0.3, (42, 50, 88)), (
 light.GOLD = [(0.0, (92, 48, 24)), (0.3, (206, 118, 26)), (0.55, (250, 190, 40)), (0.8, (255, 230, 96)), (1.0, (255, 253, 226))]
 
 BOLT = ((110, 58, 30), (250, 190, 40), (255, 253, 226))      # edge, body, core
+FLASH = ((1, BOLT[1]), (0.77, (255, 230, 96)), (0.48, BOLT[2]))       # share of the radius, colour
 CLOUDS = [
     [(58, 66, 100), (88, 98, 138), (126, 138, 178), (170, 182, 214), (214, 222, 242)],
     [(38, 42, 74), (58, 64, 104), (84, 92, 138), (116, 126, 172), (162, 172, 210)],
@@ -179,7 +180,9 @@ class LightningTower:
         palette = palette + (np.array([0.66, 0.68, 0.74]) - palette) * 0.45 * pale
         rgb = palette[np.clip((tone * len(palette)).astype(int), 0, len(palette) - 1)]
         if power > 0:
-            heat = power * 1.25 - np.hypot((XX - CX) / (self.wide * 0.95), (YY - cy + 1) / 19)
+            dx, dy = (XX - CX) / (self.wide * 0.95), (YY - cy + 1) / 19
+            a = np.arctan2(dy, dx)
+            heat = power * 1.25 - np.hypot(dx, dy) * (1 + 0.12 * np.sin(3 * a + 1 + t) + 0.09 * np.sin(7 * a + 2 - t))
             for limit, color, mix in ((0.0, BOLT[1], 0.35), (0.25, BOLT[1], 0.8), (0.55, (255, 230, 96), 0.95), (0.85, BOLT[2], 1)):
                 rgb = np.where((heat > limit)[..., None], rgb + (np.array(color) / 255 - rgb) * mix, rgb)
         out = over(flat(INK, grown(mask, 1.4)), out)
@@ -227,7 +230,7 @@ class LightningTower:
         self.centre = (CX, cy)
         out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
         if paint:
-            p = Painter(R, 1)
+            p = Painter(R, 2)
             paint(p, CX, cy - (squash[1] - 1) * (OY + BASE_Y - cy))
             out = over(p.out, out)
         return finished(out)
@@ -249,9 +252,7 @@ class LightningTower:
             if i > 2:
                 return
             r = ((30, 24, 14), (35, 28, 17), (42, 33, 20))[self.level - 1][i]
-            p.star(x, y, r, r * 0.42, 9, (250, 190, 40), 1.0, rot=0.3 * i)
-            p.star(x, y, r * 0.72, r * 0.32, 9, (255, 230, 96), 1.0, rot=0.3 * i)
-            p.star(x, y, r * 0.46, r * 0.24, 7, (255, 253, 226), 1.0, rot=0.3 * i)
+            p.flash(x, y, r + 1, FLASH, seed=12 + i, valley=0.45, rays=10)
         return self.frame((4 + i) * math.pi / 3, turn=0.3 * i, power=fade, cracks=1.6 * fade, scale=(1.16, 1.14, 1.08, 1.03, 1, 0.96)[i],
                           lift=2.5 * fade, pale=1 - fade, squash=(1 - 0.02 * fade, 1 + 0.03 * fade), paint=flash,
                           ring=(1.25, 1.35, 0, 0, 0, 0)[i])

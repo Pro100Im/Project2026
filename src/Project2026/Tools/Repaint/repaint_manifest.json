@@ -687,13 +687,6 @@
    "anchors": {"14": 1},
    "hand": {"out": 0.3, "inside": 0.95, "line": 0.1, "tones": 20, "rare": 4}
   },
-  "Heal_Effect": {
-   "target": "{pack}/Units/Blue Units/Monk/Heal_Effect.png",
-   "palette": "HEALING+UNITS",
-   "plain": true,
-   "seed": 1,
-   "dots": ["#ffffff", "#b8ff00", "#82d259"]
-  },
   "House2": {
    "shape": "{pack}/Buildings/Blue Buildings/House2.png",
    "target": "{pack}/Buildings/Black Buildings/House2.png",
@@ -1440,15 +1433,11 @@
    "palette": "ICE",
    "seed": 1
   },
-  "Freeze": {
-   "fx": "rects",
-   "clips": ["{my}/Abilities/Freeze_Anim.png"],
-   "palette": "ICE",
-   "line": ["#2e3950"],
-   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.5},
-   "soft": 0.45,
-   "seed": 1,
-   "light": {"frames": [14, 15, 16, 17, 18, 19, 20, 21], "soft": 0.3}
+  "HexBoltTrail": {
+   "fx": [16, 16],
+   "clips": ["{my}/Projectiles/Bolts/HexBoltTrail.png"],
+   "ink": [0.26, 0.15, 0.42],
+   "seed": 1
   },
   "IceWall": {
    "fx": [48, 60],
@@ -1463,14 +1452,16 @@
    "fx": [128, 224],
    "clips": ["{my}/Abilities/Lightning_Anim.png"],
    "palette": "BLAST",
-   "dense": 2,
+   "hand": {"out": 0.5, "inside": 0.6},
+   "soft": 0.5,
    "seed": 1
   },
   "ChainLightningHit": {
    "fx": [96, 96],
    "clips": ["{my}/Abilities/ChainLightningHit_Anim.png"],
    "palette": "BLAST",
-   "dense": 2,
+   "hand": {"out": 0.5, "inside": 0.6},
+   "soft": 0.5,
    "seed": 1
   },
   "ChainLightningArc": {
@@ -1478,7 +1469,8 @@
    "clips": ["{my}/Abilities/ChainLightningArc.png"],
    "palette": "BLAST",
    "wrap": true,
-   "dense": 2,
+   "hand": {"out": 0.5, "inside": 0.6},
+   "soft": 0.5,
    "seed": 1
   },
   "MeteorFall": {
@@ -1510,16 +1502,6 @@
    "palette": "MAGIC",
    "seed": 1
   },
-  "SpellAim": {
-   "fx": "rects",
-   "clips": ["{my}/Abilities/SpellAim.png"],
-   "palette": "MAGIC",
-   "line": ["#1c2338"],
-   "hand": {"out": 0.05, "inside": 0.85, "line": 0.02, "wobble": 0.45},
-   "seed": 1,
-   "soft": 0.35,
-   "light": {"frames": [0, 1, 10], "soft": 0.5}
-  },
   "Blind": {
    "fx": "rects",
    "clips": ["{my}/Debuffs/Blind_Anim.png"],
@@ -1539,25 +1521,11 @@
    "dense": 2,
    "seed": 1
   },
-  "Chill": {
-   "fx": [64, 44],
-   "clips": ["{my}/Debuffs/Chill_Anim.png"],
-   "tones": [4, 5],
-   "dense": 2,
-   "seed": 1
-  },
-  "Combustion": {
-   "fx": [48, 84],
-   "clips": ["{my}/Debuffs/Combustion_Anim.png"],
-   "tones": [8, 6],
-   "dense": 2,
-   "seed": 1
-  },
-  "Beams": {
-   "fx": [64, 32],
-   "clips": ["{my}/Towers/ChaosTower/chaos_beam.png"],
-   "wrap": true,
-   "dense": 2,
+  "MetalHit": {
+   "fx": "rects",
+   "clips": ["{my}/HitEffects/MetalHit/MetalHit.png"],
+   "hand": {"out": 0.7, "inside": 0.95},
+   "soft": 0.5,
    "seed": 1
   },
   "HelmIcon": {

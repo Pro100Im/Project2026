@@ -43,6 +43,8 @@ METAL = [(122, 76, 40), (186, 128, 50), (236, 188, 80), (255, 232, 146)]
 WING_LANES = 5                     # streams of sparks per wing
 HALO_SPARKS = 12
 IDLE_LIDS = (0.12,) * 8 + (0.5, 0.9, 0.45, 0.2)      # one blink per loop
+FLASH = ((1, (250, 204, 96)), (0.78, (255, 238, 168)), (0.46, (255, 254, 240)))       # share of the radius, colour
+FLASH_INK = (96, 60, 34)           # the same as around the hit of the ray, Tools/Ability/generate_blind.py
 LIGHT_STEPS = ((0.0, (240, 184, 76)), (0.24, (255, 230, 138)), (0.55, (255, 253, 232)))
 
 
@@ -256,7 +258,7 @@ class LightTower:
         self.pupil = (CX, cy)
         out = scale_about(out, squash[0], squash[1], OX + SW / 2, OY + BASE_Y)
         if paint:
-            p = Painter(R, 1)
+            p = Painter(R, 2)
             paint(p, CX, cy - (squash[1] - 1) * (OY + BASE_Y - cy))
             out = over(p.out, out)
         return finished(out)
@@ -280,10 +282,7 @@ class LightTower:
         def flash(p, x, y):
             if i > 3:
                 return
-            r = (30, 25, 18, 11)[i]
-            p.star(x, y, r, r * 0.22, 4, (255, 236, 150), 0.95, rot=0.0)
-            p.star(x, y, r * 0.62, r * 0.18, 4, (255, 250, 220), 0.95, rot=math.pi / 4)
-            p.circle(x, y, r * 0.30, (255, 255, 246))
+            p.flash(x, y, (32, 27, 20, 13)[i], FLASH, seed=7 + i, valley=0.34, ink=FLASH_INK if i < 2 else None, rays=8, turn=-math.pi / 2, short=0.66)
         return self.frame((4 + i) * math.pi / 3, power=1.0 + 1.0 * fade, cracks=1.6 * fade, burst=(0.08, 0.3, 0.5, 0.68, 0.84, 0.95)[i],
                           lift=2.5 * fade, pupil=1.25, squash=(1 - 0.02 * fade, 1 + 0.03 * fade), paint=flash)
 

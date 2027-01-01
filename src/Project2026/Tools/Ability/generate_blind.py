@@ -25,6 +25,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Projectile"))
 from generate_fire_bolt import ROOT, grid, grow, stable_guid, stable_id, write_meta  # noqa: E402
+from generate_lightning import cut, wedge  # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "Assets", "Sources", "My", "Debuffs")
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blind_manifest.json")
@@ -75,27 +76,49 @@ def stars(turn, reach, size):
     return img
 
 
+# the flash of the hit: length of its rays, clockwise from the upper one; the long ones stand upright and lie flat
+RAYS = (1.0, 0.5, 0.88, 0.56, 0.94, 0.46, 0.97, 0.6)
+# sparks that fly off between the rays: angle, distance from the middle, size
+SPARKS = ((-66, 1.0, 1.0), (-28, 0.84, 0.75), (21, 0.97, 0.9), (63, 0.88, 0.7), (112, 1.0, 1.0), (151, 0.82, 0.75),
+          (203, 0.95, 0.85), (246, 0.86, 0.7))
+
+
+def flash(radius, waist, turn=0.0):
+    """Star with long and short rays; waist: how far from the middle two rays meet."""
+    points = []
+    for k, ray in enumerate(RAYS):
+        for step, r in ((0, ray * radius), (0.5, waist)):
+            a = math.radians(45 * (k + step) - 90 + turn)
+            points.append((31.5 + math.cos(a) * r, 31.5 + math.sin(a) * r))
+    return [points]
+
+
 def hit(i):
-    """A four-point flash that opens at once and thins out, with sparks flying off."""
+    """A flash that opens at once, thins out and breaks up into sparks."""
     img = np.zeros((S, S, 4), dtype=np.uint8)
-    r = (22, 29, 26, 19, 12, 0)[i]
-    fat = (0.34, 0.24, 0.17, 0.13, 0.12, 0)[i]
-    if r:
-        d = star(S, S, 31.5, 31.5, r, r * fat, 4)
-        e = star(S, S, 31.5, 31.5, r * 0.58, r * fat * 0.8, 4, math.pi / 4)
-        m = np.maximum(d, e)
-        xs, ys = grid(S, S)
-        m = np.maximum(m, 1 - np.hypot(xs - 31.5, ys - 31.5) / (r * 0.36))
-        img[m > 0] = (*GOLD, 255)
-        img[m > 0.16] = (*LIGHT, 255)
-        img[m > 0.42] = (*WHITE, 255)
-    if i:
-        for k in range(8):
-            a = math.pi * (k + 0.5) / 4 + 0.2 * (k % 3)
-            q = 9 + (4.2 + 0.7 * (k % 3)) * i
-            x, y = int(31.5 + math.cos(a) * q), int(31.5 + math.sin(a) * q)
-            size = 2 if i < 4 and k % 2 else 1
-            img[y:y + size, x:x + size] = (*(WHITE if i < 3 else LIGHT if i < 5 else GOLD), 255)
+    size = (S, S)
+    shapes = []
+    radius, waist = ((19, 9.5), (30, 10.5), (26, 7.5), (14, 5.5), (0, 0), (0, 0))[i]
+    if radius:
+        shapes.append((cut(size, flash(radius, waist)), GOLD))
+        shapes.append((cut(size, flash(radius * 0.84, waist * 0.8)), LIGHT))
+        shapes.append((cut(size, flash(radius * 0.58, waist * 0.58)), WHITE))
+    if i > 1:
+        far, long, half = ((23, 7, 2.4), (27, 6, 2.1), (29, 5, 1.7), (30, 3, 1.2))[i - 2]
+        flying = []
+        for angle, distance, share in SPARKS:
+            a = math.radians(angle)
+            dx, dy, q, w = math.cos(a), math.sin(a), far * distance, half * share
+            r0, r1 = q - long * share / 2, q + long * share / 2
+            flying.append(wedge(31.5 + dx * r0, 31.5 + dy * r0, 31.5 + dx * r1, 31.5 + dy * r1, w, w * 0.6, w * 1.6))
+        mask = cut(size, flying)
+        shapes[:0] = [(mask, GOLD if i == 5 else LIGHT)]
+        if i < 5:
+            shapes[1:1] = [(mask & ~grow(~mask), WHITE if i < 4 else LIGHT)]
+    for mask, _ in shapes:
+        img[grow(mask)] = (*OUTLINE, 255)
+    for mask, colour in shapes:
+        img[mask] = (*colour, 255)
     return img
 
 
