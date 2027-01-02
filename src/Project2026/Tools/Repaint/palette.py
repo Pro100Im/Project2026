@@ -1,4 +1,5 @@
-"""Pack colour -> main menu colour. Right-hand colours are measured on Assets/Sources/My/UI/MenuBack.png.
+"""Pack colour -> main menu colour. Right-hand colours are measured on the old art of the
+menu, Tools/MenuBackdrop/MenuBack.src.png.
 
 The pack draws every material with its own exact colours, so this table alone moves a sprite to the menu palette and
 tells the painter what is stone, wood or cloth. OUTLINE is the pack's navy line, it is redrawn in compose.py.

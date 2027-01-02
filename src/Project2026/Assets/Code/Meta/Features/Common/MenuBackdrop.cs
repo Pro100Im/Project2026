@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 namespace Code.Meta.UI.Common
 {
     /// <summary>
-    /// Animated main-menu background: MenuBackdrop.shader moves the art by a motion mask (river, flags, clouds)
-    /// and draws glints, leaves, smoke and birds on top, into one RenderTexture shown like the static picture
+    /// Animated main-menu background: MenuBackdrop.shader moves the art by a motion mask (river, flags, clouds),
+    /// then draws leaves, smoke and birds on top, into one RenderTexture shown like the static picture
     /// (scale-and-crop). Passive: everything is a function of time, no game logic, no per-frame allocation.
     /// Without a shader or textures it draws nothing and the parent's static background stays visible.
     /// </summary>
@@ -14,6 +14,11 @@ namespace Code.Meta.UI.Common
     {
         private const long TickMs = 16;
         private const int MaxLeafAreas = 4;
+
+        // Passes of the shader, and the quads of the second one: the smoke of two chimneys, leaves, birds.
+        private const int PicturePass = 0;
+        private const int DetailsPass = 1;
+        private const int DetailVertices = (2 + 16 + 4) * 6;
 
         private static readonly int ArtSizeId = Shader.PropertyToID("_ArtSize");
         private static readonly int TimeId = Shader.PropertyToID("_BackTime");
@@ -23,6 +28,7 @@ namespace Code.Meta.UI.Common
         private static readonly int CloudId = Shader.PropertyToID("_Cloud");
         private static readonly int GlintsId = Shader.PropertyToID("_Glints");
         private static readonly int GlintColorId = Shader.PropertyToID("_GlintColor");
+        private static readonly int InkId = Shader.PropertyToID("_Ink");
         private static readonly int LeavesId = Shader.PropertyToID("_Leaves");
         private static readonly int LeafAreasId = Shader.PropertyToID("_LeafAreas");
         private static readonly int LeafColorAId = Shader.PropertyToID("_LeafColorA");
@@ -31,6 +37,7 @@ namespace Code.Meta.UI.Common
         private static readonly int SmokeBId = Shader.PropertyToID("_SmokeB");
         private static readonly int SmokeId = Shader.PropertyToID("_Smoke");
         private static readonly int SmokeColorId = Shader.PropertyToID("_SmokeColor");
+        private static readonly int SmokeShadeId = Shader.PropertyToID("_SmokeShade");
         private static readonly int BirdsId = Shader.PropertyToID("_Birds");
         private static readonly int BirdColorId = Shader.PropertyToID("_BirdColor");
 
@@ -127,13 +134,35 @@ namespace Code.Meta.UI.Common
 
         private void Draw()
         {
+            _lastDraw = Time.unscaledTime;
+
+            // Wrapped so the sine phases keep their float precision in long sessions.
+            Draw(_lastDraw % 3600f);
+        }
+
+        private void Draw(float time)
+        {
+            // Set every frame so the settings can be tuned live in the inspector.
+            ApplySettings();
+            _material.SetFloat(TimeId, time);
+
+            var active = RenderTexture.active;
+            Graphics.Blit(_settings.Background, _target, _material, PicturePass);
+            Graphics.SetRenderTarget(_target);
+            _material.SetPass(DetailsPass);
+            Graphics.DrawProceduralNow(MeshTopology.Triangles, DetailVertices);
+            RenderTexture.active = active;
+        }
+
+        private void ApplySettings()
+        {
             var s = _settings;
             var m = _material;
-            var background = s.Background;
+            var scale = Mathf.Max(1, s.PictureScale);
 
-            // Set every frame so the settings can be tuned live in the inspector.
             m.SetTexture(MotionMaskId, s.MotionMask);
-            m.SetVector(ArtSizeId, new Vector4(background.width, background.height, 0f, 0f));
+            m.SetVector(ArtSizeId, new Vector4((float)s.Background.width / scale, (float)s.Background.height / scale, scale, 0f));
+            m.SetColor(InkId, s.InkColor);
             m.SetVector(WaterId, s.Water);
             m.SetVector(ClothId, new Vector4(s.Cloth.x, s.Cloth.y, s.ClothWave, s.ClothFrames));
             m.SetVector(CloudId, s.Clouds);
@@ -155,14 +184,10 @@ namespace Code.Meta.UI.Common
             m.SetVector(SmokeBId, new Vector4(s.SmokeBPoint.x, s.SmokeBPoint.y, s.SmokeB ? 1f : 0f, 0f));
             m.SetVector(SmokeId, new Vector4(s.SmokeRise, s.SmokeHeight, s.SmokePuffRadius, s.SmokeOpacity));
             m.SetColor(SmokeColorId, s.SmokeColor);
+            m.SetColor(SmokeShadeId, s.SmokeShade);
 
             m.SetVector(BirdsId, new Vector4(s.BirdPeriod, s.BirdHeight, s.BirdSpeed, s.Birds ? 1f : 0f));
             m.SetColor(BirdColorId, s.BirdColor);
-
-            // Wrapped so the sine phases keep their float precision in long sessions.
-            m.SetFloat(TimeId, Time.unscaledTime % 3600f);
-            _lastDraw = Time.unscaledTime;
-            Graphics.Blit(background, _target, m);
         }
 
         private void ReleaseTarget()

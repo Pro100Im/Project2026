@@ -4,24 +4,30 @@ using UnityEngine;
 namespace Code.Game.StaticData.Configs
 {
     /// <summary>
-    /// Animated main-menu backdrop (MenuBackdrop.shader). Positions and sizes are in pixels of the background art
-    /// (origin top-left, y down). Defaults are the calm level: 1-2 px sway, slow drift.
+    /// Animated main-menu backdrop (MenuBackdrop.shader). Positions and sizes are in art pixels (origin top-left, y down):
+    /// 1376 x 768 of them, whatever the size of the picture. Defaults are the calm level: 1-2 px sway, slow drift.
     /// </summary>
     [Serializable]
     public class MenuBackdropSettings
     {
         public Shader Shader;
+        [Tooltip("Drawn by Tools/MenuBackdrop/redraw.py.")]
         public Texture2D Background;
+        [Tooltip("How many pixels of Background there are for one art pixel.")]
+        [Range(1, 4)] public int PictureScale = 2;
 
-        [Tooltip("Same size as Background. G water, B cloth, A clouds (R unused: trees stay still). Made by Tools/MenuBackdrop/make_mask.py.")]
+        [Tooltip("One pixel for every art pixel. G water, B cloth, A clouds (R unused: trees stay still). Made by Tools/MenuBackdrop/make_mask.py.")]
         public Texture2D MotionMask;
 
         [Tooltip("Redraws per second. The motion is slow, 24 is plenty.")]
         [Range(10f, 60f)] public float Fps = 24f;
 
+        [Tooltip("The line around leaves and smoke.")]
+        public Color InkColor = new Color32(28, 35, 56, 255);
+
         [Header("Motion (amplitude px, speed)")]
         public Vector2 Water = new(1.4f, 2.2f);
-        [Tooltip("Flags: x = largest step in whole pixels, y = frames per second (pixel-art style).")]
+        [Tooltip("Flags: x = how far they swing, y = drawn frames per second, like the flags of the crest.")]
         public Vector2 Cloth = new(2f, 8f);
         [Tooltip("Frames per wave cycle. Fewer than 8 reads as jitter instead of a wave.")]
         [Range(4, 16)] public int ClothFrames = 8;
@@ -31,10 +37,10 @@ namespace Code.Game.StaticData.Configs
 
         [Header("River glints")]
         [Tooltip("Twinkles per glint cell per second.")]
-        public float GlintRate = 0.3f;
+        public float GlintRate = 0.12f;
         public float GlintStrength = 0.8f;
         [Tooltip("One glint spot per cell of this size.")]
-        public float GlintCell = 7f;
+        public float GlintCell = 11f;
         public Color GlintColor = Color.white;
 
         [Header("Falling leaves")]
@@ -61,9 +67,11 @@ namespace Code.Game.StaticData.Configs
         public Vector2 SmokeBPoint;
         public float SmokeRise = 7f;
         public float SmokeHeight = 45f;
-        public float SmokePuffRadius = 5f;
-        [Range(0f, 1f)] public float SmokeOpacity = 0.6f;
-        public Color SmokeColor = new Color32(222, 226, 232, 255);
+        public float SmokePuffRadius = 7f;
+        [Range(0f, 1f)] public float SmokeOpacity = 0.95f;
+        public Color SmokeColor = new Color32(252, 247, 236, 255);
+        [Tooltip("The side away from the light.")]
+        public Color SmokeShade = new Color32(176, 175, 194, 255);
 
         [Header("Birds")]
         public bool Birds = true;

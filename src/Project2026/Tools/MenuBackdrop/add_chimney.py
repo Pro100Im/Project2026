@@ -1,15 +1,14 @@
 # Paints a stone chimney on the roof of the front house of the main-menu art, so the backdrop smoke
 # (MenuBackdropSettings.SmokeAPoint = just inside the CAP opening) has something to come out of.
-# The untouched art is kept next to this script as MenuBack.src.png (made on the first run) and the chimney is always
-# painted over that copy, so re-running after changing the numbers never stacks chimneys.
-# Positions are MenuBack pixels (origin top-left). Run:  python add_chimney.py
-import shutil
+# The untouched art is kept next to this script as MenuBack.src.png, the chimney is painted over a copy of it in memory.
+# redraw.py starts from that picture; the game gets only what redraw.py makes of it.
+# Positions are art pixels (origin top-left). Look at it alone:  python add_chimney.py preview.png
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-ART = HERE.parent.parent / 'Assets' / 'Sources' / 'My' / 'UI' / 'MenuBack.png'
 SRC = HERE / 'MenuBack.src.png'
 
 SS = 4  # supersampling: the art has soft 2 px outlines, not hard pixels
@@ -31,10 +30,8 @@ def ridge(x):
     return RIDGE_Y + (x - RIDGE_X) * RIDGE_SLOPE
 
 
-def main():
-    if not SRC.exists():
-        shutil.copyfile(ART, SRC)
-
+def with_chimney():
+    """The old art with the chimney, RGB, 1376 x 768."""
     art = Image.open(SRC).convert('RGB')
     x0, y0, x1, y1 = CAP[0] - 4, CAP[1] - 4, CAP[2] + 4, int(ridge(BODY[1])) + 4
     layer = Image.new('RGBA', ((x1 - x0) * SS, (y1 - y0) * SS), (0, 0, 0, 0))
@@ -67,9 +64,9 @@ def main():
 
     small = layer.resize((x1 - x0, y1 - y0), Image.LANCZOS)
     art.paste(small, (x0, y0), small)
-    art.save(ART)
-    print('wrote', ART, 'smoke point:', ((CAP[0] + CAP[2]) // 2, CAP[1] + 2))
+    return art
 
 
 if __name__ == '__main__':
-    main()
+    with_chimney().save(sys.argv[1])
+    print('wrote', sys.argv[1], 'smoke point:', ((CAP[0] + CAP[2]) // 2, CAP[1] + 2))
